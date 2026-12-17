@@ -96,6 +96,11 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
 .toast.show{opacity:1}
 .livebanner{background:var(--panel);border:2px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin:6px 0 14px;font-weight:700}
 .livebanner button{margin-top:10px}
+.contactstrip{display:grid;gap:10px;margin:0 0 18px}
+@media(min-width:760px){.contactstrip{grid-template-columns:repeat(4,1fr)}}
+.contactstrip a,.contactstrip button{text-align:center;word-break:break-word}
+.hoursline{font-weight:800;color:var(--gold)}
+@media (prefers-color-scheme: light){.hoursline{color:#9a6b00}}
 .bigbtn:disabled{opacity:.55;cursor:wait}
 .item .doneTag{color:var(--good);font-weight:800}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast{transition:none}}
@@ -127,9 +132,19 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
     <div class="txt">
       <h1>Terry Smith Detailing</h1>
       <p>Your car, brought back to life — inside, outside, wheels to windows. Owned and run by Terry Smith. Pick a package, book your spot, and roll out shining.</p>
+      <p style="font-weight:800">📍 Lafayette / West Lafayette &nbsp;•&nbsp; 🕘 Monday–Saturday, 9 AM – 7 PM</p>
       <a class="bigbtn" href="#packages">See packages &amp; book</a>
+      <a class="bigbtn blue" href="tel:+17654406726">📞 Call (765) 440-6726</a>
     </div>
   </header>
+
+  <div class="contactstrip" aria-label="Contact Terry Smith Detailing">
+    <a class="bigbtn" href="tel:+17654406726">📞 Call<br>(765) 440-6726</a>
+    <a class="bigbtn blue" href="sms:+17654406726">💬 Text Terry<br>(765) 440-6726</a>
+    <a class="bigbtn ghost" href="mailto:smithdetailingservices46@gmail.com">✉️ Email<br>smithdetailingservices46@gmail.com</a>
+    <a class="bigbtn ghost" href="https://cash.app/$Tazdevil49" target="_blank" rel="noopener">💵 Pay Terry on Cash App<br>$Tazdevil49</a>
+  </div>
+  <p class="note" style="margin:-6px 0 18px;text-align:center"><span class="hoursline">Lafayette / West Lafayette</span> &nbsp;•&nbsp; Monday–Saturday, 9 AM – 7 PM &nbsp;•&nbsp; Fresh Wash $79 &nbsp;•&nbsp; Full Detail $149 &nbsp;•&nbsp; Showroom Shine $229</p>
 
   <!-- PACKAGES -->
   <section id="packages">
@@ -221,14 +236,14 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
         <button class="bigbtn blue" id="textBooking">💬 Text it to Terry</button>
         <button class="bigbtn ghost" id="emailBooking">✉️ Email it to Terry</button>
       </div>
-      <p class="note" id="bookMsg">Pay Terry when the job is done, the way he tells you (Square, Venmo, or Cash App). Never pay anybody who asks for bank numbers, passwords, or codes — Terry will never ask for those.</p>
+      <p class="note" id="bookMsg">Pay Terry when the job is done on Cash App: <b>$Tazdevil49</b>. Questions? Call or text <a href="tel:+17654406726">(765) 440-6726</a> or email <a href="mailto:smithdetailingservices46@gmail.com">smithdetailingservices46@gmail.com</a>. Never pay anybody who asks for bank numbers, passwords, or codes — Terry will never ask for those.</p>
     </div>
   </section>
 
   <!-- OWNER BOARD -->
   <section id="owner">
     <h2 class="sec">👑 Terry's Owner Board</h2>
-    <p class="sub">Terry, this part is yours — all rights, all decisions, all money yours. Customer bookings land on your <b>live board</b> below by themselves, phone-to-phone, locked behind your owner code so only you see customer names and numbers. <b>Honest label:</b> your business details typed further down live <b>in this page for this visit only</b> — send Brian the copy to make them permanent.</p>
+    <p class="sub">Terry, this part is yours — all rights, all decisions, all money yours. Customer bookings land on your <b>live board</b> below by themselves, phone-to-phone, locked behind your owner code so only you see customer names and numbers. <b>Your details are permanent on this page:</b> (765) 440-6726 • smithdetailingservices46@gmail.com • Cash App $Tazdevil49 • Lafayette / West Lafayette • Monday–Saturday 9 AM – 7 PM • $79 / $149 / $229.</p>
     <div class="panel" style="margin-bottom:14px">
       <h3 style="margin-top:0">📅 Live bookings — Terry only</h3>
       <div style="text-align:center"><div class="count" id="liveCount">🔒</div>
@@ -243,7 +258,7 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
       <div class="list" id="liveList"></div>
     </div>
     <div class="panel" style="text-align:center">
-      <div class="count" id="fillCount">6</div>
+      <div class="count" id="fillCount">0</div>
       <p style="font-weight:800;margin:6px 0 0">things still to fill in</p>
       <p class="note">Tap any step below — it takes you straight to the box to fill.</p>
     </div>
@@ -252,12 +267,12 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
     <div class="panel" style="margin-top:14px">
       <h3 style="margin-top:0">Your business details</h3>
       <div class="grid2">
-        <div><label for="oPhone">Your phone (customers text bookings here)</label><input id="oPhone" type="tel" placeholder="e.g. 765-555-0123"></div>
-        <div><label for="oEmail">Your email</label><input id="oEmail" type="email" placeholder="you@example.com"></div>
-        <div><label for="oPay">Your pay link (Square / Venmo / Cash App)</label><input id="oPay" placeholder="Paste ONLY your pay link — never bank numbers"></div>
-        <div><label for="oArea">Service area</label><input id="oArea" placeholder="e.g. Lafayette &amp; West Lafayette, mobile"></div>
-        <div><label for="oHours">Your hours</label><input id="oHours" placeholder="e.g. Mon–Sat, 9 AM – 6 PM"></div>
-        <div><label for="oPrices">Your prices confirmed? (type YES when they're yours)</label><input id="oPrices" placeholder="YES"></div>
+        <div><label for="oPhone">Your phone (customers text bookings here)</label><input id="oPhone" type="tel" value="(765) 440-6726"></div>
+        <div><label for="oEmail">Your email</label><input id="oEmail" type="email" value="smithdetailingservices46@gmail.com"></div>
+        <div><label for="oPay">Your pay link (Square / Venmo / Cash App)</label><input id="oPay" value="$Tazdevil49"></div>
+        <div><label for="oArea">Service area</label><input id="oArea" value="Lafayette / West Lafayette"></div>
+        <div><label for="oHours">Your hours</label><input id="oHours" value="Monday-Saturday, 9 AM - 7 PM"></div>
+        <div><label for="oPrices">Your prices confirmed? (type YES when they're yours)</label><input id="oPrices" value="YES"></div>
       </div>
       <h3>Change your package prices</h3>
       <div class="grid2">
@@ -383,6 +398,7 @@ footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
 
   <footer>
     <p><b>Terry Smith Detailing</b> — proudly owned by <b>Terry Smith</b>. All rights are his, and all responsibilities are his: his products and services, his orders and bookings, his customer care, his business decisions, and his taxes.</p>
+    <p>📞 <a href="tel:+17654406726">(765) 440-6726</a> &nbsp;•&nbsp; ✉️ <a href="mailto:smithdetailingservices46@gmail.com">smithdetailingservices46@gmail.com</a> &nbsp;•&nbsp; 💵 Cash App $Tazdevil49<br>📍 Lafayette / West Lafayette &nbsp;•&nbsp; Monday–Saturday, 9 AM – 7 PM</p>
     <p>Gifted by Brian J Woods, Second Chance.</p>
     <p class="faith">"I give God all the glory and I couldn't do it without him"</p>
     <p>— Brian J Woods, Second Chance</p>
