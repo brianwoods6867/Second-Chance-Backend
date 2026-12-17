@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rayanna Woods Store</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#17212b; --muted:#5b6b7a; --line:#d8e0e7;
+    --brand:#0f3b4d; --brand2:#146b5d; --accent:#c48a12; --accentBg:#fff4d6; --danger:#8a1f1f; --dangerBg:#fdecec;
+    --ok:#14532d; --okBg:#e6f4ea; --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0e1418; --surface:#172028; --surface2:#1e2a33; --ink:#eef3f6; --muted:#a9b8c2; --line:#2e3d47; --brand:#7dd3c8; --brand2:#8fd8cb; --accent:#f2c14e; --accentBg:#2d2510; --danger:#ffb4b4; --dangerBg:#331a1a; --ok:#a7e8bd; --okBg:#14291c}
+  }
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--brand2);font-weight:700}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 48px}
+  .hero{background:var(--brand);color:#fff;border-radius:22px;padding:28px 24px;margin-bottom:18px}
+  @media (prefers-color-scheme: dark){.hero{background:#12303d}}
+  .hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.02em}
+  .hero p{margin:0;opacity:.92;max-width:680px;font-size:17px}
+  .heroMeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+  h2{font-size:24px;line-height:1.2;margin:28px 0 10px;letter-spacing:-.01em}
+  h3{margin:0 0 6px;font-size:18px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .alert{background:var(--dangerBg);border:2px solid var(--danger);border-radius:var(--radius);padding:18px}
+  .alert h2{margin-top:0;color:var(--danger)}
+  .alert strong{color:var(--danger)}
+  .honor{background:var(--accentBg);border:1px solid var(--accent);border-radius:var(--radius);padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--surface2);margin-bottom:10px}
+  .tag.held{background:var(--accentBg);color:var(--accent);border:1px solid var(--accent)}
+  .tag.ready{background:var(--okBg);color:var(--ok)}
+  .card ul,.checklist{list-style:none;padding:0;margin:10px 0 0}
+  .card li,.checklist li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line)}
+  .card li:first-child,.checklist li:first-child{border-top:none}
+  .card li::before,.checklist li::before{content:"✓";position:absolute;left:2px;top:8px;font-weight:900;color:var(--brand2)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px}
+  .tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#0e1418}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .panel[hidden]{display:none}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+  @media (prefers-color-scheme: dark){.num{color:#0e1418}}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .btn{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;min-height:44px}
+  @media (prefers-color-scheme: dark){.btn{color:#0e1418}}
+  .template{background:var(--surface2);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap}
+  .seasonGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.seasonGrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.seasonGrid{grid-template-columns:1fr}}
+  .seasonCard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .seasonCard .when{font-size:13px;font-weight:800;color:var(--brand2);text-transform:uppercase;letter-spacing:.04em}
+  .formula{background:var(--surface2);border-radius:12px;padding:14px 16px;font-weight:700}
+  .field{display:grid;gap:6px;margin-bottom:12px}
+  .field label{font-weight:700;font-size:14px}
+  .field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;min-height:44px}
+  .result{border-radius:12px;padding:16px;margin-top:14px;background:var(--accentBg);border:1px solid var(--accent)}
+  .result:empty{display:none}
+  .result h3{color:var(--ink)}
+  .livebanner{background:var(--accentBg);border:1px solid var(--accent);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .livebanner button{border:1px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
+  .field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;min-height:64px}
+  .orderItem{border-top:1px solid var(--line);padding:12px 0}
+  .orderItem:first-child{border-top:none}
+  .stillBig{font-size:44px;font-weight:900;line-height:1;color:var(--brand2)}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+  .faith{font-weight:700;color:var(--ink);font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="livebanner" aria-live="polite"><span id="liveBannerText">⏳ Connecting to Rayanna's live order system… first load can take up to a minute while the free server wakes up. You can look around right now — hang tight, don't tap twice.</span><button type="button" id="liveRetryBtn" hidden>Try again</button></div>
+
+  <header class="hero">
+    <h1>Rayanna Woods Store</h1>
+    <p>A family store hub built for Rayanna, Alicia, Keaton, and the grandkids — with held shops, clear banking rules, and a mentor board that teaches each owner how to run their own business, step by step.</p>
+    <div class="heroMeta">
+      <span class="pill">6 shop spots held for family</span>
+      <span class="pill">Holder: Rayanna Woods</span>
+      <span class="pill">Part of Second Chance Finds</span>
+    </div>
+  </header>
+
+  <!-- CRITICAL LEGAL NAME NOTICE -->
+  <section class="alert" aria-labelledby="legal-title">
+    <h2 id="legal-title">⚠ Read this first — legal name for banking &amp; payouts</h2>
+    <p><strong>Rayanna's legal name is Rayanna Woods. “Veach” is NOT her legal last name.</strong></p>
+    <p>Her shop can be <em>displayed</em> as <strong>Rayanna Woods / Veach</strong> in the store, to honor her family — but every bank account, payment account (Stripe, Venmo, Square, etc.), tax form, and payout must use <strong>Rayanna Woods</strong>, spelled exactly as it appears on her government ID.</p>
+    <p>If a payout account says “Veach” but her ID and bank say “Woods,” the bank or payment company can hold, reject, or delay her money. We are naming this now, up front, so she does <strong>not</strong> run into problems when it is time to collect.</p>
+    <ul class="checklist">
+      <li><strong>Display name</strong> (what customers see) — can show Woods / Veach.</li>
+      <li><strong>Legal / payout name</strong> (what the bank sees) — must be <strong>Rayanna Woods</strong> only, until/unless she legally changes her name and gets new ID.</li>
+      <li><strong>Name changes are allowed by owner request</strong> — any owner on this page can ask to change their shop display name. A payout name can only change when the legal ID changes, and the bank must be updated first.</li>
+      <li><strong>Same rule for everyone:</strong> Alicia, Keaton, and each grandchild — payout name must always match that person's legal ID exactly.</li>
+    </ul>
+  </section>
+
+  <section class="honor" style="margin-top:16px">
+    <h2 style="margin-top:0">In honor of William Veach</h2>
+    <p>William Veach raised Rayanna her whole life. He is recognized here — in her shop name, on this board, and in this family store — because being family is about who showed up and raised you. Honoring him in the display name does not change Rayanna's legal name for banking, and both things are true at the same time: <strong>Woods for legal/banking, Veach honored in the family name she carries in the store.</strong></p>
+  </section>
+
+  <h2>The 6 shop spots</h2>
+  <p class="muted">These spots are built specifically for these people. They are not open to the public and no one else can claim them.</p>
+
+  <div class="grid">
+    <article class="card">
+      <span class="tag ready">Owner shop • Ready to set up</span>
+      <h3>Rayanna Woods</h3>
+      <p class="muted">Display: Rayanna Woods / Veach • Legal for banking: Rayanna Woods</p>
+      <ul>
+        <li>Her own shop — she picks what she sells</li>
+        <li>Also the holder for the 3 grandkids' shops below</li>
+        <li>Mentor board: Rayanna's tab below</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <span class="tag ready">Owner shop • Ready to set up</span>
+      <h3>Alicia Veach</h3>
+      <p class="muted">Listed exactly as Alicia Veach</p>
+      <ul>
+        <li>Her own shop spot — 1 of 1, hers alone</li>
+        <li>Her own products, prices, and payouts</li>
+        <li>Mentor board: Alicia's tab below</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <span class="tag ready">Owner shop • Name flexible</span>
+      <h3>Keaton P</h3>
+      <p class="muted">Listed as “Keaton P” on purpose — we are not guessing or spelling out a last name we might get wrong.</p>
+      <ul>
+        <li>His own shop spot — 1 of 1, his alone</li>
+        <li>He can change his shop name anytime, by his request</li>
+        <li>Mentor board: Keaton's tab below</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <span class="tag held">Held by Rayanna • Grandchild 1</span>
+      <h3>Grandchild Shop 1</h3>
+      <p class="muted">Held safely by Rayanna Woods until this grandchild is ready to run it.</p>
+      <ul><li>Spot is reserved — cannot be taken by anyone else</li><li>Rayanna keeps its money and records separate</li><li>Transfers to the grandchild when released</li></ul>
+    </article>
+
+    <article class="card">
+      <span class="tag held">Held by Rayanna • Grandchild 2</span>
+      <h3>Grandchild Shop 2</h3>
+      <p class="muted">Held safely by Rayanna Woods until this grandchild is ready to run it.</p>
+      <ul><li>Spot is reserved — cannot be taken by anyone else</li><li>Rayanna keeps its money and records separate</li><li>Transfers to the grandchild when released</li></ul>
+    </article>
+
+    <article class="card">
+      <span class="tag held">Held by Rayanna • Grandchild 3</span>
+      <h3>Grandchild Shop 3</h3>
+      <p class="muted">Held safely by Rayanna Woods until this grandchild is ready to run it.</p>
+      <ul><li>Spot is reserved — cannot be taken by anyone else</li><li>Rayanna keeps its money and records separate</li><li>Transfers to the grandchild when released</li></ul>
+    </article>
+  </div>
+
+  <h2>Place an order with Rayanna</h2>
+  <p class="muted">Saw something you want from Rayanna's shop, or agreed an order with her? Send it here — it lands on Rayanna's live owner board by itself, phone to phone. All rights, orders, and profit are Rayanna Woods'. Nothing is charged by this page, and don't pay until Rayanna confirms with you.</p>
+  <div class="box">
+    <form id="orderForm">
+      <div class="field"><label for="ordCustomer">Your name</label><input id="ordCustomer" type="text" placeholder="Your full name" autocomplete="name" required /></div>
+      <div class="field"><label for="ordPhone">Your phone number</label><input id="ordPhone" type="tel" placeholder="So Rayanna can confirm with you" autocomplete="tel" required /></div>
+      <div class="field"><label for="ordItems">What you want to order</label><textarea id="ordItems" placeholder="Example: the item you saw, size/color, and which shop it's from (Rayanna, Alicia, Keaton, or a grandchild shop)" required></textarea></div>
+      <div class="field"><label for="ordTotal">Agreed total ($)</label><input id="ordTotal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Leave at 0 if Rayanna still needs to price it" value="0" /></div>
+      <p style="margin-top:4px"><button class="btn" id="sendOrderBtn" type="submit">Send my order to Rayanna</button></p>
+      <p class="muted" id="orderStatus" aria-live="polite">If the free server is waking up, sending can take up to a minute — don't tap twice.</p>
+    </form>
+  </div>
+
+  <h2>Rayanna's live owner board 🔒</h2>
+  <p class="muted">For Rayanna, the owner: customer orders land here by themselves. Locked behind your owner code — customer names and phone numbers are never shown to visitors.</p>
+  <div class="box">
+    <div class="field"><label for="ownerCode">Owner code — Rayanna only</label><input id="ownerCode" type="password" placeholder="Your owner code" autocomplete="off" /></div>
+    <p><button class="btn" id="unlockBoardBtn" type="button">Load my live orders</button> <button class="btn" id="refreshBoardBtn" type="button">Refresh</button></p>
+    <p class="muted" id="liveBoardStatus" aria-live="polite">Locked — enter your owner code above to load live orders.</p>
+    <div id="stillWrap" hidden><div class="stillBig" id="stillToFill">0</div><p class="muted"><strong>STILL TO FILL</strong></p></div>
+    <div id="liveBoardList"></div>
+  </div>
+
+  <h2>Owner boards — your mentor</h2>
+  <p class="muted">Pick your name. Your board explains your setup, your banking, and what to do first. Work through it in order — this is the teaching part, not just a shop page.</p>
+
+  <div class="tabs" role="tablist" aria-label="Owner boards">
+    <button class="tab" role="tab" aria-selected="true" data-tab="rayanna">Rayanna Woods</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="alicia">Alicia Veach</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="keaton">Keaton P</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="grandkids">Grandkids — Held Shops</button>
+  </div>
+
+  <section class="panel" id="panel-rayanna" role="tabpanel">
+    <h3>Rayanna's owner board</h3>
+    <p>You have <strong>two jobs</strong>: run your own shop, and hold the 3 grandkids' shops safely until they are ready.</p>
+    <ul class="checklist">
+      <li><strong>Banking — do this first:</strong> Open / use a bank account in the name <strong>Rayanna Woods</strong> only. Use that exact name for Stripe / Venmo / Square payouts. Never put Veach on a payout account.</li>
+      <li><strong>Keep 4 pots separate:</strong> your shop money, Grandchild 1, Grandchild 2, Grandchild 3. Write down every sale per shop — never mix them in one pile.</li>
+      <li><strong>Your shop setup:</strong> Pick a name for your section, add clear photos, write what it is, size/condition, price, and shipping cost before you list it.</li>
+      <li><strong>Held shops:</strong> You are a holder, not the owner of the grandkids' earnings. When Brian and you agree a grandchild is ready, hand over that shop's records and balance and help them set up banking in <em>their</em> legal name.</li>
+      <li><strong>Weekly habit:</strong> Check orders, ship on time, answer messages, write down what sold and what you were paid.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-alicia" role="tabpanel" hidden>
+    <h3>Alicia Veach's owner board</h3>
+    <p>Your shop is yours alone — your products, your prices, your payout account.</p>
+    <ul class="checklist">
+      <li><strong>Banking — do this first:</strong> Payout account must match your legal ID exactly. Keep business money in a separate account from personal money so taxes and records stay clean.</li>
+      <li><strong>Setup:</strong> Choose what you want to sell, take bright photos on a plain background, write honest descriptions (flaws included), set price + shipping.</li>
+      <li><strong>Running it:</strong> Ship what you sold, when you said you would. Keep the tracking number. Answer buyers politely and quickly.</li>
+      <li><strong>Records:</strong> Keep a simple list: date, item, sale price, fees, shipping cost, what you actually received.</li>
+      <li><strong>Name change:</strong> Want a different shop display name? Ask — display names can change by owner request. Payout name only changes with legal ID.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-keaton" role="tabpanel" hidden>
+    <h3>Keaton P's owner board</h3>
+    <p>Your shop is listed as <strong>Keaton P</strong> — exactly that, on purpose. We did not try to spell a last name we could get wrong.</p>
+    <ul class="checklist">
+      <li><strong>Your name, your call:</strong> If you want your full name, a different spelling, or a business name on your shop, tell us and we will change the display name to what you ask. No change happens without your request.</li>
+      <li><strong>Banking:</strong> Whatever display name you pick, your payout account must match your legal ID exactly — that is what the bank checks when you collect.</li>
+      <li><strong>Setup:</strong> Pick what you want to sell, add photos and honest descriptions, set price + shipping before listing.</li>
+      <li><strong>Running it:</strong> Check orders, ship on time with tracking, keep your sale records, and keep business money separate.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-grandkids" role="tabpanel" hidden>
+    <h3>Grandkids' held shops — how holding works</h3>
+    <p>Three shops, one for each grandchild, held by <strong>Rayanna Woods</strong> (display: Rayanna Woods / Veach) until each child is ready.</p>
+    <ul class="checklist">
+      <li><strong>Reserved:</strong> Each spot belongs to one grandchild. It cannot be sold, rented, or given to anyone else.</li>
+      <li><strong>While held:</strong> Rayanna looks after listings, orders, and money for that shop, and keeps a separate record for each child.</li>
+      <li><strong>Learning first:</strong> Before taking over, each grandchild learns photos, pricing, packing, shipping, and keeping records — with Rayanna and Brian as mentors.</li>
+      <li><strong>When it's time to collect / take over:</strong> The grandchild (with a parent/guardian if under 18) sets up banking in their own legal name, Rayanna hands over that shop's records and balance, and the display name is updated by their request.</li>
+      <li><strong>Under 18 note:</strong> A minor may need a parent/guardian or custodial account to receive payouts — check with the bank first, in the child's legal name, so there is no block at payout time.</li>
+    </ul>
+  </section>
+
+  <h2>Banking setup — for every owner, in order</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Legal name check</h3><p class="muted">Look at your government ID. That exact spelling is your payout name. For Rayanna, that is <strong>Rayanna Woods</strong>.</p></div>
+    <div class="step"><div class="num">2</div><h3>Separate account</h3><p class="muted">Use a separate checking / business account for shop money. Do not mix shop money with household money.</p></div>
+    <div class="step"><div class="num">3</div><h3>Payment account</h3><p class="muted">Set up Stripe / Venmo / Square in the same legal name and link that bank account. A name mismatch is the #1 cause of held payouts.</p></div>
+    <div class="step"><div class="num">4</div><h3>Test &amp; record</h3><p class="muted">Confirm a first small payout lands in the bank, then keep records for taxes: sales, fees, shipping, payouts.</p></div>
+  </div>
+  <p class="muted" style="margin-top:10px">This board teaches the setup — it is not a bank account. Each owner still opens their own account at their bank / payment company, in their legal name. Never share bank logins, passwords, or full account numbers in this store or in chat.</p>
+
+  <h2>How you learn to run the business — mentor lessons</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Lesson order</h3>
+      <ul class="checklist">
+        <li><strong>1. Products:</strong> Pick items, check condition, clean and present them well</li>
+        <li><strong>2. Photos &amp; words:</strong> Bright photos, honest descriptions, no hiding flaws</li>
+        <li><strong>3. Pricing:</strong> Item cost + fees + shipping + domain fee per paid order where it applies — then your price</li>
+        <li><strong>4. Orders:</strong> Pack safely, ship on time, save tracking</li>
+        <li><strong>5. Customers:</strong> Reply fast, be kind, fix problems fairly</li>
+        <li><strong>6. Money:</strong> Record every sale, watch payouts, save for taxes and restock</li>
+        <li><strong>7. Seasons &amp; reviews:</strong> Change seasonal items out 6–8 weeks ahead of the next season, and let fast sellers plus review words pick what you stock next — full guide below</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Weekly routine</h3>
+      <ul class="checklist">
+        <li>Check for new orders and messages</li>
+        <li>Ship anything sold, add tracking</li>
+        <li>Add or tidy listings</li>
+        <li>Write down the week's sales and payouts</li>
+        <li>Read the week's reviews and selling rates, note buyer requests, and check whether any seasonal items are due to change out</li>
+        <li>Ask Brian / Rayanna when you are stuck — that is what the mentor board is for</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Changing out seasonal items — how and when</h2>
+  <p class="muted">A seasonal item is anything people mainly buy for one time of year — coats and gloves for winter, swim and picnic gear for summer, school supplies in late summer, decorations for a holiday. The trick is timing: list it <strong>before</strong> people need it, and move it out <strong>before</strong> they stop looking. Work 6–8 weeks ahead, not the week of.</p>
+
+  <div class="steps" style="margin-bottom:14px">
+    <div class="step"><div class="num">1</div><h3>6–8 weeks before</h3><p class="muted"><strong>List it.</strong> Clean it, photograph it, and get it posted while shoppers are planning ahead — this is when the best pieces sell at full price.</p></div>
+    <div class="step"><div class="num">2</div><h3>During the season</h3><p class="muted"><strong>Watch it weekly.</strong> Restock what is moving, fix photos or prices on what is not, and note every question buyers ask.</p></div>
+    <div class="step"><div class="num">3</div><h3>Last 2 weeks</h3><p class="muted"><strong>Mark it down.</strong> Drop the price, bundle leftovers together (for example, a hat + gloves set), and say plainly in the listing that it is end-of-season.</p></div>
+    <div class="step"><div class="num">4</div><h3>Season over</h3><p class="muted"><strong>Move it out.</strong> Take unsold seasonal items down, box and label them by season, and store them clean — or donate / deep-discount what is not worth storing. Fresh space goes to the next season.</p></div>
+  </div>
+
+  <div class="seasonGrid">
+    <article class="seasonCard">
+      <p class="when">List in January – February</p>
+      <h3>Spring</h3>
+      <p class="muted">Rain gear, light jackets, gardening and yard items, spring cleaning and Easter items. Change out heavy winter coats by early March unless they are still selling every week.</p>
+    </article>
+    <article class="seasonCard">
+      <p class="when">List in April – May</p>
+      <h3>Summer</h3>
+      <p class="muted">Shorts and sandals, swim and picnic items, fans, outdoor toys and games. Change out spring layers by mid-June.</p>
+    </article>
+    <article class="seasonCard">
+      <p class="when">List in July</p>
+      <h3>Back to school</h3>
+      <p class="muted">Backpacks, lunch boxes, school supplies, kids' clothes in school sizes, desk items. This season is short — mark down whatever is left by mid-September.</p>
+    </article>
+    <article class="seasonCard">
+      <p class="when">List in August – September</p>
+      <h3>Fall</h3>
+      <p class="muted">Sweaters and hoodies, boots, Halloween items, football and tailgate gear, warm bedding. Change out summer gear by late September.</p>
+    </article>
+    <article class="seasonCard">
+      <p class="when">List in October – early November</p>
+      <h3>Holiday</h3>
+      <p class="muted">Giftable items, toys, decorations, lights, trees, and winter clothing. Holiday items listed after Thanksgiving are already late — mark leftovers down right after the holiday and box them labeled for next year.</p>
+    </article>
+    <article class="seasonCard">
+      <p class="when">List in October – November</p>
+      <h3>Winter</h3>
+      <p class="muted">Coats, gloves, hats, scarves, blankets, and cold-weather gear. Keep these up through January, then follow the spring change-out above.</p>
+    </article>
+  </div>
+
+  <div class="box" style="margin-top:14px">
+    <h3>Not sure if it is time to change an item out? Check these signs</h3>
+    <ul class="checklist">
+      <li><strong>Time sign:</strong> The season or holiday it belongs to ends within 2 weeks, or already passed.</li>
+      <li><strong>Sales sign:</strong> It has had views but no sale and no buyer questions for 2–3 weeks while your other items are selling.</li>
+      <li><strong>Price sign:</strong> You have already dropped the price once and it still has not moved.</li>
+      <li><strong>Keep it if:</strong> It is still selling every week — a selling item stays, whatever the calendar says. The calendar guides you; your sales decide.</li>
+      <li><strong>Never just delete the record:</strong> When you change an item out, write down its final price, whether it sold, and what you did with it (stored, bundled, donated). That note tells you whether to list it again next year.</li>
+    </ul>
+  </div>
+
+  <h2>Let reviews and fast sellers tell you what to stock next</h2>
+  <p class="muted">You do not guess what to sell next — your own shop tells you. Two things do the telling: <strong>how fast an item sold</strong>, and <strong>what buyers said about it in reviews and messages</strong>. Check both once a week, per shop, and write them down.</p>
+
+  <div class="two">
+    <div class="box">
+      <h3>1. Measure the selling rate</h3>
+      <p class="formula">Selling rate = how many you sold ÷ how many you listed, over the same number of days.</p>
+      <ul class="checklist">
+        <li><strong>Selling fast:</strong> Most of what you listed sold within about 2 weeks, or the same kind of item sells again and again right after you list it. Restock it and look for more like it.</li>
+        <li><strong>Selling steady:</strong> Items sell, but take 3–4 weeks. Keep listing them, but do not buy or gather a big pile yet.</li>
+        <li><strong>Selling slow:</strong> Little or nothing sold after a month. Fix the photo, title, or price once — if it still sits, change it out instead of gathering more like it.</li>
+        <li><strong>Track it on paper or in notes:</strong> item, date listed, date sold, price, and how many you had. Without dates you cannot tell fast from slow — memory guesses wrong.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>2. Mine the reviews for ideas</h3>
+      <ul class="checklist">
+        <li><strong>Repeated praise = stock more of that:</strong> If reviews keep using the same words — “warm,” “sturdy,” “my kids love it,” “great gift” — your next items should have that same quality.</li>
+        <li><strong>Requests = a shopping list:</strong> When buyers ask “do you have this in a bigger size / another color / a matching one?” — that is a new item suggestion handed to you. Write down every request, even ones you cannot fill yet.</li>
+        <li><strong>Complaints = a gap to fill:</strong> If reviews say an item ran small, broke, or was missing a part, the suggestion is the better version — the stronger, complete, or correctly sized one — not more of the same.</li>
+        <li><strong>One review is a hint, three is a pattern:</strong> Do not rebuild your shop around a single comment. When the same point shows up 3 or more times, act on it.</li>
+        <li><strong>Thank and answer:</strong> Reply to reviews, thank the buyer, and note their words in your tracker the same day — that is the raw material for next month's stock.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:14px">
+    <h3>3. Turn a fast seller into the next items to try</h3>
+    <p>When one item sells fast <em>and</em> reviews praise it, suggest new items three ways — then test small, one or two at a time, before gathering a lot:</p>
+    <ul class="checklist">
+      <li><strong>More of the same, varied:</strong> The same item in the sizes, colors, or styles reviewers asked for.</li>
+      <li><strong>Goes-with items:</strong> What is used with it. Fast-selling gloves with praised warmth point to hats and scarves; a fast-selling backpack points to lunch boxes and school supplies; a praised toy points to the matching game or the next age up.</li>
+      <li><strong>Same quality, new item:</strong> Whatever word reviews kept repeating — sturdy, warm, giftable, easy to clean — find a different item that honestly has that same quality, and say so in its listing.</li>
+      <li><strong>Suggest it on the board:</strong> Owners — bring your idea to Brian / Rayanna with your numbers: what sold, how fast, and the exact review words. That proof is what gets a suggestion tried. Use the checker and the request template below.</li>
+    </ul>
+  </div>
+
+  <h2>Fast-seller checker — should you stock more like it?</h2>
+  <p class="muted">Pick one item (or one kind of item) from your shop, fill in your real numbers from your tracker, and get a suggestion. Nothing is saved or sent — it is a thinking tool for your weekly review.</p>
+  <div class="two">
+    <div class="box">
+      <div class="field">
+        <label for="fsName">Item or kind of item</label>
+        <input id="fsName" type="text" placeholder="Example: kids' winter gloves" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="fsListed">How many did you list?</label>
+        <input id="fsListed" type="number" min="1" step="1" placeholder="Example: 10" />
+      </div>
+      <div class="field">
+        <label for="fsSold">How many sold?</label>
+        <input id="fsSold" type="number" min="0" step="1" placeholder="Example: 8" />
+      </div>
+      <div class="field">
+        <label for="fsDays">Over how many days?</label>
+        <input id="fsDays" type="number" min="1" step="1" placeholder="Example: 14" />
+      </div>
+      <div class="field">
+        <label for="fsTheme">What do reviews / buyers keep saying or asking for?</label>
+        <select id="fsTheme">
+          <option value="warm">They praise it — warm / cozy / comfortable</option>
+          <option value="sturdy">They praise it — sturdy / well made / lasts</option>
+          <option value="kids">They praise it — kids love it / great for school</option>
+          <option value="gift">They praise it — great gift / looks nice</option>
+          <option value="sizes">They ask for other sizes, colors, or a matching item</option>
+          <option value="fix">Reviews complain — broke, ran small, missing parts</option>
+          <option value="none">No reviews or comments yet</option>
+        </select>
+      </div>
+      <p style="margin-top:4px"><button class="btn" id="fsBtn" type="button">Get the suggestion</button></p>
+      <div class="result" id="fsResult" aria-live="polite"></div>
+    </div>
+    <div class="box">
+      <h3>Suggest a new item to try</h3>
+      <p>Copy this, fill it in with your tracker's numbers and the buyers' own words, and send it to Brian:</p>
+      <div class="template" id="suggestTemplate">Hi Brian, this is [YOUR NAME] from [YOUR SHOP]. Suggestion to try: [NEW ITEM]. Why: [ITEM] sold [SOLD] of [LISTED] listed in [DAYS] days, and reviews keep saying [REVIEW WORDS / REQUESTS]. I would test [1–2] first and check the selling rate before we get more.</div>
+      <p style="margin-top:12px"><button class="btn" id="copySuggestBtn" type="button">Copy suggestion request</button> <span id="copySuggestMsg" class="muted" aria-live="polite"></span></p>
+      <p class="muted">A suggestion with real numbers and real review words behind it gets tried. A suggestion with neither is just a guess — do the weekly tracking first.</p>
+    </div>
+  </div>
+
+  <h2>Want to change your shop name?</h2>
+  <div class="box">
+    <p>Display names can change by owner request at any time. Copy this, fill in your name, and send it to Brian:</p>
+    <div class="template" id="nameTemplate">Hi Brian, this is [YOUR NAME]. Please change my shop display name from [OLD NAME] to [NEW NAME]. My legal payout name stays [LEGAL NAME ON MY ID] — please do not change my banking name.</div>
+    <p style="margin-top:12px"><button class="btn" id="copyBtn" type="button">Copy name-change request</button> <span id="copyMsg" class="muted" aria-live="polite"></span></p>
+    <p class="muted">Keaton P: use this same request when you decide how you want your name shown. Rayanna: use it for display name only — your payout name stays Rayanna Woods unless your legal ID changes.</p>
+  </div>
+
+  <footer>
+    <p class="faith">Proudly owned and represented by Rayanna Woods.</p>
+    <p style="margin-top:10px">All rights to this store belong to Rayanna Woods.</p>
+    <p>Rayanna Woods is responsible for products, orders, customer care, business decisions, and taxes on income paid to Rayanna Woods.</p>
+    <p>Banking, payouts and taxes use legal name Rayanna Woods; Veach is not her legal name.</p>
+    <p style="margin-top:12px">Gifted by Brian J Woods, Second Chance.</p>
+    <p class="faith" style="margin-top:12px">“I give God all the glory and I couldn't do it without him”</p>
+    <p>— Brian J Woods, Second Chance</p>
+  </footer>
+
+</div>
+<script>
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.hidden = true; });
+      var panel = document.getElementById('panel-' + tab.getAttribute('data-tab'));
+      if(panel) panel.hidden = false;
+    });
+  });
+  document.getElementById('fsBtn').addEventListener('click', function(){
+    var name = document.getElementById('fsName').value.trim() || 'That item';
+    var listed = parseFloat(document.getElementById('fsListed').value);
+    var sold = parseFloat(document.getElementById('fsSold').value);
+    var days = parseFloat(document.getElementById('fsDays').value);
+    var theme = document.getElementById('fsTheme').value;
+    var out = document.getElementById('fsResult');
+    if(!(listed > 0) || isNaN(sold) || !(days > 0) || sold < 0 || sold > listed){
+      out.innerHTML = '<h3>Check your numbers</h3><p>Fill in how many you listed, how many sold (no more than you listed), and over how many days — use your tracker, not a guess.</p>';
+      return;
+    }
+    var rate = Math.round((sold / listed) * 100);
+    var ideas = {
+      warm: 'Try the goes-with items in the same warm quality: hats, scarves, blankets, or the same item in the sizes buyers asked about.',
+      sturdy: 'Try another item you can honestly describe the same way — well made and built to last — and use the reviewers\u2019 own words in the new listing.',
+      kids: 'Try the next item in that child\u2019s day: the matching piece, the next size or age up, or the school item used with it.',
+      gift: 'Try more giftable pieces at a similar price, and list them early for the next holiday or birthday season.',
+      sizes: 'Your next item is already chosen for you: list the sizes, colors, or matching item buyers asked for, in small numbers first.',
+      fix: 'Do not restock the same thing. The suggestion is the better version — stronger, complete, or correctly sized — and say plainly in the listing what is improved.',
+      none: 'No review pattern yet — gather more feedback first. Reply to every buyer and ask what they liked; the words they give you become the next suggestion.'
+    };
+    var verdict, action;
+    if(theme === 'fix' && rate >= 50){
+      verdict = 'Selling fast, but reviews flag a problem';
+      action = 'It moves, so buyers want it — but fix the complaint before stocking more, or the returns and bad reviews will grow with it.';
+    } else if(rate >= 70 && days <= 21){
+      verdict = 'Fast seller — stock more like it';
+      action = 'Restock it, and test 1–2 new items from the idea below. Small test first, then check the rate again next week.';
+    } else if(rate >= 40){
+      verdict = 'Steady seller — keep it, test carefully';
+      action = 'Keep listing it, but only test one new item from the idea below and watch it a full 2 weeks before getting more.';
+    } else if(days >= 28){
+      verdict = 'Slow seller — prepare to change it out';
+      action = 'Fix the photo, title, or price once. If it still has not moved in another week, mark it down, bundle it, or change it out for the next season instead of stocking more like it.';
+    } else {
+      verdict = 'Too early to tell';
+      action = 'Give it until about 2 weeks listed, keep answering buyers, then run this checker again with the new numbers.';
+    }
+    out.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = verdict;
+    var p1 = document.createElement('p');
+    p1.textContent = name + ': sold ' + sold + ' of ' + listed + ' listed in ' + days + ' days — a ' + rate + '% selling rate.';
+    var p2 = document.createElement('p'); p2.textContent = action;
+    var p3 = document.createElement('p');
+    var strong = document.createElement('strong'); strong.textContent = 'New item to try: ';
+    p3.appendChild(strong); p3.appendChild(document.createTextNode(ideas[theme]));
+    out.appendChild(h); out.appendChild(p1); out.appendChild(p2); out.appendChild(p3);
+  });
+  document.getElementById('copySuggestBtn').addEventListener('click', function(){
+    var text = document.getElementById('suggestTemplate').textContent.trim();
+    var msg = document.getElementById('copySuggestMsg');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'Copied — paste it and fill in your numbers.'; }, function(){ msg.textContent = 'Copy failed — long-press the text above to copy it.'; });
+    } else { msg.textContent = 'Long-press the text above to copy it.'; }
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('nameTemplate').textContent.trim();
+    var msg = document.getElementById('copyMsg');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'Copied — paste it and fill in your names.'; }, function(){ msg.textContent = 'Copy failed — long-press the text above to copy it.'; });
+    } else { msg.textContent = 'Long-press the text above to copy it.'; }
+  });
+</script>
+<script>
+/* Live backend — Rayanna's orders sync phone-to-phone. All rights Rayanna Woods'. */
+(function(){
+  var LIVE_API='https://second-chance-backend-sjqc.onrender.com';
+  var ownerCodeValue='', liveUnlocked=false, liveLoading=false, liveOrders=[];
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+  function setLiveBanner(state,count){
+    var t=$('liveBannerText'),r=$('liveRetryBtn'); if(!t)return;
+    if(state==='live'){t.textContent='🟢 Live order system connected'+(count!=null?' — '+count+' live order'+(count===1?'':'s')+" on Rayanna's board":'')+". Orders sent here land on Rayanna's owner board by themselves."; if(r)r.hidden=true;}
+    else if(state==='error'){t.textContent="⚠️ Couldn't reach the live order system just now — the free server may still be waking up (it sleeps when nobody is using it). Wait a few seconds and tap Try again. You can still look around."; if(r)r.hidden=false;}
+    else{t.textContent="⏳ Connecting to Rayanna's live order system… first load can take up to a minute while the free server wakes up. You can look around right now — hang tight, don't tap twice."; if(r)r.hidden=true;}
+  }
+  function liveFetch(path,opts){
+    opts=opts||{};
+    if(window.AbortController){var ctrl=new AbortController();opts.signal=ctrl.signal;setTimeout(function(){try{ctrl.abort();}catch(e){}},90000);}
+    return fetch(LIVE_API+path,opts);
+  }
+  function pingLive(){setLiveBanner('waking');liveFetch('/health').then(function(res){if(!res.ok)throw new Error('bad');setLiveBanner('live',liveUnlocked?liveOrders.length:null);}).catch(function(){setLiveBanner('error');});}
+  if($('liveRetryBtn'))$('liveRetryBtn').onclick=pingLive;
+  pingLive();
+
+  /* Customer order — POST {store:'rayanna',customer,phone,items,total} */
+  var form=$('orderForm');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var customer=$('ordCustomer').value.trim(), phone=$('ordPhone').value.trim(),
+        items=$('ordItems').value.trim(), total=parseFloat($('ordTotal').value)||0;
+    var st=$('orderStatus'), btn=$('sendOrderBtn');
+    if(!customer||!phone||!items){st.textContent='Fill in your name, phone, and what you want to order first.';return;}
+    btn.disabled=true; btn.textContent='Sending…';
+    st.textContent='Sending your order to Rayanna…';
+    var slow=setTimeout(function(){st.textContent="Still sending — the free server is waking up, this can take up to a minute. Don't tap again.";},4000);
+    liveFetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({store:'rayanna',customer:customer,phone:phone,items:items,total:+total.toFixed(2)})})
+    .then(function(res){if(!res.ok)throw new Error('order '+res.status);return res.json().catch(function(){return {};});})
+    .then(function(){
+      clearTimeout(slow); setLiveBanner('live',liveUnlocked?liveOrders.length:null);
+      st.textContent='✓ Order sent — it is on Rayanna\'s live owner board. Rayanna will confirm with you at '+phone+' — don\'t pay until she confirms. Thank you!';
+      form.reset(); $('ordTotal').value='0';
+      if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);
+    }).catch(function(){
+      clearTimeout(slow); setLiveBanner('error');
+      st.textContent='⚠️ Your order did NOT reach the server yet — it may still be waking up. Your details are still here. Wait a few seconds and tap Send again. Don\'t pay until Rayanna confirms.';
+    }).then(function(){btn.disabled=false;btn.textContent='Send my order to Rayanna';});
+  });
+
+  /* Owner board — GET /api/orders behind owner code, filtered to rayanna */
+  function itemsText(items){
+    if(typeof items==='string'){try{items=JSON.parse(items);}catch(e){return items;}}
+    if(Array.isArray(items))return items.map(function(it){
+      if(it&&typeof it==='object')return (it.name||it.item||'Item')+((it.qty&&it.qty>1)?' x'+it.qty:'')+((it.price)?' — $'+Number(it.price).toFixed(2):'');
+      return String(it);
+    }).join('; ');
+    return String(items==null?'':items);
+  }
+  function isFilled(o){var s=String(o.status||'').toLowerCase();return s==='picked'||s==='pickup'||s==='filled'||s==='done'||s==='delivered'||!!o.pickedUp||!!o.filled;}
+  function renderLive(){
+    var list=$('liveBoardList'); if(!list)return;
+    var still=liveOrders.filter(function(o){return !isFilled(o);}).length;
+    if($('stillWrap'))$('stillWrap').hidden=!liveUnlocked;
+    if($('stillToFill'))$('stillToFill').textContent=still;
+    if(!liveUnlocked){list.innerHTML='';return;}
+    if(!liveOrders.length){list.innerHTML='<p class="muted">No live orders yet, Rayanna.</p>';return;}
+    list.innerHTML=liveOrders.map(function(o,i){
+      var when=o.createdAt||o.created_at||o.time||o.date||'';
+      var whenTxt=when?new Date(when).toLocaleString():'';
+      if(whenTxt==='Invalid Date')whenTxt=String(when);
+      var t=Number(o.total)||0;
+      return '<div class="orderItem"><strong>'+esc(itemsText(o.items))+'</strong><p class="muted" style="margin:4px 0">'+esc(o.customer||o.name||'Customer')+(o.phone?' · '+esc(o.phone):'')+(t?' · $'+t.toFixed(2):' · total to price')+(whenTxt?'<br>'+esc(whenTxt):'')+'</p>'
+        +(isFilled(o)?'<p><strong>FILLED ✓</strong></p>':'<button type="button" class="btn" data-live-filled="'+i+'">Mark filled ✓</button>')+'</div>';
+    }).join('');
+  }
+  function loadLiveOrders(manual){
+    var st=$('liveBoardStatus');
+    if(!ownerCodeValue){if(manual&&st)st.textContent='Locked — enter your owner code above first, then tap Load my live orders.';return;}
+    if(liveLoading)return; liveLoading=true;
+    if(manual&&st)st.textContent='Loading your live orders… if the server was asleep this can take up to a minute.';
+    liveFetch('/api/orders',{headers:{'X-Owner-Code':ownerCodeValue}}).then(function(res){
+      if(res.status===401||res.status===403){ownerCodeValue='';liveUnlocked=false;liveOrders=[];renderLive();if(st)st.textContent="That owner code didn't work — check it and try again.";throw new Error('unauthorized');}
+      if(!res.ok)throw new Error('bad');
+      return res.json();
+    }).then(function(data){
+      var all=(data&&data.orders)||data||[];
+      liveOrders=all.filter(function(o){return o&&String(o.store||'').toLowerCase()==='rayanna';});
+      liveUnlocked=true; renderLive(); setLiveBanner('live',liveOrders.length);
+      var still=liveOrders.filter(function(o){return !isFilled(o);}).length;
+      if(st)st.textContent=liveOrders.length?(liveOrders.length+' live order'+(liveOrders.length===1?'':'s')+' — '+still+' still to fill. Confirm payment landed before you fill each one.'):'No live orders yet, Rayanna.';
+    }).catch(function(err){
+      if(err&&err.message==='unauthorized')return;
+      if(!liveUnlocked){setLiveBanner('error');if(st)st.textContent="Couldn't reach the live order system — the free server may still be waking up. Wait a few seconds and tap Load my live orders again.";}
+      else if(st)st.textContent="Refresh didn't go through — showing the last live orders loaded. Tap Refresh to try again.";
+    }).then(function(){liveLoading=false;});
+  }
+  function unlockBoard(){ownerCodeValue=$('ownerCode').value.replace(/^\s+|\s+$/g,'');if(!ownerCodeValue){$('liveBoardStatus').textContent='Enter your owner code first, then tap Load my live orders.';return;}loadLiveOrders(true);}
+  if($('unlockBoardBtn'))$('unlockBoardBtn').onclick=unlockBoard;
+  if($('refreshBoardBtn'))$('refreshBoardBtn').onclick=function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);};
+  if($('ownerCode'))$('ownerCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();unlockBoard();}});
+  if($('liveBoardList'))$('liveBoardList').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-live-filled]'):null; if(!b)return;
+    var o=liveOrders[+b.getAttribute('data-live-filled')], id=o&&(o.id||o._id||o.orderId);
+    if(!id){$('liveBoardStatus').textContent='No server id on that one — tap Refresh.';return;}
+    b.disabled=true;b.textContent='Saving…';
+    liveFetch('/api/orders/'+encodeURIComponent(id)+'/pickup',{method:'POST',headers:{'Content-Type':'application/json','X-Owner-Code':ownerCodeValue},body:'{}'})
+    .then(function(res){if(!res.ok)throw new Error('bad');loadLiveOrders(false);})
+    .catch(function(){b.disabled=false;b.textContent='Mark filled ✓';$('liveBoardStatus').textContent="Couldn't save that just now — tap Mark filled again.";});
+  });
+  setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);},60000);
+})();
+</script>
+</body>
+</html>
