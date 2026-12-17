@@ -21,7 +21,7 @@ http.createServer(async(req,res)=>{
  if(p==='/api/suppliers/terry'){if(!process.env.OWNER_CODE||req.headers['x-owner-code']!==process.env.OWNER_CODE)return send(res,401,{error:'owner code required'});return send(res,200,{suppliers:TERRY_SUPPLIERS})}
  if(p==='/api/stores')return send(res,200,{stores:db.stores});
  if(p==='/api/orders'&&req.method==='POST'){const b=await body(req);const o={id:'SC-'+crypto.randomUUID().slice(0,8),store:b.store||'delivery',customer:b.customer||'',phone:b.phone||'',items:b.items||[],total:b.total||0,status:'new',created:new Date().toISOString()};db.orders.push(o);save();return send(res,201,{ok:true,order:o})}
- if(p==='/api/orders'&&req.method==='GET')return send(res,200,{orders:db.orders});
+ if(p==='/api/orders'&&req.method==='GET'){if(!process.env.OWNER_CODE||req.headers['x-owner-code']!==process.env.OWNER_CODE)return send(res,401,{error:'owner code required'});const st=u.searchParams.get('store');return send(res,200,{orders:st?db.orders.filter(o=>o.store===st):db.orders})}
  let m=p.match(/^\/api\/orders\/([^/]+)\/(pickup|delivered|cancel)$/);
  if(m&&req.method==='POST'){const o=db.orders.find(x=>x.id===m[1]);if(!o)return send(res,404,{error:'not found'});o.status=m[2]==='pickup'?'picked_up':m[2];o.updated=new Date().toISOString();save();return send(res,200,{ok:true,order:o})}
  if(p==='/api/drivers/checkin'&&req.method==='POST'){const b=await body(req);let d=db.drivers.find(x=>x.phone===b.phone);if(!d){d={id:crypto.randomUUID().slice(0,8)};db.drivers.push(d)}Object.assign(d,{name:b.name||d.name||'',phone:b.phone||'',vehicle:b.vehicle||'',area:b.area||'',hours:b.hours||'',status:b.status||'available',checkedIn:new Date().toISOString()});save();return send(res,200,{ok:true,driver:d})}
@@ -30,6 +30,6 @@ http.createServer(async(req,res)=>{
    // NEVER store SSN, license numbers, bank numbers. Status only.
    const e={id:crypto.randomUUID().slice(0,8),name:b.name||'',country:b.country||'US',area:b.area||'',stage:b.stage||'applied',w4:!!b.w4,i9:!!b.i9,licenseVerified:!!b.licenseVerified,insuranceVerified:!!b.insuranceVerified,cleared:!!(b.w4&&b.i9&&b.licenseVerified&&b.insuranceVerified),updated:new Date().toISOString()};
    db.employees.push(e);save();return send(res,201,{ok:true,employee:e,note:'No SSN/license/bank numbers stored. Use secure provider for documents.'})}
- if(p==='/api/employees')return send(res,200,{employees:db.employees});
+ if(p==='/api/employees'){if(!process.env.OWNER_CODE||req.headers['x-owner-code']!==process.env.OWNER_CODE)return send(res,401,{error:'owner code required'});return send(res,200,{employees:db.employees})}
  send(res,404,{error:'not found'});
 }).listen(PORT,()=>console.log('Second Chance backend on',PORT));
