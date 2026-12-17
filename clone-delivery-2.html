@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Second Chance Delivery Clone 2 — For Sale $2,500</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1226; --bg2:#131a38; --card:#ffffff; --ink:#141a33; --muted:#5b6280;
+  --gold:#f2b63c; --gold2:#ffcf6b; --teal:#17b8a6; --line:#e3e6f2;
+  --soft:#f4f6fd; --good:#0e7a3e; --goodbg:#dff2e4; --warnbg:#fff3cd; --warnink:#5c4a00;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --card:#171e3d; --ink:#eef0ff; --muted:#a7add0; --line:#2a3260; --soft:#101736;
+    --goodbg:#173626; --warnbg:#2e2a12; --warnink:#ffe98a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.display{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input,textarea{min-height:44px}
+a{color:inherit}
+
+/* sticky for-sale banner */
+.salebar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#8a5a00,var(--gold) 45%,var(--gold2));
+  color:#231600;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.salebar .tag{font-family:"Archivo";font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.salebar .price{font-family:"Archivo";font-weight:900;font-size:22px}
+.salebar a{background:#141a33;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.salebar a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+/* hero */
+.hero{color:#fff;padding:44px 0 8px;position:relative;overflow:hidden}
+.hero .clone{display:inline-block;border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;
+  padding:6px 14px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:18px 0 14px;font-weight:900}
+.hero h1 .accent{color:var(--gold)}
+.hero p.lede{font-size:clamp(17px,2.6vw,21px);line-height:1.55;color:#c9cee8;max-width:680px;margin:0 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-gold{background:var(--gold);color:#231600}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid #4a548c}
+.btn-dark{background:#141a33;color:#fff}
+.btn-teal{background:var(--teal);color:#04231f}
+.btn-sm{padding:9px 16px;font-size:14px;min-height:40px}
+.route{width:100%;height:auto;display:block;margin:6px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+.stat{background:var(--bg2);border:1px solid #2a3260;border-radius:16px;padding:16px}
+.stat b{display:block;font-family:"Archivo";font-size:clamp(20px,3.4vw,30px);color:#fff}
+.stat span{color:#a7add0;font-size:13.5px;line-height:1.4;display:block;margin-top:4px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+
+/* sections */
+section{margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h2{margin:0 0 8px;font-size:clamp(24px,4vw,32px);font-weight:800}
+.sub{color:var(--muted);line-height:1.55;margin:0 0 18px;max-width:720px}
+.honest{background:var(--warnbg);color:var(--warnink);border:1.5px solid var(--gold);border-radius:16px;padding:18px;line-height:1.6}
+.honest strong{color:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.feature{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px}
+.feature h3{margin:0 0 6px;font-size:18px}
+.feature p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.feature .num{font-family:"Archivo";font-weight:900;color:var(--gold);font-size:15px;letter-spacing:.1em}
+
+/* forms */
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){form .row{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14.5px;margin:0 0 14px}
+label span{display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+  background:var(--card);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.note{border-radius:14px;padding:14px 16px;line-height:1.55;font-weight:600;margin:14px 0;display:none}
+.note.show{display:block}
+.note.ok{background:var(--goodbg);color:var(--good)}
+@media(prefers-color-scheme:dark){.note.ok{color:#8fe3ae}}
+.note.wait{background:var(--warnbg);color:var(--warnink)}
+.calc{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;margin:6px 0 18px}
+.calc table{width:100%;border-collapse:collapse;font-size:15.5px}
+.calc td{padding:7px 0}
+.calc td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.calc tr.total td{border-top:2px solid var(--line);padding-top:12px;font-size:18px}
+.calc tr.driver td{color:var(--teal);font-weight:700}
+
+/* owner board */
+.board-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.bigcount{background:#141a33;color:#fff;border-radius:16px;padding:16px 22px;text-align:center;min-width:150px}
+.bigcount b{font-family:"Archivo";font-size:44px;display:block;line-height:1;color:var(--gold)}
+.bigcount span{font-size:13px;color:#c9cee8;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.live-status{border-radius:14px;padding:13px 16px;font-weight:600;line-height:1.5;margin:16px 0;background:var(--warnbg);color:var(--warnink)}
+.live-status.ok{background:var(--goodbg);color:var(--good)}
+@media(prefers-color-scheme:dark){.live-status.ok{color:#8fe3ae}}
+.order{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--soft)}
+.order h3{margin:0 0 4px;font-size:17px}
+.order p{margin:3px 0;color:var(--muted);line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.order .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;background:var(--gold);color:#231600}
+.pill.teal{background:var(--teal);color:#04231f}
+.pill.grey{background:var(--line);color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);line-height:1.55}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:10px 18px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#141a33;color:#fff;border-color:#141a33}
+@media(prefers-color-scheme:dark){.tabs button[aria-selected="true"]{background:var(--gold);color:#231600;border-color:var(--gold)}}
+
+footer{color:#a7add0;text-align:center;padding:44px 16px 10px;line-height:1.7}
+footer .faith{color:#fff;font-family:"Archivo";font-weight:700;font-size:17px}
+footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+
+<div class="salebar" role="region" aria-label="For sale">
+  <div><span class="tag">For Sale · Clone 2</span> &nbsp;<span class="price">$2,500</span></div>
+  <a href="#offer">Make an offer</a>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="clone">Second Chance Delivery · Clone 2 of 2</span>
+    <h1>Own a delivery<br>business that's<br><span class="accent">already built.</span></h1>
+    <p class="lede">A complete, premium delivery operation — customer ordering, a live order board,
+      driver check-in, and owner mailbox — wired to a live backend and ready for its new owner.
+      Built by Brian J Woods. The original Second Chance Delivery stays Brian's; this clone is yours to run.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#offer">Make an offer — $2,500</a>
+      <a class="btn btn-ghost" href="#order">Try the live order form</a>
+      <a class="btn btn-ghost" href="#board">See the owner board</a>
+    </div>
+    <svg class="route" viewBox="0 0 1000 130" role="img" aria-label="Route from pickup store to customer door">
+      <path d="M40 95 C 260 20, 420 120, 620 55 S 880 30, 955 60" fill="none" stroke="#f2b63c" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <circle cx="40" cy="95" r="13" fill="#17b8a6"/><circle cx="40" cy="95" r="5" fill="#0d1226"/>
+      <circle cx="500" cy="82" r="10" fill="#f2b63c"/>
+      <path d="M955 30 l26 22 h-9 v26 h-34 v-26 h-9 z" fill="#ffffff" transform="translate(-26,0)"/>
+      <text x="40" y="128" fill="#a7add0" font-size="15" font-weight="600">Pickup store</text>
+      <text x="452" y="122" fill="#a7add0" font-size="15" font-weight="600">Driver on the run</text>
+      <text x="862" y="112" fill="#a7add0" font-size="15" font-weight="600">Customer door</text>
+    </svg>
+    <div class="stats">
+      <div class="stat"><b>$6.99</b><span>Delivery fee on every order, built into checkout</span></div>
+      <div class="stat"><b>15% + $2.99</b><span>Service fee plus domain fee on each order</span></div>
+      <div class="stat"><b>$8 min</b><span>Driver pay floor per run, plus 100% of tips</span></div>
+      <div class="stat"><b>Live</b><span>Orders &amp; check-ins sync phone-to-phone on the backend</span></div>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="honest-h">
+    <h2 id="honest-h">Straight talk before you buy</h2>
+    <div class="honest">
+      <strong>This clone is pre-revenue.</strong> It has no sales history, no customer list, and
+      <strong>no income is guaranteed</strong> — what it earns depends on the owner who runs it.
+      You're buying the built business: the ordering page, live order board, driver check-in,
+      owner mailbox, and the pricing model below, all working today. Brian's original
+      Second Chance Delivery is <strong>not</strong> part of this sale and stays his.
+      Ask Brian anything before you offer — he'd rather you know exactly what you're getting.
+    </div>
+    <div class="grid3" style="margin-top:18px">
+      <div class="feature"><div class="num">01</div><h3>Customer ordering</h3>
+        <p>Customers order from any store or restaurant, see the full price up front, and the order lands on the live board instantly.</p></div>
+      <div class="feature"><div class="num">02</div><h3>Driver board</h3>
+        <p>Drivers check in from their own phones, see open runs, claim a pickup, and mark it delivered — no phone tag with the owner.</p></div>
+      <div class="feature"><div class="num">03</div><h3>Owner mailbox</h3>
+        <p>Offers and customer messages land in the owner mailbox on this page, next to a big still-to-fill count so nothing slips.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="order" aria-labelledby="order-h">
+    <h2 id="order-h">Place a delivery order</h2>
+    <p class="sub">This is the live customer form the buyer gets. Try it — your order posts to the
+      backend board below (store <strong>clone-delivery-2</strong>) exactly like a real customer's would.
+      Store staff pick and pack; the driver only picks up the packed order and delivers it.</p>
+    <form id="orderForm">
+      <div class="row">
+        <label><span>Your name</span><input name="customer" required autocomplete="name" placeholder="Full name"></label>
+        <label><span>Your phone</span><input name="phone" required type="tel" autocomplete="tel" placeholder="555-555-5555"></label>
+      </div>
+      <div class="row">
+        <label><span>Pickup store / restaurant</span><input name="store" required placeholder="e.g. Kroger, McDonald's"></label>
+        <label><span>Deliver to (address)</span><input name="address" required autocomplete="street-address" placeholder="Street address, city"></label>
+      </div>
+      <label><span>What are we picking up?</span>
+        <textarea name="items" required placeholder="List the items, or the name/number the packed order is under"></textarea></label>
+      <div class="row">
+        <label><span>Order subtotal ($)</span><input name="subtotal" required type="number" min="0" step="0.01" inputmode="decimal" value="35"></label>
+        <label><span>Driver tip ($)</span><input name="tip" type="number" min="0" step="0.01" inputmode="decimal" value="5"></label>
+      </div>
+      <div class="calc" aria-live="polite">
+        <table>
+          <tr><td>Order subtotal</td><td id="cSub">$35.00</td></tr>
+          <tr><td>Delivery fee</td><td>$6.99</td></tr>
+          <tr><td>Service fee (15%)</td><td id="cSvc">$5.25</td></tr>
+          <tr><td>Domain fee</td><td>$2.99</td></tr>
+          <tr><td>Driver tip (100% to driver)</td><td id="cTip">$5.00</td></tr>
+          <tr class="total"><td>Total due</td><td id="cTotal">$55.23</td></tr>
+          <tr class="driver"><td>Driver earns ($8 min + 100% tip)</td><td id="cDriver">$13.00</td></tr>
+        </table>
+      </div>
+      <button class="btn btn-gold" type="submit" style="width:100%">Send order to the live board</button>
+      <div class="note" id="orderNote" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card" id="drivers" aria-labelledby="driver-h">
+    <h2 id="driver-h">Driver check-in</h2>
+    <p class="sub">Drivers check in here from their own phones and show as available on the owner board.
+      Pay is <strong>$8 minimum per run plus 100% of tips</strong> — the floor can go up, never down.</p>
+    <form id="checkinForm">
+      <div class="row">
+        <label><span>Driver name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
+        <label><span>Phone</span><input name="phone" required type="tel" autocomplete="tel" placeholder="555-555-5555"></label>
+      </div>
+      <div class="row">
+        <label><span>Vehicle</span>
+          <select name="vehicle"><option>Car</option><option>Bike / E-bike</option><option>SUV / Truck</option><option>Motorcycle</option></select></label>
+        <label><span>Area / city</span><input name="area" placeholder="e.g. Lafayette, IN"></label>
+      </div>
+      <button class="btn btn-teal" type="submit" style="width:100%">Check in — I'm available</button>
+      <div class="note" id="checkinNote" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card" id="board" aria-labelledby="board-h">
+    <div class="board-head">
+      <div>
+        <h2 id="board-h">Owner board</h2>
+        <p class="sub" style="margin:0">Live from the backend — orders, mailbox, and checked-in drivers for this clone.</p>
+      </div>
+      <div class="bigcount"><b id="stillCount">–</b><span>Still to fill</span></div>
+    </div>
+    <div class="live-status" id="liveStatus" role="status">Connecting to the live backend… (the free server can take up to a minute to wake)</div>
+    <div class="tabs" role="tablist" aria-label="Owner board views">
+      <button role="tab" aria-selected="true" data-view="orders">Orders <span id="ordersBadge"></span></button>
+      <button role="tab" aria-selected="false" data-view="mailbox">Owner mailbox <span id="mailBadge"></span></button>
+      <button role="tab" aria-selected="false" data-view="drivers">Drivers <span id="driversBadge"></span></button>
+      <button type="button" id="refreshBtn" style="margin-left:auto">↻ Refresh</button>
+    </div>
+    <div id="boardList" style="margin-top:14px"><div class="empty">Loading the board…</div></div>
+  </section>
+
+  <section class="card" id="offer" aria-labelledby="offer-h">
+    <h2 id="offer-h">Make an offer</h2>
+    <p class="sub">Asking price is <strong>$2,500</strong> for Clone 2, sold by <strong>Brian J Woods</strong>.
+      Send your offer here — it lands in the owner mailbox above — or text Brian directly at
+      <a href="sms:+17658398707"><strong>765-839-8707</strong></a>. Serious offers only; the clone
+      transfers to the buyer once payment is confirmed with Brian.</p>
+    <form id="offerForm">
+      <div class="row">
+        <label><span>Your name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
+        <label><span>Phone or email</span><input name="contact" required placeholder="Best way to reach you"></label>
+      </div>
+      <label><span>Your offer ($)</span><input name="amount" required type="number" min="1" step="1" inputmode="numeric" value="2500"></label>
+      <label><span>Message to Brian</span>
+        <textarea name="message" placeholder="Tell Brian about yourself and any questions you have"></textarea></label>
+      <button class="btn btn-dark" type="submit" style="width:100%">Send offer to Brian J Woods</button>
+      <div class="note" id="offerNote" role="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p class="faith">"I give God all the glory and I couldn't do it without him"</p>
+    <p>— Brian J Woods, Second Chance<br>
+    Second Chance Delivery Clone 2 · For sale $2,500 · Pre-revenue, no income guaranteed<br>
+    Questions? Text Brian at <a href="sms:+17658398707">765-839-8707</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://second-chance-backend-sjqc.onrender.com";
+  var STORE = "clone-delivery-2";
+  var view = "orders";
+  var orders = [], drivers = [];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function money(n){ return "$" + Number(n || 0).toFixed(2); }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+  function api(path, opts){
+    opts = opts || {};
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 70000) : null;
+    var init = { method: opts.method || "GET", headers: {"Content-Type":"application/json"} };
+    if (opts.body) init.body = JSON.stringify(opts.body);
+    if (ctrl) init.signal = ctrl.signal;
+    return fetch(API + path, init).then(function(res){
+      if (timer) clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data = {};
+        try{ data = txt ? JSON.parse(txt) : {}; }catch(e){ data = {}; }
+        if (!res.ok) throw new Error("Backend answered " + res.status);
+        return data;
+      });
+    }, function(e){ if (timer) clearTimeout(timer); throw e; });
+  }
+
+  /* ---------- pricing ---------- */
+  function price(subtotal, tip){
+    var svc = subtotal * 0.15;
+    return { svc: svc, total: subtotal + 6.99 + svc + 2.99 + tip, driver: 8 + tip };
+  }
+  function updateCalc(){
+    var f = $("orderForm");
+    var sub = num(f.subtotal.value), tip = num(f.tip.value), p = price(sub, tip);
+    $("cSub").textContent = money(sub);
+    $("cSvc").textContent = money(p.svc);
+    $("cTip").textContent = money(tip);
+    $("cTotal").textContent = money(p.total);
+    $("cDriver").textContent = money(p.driver);
+  }
+  $("orderForm").addEventListener("input", updateCalc);
+  updateCalc();
+
+  function showNote(id, kind, html){
+    var n = $(id); n.className = "note show " + kind; n.innerHTML = html;
+  }
+
+  /* ---------- order submit ---------- */
+  $("orderForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target, sub = num(f.subtotal.value), tip = num(f.tip.value), p = price(sub, tip);
+    var packed = "STORE: " + f.store.value.trim() +
+      " | ITEMS: " + f.items.value.trim() +
+      " | DELIVER TO: " + f.address.value.trim() +
+      " | TIP: " + money(tip) + " | DRIVER EARNS: " + money(p.driver);
+    showNote("orderNote", "wait", "Sending your order to the live board…");
+    api("/api/orders", { method:"POST", body:{
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      customer: f.customer.value.trim(), customerName: f.customer.value.trim(),
+      phone: f.phone.value.trim(), storeName: f.store.value.trim(), pickupStore: f.store.value.trim(),
+      items: packed, address: f.address.value.trim(), total: p.total, tip: tip, pay: p.driver,
+      status: "Received",
+      details: { customer: f.customer.value.trim(), phone: f.phone.value.trim(),
+        storeName: f.store.value.trim(), items: f.items.value.trim(),
+        address: f.address.value.trim(), total: p.total, tip: tip, pay: p.driver,
+        fee: 6.99, svc: p.svc, domain: 2.99 }
+    }}).then(function(){
+      showNote("orderNote", "ok", "✓ <strong>Order sent to the live board.</strong> Total " + money(p.total) +
+        " — a checked-in driver can pick it up from the owner board below.");
+      f.reset(); f.subtotal.value = 35; f.tip.value = 5; updateCalc(); sync();
+    }).catch(function(){
+      showNote("orderNote", "wait", "⏳ The backend didn't answer yet — it may still be waking up. " +
+        "Wait a moment and tap send again; if it keeps failing, text Brian at 765-839-8707.");
+    });
+  });
+
+  /* ---------- driver check-in ---------- */
+  $("checkinForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    showNote("checkinNote", "wait", "Checking you in…");
+    api("/api/drivers/checkin", { method:"POST", body:{
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      name: f.name.value.trim(), driverName: f.name.value.trim(),
+      phone: f.phone.value.trim(), vehicle: f.vehicle.value,
+      area: f.area.value.trim(), status: "checked",
+      checkedInAt: new Date().toISOString()
+    }}).then(function(){
+      showNote("checkinNote", "ok", "✓ <strong>Checked in.</strong> You show as available on the owner board — watch it for open runs.");
+      f.reset(); sync();
+    }).catch(function(){
+      showNote("checkinNote", "wait", "⏳ The backend didn't answer yet — it may still be waking up. Wait a moment and try again.");
+    });
+  });
+
+  /* ---------- make offer -> owner mailbox ---------- */
+  $("offerForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target, amount = num(f.amount.value);
+    var packed = "MAILBOX: OFFER $" + amount.toLocaleString() + " for Second Chance Delivery Clone 2" +
+      " | FROM: " + f.name.value.trim() + " | CONTACT: " + f.contact.value.trim() +
+      " | MESSAGE: " + (f.message.value.trim() || "—");
+    showNote("offerNote", "wait", "Sending your offer to Brian…");
+    api("/api/orders", { method:"POST", body:{
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      customer: f.name.value.trim(), customerName: f.name.value.trim(),
+      phone: f.contact.value.trim(), storeName: "Owner mailbox — offer",
+      items: packed, address: "—", total: amount, status: "Offer",
+      details: { mailbox: true, offer: amount, contact: f.contact.value.trim(),
+        message: f.message.value.trim() }
+    }}).then(function(){
+      showNote("offerNote", "ok", "✓ <strong>Offer sent to Brian J Woods.</strong> It is in the owner mailbox above. " +
+        "For a faster answer, text Brian at 765-839-8707 and mention Clone 2.");
+      f.reset(); f.amount.value = 2500; sync();
+    }).catch(function(){
+      showNote("offerNote", "wait", "⏳ The backend didn't answer yet — it may still be waking up. " +
+        "Wait a moment and resend, or text your offer to Brian at 765-839-8707.");
+    });
+  });
+
+  /* ---------- owner board ---------- */
+  function isMail(o){
+    var items = String(o.items || "");
+    return items.indexOf("MAILBOX:") === 0 || String(o.status || "").toLowerCase() === "offer" ||
+      !!(o.details && o.details.mailbox);
+  }
+  function unpack(o){
+    var out = {}, items = String(o.items || "");
+    items.split(" | ").forEach(function(part){
+      var m = part.match(/^([A-Z ]+): ([\s\S]*)$/);
+      if (m) out[m[1]] = m[2];
+    });
+    return out;
+  }
+  function statusOf(o){
+    var s = String(o.status || "").toLowerCase();
+    if (/deliver|complete|done/.test(s)) return "Delivered";
+    if (/pick|assign|claim|taken|way|route/.test(s)) return "Picked up";
+    return "Still to fill";
+  }
+  function render(){
+    var real = orders.filter(function(o){ return !isMail(o); });
+    var mail = orders.filter(isMail);
+    var open = real.filter(function(o){ return statusOf(o) === "Still to fill"; }).length;
+    $("stillCount").textContent = open;
+    $("ordersBadge").textContent = real.length ? "(" + real.length + ")" : "";
+    $("mailBadge").textContent = mail.length ? "(" + mail.length + ")" : "";
+    $("driversBadge").textContent = drivers.length ? "(" + drivers.length + ")" : "";
+    var list = $("boardList"), html = "";
+
+    if (view === "orders"){
+      if (!real.length) html = '<div class="empty">No orders yet on this clone. Place one with the form above and it appears here live.</div>';
+      real.slice().reverse().forEach(function(o){
+        var u = unpack(o), st = statusOf(o), d = o.details || {};
+        var pill = st === "Delivered" ? "grey" : (st === "Picked up" ? "teal" : "");
+        html += '<div class="order"><h3>' + esc(o.customer || o.customerName || "Customer") +
+          ' <span class="pill ' + pill + '">' + esc(st) + '</span></h3>' +
+          '<p><strong>Pickup:</strong> ' + esc(o.storeName || u["STORE"] || "Store") + '</p>' +
+          '<p><strong>Items:</strong> ' + esc(d.items || u["ITEMS"] || o.items || "—") + '</p>' +
+          '<p><strong>Deliver to:</strong> ' + esc(o.address || u["DELIVER TO"] || "—") + '</p>' +
+          '<p><strong>Total:</strong> ' + money(o.total) + ' · <strong>Driver earns:</strong> ' +
+            money(o.pay || d.pay || 8) + (o.phone ? ' · <strong>Phone:</strong> ' + esc(o.phone) : '') + '</p>';
+        if (st !== "Delivered" && o.id){
+          html += '<div class="actions">' +
+            (st === "Still to fill" ? '<button class="btn btn-teal btn-sm" data-act="pickup" data-id="' + esc(o.id) + '">Driver picked up</button>' : '') +
+            '<button class="btn btn-dark btn-sm" data-act="delivered" data-id="' + esc(o.id) + '">Mark delivered</button></div>';
+        }
+        html += '</div>';
+      });
+    } else if (view === "mailbox"){
+      if (!mail.length) html = '<div class="empty">Mailbox is empty. Offers sent from the form below land here.</div>';
+      mail.slice().reverse().forEach(function(o){
+        var u = unpack(o), d = o.details || {};
+        html += '<div class="order"><h3>' + esc(o.customer || "Message") +
+          ' <span class="pill">Offer ' + money(o.total) + '</span></h3>' +
+          '<p><strong>Contact:</strong> ' + esc(d.contact || u["CONTACT"] || o.phone || "—") + '</p>' +
+          '<p>' + esc(d.message || u["MESSAGE"] || o.items || "") + '</p></div>';
+      });
+    } else {
+      if (!drivers.length) html = '<div class="empty">No drivers checked in yet. Drivers use the check-in form above.</div>';
+      drivers.forEach(function(dr){
+        var name = dr.name || dr.driverName || "Driver";
+        var st = String(dr.status || "checked").toLowerCase();
+        var label = /driv|busy/.test(st) ? "Driving" : (/out|off/.test(st) ? "Checked out" : "Available");
+        html += '<div class="order"><h3>' + esc(name) +
+          ' <span class="pill ' + (label === "Available" ? "teal" : "grey") + '">' + label + '</span></h3>' +
+          '<p>' + esc(dr.vehicle || "Vehicle to confirm") +
+          (dr.area ? ' · ' + esc(dr.area) : '') +
+          (dr.phone && String(dr.phone).indexOf("driver:") !== 0 ? ' · ' + esc(dr.phone) : '') + '</p></div>';
+      });
+    }
+    list.innerHTML = html;
+  }
+
+  $("boardList").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if (!b) return;
+    b.disabled = true; b.textContent = "Updating…";
+    api("/api/orders/" + encodeURIComponent(b.getAttribute("data-id")) + "/" + b.getAttribute("data-act"),
+      { method:"POST", body:{ store: STORE, status: b.getAttribute("data-act") === "delivered" ? "Delivered" : "Picked up" } }
+    ).then(sync).catch(function(){ b.disabled = false; sync(); });
+  });
+
+  document.querySelectorAll(".tabs button[data-view]").forEach(function(b){
+    b.addEventListener("click", function(){
+      view = b.getAttribute("data-view");
+      document.querySelectorAll(".tabs button[data-view]").forEach(function(x){
+        x.setAttribute("aria-selected", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+  $("refreshBtn").addEventListener("click", sync);
+
+  var syncing = false;
+  function sync(){
+    if (syncing) return; syncing = true;
+    Promise.all([
+      api("/api/orders?store=" + STORE),
+      api("/api/drivers?store=" + STORE)
+    ]).then(function(r){
+      orders = (r[0] && r[0].orders) || [];
+      drivers = (r[1] && r[1].drivers) || [];
+      var t = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+      var s = $("liveStatus"); s.className = "live-status ok";
+      s.innerHTML = "✓ <strong>Live board connected</strong> — orders, offers, and driver check-ins sync phone-to-phone (checked " + t + ").";
+      render();
+    }).catch(function(){
+      var s = $("liveStatus"); s.className = "live-status";
+      s.innerHTML = "⏳ <strong>Backend is waking up</strong> — the free server can take up to about a minute after sitting idle. This board retries on its own.";
+    }).then(function(){ syncing = false; });
+  }
+  sync();
+  setInterval(sync, 30000);
+})();
+</script>
+</body>
+</html>
