@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Second Chance Cyber Technology Institute</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef2f5; --ink:#14212e; --muted:#54636f;
+    --line:#d9e0e6; --navy:#0f2a44; --navy2:#16395c; --teal:#0e7c7b; --teal-dark:#0a5f5e;
+    --gold:#c98a1b; --gold-bg:#fdf3e0; --teal-bg:#e6f4f3; --radius:14px;
+    --shadow:0 1px 3px rgba(15,42,68,.08),0 8px 24px rgba(15,42,68,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141c; --surface:#15222f; --surface2:#1b2c3d; --ink:#e8eef3; --muted:#a7b6c2;
+      --line:#2a3d4f; --navy:#0a1c2f; --navy2:#12293f; --teal:#2bb3b1; --teal-dark:#2bb3b1;
+      --gold:#e0a83e; --gold-bg:#2c2410; --teal-bg:#123231;
+      --shadow:0 1px 3px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  a{color:var(--teal-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Hero */
+  .hero{background:var(--navy);color:#fff;padding:44px 0 40px}
+  .hero .wrap{max-width:1120px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:#bcd0e2;margin-bottom:18px}
+  .crumb .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;color:#fff}
+  .crumb .pill.gold{background:var(--gold);border-color:var(--gold);color:#1c1503;font-weight:700}
+  h1{font-size:2.35rem;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em;max-width:760px}
+  .hero p.lede{font-size:1.13rem;color:#d7e4f0;max-width:680px;margin:0 0 22px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-light{background:#fff;color:var(--navy)}
+  .hero-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+  .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+  .hstat b{display:block;font-size:1.45rem;line-height:1.1}
+  .hstat span{font-size:.85rem;color:#bcd0e2}
+  /* Sections */
+  section{padding:44px 0 8px}
+  h2{font-size:1.65rem;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--muted);max-width:720px;margin:0 0 22px}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:1.12rem}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:.96rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal-dark);margin-bottom:10px}
+  .tag.gold{background:var(--gold-bg);color:var(--gold)}
+  .meta{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+  .meta b{color:var(--ink)}
+  /* Steps */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  @media (prefers-color-scheme: dark){.num{background:var(--teal);color:#06201f}}
+  .steps h3{margin:2px 0 4px;font-size:1.05rem}
+  .steps p{margin:0;color:var(--muted);font-size:.95rem}
+  /* Search */
+  .searchbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .search-grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}
+  .search-grid label{font-size:.82rem;font-weight:700;display:block;margin-bottom:5px}
+  .search-grid input,.search-grid select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:44px}
+  .search-grid .btn{align-self:end}
+  .result-count{font-size:.92rem;color:var(--muted);margin:16px 0 10px}
+  .result{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;background:var(--surface)}
+  .result h3{margin:0 0 4px;font-size:1.05rem}
+  .result p{margin:0 0 8px;color:var(--muted);font-size:.94rem}
+  .result .route{font-size:.86rem}
+  .route b{color:var(--ink)}
+  .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+  /* Task tracker */
+  .task{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;min-height:52px}
+  .task .box{flex:0 0 26px;width:26px;height:26px;border-radius:7px;border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.95rem;margin-top:1px}
+  .task.done .box{background:var(--teal)}
+  .task.done .t-title{text-decoration:line-through;color:var(--muted)}
+  .t-title{font-weight:700;display:block}
+  .t-desc{font-size:.9rem;color:var(--muted);display:block}
+  .progress-wrap{background:var(--surface2);border-radius:999px;height:12px;overflow:hidden;margin:10px 0 6px}
+  .progress-bar{background:var(--teal);height:100%;width:0%;transition:width .3s ease}
+  @media (prefers-reduced-motion: reduce){.progress-bar{transition:none}html{scroll-behavior:auto}}
+  /* Schools grid */
+  .school{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .school .n{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:var(--muted)}
+  .school.here{border-color:var(--teal);border-width:2px}
+  .school.here .n{background:var(--teal);color:#fff}
+  .school b{display:block;font-size:.98rem}
+  .school span{font-size:.85rem;color:var(--muted)}
+  /* Timeline */
+  .tl{border-left:3px solid var(--line);margin-left:8px;padding-left:22px}
+  .tl-item{position:relative;padding-bottom:22px}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+  .tl-item h3{margin:0 0 4px;font-size:1.05rem}
+  .tl-item p{margin:0;color:var(--muted);font-size:.95rem;max-width:680px}
+  .tl-item .when{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+  /* FAQ */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+  details p{color:var(--muted);margin:0 0 14px;font-size:.96rem}
+  .note{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:.95rem}
+  .note b{color:var(--ink)}
+  /* Founder story */
+  .founder-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+  .founder-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .founder-story p{margin:0 0 14px;font-size:1.02rem;line-height:1.65}
+  .founder-story p:last-child{margin-bottom:0}
+  .founder-story .lead-line{font-size:1.18rem;font-weight:700;line-height:1.45;color:var(--ink)}
+  .founder-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .founder-facts span{font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--teal-bg);color:var(--teal-dark);border:1px solid var(--line)}
+  .owner-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .owner-card .owner-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  .owner-card h3{margin:0 0 6px;font-size:1.5rem;line-height:1.15;color:#fff}
+  .owner-card p{margin:0 0 12px;color:#d7e4f0;font-size:.96rem}
+  .owner-card ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+  .owner-card li{margin-bottom:10px;font-size:.93rem;color:#d7e4f0}
+  .owner-card li b{color:#fff;display:block;font-size:.95rem}
+  .owner-sig{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.92rem;color:#bcd0e2}
+  .owner-sig b{color:#fff;font-size:1.05rem}
+  @media (max-width:860px){.founder-grid{grid-template-columns:1fr}}
+
+  /* Live backend: waking banner, apply form, owner board */
+  .livebanner{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:22px 0 4px;font-size:.96rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .livebanner .btn{padding:9px 16px;min-height:44px;background:var(--navy);color:#fff}
+  .apply-card{background:var(--surface);border:2px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+  .apply-card label,.owner-board label{font-size:.86rem;font-weight:700;display:block;margin-bottom:5px}
+  .apply-card input,.apply-card select,.apply-card textarea,.owner-board input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:48px;font:inherit}
+  .apply-card textarea{min-height:76px;resize:vertical}
+  .statusline{font-size:.95rem;margin:14px 0 0;min-height:1.4em}
+  .owner-board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .boardhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bignum{flex:0 0 auto;min-width:76px;height:76px;padding:0 14px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .live-entry{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;flex-wrap:wrap}
+  .live-entry small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .live-entry.done{opacity:.65}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr}.bignum{min-width:64px;height:64px;font-size:1.6rem}}
+  footer{margin-top:48px;background:var(--navy);color:#c9d9e8;padding:34px 0 40px;font-size:.92rem}
+  footer b{color:#fff}
+  footer a{color:#8fd8d7}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+  footer ul{list-style:none;margin:8px 0 0;padding:0}
+  footer li{margin-bottom:6px}
+  @media (max-width:860px){
+    .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .search-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    h1{font-size:1.9rem}
+  }
+  @media (max-width:560px){
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+    .search-grid{grid-template-columns:1fr}
+    section{padding:34px 0 4px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">
+      <span class="pill">Second Chance Workbench</span>
+      <span class="pill">Multi-School Platform</span>
+      <span class="pill gold">School 1 of 18</span>
+      <span class="pill gold">Founded &amp; owned by Brian J Woods</span>
+      <span class="pill">Worldwide · Every State · Every Language</span>
+    </div>
+    <h1>Second Chance Cyber Technology Institute</h1>
+    <p class="lede">Cybersecurity, IT, software, and AI training built for people starting over — with a mentor beside you and a clear route toward a paid Registered Apprenticeship and a recognized credential. Delivered online to reach students in every state and everywhere across the world, in the language they learn best in.</p>
+    <p style="margin:0 0 22px;color:#fff;font-size:1rem"><b>Founded and owned by Brian J Woods</b> <span style="color:#bcd0e2">— built from his own story, for people who need a real second chance.</span></p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#apply">Apply now</a>
+      <a class="btn btn-ghost" href="#founder">Read my story</a>
+      <a class="btn btn-ghost" href="#apprenticeships">Search apprenticeships</a>
+      <a class="btn btn-ghost" href="#programs">See the programs</a>
+      <a class="btn btn-ghost" href="#admissions">Admissions — no diploma needed</a>
+      <a class="btn btn-ghost" href="#worldwide">Worldwide reach</a>
+      <a class="btn btn-light" href="#tasks">My start-up tasks</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>4</b><span>Study tracks — cyber, IT, software &amp; AI, cloud &amp; data</span></div>
+      <div class="hstat"><b>1-to-1</b><span>Mentorship built into every program, start to finish</span></div>
+      <div class="hstat"><b>Paid</b><span>Route toward Registered Apprenticeships — earn while you learn</span></div>
+      <div class="hstat"><b>Worldwide</b><span>Online reach — every U.S. state and countries across the world, in every language</span></div>
+      <div class="hstat"><b>18</b><span>Schools under one Second Chance umbrella</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="livebanner" role="status"><span id="liveBannerText">⏳ <b>Waking up the application server…</b> First load can take up to a minute because the free server sleeps when nobody is using it. You can read everything below right now — applications send to Brian's owner board once it's awake.</span><button class="btn" type="button" id="liveRetryBtn" hidden>Try again</button></div>
+
+  <!-- FOUNDER STORY -->
+  <section id="founder">
+    <h2>My story — why I built Second Chance</h2>
+    <p class="sub">This school was not built by a company looking in from the outside. It was built by a man who lived it.</p>
+    <div class="founder-grid">
+      <article class="founder-story">
+        <p class="lead-line">I was a troubled child growing up. From the time I was 5 until I was 17, I lived in youth centers, group homes, and juvenile detention, on top of boys school.</p>
+        <p>I did not grow up in a home the way most kids do — I grew up in institutions. At 17, in the middle of the year, I was released from boys school and graduated high school that same day, on my birthday.</p>
+        <p>I was out only 10 months before I was arrested and went to prison for the first time. After that, it continued on and off — in and out — for years. Altogether, I have spent 22 years of my 43 years of existence locked up.</p>
+        <p>I was most recently released on June 18, 2026. Since my release, I have struggled to find both a job and a home. I have 43 applications in for a job — and nothing.</p>
+        <p>I was trained in case management by the government, and I am using that training now. I am building Second Chance for my fellow brothers and sisters who are homeless and jobless, in the same position I am in today.</p>
+        <p><b>— Brian J Woods, Founder &amp; Owner</b></p>
+        <div class="founder-facts" aria-label="Founder facts">
+          <span>Ages 5–17: grew up in institutions</span>
+          <span>22 of 43 years locked up</span>
+          <span>Released June 18, 2026</span>
+          <span>43 job applications in — and nothing</span>
+        </div>
+      </article>
+      <aside class="owner-card" aria-label="Ownership">
+        <p class="owner-label">Founder &amp; Owner</p>
+        <h3>Brian J Woods</h3>
+        <p>Second Chance Cyber Technology Institute is founded and owned by Brian J Woods, under the Second Chance Workbench umbrella.</p>
+        <ul>
+          <li><b>Founded by</b> Brian J Woods</li>
+          <li><b>Owned by</b> Brian J Woods</li>
+          <li><b>Part of</b> Second Chance — one platform, 18 schools under one umbrella corporation</li>
+          <li><b>Based in</b> West Lafayette, Indiana</li>
+          <li><b>Reach</b> Worldwide — every U.S. state, every language, everywhere across the world, online</li>
+        </ul>
+        <div class="owner-sig">Built by <b>Brian J Woods</b> — for people starting over.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <h2>Programs at this institute</h2>
+    <p class="sub">Four tracks, all online-friendly with hands-on labs. Every track pairs classroom learning with mentorship and a route into a Registered Apprenticeship or an entry-level tech job.</p>
+    <div class="grid grid-2">
+      <article class="card">
+        <span class="tag">Start here · Most in demand</span>
+        <h3>Cybersecurity</h3>
+        <p>Network defense, security operations, threat detection, and incident response. Built toward the roles employers actually hire for: SOC analyst, security technician, and junior analyst.</p>
+        <div class="meta"><b>Credential goal:</b> Industry certifications (Security+, CySA+ pathway) · <b>Apprenticeship fit:</b> Strong — cybersecurity technician is a registered occupation</div>
+      </article>
+      <article class="card">
+        <span class="tag">Start here</span>
+        <h3>IT &amp; Networking</h3>
+        <p>Help desk, computer systems, networking, and troubleshooting — the front door into tech. No experience needed; this is where most second-chance tech careers begin.</p>
+        <div class="meta"><b>Credential goal:</b> CompTIA A+ / Network+ pathway · <b>Apprenticeship fit:</b> Strong — IT support and network roles are registered occupations</div>
+      </article>
+      <article class="card">
+        <span class="tag">Build track</span>
+        <h3>Software &amp; AI</h3>
+        <p>Programming fundamentals, web development, and practical AI tools — how to use them, build with them, and work alongside them in a real job.</p>
+        <div class="meta"><b>Credential goal:</b> Portfolio + certificate of completion · <b>Apprenticeship fit:</b> Growing — software developer apprenticeships are expanding nationally</div>
+      </article>
+      <article class="card">
+        <span class="tag">Build track</span>
+        <h3>Cloud &amp; Data</h3>
+        <p>Cloud platforms, data handling, and the systems modern businesses run on. Prepares you for cloud support and junior data roles.</p>
+        <div class="meta"><b>Credential goal:</b> Cloud fundamentals pathway · <b>Apprenticeship fit:</b> Growing — cloud and data roles are entering registered programs</div>
+      </article>
+    </div>
+    <article class="card" style="margin-top:16px">
+      <span class="tag gold">Hands-on track</span>
+      <h3>Research &amp; Development</h3>
+      <p>Alongside the four study tracks, students can join the institute's research and development track: guided project work where you test new tools, prototype fixes for real security and IT problems, and build portfolio pieces with your mentor. It is open to students in any track — no degree and no prior research experience required.</p>
+      <div class="meta"><b>Who it's for:</b> any enrolled student who wants to learn by building and testing, not just by studying.</div>
+    </article>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section id="admissions">
+    <h2>Admissions — no diploma or GED required</h2>
+    <p class="sub">This school accepts students who do not have a high school diploma or GED. No law in Indiana — or in any state — requires you to finish high school before college. Admission rules are set by the college and its accreditor, and Second Chance is built for people whose schooling was interrupted.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag">Federal route</span>
+        <h3>Ability to Benefit (ATB)</h3>
+        <p>If you don't have a diploma or GED, you can still enroll in a credential program and show you can benefit in one of three ways:</p>
+        <p style="margin-bottom:6px">• Pass an approved Ability to Benefit test<br>• Complete 6 college credits toward your credential<br>• Come in through an approved state process</p>
+        <div class="meta"><b>Who it's for:</b> adults without a diploma or equivalency entering an eligible career pathway program.</div>
+      </article>
+      <article class="card">
+        <span class="tag">Still in school</span>
+        <h3>Dual credit</h3>
+        <p>If you are still in high school, you can earn college credit and high school credit at the same time through dual credit where it applies — so you leave with both, not one or the other.</p>
+        <div class="meta"><b>Who it's for:</b> high school students ready to start college-level work early.</div>
+      </article>
+      <article class="card">
+        <span class="tag gold">Indiana pathway</span>
+        <h3>IBPE-authorized pathway</h3>
+        <p>Admission through the pathway authorized by the Indiana Board for Proprietary Education (IBPE) — the state authorization this institute is pursuing first, before accreditation. The General Education School (School 15) is the bridge if you want to earn your diploma or equivalency alongside or before your credential.</p>
+        <div class="meta"><b>Bridge:</b> General Education School — diploma / equivalency prep built into the same platform.</div>
+      </article>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Stated honestly on aid:</b> federal student aid (like a Pell Grant) through Ability to Benefit needs <b>Title IV eligibility</b>, and Title IV eligibility comes only <b>after</b> IBPE authorization and accreditation are in place. We will not promise federal aid before that chain is complete — see the accreditation path below for exactly where we stand. What we can promise today is admission without a diploma or GED through the routes above.</div>
+    <div class="note" style="margin-top:14px"><b>Founding students attend absolutely free.</b> Students who enroll as founding students of this institute pay no tuition — not now, and not after accreditation. That promise does not expire when accreditation arrives. Leo attends this school completely free — <b>free even after accreditation</b>, for good — and every founding student gets the same promise: free means free, forever.</div>
+  </section>
+
+  <!-- MENTORSHIP -->
+  <section id="mentorship">
+    <h2>Mentorship is built in — not an add-on</h2>
+    <p class="sub">Every student at every Second Chance school gets a mentor. In tech, that means someone who has done the job, checking in on your labs, your certifications, and your next step.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag">Step 1</span>
+        <h3>Matched on day one</h3>
+        <p>You are paired with a mentor in your track before your first class — someone working in cyber, IT, software, or cloud who knows the hiring road.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Step 2</span>
+        <h3>Weekly check-ins</h3>
+        <p>Short, regular check-ins on coursework, lab work, and life logistics — rides, schedules, paperwork — so small problems never become drop-out reasons.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Step 3</span>
+        <h3>Carried into the job</h3>
+        <p>Mentorship continues through your apprenticeship application, interviews, and your first months on the job — not just to graduation day.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORLDWIDE REACH -->
+  <section id="worldwide">
+    <h2>Every state. Every language. Everywhere in the world.</h2>
+    <p class="sub">Second Chance is not built for one town or one state. The goal for this institute — and for all 18 schools — is certification and authorization state by state across the United States, teaching in the languages our students actually speak, and online reach that crosses every border.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag">Every state</span>
+        <h3>Certified state by state</h3>
+        <p>Each state sets its own rules for schools and credentials, so we pursue authorization and certification state by state — Indiana first, then all 50 states — so a credential earned here is recognized where you live and work.</p>
+        <div class="meta"><b>How it works:</b> state authorization first, then recognized accreditation — see the accreditation path below for exactly where we stand.</div>
+      </article>
+      <article class="card">
+        <span class="tag">Every language</span>
+        <h3>Learn in your language</h3>
+        <p>No one should be locked out of a second chance by language. Lessons, captions, study materials, and mentor support are built to be delivered in every language — starting with English and Spanish and expanding language by language, backed by our own Language Learning School (School 18).</p>
+        <div class="meta"><b>Built in:</b> translated materials, captions, and language support from enrollment — not as an afterthought.</div>
+      </article>
+      <article class="card">
+        <span class="tag gold">Everywhere</span>
+        <h3>Worldwide online reach</h3>
+        <p>Programs are online-friendly with hands-on labs you can do from anywhere — any state, any country, any time zone. If you have an internet connection, Second Chance can reach you, and your mentor and apprenticeship route are planned around where you are.</p>
+        <div class="meta"><b>Reach:</b> all 50 U.S. states and students worldwide · <b>Apprenticeships:</b> paid routes run through DOL, state workforce agencies, and WorkOne in Indiana.</div>
+      </article>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Stated honestly:</b> worldwide reach and every-language teaching are how this school is built and delivered online today. State certification and accreditation are earned state by state in the order shown below — Indiana authorization through the Board for Proprietary Education is step one, and we will never claim a state or a credential we have not earned yet.</div>
+  </section>
+
+  <!-- APPRENTICESHIP HUB -->
+  <section id="apprenticeships">
+    <h2>Apprenticeship Hub — find a paid program</h2>
+    <p class="sub">A Registered Apprenticeship is a real job: you are hired, paid from day one, trained on the job, and taught in the classroom — and you finish with a nationally recognized credential. Search the pathways below, then use the official finders to see live openings near you.</p>
+
+    <div class="searchbox">
+      <form class="search-grid" id="searchForm">
+        <div>
+          <label for="q">Keyword or job title</label>
+          <input id="q" type="search" placeholder="Try: cybersecurity, help desk, network…" autocomplete="off" />
+        </div>
+        <div>
+          <label for="cat">Field</label>
+          <select id="cat">
+            <option value="">All fields</option>
+            <option value="cyber">Cybersecurity</option>
+            <option value="it">IT &amp; Networking</option>
+            <option value="software">Software &amp; AI</option>
+            <option value="cloud">Cloud &amp; Data</option>
+          </select>
+        </div>
+        <div>
+          <label for="loc">Where</label>
+          <select id="loc">
+            <option value="">Anywhere</option>
+            <option value="in">Indiana</option>
+            <option value="remote">Remote / online</option>
+            <option value="us">Anywhere in the U.S.</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div id="results"></div>
+      <div class="cta-row" style="margin-top:14px">
+        <a class="btn btn-light" style="border:1px solid var(--line);color:var(--navy)" href="https://www.apprenticeship.gov" target="_blank" rel="noopener">Open the official DOL Apprenticeship Finder ↗</a>
+        <a class="btn btn-light" style="border:1px solid var(--line);color:var(--navy)" href="https://www.in.gov/dwd/workonewestcentral/locations/" target="_blank" rel="noopener">Find your WorkOne center (West Central Indiana) ↗</a>
+      </div>
+      <p style="font-size:.86rem;color:var(--muted);margin:12px 0 0">Live openings change daily, so the official U.S. Department of Labor finder at Apprenticeship.gov is the source of truth for open jobs. The pathways above show the kinds of registered programs this institute prepares you for and the route to apply.</p>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tasks">
+    <h2>Your tasks — getting into an apprenticeship</h2>
+    <p class="sub">This is the exact order to work in. Tap each task as you finish it — your progress shows below. Your mentor and your local WorkOne center help you with every one of these.</p>
+    <div class="progress-wrap" role="progressbar" aria-label="Task progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="result-count" id="progressText" style="margin-top:0">0 of 7 tasks done</p>
+    <div id="taskList"></div>
+    <div class="note" style="margin-top:14px"><b>Who helps with what:</b> the <b>U.S. Department of Labor (DOL)</b> registers apprenticeship programs nationally · the <b>Indiana Department of Workforce Development (DWD)</b> runs Indiana's Office of Work-Based Learning and Apprenticeship · <b>WorkOne</b> is your local front door for applications, funding help, and on-the-job training support — including wage reimbursement programs for employers who hire and train you.</div>
+  </section>
+
+  <!-- ACCREDITATION -->
+  <section id="accreditation">
+    <h2>Accreditation — the honest path, in order</h2>
+    <p class="sub">Second Chance is building real, accredited schools — and accreditation has a set order. Here is exactly where this institute stands and what comes next, with nothing overstated.</p>
+    <div class="tl">
+      <div class="tl-item">
+        <span class="when">Step 1 · State first</span>
+        <h3>Indiana authorization — Board for Proprietary Education (IBPE)</h3>
+        <p>Before a school can operate for credit in Indiana, it needs state authorization through the Indiana Board for Proprietary Education. This is the first filing for the Cyber Technology Institute and every Second Chance school.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">Step 2 · Per school</span>
+        <h3>Accreditation by a recognized accreditor</h3>
+        <p>Accreditation comes from an accrediting agency recognized by the U.S. Department of Education, and it is earned school by school — it cannot be borrowed from the umbrella. Each of the 18 schools follows this same path under the one Second Chance corporation.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">Step 3 · Separate from accreditation</span>
+        <h3>DOL Registered Apprenticeship sponsorship</h3>
+        <p>The Department of Labor does not accredit schools — it <b>registers apprenticeship programs</b>. Becoming a Registered Apprenticeship sponsor (working through Indiana DWD and WorkOne) is the paid path: sponsors can access apprenticeship funding and grants, and apprentices earn wages from employers while they learn.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">Step 4 · Funding doors open</span>
+        <h3>Workforce funding for students</h3>
+        <p>With authorization and registered programs in place, students can be connected to workforce funding routes through WorkOne and DWD — including on-the-job training support that reimburses employers part of a trainee's wages during training.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYERS -->
+  <section id="employers">
+    <h2>For employers &amp; program sponsors</h2>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Hire an apprentice</h3>
+        <p>Employers who take on a Registered Apprentice get a worker trained to their own systems, a structured training plan built with DWD/WorkOne help, and access to on-the-job training wage reimbursement through WorkOne.</p>
+        <div class="meta"><b>Start:</b> your local WorkOne center — West Central Indiana's full-service center is in Lafayette.</div>
+      </article>
+      <article class="card">
+        <h3>Become a sponsor with us</h3>
+        <p>Second Chance is building toward Registered Apprenticeship sponsorship so our schools can run paid apprenticeship programs directly — partnering with DOL, Indiana DWD, and WorkOne rather than going it alone.</p>
+        <div class="meta"><b>Route:</b> DOL Standards Builder, with Indiana DWD's Office of Work-Based Learning and Apprenticeship coordinating in-state.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 18 SCHOOLS -->
+  <section id="schools">
+    <h2>One platform, 18 schools</h2>
+    <p class="sub">Every school sits under the one Second Chance umbrella corporation, follows the same accreditation path, and carries mentorship and apprenticeship in its design. Every school is also built the same worldwide way: certification pursued in every state, teaching in every language, and online reach everywhere across the world. Same look, same standard — this institute is the template.</p>
+    <div class="grid grid-3" id="schoolGrid"></div>
+  </section>
+
+
+  <!-- APPLY (live backend) -->
+  <section id="apply">
+    <div class="apply-card">
+      <span class="tag">Apply — Cyber Technology Institute</span>
+      <h2>Apply to learn with Brian</h2>
+      <p style="color:var(--muted);margin:0">Send this form and it lands straight on Brian's live owner board, phone-to-phone. Standard terms: <b>$25 application + $100 enrollment = $125 total</b>. <b>Founding students attend absolutely free — including Leo, who is free even after accreditation.</b> <b>Not accredited yet:</b> IBPE authorization comes first, then accreditation, and there is no federal aid promise until that chain is complete. No payment is taken here — Brian confirms your status and how to pay at your phone number.</p>
+      <form id="applyForm" novalidate>
+        <div class="form-grid">
+          <div><label for="appName">Your full name</label><input id="appName" type="text" placeholder="e.g. Jordan Smith" autocomplete="name"></div>
+          <div><label for="appPhone">Mobile phone</label><input id="appPhone" type="tel" placeholder="765-555-0123" autocomplete="tel" inputmode="tel"></div>
+          <div><label for="appTrack">Track you want</label><select id="appTrack"><option>Cybersecurity</option><option>IT &amp; Networking</option><option>Software &amp; AI</option><option>Cloud &amp; Data</option><option>Research &amp; Development</option><option>Not sure — help me pick</option></select></div>
+          <div><label for="appType">Applicant type</label><select id="appType"><option value="standard">Standard — $25 application + $100 enrollment</option><option value="founding">Founding student — free (Leo is free even after accreditation)</option><option value="qualifying">Qualifying low / no income — $0, Brian to confirm</option></select></div>
+        </div>
+        <label for="appNote">Your goal / note for Brian (optional)</label>
+        <textarea id="appNote" placeholder="e.g. I want cybersecurity for a SOC job / evenings are best to reach me…"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" type="submit" id="applyBtn">Send my application to Brian</button></div>
+        <p class="statusline" id="applyStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- OWNER BOARD (live backend) -->
+  <section id="owner">
+    <div class="owner-board">
+      <div class="boardhead">
+        <div class="bignum" id="stillCount">🔒</div>
+        <div style="flex:1;min-width:220px"><h2 style="margin:0">Owner board — Brian only</h2>
+        <p style="color:var(--muted);margin:4px 0 0">Live Cyber Technology Institute applications load here from the server, behind your owner code — names and phone numbers are never shown to visitors. <b>Still to help</b> is the big number.</p></div>
+      </div>
+      <label for="ownerCode">Owner code — Brian only</label>
+      <input id="ownerCode" type="password" placeholder="Your owner code" autocomplete="off">
+      <div class="btn-row">
+        <button class="btn btn-navy" type="button" id="liveUnlock">Load my applications</button>
+        <button class="btn btn-outline" type="button" id="liveRefresh">Refresh</button>
+        <button class="btn btn-outline" type="button" id="liveCopy">Copy board</button>
+      </div>
+      <p class="statusline" id="liveBoardStatus" aria-live="polite">Locked. Enter your owner code to load live Cyber Technology Institute applications.</p>
+      <div id="liveList"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Questions, answered plainly</h2>
+    <details>
+      <summary>Who founded and owns this school?</summary>
+      <p>Brian J Woods. He grew up in youth centers, group homes, juvenile detention, and boys school from age 5 to 17, and has spent 22 of his 43 years locked up. He was most recently released on June 18, 2026, and has struggled to find a job and a home since — so he is building Second Chance himself, for people in the same position. This institute is founded and owned by him, as part of the Second Chance platform. His full story is at the top of this page.</p>
+    </details>
+    <details>
+      <summary>Is this institute accredited right now?</summary>
+      <p>Not yet — and we won't claim otherwise. The plan is state authorization through the Indiana Board for Proprietary Education first, then accreditation school by school through a U.S. Department of Education–recognized accreditor. The accreditation section above shows the order we're working in.</p>
+    </details>
+    <details>
+      <summary>Can I join from another state or another country — and in my own language?</summary>
+      <p>Yes. This institute is delivered online to reach students in every U.S. state and everywhere across the world, with lessons, captions, and materials built for every language — English and Spanish first, expanding from there with help from our Language Learning School. Certification and accreditation are pursued state by state (Indiana first, then all 50 states), and paid Registered Apprenticeships run through the U.S. Department of Labor and your state's workforce system, so your mentor will map the route that fits where you live.</p>
+    </details>
+    <details>
+      <summary>I don't have a high school diploma or GED. Can I still enroll?</summary>
+      <p>Yes. This school accepts students without a diploma or GED. You can come in through Ability to Benefit (ATB) — pass an approved test, complete 6 college credits toward your credential, or enter through an approved state process — through dual credit if you're still in high school, or through the IBPE-authorized pathway. No law in Indiana or any state requires a diploma before college. One honest limit: federal aid through ATB needs Title IV eligibility, which comes after IBPE authorization and accreditation. If you want your diploma or equivalency too, our General Education School is the bridge.</p>
+    </details>
+    <details>
+      <summary>I'm a founding student — what do I pay?</summary>
+      <p>Nothing. Founding students enroll absolutely free, and that stays true even after the institute is accredited — free means free, for good. Leo is one of our founding students and attends this school completely free; every founding student gets the same promise.</p>
+    </details>
+    <details>
+      <summary>Do I get paid during an apprenticeship?</summary>
+      <p>Yes. A Registered Apprenticeship is a paid job from day one. You earn a wage from the employer that increases as your skills grow, while related classroom instruction runs alongside the job.</p>
+    </details>
+    <details>
+      <summary>Does a record keep me out?</summary>
+      <p>No. Second Chance schools are built for people with records and people starting over. Mentors and WorkOne staff help you find employers and programs that hire fairly, and your school record here is about the work you do now.</p>
+    </details>
+    <details>
+      <summary>What does the mentor actually do?</summary>
+      <p>Weekly check-ins on your coursework and labs, help with applications and interviews, and practical support — schedules, paperwork, and problem-solving — from enrollment through your first months in a job or apprenticeship.</p>
+    </details>
+    <details>
+      <summary>Where do I actually apply for an apprenticeship?</summary>
+      <p>Two doors, both official: the DOL Apprenticeship Finder at Apprenticeship.gov for live openings nationwide, and your local WorkOne center for in-person help, funding, and Indiana programs through DWD. The task list above walks you through it in order.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>Second Chance Cyber Technology Institute</b>
+        <p style="margin:8px 0 0"><b style="color:#fff">Founded and owned by Brian J Woods.</b> School 1 of 18 in the Second Chance multi-school platform, under the Second Chance Workbench umbrella. Mentorship and apprenticeship in every program. Based in West Lafayette, Indiana — reaching every state, in every language, everywhere across the world.</p>
+      </div>
+      <div>
+        <b>Official routes</b>
+        <ul>
+          <li><a href="https://www.apprenticeship.gov" target="_blank" rel="noopener">Apprenticeship.gov — DOL Finder ↗</a></li>
+          <li><a href="https://www.in.gov/dwd/business-services/grants-credits-and-reimbursements/on-the-job-training" target="_blank" rel="noopener">Indiana DWD — On-the-Job Training ↗</a></li>
+          <li><a href="https://www.in.gov/dwd/workonewestcentral/locations/" target="_blank" rel="noopener">WorkOne West Central — Locations ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <b>On this page</b>
+        <ul>
+          <li><a href="#founder">My story — Brian J Woods</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#admissions">Admissions — no diploma or GED required</a></li>
+          <li><a href="#worldwide">Worldwide reach — every state, every language</a></li>
+          <li><a href="#apprenticeships">Apprenticeship Hub</a></li>
+          <li><a href="#tasks">My start-up tasks</a></li>
+          <li><a href="#accreditation">Accreditation path</a></li>
+          <li><a href="#apply">Apply now</a></li>
+          <li><a href="#owner">Owner board — Brian only</a></li>
+          <li><a href="#schools">All 18 schools</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:26px 0 0;font-size:.84rem;color:#8fa6bb">Accreditation status is stated honestly on this page: authorization and accreditation are in progress through the steps shown above. Apprenticeship openings are listed by the U.S. Department of Labor and Indiana DWD — check the official finders for current listings.</p>
+    <p style="margin:28px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:1.05rem;line-height:1.5;color:#fff"><b>"I give God all the glory and I couldn't do it without him" — Brian J Woods, Second Chance</b></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Apprenticeship pathways (program types, not live job posts) ---------- */
+  var PATHWAYS = [
+    {title:"Cybersecurity Technician Apprenticeship", cat:"cyber", loc:["in","us"], desc:"Paid role in a security operations team while you train: monitoring warnings, triaging incidents, and hardening systems.", route:"DOL Registered · Apply via Apprenticeship.gov or WorkOne", next:"Next task: finish Tasks 1–3 below, then apply with your resume and ID."},
+    {title:"IT Support Specialist Apprenticeship", cat:"it", loc:["in","us","remote"], desc:"Help desk and desktop support with structured on-the-job training — the most common first step into tech.", route:"DOL Registered · Apply via Apprenticeship.gov or WorkOne", next:"Next task: complete the IT & Networking track intro, then apply."},
+    {title:"Network Technician Apprenticeship", cat:"it", loc:["in","us"], desc:"Install, configure, and troubleshoot business networks alongside an experienced technician, with classroom instruction built in.", route:"DOL Registered · Indiana route through DWD / WorkOne", next:"Next task: bring your task list to WorkOne and ask for network openings."},
+    {title:"Computer User Support / Help Desk (Indiana)", cat:"it", loc:["in"], desc:"Indiana employers hire support apprentices through WorkOne-connected programs, with on-the-job training support for the employer.", route:"Indiana DWD / WorkOne · OJT-supported hiring", next:"Next task: visit the Lafayette WorkOne center with photo ID."},
+    {title:"Software Developer Apprenticeship", cat:"software", loc:["us","remote"], desc:"Build real software on a team while completing related instruction — a growing registered pathway into development roles.", route:"DOL Registered · Apply via Apprenticeship.gov", next:"Next task: start the Software & AI track and build your first portfolio project."},
+    {title:"AI / Machine Learning Support Pathways", cat:"software", loc:["us","remote"], desc:"Newer registered and pre-apprenticeship routes into data labeling, AI operations, and junior ML support roles.", route:"DOL Partner programs · Check Apprenticeship.gov for current sponsors", next:"Next task: ask your mentor which sponsors are active this quarter."},
+    {title:"Cloud Support Associate Apprenticeship", cat:"cloud", loc:["us","remote"], desc:"Support cloud accounts, access, and basic deployments while training toward cloud fundamentals credentials.", route:"DOL Registered · Apply via Apprenticeship.gov", next:"Next task: complete Cloud & Data track foundations, then apply."},
+    {title:"Data Technician Apprenticeship", cat:"cloud", loc:["in","us"], desc:"Clean, organize, and report on business data under a senior analyst, with wages rising as skills grow.", route:"DOL Registered · Indiana route through DWD / WorkOne", next:"Next task: finish Tasks 1–4 below, then apply through WorkOne."},
+    {title:"Information Security Analyst (Pre-Apprenticeship)", cat:"cyber", loc:["us","remote"], desc:"A certified pre-apprenticeship: shorter, classroom-first preparation that feeds directly into a full Registered Apprenticeship.", route:"Pre-apprenticeship · Feeds DOL Registered programs", next:"Next task: enroll through the institute and verify sponsor feed-in with your mentor."}
+  ];
+
+  var resultsEl = document.getElementById("results");
+  var countEl = document.getElementById("resultCount");
+
+  function render(list){
+    countEl.textContent = list.length === 1 ? "1 pathway matches" : list.length + " pathways match";
+    if(!list.length){
+      resultsEl.innerHTML = '<div class="empty">No pathway matches that search yet. Try a broader word — “IT”, “security”, or “data” — or clear the filters and browse all pathways.</div>';
+      return;
+    }
+    resultsEl.innerHTML = list.map(function(p){
+      return '<article class="result"><h3>'+p.title+'</h3><p>'+p.desc+'</p><p class="route"><b>Route:</b> '+p.route+'<br><b>'+p.next+'</b></p></article>';
+    }).join("");
+  }
+  function doSearch(){
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var cat = document.getElementById("cat").value;
+    var loc = document.getElementById("loc").value;
+    var out = PATHWAYS.filter(function(p){
+      if(cat && p.cat !== cat) return false;
+      if(loc && p.loc.indexOf(loc) === -1) return false;
+      if(q && (p.title+" "+p.desc).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    render(out);
+  }
+  document.getElementById("searchForm").addEventListener("submit", function(e){ e.preventDefault(); doSearch(); });
+  document.getElementById("q").addEventListener("input", doSearch);
+  document.getElementById("cat").addEventListener("change", doSearch);
+  document.getElementById("loc").addEventListener("change", doSearch);
+  render(PATHWAYS);
+
+  /* ---------- Task tracker (in-session only) ---------- */
+  var TASKS = [
+    {t:"Pick your track", d:"Choose cybersecurity, IT & networking, software & AI, or cloud & data — your mentor helps you decide in your first meeting."},
+    {t:"Meet your mentor", d:"Get matched and set your weekly check-in time before classes start."},
+    {t:"Gather your documents", d:"Photo ID, Social Security card, and any school or training records. WorkOne will ask for ID on your first visit."},
+    {t:"Search the official finder", d:"Run your search on Apprenticeship.gov and save the openings that fit your track and location."},
+    {t:"Visit your WorkOne center", d:"Bring your saved openings and documents. Ask about apprenticeship help, WIOA training funding, and OJT-supported employers."},
+    {t:"Apply with a sponsor or employer", d:"Submit applications with your mentor's help — resume, cover basics, and interview prep included."},
+    {t:"Start earning and learning", d:"Begin the paid job and related instruction together, with mentorship continuing through your first months."}
+  ];
+  var done = TASKS.map(function(){ return false; });
+  var taskList = document.getElementById("taskList");
+  var bar = document.getElementById("progressBar");
+  var wrap = document.getElementById("progressWrap");
+  var pText = document.getElementById("progressText");
+
+  function renderTasks(){
+    taskList.innerHTML = TASKS.map(function(task, i){
+      return '<button type="button" class="task'+(done[i]?" done":"")+'" data-i="'+i+'" aria-pressed="'+done[i]+'">' +
+        '<span class="box">'+(done[i]?"✓":"")+'</span>' +
+        '<span><span class="t-title">'+(i+1)+". "+task.t+'</span><span class="t-desc">'+task.d+'</span></span></button>';
+    }).join("");
+    var n = done.filter(Boolean).length;
+    var pct = Math.round(n / TASKS.length * 100);
+    bar.style.width = pct + "%";
+    wrap.setAttribute("aria-valuenow", pct);
+    pText.textContent = n + " of " + TASKS.length + " tasks done" + (n === TASKS.length ? " — you're ready to apply. Bring this list to WorkOne." : "");
+    var btns = taskList.querySelectorAll(".task");
+    for(var j=0;j<btns.length;j++){
+      btns[j].addEventListener("click", function(){
+        var i = parseInt(this.getAttribute("data-i"), 10);
+        done[i] = !done[i];
+        renderTasks();
+      });
+    }
+  }
+  renderTasks();
+
+  /* ---------- 18 schools ---------- */
+  var SCHOOLS = [
+    {n:1, name:"Cyber Technology Institute", note:"Cybersecurity · AI · Software · IT", here:true},
+    {n:2, name:"Building Construction School", note:"Framing · Finishing · Site work", ap:true},
+    {n:3, name:"Building Maintenance & Facilities School", note:"Repairs · Systems · Grounds", ap:true},
+    {n:4, name:"Electrical Trades School", note:"Wiring · Code · Installation", ap:true},
+    {n:5, name:"Plumbing School", note:"Pipefitting · Fixtures · Systems", ap:true},
+    {n:6, name:"HVAC School", note:"Heating · Cooling · Refrigeration", ap:true},
+    {n:7, name:"Carpentry School", note:"Rough & finish carpentry", ap:true},
+    {n:8, name:"Welding & Metalwork School", note:"MIG · TIG · Fabrication", ap:true},
+    {n:9, name:"Masonry School", note:"Brick · Block · Concrete", ap:true},
+    {n:10, name:"Heavy Equipment School", note:"Operators · Earthmoving", ap:true},
+    {n:11, name:"Culinary Arts School", note:"AI-taught online · Secondary & Chef tracks", ap:true},
+    {n:12, name:"Healthcare & Community Health Worker School", note:"CHW · Patient support", ap:true},
+    {n:13, name:"Business & Entrepreneurship School", note:"Start & run a business", ap:false},
+    {n:14, name:"Trucking & CDL School", note:"CDL-A · Logistics", ap:true},
+    {n:15, name:"General Education School", note:"College prep · Furthering your education", ap:false},
+    {n:16, name:"Second Chance Online University", note:"Degree studies online · Associate's to master's", ap:false},
+    {n:17, name:"BEA School", note:"Degree pathway school", ap:false},
+    {n:18, name:"Language Learning School", note:"Languages for work & life", ap:false, live:true}
+  ];
+  document.getElementById("schoolGrid").innerHTML = SCHOOLS.map(function(s){
+    return '<div class="school'+(s.here?" here":"")+'"><span class="n">'+s.n+'</span><span><b>'+s.name+(s.here?" — you are here":(s.live?" — live now":""))+'</b><span>'+s.note+(s.ap? " · Apprenticeship built in":" · Mentorship built in")+'</span></span></div>';
+  }).join("");
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- Live backend: applications -> Brian's owner board ----
+     POST /api/orders {store:'cyber',customer,phone,items,total}
+     Owner board GET /api/orders (X-Owner-Code), filtered to store 'cyber'. */
+  var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+  var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],applySending=false;
+  function escHtml(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function liveFetch(path,opts){opts=opts||{};if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},90000);}return fetch(LIVE_API+path,opts);}
+  function setLiveBanner(state,count){var t=document.getElementById("liveBannerText"),r=document.getElementById("liveRetryBtn");if(!t)return;
+    if(state==="live"){t.innerHTML="🟢 <b>Application server is awake.</b> Applications sent from the Apply form go straight to Brian's owner board"+(count!=null?" — "+count+" Cyber application"+(count===1?"":"s")+" on the board":"")+".";if(r)r.hidden=true;}
+    else if(state==="error"){t.innerHTML="⚠️ <b>Application server is still waking up.</b> The free server sleeps when nobody is using it and can take up to a minute. You can still read everything and fill in the Apply form — if sending doesn't go through, wait a minute and tap Send again.";if(r)r.hidden=false;}
+    else{t.innerHTML="⏳ <b>Waking up the application server…</b> First load can take up to a minute because the free server sleeps when nobody is using it. You can read everything below right now — applications send to Brian's owner board once it's awake.";if(r)r.hidden=true;}}
+  function pingLive(){setLiveBanner("waking");liveFetch("/health").then(function(res){if(!res.ok)throw new Error("bad");setLiveBanner("live",liveUnlocked?liveOrders.length:null);}).catch(function(){setLiveBanner("error");});}
+  document.getElementById("liveRetryBtn").onclick=pingLive;
+  pingLive();
+
+  document.getElementById("applyForm").addEventListener("submit",function(e){
+    e.preventDefault();if(applySending)return;
+    var name=document.getElementById("appName").value.trim();
+    var phone=document.getElementById("appPhone").value.trim();
+    var track=document.getElementById("appTrack").value;
+    var type=document.getElementById("appType").value;
+    var note=document.getElementById("appNote").value.trim();
+    var status=document.getElementById("applyStatus"),btn=document.getElementById("applyBtn");
+    var digits=phone.replace(/\D/g,"");if(digits.length===11&&digits.charAt(0)==="1")digits=digits.slice(1);
+    if(!name||digits.length!==10){status.textContent="Application not sent yet: enter your full name and a valid 10-digit mobile number, then tap Send again.";return;}
+    var free=(type!=="standard");
+    var items=free?
+      [{name:"Cyber Technology Institute application — "+track+" — "+(type==="founding"?"Founding student, free (Leo free even after accreditation)":"Qualifying $0, Brian to verify"),qty:1,price:0}] :
+      [{name:"Cyber Technology Institute application — "+track,qty:1,price:25},
+       {name:"Enrollment — "+track,qty:1,price:100}];
+    var total=free?0:125;
+    applySending=true;btn.disabled=true;btn.textContent="Sending…";
+    status.textContent="Sending your application to Brian's board…";
+    var slow=setTimeout(function(){status.textContent="Still sending — the free server is waking up, this can take up to a minute. Don't tap again.";},4000);
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({store:"cyber",customer:name,phone:phone,items:items,total:total,
+        notes:"Track: "+track+" | Type: "+type+(note?" | Goal/note: "+note:"")+" | "+(free?(type==="founding"?"Founding student free — Leo free even after accreditation; Brian to verify founding status.":"Qualifying $0 claimed; Brian to verify."):"$25 application + $100 enrollment = $125 standard.")+" Not accredited yet (IBPE first, then accreditation; no federal aid promise yet). No payment taken on page."})})
+    .then(function(res){if(!res.ok)throw new Error("order "+res.status);return res.json().catch(function(){return{};});})
+    .then(function(){clearTimeout(slow);setLiveBanner("live",liveUnlocked?liveOrders.length:null);
+      status.textContent="✓ Application sent to Brian! It is on his live owner board now. He'll verify your status at "+phone+(free?" — founding/qualifying free status is his to verify (Leo is free even after accreditation).":" — standard is $25 application + $100 enrollment ($125).")+" No payment was taken on this page. Reminder: this institute is not accredited yet.";
+      if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){clearTimeout(slow);setLiveBanner("error");
+      status.textContent="⚠️ Your application did NOT reach the server yet — it may still be waking up. Your words are still filled in. Wait a minute and tap Send again. Don't pay anything until Brian verifys with you.";})
+    .then(function(){applySending=false;btn.disabled=false;btn.textContent="Send my application to Brian";});
+  });
+
+  function isFilled(o){return o&&(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered/i.test(String(o.status||"")));}
+  function itemsText(items){
+    if(typeof items==="string"){try{items=JSON.parse(items);}catch(e){return items;}}
+    if(items&&items.length!==undefined&&typeof items!=="string"){
+      var out=[];for(var j=0;j<items.length;j++){var it=items[j];
+        out.push(typeof it==="string"?it:((it.qty&&it.qty>1?it.qty+" × ":"")+(it.name||it.title||"Application")));}
+      return out.join(", ");
+    }
+    return String(items==null?"":items);
+  }
+  function renderLive(){
+    var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
+    document.getElementById("stillCount").textContent=liveUnlocked?open:"🔒";
+    var list=document.getElementById("liveList");
+    if(!liveUnlocked){list.innerHTML="";return;}
+    if(!liveOrders.length){list.innerHTML='<div class="live-entry"><div><strong>Still to help: 0</strong><small>No live Cyber applications yet — when someone applies from this page, it shows up here by itself.</small></div></div>';return;}
+    list.innerHTML=liveOrders.map(function(o,i){
+      var filled=isFilled(o),when=o.createdAt||o.created_at||o.date||o.time||"",whenTxt=when?new Date(when).toLocaleString():"";
+      if(whenTxt==="Invalid Date")whenTxt=String(when);
+      var total=Number(o.total)||0;
+      return '<div class="live-entry'+(filled?' done':'')+'"><div><strong>'+escHtml(itemsText(o.items))+'</strong><small>'+
+        escHtml(o.customer||o.name||"Applicant")+(o.phone?" • "+escHtml(o.phone):"")+
+        (total?" • $"+total.toFixed(2):" • $0 / free — verify status")+(whenTxt?" • "+escHtml(whenTxt):"")+
+        (o.notes?'<br>'+escHtml(o.notes):"")+'</small></div>'+
+        (filled?'<span style="font-weight:800">Helped ✓</span>':
+          '<button class="btn btn-outline" type="button" data-filled="'+i+'">Mark helped ✓</button>')+'</div>';
+    }).join("");
+    var bs=list.querySelectorAll("[data-filled]");
+    for(var k=0;k<bs.length;k++){bs[k].onclick=function(){markFilled(Number(this.getAttribute("data-filled")),this);};}
+  }
+  function loadLiveOrders(manual){
+    var st=document.getElementById("liveBoardStatus");
+    if(!ownerCodeValue){if(manual)st.textContent="Locked — enter your owner code above first, then tap Load my applications.";return;}
+    if(liveLoading)return;liveLoading=true;
+    if(manual)st.textContent="Loading live applications… (server may take up to a minute to wake)";
+    liveFetch("/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
+      if(res.status===401||res.status===403){ownerCodeValue="";liveUnlocked=false;liveOrders=[];renderLive();st.textContent="That owner code didn't work — check it and try again.";throw new Error("unauthorized");}
+      if(!res.ok)throw new Error("bad");
+      return res.json();
+    }).then(function(data){
+      var all=(data&&data.orders)||data||[];liveOrders=[];
+      for(var j=0;j<all.length;j++){if(all[j]&&String(all[j].store||"").toLowerCase()==="cyber")liveOrders.push(all[j]);}
+      liveOrders.reverse();liveUnlocked=true;setLiveBanner("live",liveOrders.length);renderLive();
+      var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
+      st.textContent=liveOrders.length?liveOrders.length+" application"+(liveOrders.length===1?"":"s")+" on your board, "+open+" still to help — newest first. Verify status/payment with each applicant before collecting anything.":"No live applications yet, Brian — your board is connected and ready.";
+    }).catch(function(err){
+      if(err&&err.message==="unauthorized")return;
+      if(!liveUnlocked){setLiveBanner("error");st.textContent="Couldn't reach the server yet — it may still be waking up (free server, up to a minute). This does NOT mean there are no applications. Tap Refresh in a minute.";}
+      else st.textContent="Refresh didn't go through — showing the last applications loaded. Tap Refresh to try again.";
+    }).then(function(){liveLoading=false;});
+  }
+  function unlockBoard(){ownerCodeValue=document.getElementById("ownerCode").value.trim();
+    if(!ownerCodeValue){document.getElementById("liveBoardStatus").textContent="Enter your owner code first, then tap Load my applications.";return;}
+    loadLiveOrders(true);}
+  function markFilled(i,btn){
+    var o=liveOrders[i],id=o&&(o.id||o._id||o.orderId);
+    if(!id){document.getElementById("liveBoardStatus").textContent="No server id on that one — tap Refresh.";return;}
+    btn.disabled=true;btn.textContent="Saving…";
+    liveFetch("/api/orders/"+encodeURIComponent(id)+"/pickup",
+      {method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:"{}"})
+    .then(function(res){if(!res.ok)throw new Error("bad");loadLiveOrders(false);})
+    .catch(function(){btn.disabled=false;btn.textContent="Mark helped ✓";
+      document.getElementById("liveBoardStatus").textContent="Couldn't save that — the server may be waking up. Tap Refresh in a minute.";});
+  }
+  document.getElementById("liveUnlock").onclick=unlockBoard;
+  document.getElementById("liveRefresh").onclick=function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);};
+  document.getElementById("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlockBoard();}});
+  document.getElementById("liveCopy").onclick=function(){
+    var st=document.getElementById("liveBoardStatus");
+    if(!liveUnlocked){st.textContent="Unlock your board first, Brian.";return;}
+    if(!liveOrders.length){st.textContent="No applications to copy yet.";return;}
+    var text="SECOND CHANCE CYBER TECHNOLOGY INSTITUTE — LIVE APPLICATIONS\n"+liveOrders.map(function(o,i){
+      return (i+1)+". "+(isFilled(o)?"[HELPED] ":"[TO HELP] ")+itemsText(o.items)+" — "+(o.customer||o.name||"")+(o.phone?" • "+o.phone:"");
+    }).join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){st.textContent="Board copied ✓";}).catch(function(){st.textContent=text;});}
+    else st.textContent=text;
+  };
+  setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);},60000);
+  renderLive();
+})();
+</script>
+</body>
+</html>
