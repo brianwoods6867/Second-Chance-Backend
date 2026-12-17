@@ -14,7 +14,7 @@ const owner=req=>!process.env.OWNER_CODE||req.headers['x-owner-code']===process.
 http.createServer(async(req,res)=>{
  if(req.method==='OPTIONS')return send(res,200,{});
  const u=new URL(req.url,'http://x'),p=u.pathname;
- let pg=p.match(/^\/([a-z-]+)(?:\.html)?$/); if(pg&&!p.startsWith('/api')){try{const h=fs.readFileSync(path.join(__dirname,pg[1]+'.html'));res.writeHead(200,{'Content-Type':'text/html'});return res.end(h)}catch{}}
+ let pg=p.match(/^\/([a-z0-9-]+)(?:\.html)?$/); if(pg&&!p.startsWith('/api')){try{const h=fs.readFileSync(path.join(__dirname,pg[1]+'.html'));res.writeHead(200,{'Content-Type':'text/html'});return res.end(h)}catch{}}
  if(p==='/health')return send(res,200,{ok:true,service:'second-chance-backend',orders:db.orders.length,drivers:db.drivers.length,time:new Date().toISOString()});
  if(p==='/' )return send(res,200,{ok:true,name:'Second Chance Backend - all businesses',faith:'I give God all the glory and I couldn\'t do it without him - Brian J Woods, Second Chance',routes:['/health','/api/stores','POST /api/orders','GET /api/orders','POST /api/orders/:id/pickup','POST /api/drivers/checkin','GET /api/drivers','POST /api/employees/paperwork','GET /api/employees']});
  if(p==='/api/stores')return send(res,200,{stores:db.stores});
