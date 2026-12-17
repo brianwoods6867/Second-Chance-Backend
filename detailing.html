@@ -18,6 +18,7 @@
   --line:#23455c;--gold-bg:#4a3a08;--gold-ink:#ffe9a8;--warn-bg:#3d2118;--shadow:0 8px 28px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Verdana,Geneva,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);
   line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -83,6 +84,12 @@ textarea{min-height:84px}
 .booking .btn{min-height:50px;padding:11px 18px;font-size:1rem}
 .script{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;white-space:pre-wrap;word-break:break-word}
 .script h3{white-space:normal}
+.paybox{border:2px solid var(--teal);border-radius:14px;padding:18px;margin:18px 0;background:var(--bg)}
+.paybox h3{margin-bottom:6px}
+ol.steps{margin:10px 0;padding-left:24px}
+ol.steps li{margin-bottom:8px}
+.privnote{border:3px solid var(--gold);background:var(--gold-bg);color:var(--gold-ink);
+  border-radius:14px;padding:16px 18px;margin-bottom:16px}
 footer{text-align:center;padding:26px 16px 10px;color:var(--muted)}
 footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -104,11 +111,11 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
     <div class="hero-text">
       <h1>Noel’s<br>Detailing Service</h1>
       <p class="tag">Your car, fresh again. ✨</p>
-      <p>Owned and run by <strong>Noel</strong>. Pick a package, book your spot below, and Noel confirms your time and final price with you before any work starts. Straight prices, careful work, no surprises.</p>
+      <p>Pick a package, book your spot below, and we confirm your time and final price with you before any work starts. Straight prices, careful work, no surprises. Run by Brian J Woods, Second Chance, for <strong>Noel</strong>.</p>
       <div class="btn-row">
         <a class="btn btn-coral" href="#book">Book my detail</a>
         <a class="btn btn-gold" href="#packages">See packages &amp; prices</a>
-        <a class="btn btn-teal" href="#owner">Noel’s owner board</a>
+        <a class="btn btn-teal" href="#owner">Owner board</a>
       </div>
     </div>
   </header>
@@ -162,7 +169,12 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
       <label class="f" for="b-notes">Anything Noel should know?</label>
       <textarea id="b-notes" placeholder="Pet hair? Stains? Third row? — never bank info, passwords, or codes"></textarea>
       <div class="totalbar"><span>Package total</span><b id="b-total">$149</b></div>
-      <p class="small">Noel confirms the final price with you before work starts — that’s the price you pay, no surprises. Pay Noel when the job is done, the way Noel tells you. Noel will never ask for bank numbers, passwords, or codes.</p>
+      <p class="small">We confirm the final price with you before work starts — that’s the price you pay, no surprises. Pay when the job is done, using the Venmo or Square link Noel’s Detailing Service sends you. We will never ask for bank numbers, passwords, or codes.</p>
+      <div class="paybox" id="pay-now" hidden>
+        <h3>💳 Pay Noel’s Detailing Service — on this phone</h3>
+        <p>Tap below and enter <strong id="pay-now-amount">$149</strong> exactly — put your name in the payment note so we match it to your booking.</p>
+        <div class="btn-row"><a class="btn btn-coral" id="pay-now-btn" href="#" target="_blank" rel="noopener">Pay now — Venmo / Square</a></div>
+      </div>
       <div class="btn-row">
         <button class="btn btn-coral" type="submit" id="send-booking">✅ Book it — send to Noel</button>
         <button class="btn btn-ghost" type="button" id="copy-booking">📋 Copy booking (backup)</button>
@@ -173,9 +185,13 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
 
   <section class="card" id="owner">
     <h2>👑 Noel’s owner board</h2>
-    <p>Noel, this part is yours. Customer bookings land here by themselves, locked behind your owner code so only you see names and numbers. Put this page on your home screen: open it in <strong>Chrome</strong> (Android) or <strong>Safari</strong> (iPhone), tap Share / ⋮, then <strong>“Add to Home Screen.”</strong></p>
+    <p>Brian, this part is yours while you run Noel’s Detailing Service for Noel. Customer bookings land here by themselves, locked behind the owner code so only you see names and numbers. Put this page on your home screen: open it in <strong>Chrome</strong> (Android) or <strong>Safari</strong> (iPhone), tap Share / ⋮, then <strong>“Add to Home Screen.”</strong></p>
+    <div class="privnote" id="private-note" hidden>
+      <strong>🔒 Private owner note — not for the public page.</strong><br>
+      All rights to Noel’s Detailing Service belong to <strong>Noel</strong>. Brian J Woods runs the business for her, collects the money, holds it for her, and pays the taxes until she turns 18 — then the business and her money transfer to her. Publicly, this business is Noel’s only, and her full name stays off this page.
+    </div>
     <div class="bigcount"><div class="n" id="still-count">🔒</div><div><strong>bookings still to fill</strong><br>Enter your owner code below and tap the button. Newest bookings show first, and the board refreshes itself every minute while it’s unlocked.</div></div>
-    <label class="f" for="owner-code">Owner code — Noel only</label>
+    <label class="f" for="owner-code">Owner code — Brian only</label>
     <input type="password" id="owner-code" placeholder="Your owner code" autocomplete="off">
     <div class="btn-row">
       <button class="btn btn-teal" type="button" id="load-board">Load my live bookings</button>
@@ -183,17 +199,34 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
     </div>
     <p class="status-msg" id="board-status" aria-live="polite">Locked — enter your owner code, then tap Load my live bookings. If the free server was asleep, loading can take up to a minute.</p>
     <div id="board-list" style="margin-top:16px"></div>
-    <p class="small" style="margin-top:16px">Money split on every paid job: <strong>30% taxes · 50% savings · 20% spending</strong> — before you spend a cent.</p>
+    <div class="paybox" id="pay-setup">
+      <h3>💵 Money setup — get paid with no problems</h3>
+      <p>Brian, customer money goes to the account <strong>you</strong> control while you run this for Noel, and it’s held for her. Paste it here, test it, then text customers the payment message after each job — that message is how they pay you.</p>
+      <ol class="steps">
+        <li><strong>Paste your pay link below</strong> — your Venmo link (or just your Venmo @name) or your Square payment link. Only the public pay link goes here — never bank numbers, passwords, or codes.</li>
+        <li><strong>Tap “Set my pay link,”</strong> then tap <strong>“Test my pay link.”</strong> Send a $1 test from another phone and confirm it lands in the right account with the right name showing.</li>
+        <li><strong>After each job,</strong> tap “Copy payment message” and text it to the customer with their total filled in. They pay, you match the name in the note to the booking, mark it done above.</li>
+      </ol>
+      <label class="f" for="pay-link">Venmo or Square pay link</label>
+      <input type="text" id="pay-link" placeholder="Paste link, or type Venmo @name" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="btn-row">
+        <button class="btn btn-coral" type="button" id="set-pay">Set my pay link</button>
+        <a class="btn btn-gold" id="test-pay" href="#" target="_blank" rel="noopener" hidden>Test my pay link ($1 test)</a>
+        <button class="btn btn-ghost" type="button" id="copy-pay-msg">📋 Copy payment message</button>
+      </div>
+      <p class="status-msg" id="pay-status" aria-live="polite">No pay link set yet — paste it above, test it, then text customers the payment message so they can pay without a hitch.</p>
+    </div>
+    <p class="small" style="margin-top:16px">Money split on every paid job, held for Noel: <strong>30% taxes · 50% savings · 20% spending</strong> — taxes set aside first, before a cent is spent.</p>
   </section>
 
   <section class="card" id="scripts">
     <h2>💬 Copy-send words</h2>
-    <p>Noel, tap copy, paste into a text or post, fill in the [brackets].</p>
+    <p>Brian, tap copy, paste into a text or post, fill in the [brackets].</p>
     <div id="script-list"></div>
   </section>
 
   <footer>
-    <p><strong>Noel’s Detailing Service</strong> — owned and run by Noel. Mentored by Brian J Woods, Second Chance.</p>
+    <p><strong>Noel’s Detailing Service</strong> — run by Brian J Woods, Second Chance, for Noel.</p>
     <p class="faith">“I give God all the glory and I couldn’t do it without him” — Brian J Woods, Second Chance</p>
   </footer>
 </div>
@@ -228,7 +261,7 @@ var packages=[
   {name:"Showroom Shine",price:229}
 ];
 function chosen(){return packages[parseInt($("b-package").value,10)||0];}
-function refreshTotal(){$("b-total").textContent=money(chosen().price);}
+function refreshTotal(){$("b-total").textContent=money(chosen().price);var pa=$("pay-now-amount");if(pa)pa.textContent=money(chosen().price);}
 $("b-package").addEventListener("change",refreshTotal);refreshTotal();
 Array.prototype.forEach.call(document.querySelectorAll("[data-book]"),function(btn){
   btn.addEventListener("click",function(){
@@ -386,7 +419,7 @@ function loadBoard(manual){
   if(manual)st.textContent="Loading your live bookings… if the server was asleep this can take up to a minute.";
   liveFetch("/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
     if(res.status===401||res.status===403){
-      ownerCodeValue="";liveUnlocked=false;liveOrders=[];renderBoard();
+      ownerCodeValue="";liveUnlocked=false;liveOrders=[];$("private-note").hidden=true;renderBoard();
       st.textContent="That owner code didn’t work — check it and try again.";
       throw new Error("unauthorized");
     }
@@ -398,7 +431,7 @@ function loadBoard(manual){
     for(var j=0;j<all.length;j++){
       if(all[j]&&String(all[j].store||"").toLowerCase()==="detailing")liveOrders.push(all[j]);
     }
-    liveOrders.reverse();liveUnlocked=true;
+    liveOrders.reverse();liveUnlocked=true;$("private-note").hidden=false;
     setBanner("live",liveOrders.length);renderBoard();
     var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
     st.textContent=liveOrders.length?
@@ -446,12 +479,43 @@ $("owner-code").addEventListener("keydown",function(e){
 setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadBoard(false);},60000);
 renderBoard();
 
+/* ---------- Pay setup ---------- */
+var payLink="";
+function normalizePayLink(v){
+  v=String(v||"").trim();
+  if(!v)return "";
+  if(v.charAt(0)==="@"||(/^[A-Za-z0-9_-]+$/.test(v)&&v.indexOf(".")===-1)){
+    return "https://venmo.com/u/"+v.replace(/^@/,"");
+  }
+  if(!/^https:\/\//i.test(v))return "";
+  try{new URL(v);return v;}catch(e){return "";}
+}
+$("set-pay").addEventListener("click",function(){
+  var link=normalizePayLink($("pay-link").value),st=$("pay-status");
+  if(!link){
+    st.textContent="That doesn’t look like a pay link yet — paste the full Venmo or Square link (starting with https://), or type your Venmo @name.";
+    return;
+  }
+  payLink=link;
+  var test=$("test-pay");test.href=payLink;test.hidden=false;
+  $("pay-now-btn").href=payLink;$("pay-now").hidden=false;refreshTotal();
+  st.textContent="✓ Pay link ready on this phone. Now tap “Test my pay link,” send a $1 test from another phone, and confirm it lands in the right account. Then use “Copy payment message” to text each customer their pay link — and the Pay button in the booking section above works right here if a customer is with you.";
+  toast("Pay link set ✓ Now run the $1 test");
+});
+$("copy-pay-msg").addEventListener("click",function(){
+  if(!payLink){toast("Set your pay link first, then copy the message");$("pay-link").focus();return;}
+  copyText("Hi [name], thanks for booking with Noel’s Detailing Service! 🚗✨ Your total is [amount]. You can pay here: "+payLink+" — please put your name in the payment note so we match it to your booking. Thank you!",
+    "Payment message copied — fill in name + amount, then text it 📋");
+});
+
 /* ---------- Copy-send scripts ---------- */
 var scripts=[
  {t:"First customers post / text",
   b:"Hi [name], it’s Noel with Noel’s Detailing Service 🚗✨ I detail cars inside and out — Interior Refresh $79, Full Detail $149, Showroom Shine $229. I confirm your final price before I start, no surprises. Want me to get your car shining this week?"},
  {t:"Confirming a booking",
   b:"Hi [name], it’s Noel, Noel’s Detailing Service — you’re booked for the [package] on [day] at [time]. Total is [price], confirmed before I start. Please take out anything valuable and I’ll handle the rest. Reply YES to confirm. See you then!"},
+ {t:"Asking for payment",
+  b:"Hi [name], thanks for booking with Noel’s Detailing Service! 🚗✨ Your total is [amount]. You can pay here: [pay link] — please put your name in the payment note so we match it to your booking. Thank you!"},
  {t:"After the job — thank you + referral ask",
   b:"Thank you for trusting Noel’s Detailing Service, [name]! Hope your car feels brand new ✨ Biggest help you can give a small business: tell one friend, or leave a kind review. Whenever it needs love again, you know who to message. — Noel"}
 ];
