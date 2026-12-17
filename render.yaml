@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: second-chance-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OWNER_CODE
+        sync: false
