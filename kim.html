@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Kimberly's Salt Life Store — Salt Life Livin'</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f2f8f7;
+        --panel: #ffffff;
+        --panel-2: #e3f0ec;
+        --ink: #10333a;
+        --ink-soft: #44626a;
+        --teal: #0b6e6b;
+        --teal-deep: #074e52;
+        --coral: #d95d39;
+        --sand: #e9dcc3;
+        --gold: #b8862f;
+        --line: #cfe0dc;
+        --hero-ink: #ffffff;
+        --shadow: 0 10px 30px rgba(7, 60, 66, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06222b;
+          --panel: #0b303c;
+          --panel-2: #0d3a46;
+          --ink: #e9f5f2;
+          --ink-soft: #a8c8c2;
+          --teal: #3fbdb2;
+          --teal-deep: #9adcd2;
+          --coral: #f0835f;
+          --sand: #8a7a55;
+          --gold: #d9a441;
+          --line: #17434f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.15; margin: 0; }
+      .hand { font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; }
+      img { display: block; max-width: 100%; }
+      a { color: var(--teal-deep); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: .98rem; border: 2px solid transparent; cursor: pointer; text-decoration: none; min-height: 44px; }
+      .btn-teal { background: var(--teal); color: #fff; }
+      .btn-line { background: var(--panel); color: var(--ink); border-color: var(--line); }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; color: var(--hero-ink); }
+      .hero img.hero-photo { width: 100%; height: min(78vh, 640px); object-fit: cover; }
+      .hero .shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(4, 42, 48, .38) 0%, rgba(4, 42, 48, .08) 38%, rgba(4, 42, 48, .62) 100%);
+      }
+      .hero-text { position: absolute; inset: auto 0 0 0; padding: 0 20px 34px; }
+      .hero-text .wrap { padding: 0; }
+      .hero .store-name { font-size: clamp(2.4rem, 7.5vw, 4.4rem); letter-spacing: .01em; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+      .hero .tagline { font-size: clamp(1.05rem, 3.4vw, 1.35rem); max-width: 36em; margin: 10px 0 0; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+      .hero .hand { font-size: clamp(1.5rem, 4.5vw, 2rem); color: #ffe9b8; transform: rotate(-2deg); display: inline-block; margin-top: 14px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+      .hero-top {
+        position: absolute; top: 0; left: 0; right: 0;
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 16px;
+        padding: 16px 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem;
+        text-shadow: 0 1px 8px rgba(0,0,0,.4);
+      }
+      .hero-top a { color: var(--hero-ink); text-decoration: none; padding: 10px 4px; }
+      .hero .loves { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+      .hero .loves span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); color: #fff; border-radius: 999px; padding: 5px 13px; font-size: .86rem; font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0 8px; }
+      .section-head { max-width: 44em; }
+      .section-head h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); color: var(--teal-deep); }
+      .section-head p { color: var(--ink-soft); font-size: 1.06rem; margin: 12px 0 0; }
+
+      /* ---------- Song players ---------- */
+      .players { display: grid; gap: 18px; margin-top: 28px; }
+      @media (min-width: 760px) { .players { grid-template-columns: 1fr 1fr; } }
+      .track { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+      .track h3 { font-size: 1.45rem; }
+      .track .take { color: var(--coral); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+      .track p { color: var(--ink-soft); margin: 8px 0 0; font-size: .97rem; }
+      .player { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+      .play-btn {
+        flex: 0 0 auto; width: 56px; height: 56px; min-height: 56px; border-radius: 50%;
+        border: none; cursor: pointer; background: var(--teal); color: #fff;
+        display: grid; place-items: center; box-shadow: 0 6px 16px rgba(7, 78, 82, .3);
+      }
+      .play-btn svg { width: 24px; height: 24px; fill: currentColor; }
+      .play-btn .icon-pause { display: none; }
+      .track.playing .play-btn .icon-play { display: none; }
+      .track.playing .play-btn .icon-pause { display: block; }
+      .progress-wrap { flex: 1 1 auto; min-width: 0; }
+      .progress-wrap input[type="range"] { width: 100%; accent-color: var(--teal); min-height: 36px; cursor: pointer; }
+      .times { display: flex; justify-content: space-between; font-size: .82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-top: -4px; }
+      .download { display: inline-block; margin-top: 14px; color: var(--teal-deep); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sand); padding: 6px 2px; min-height: 36px; }
+
+      /* ---------- Lyrics ---------- */
+      .lyrics { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px; margin-top: 28px; box-shadow: var(--shadow); }
+      .lyrics .columns { columns: 1; column-gap: 44px; }
+      @media (min-width: 760px) { .lyrics .columns { columns: 2; } }
+      .lyrics p { margin: 0 0 18px; break-inside: avoid; white-space: pre-line; }
+      .lyrics .chorus { border-left: 3px solid var(--coral); padding-left: 14px; }
+      .lyrics .label { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); display: block; margin-bottom: 4px; }
+
+      /* ---------- Kimberly/Kim's days ---------- */
+      .days { display: grid; gap: 18px; margin-top: 28px; }
+      @media (min-width: 760px) { .days { grid-template-columns: repeat(3, 1fr); } }
+      .day { background: var(--panel-2); border-radius: 18px; padding: 24px 22px; }
+      .day .big { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; color: var(--teal-deep); line-height: 1.1; }
+      .day h3 { font-size: 1.25rem; margin-top: 8px; }
+      .day p { color: var(--ink-soft); margin: 8px 0 0; font-size: .97rem; }
+
+      /* ---------- Salt life gallery ---------- */
+      .gallery { display: grid; gap: 18px; margin-top: 28px; padding-bottom: 8px; }
+      @media (min-width: 760px) { .gallery { grid-template-columns: 1.25fr 1fr; } }
+      figure { margin: 0; border-radius: 18px; overflow: hidden; position: relative; box-shadow: var(--shadow); }
+      figure img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+      figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 14px;
+        color: #fff; font-weight: 600; font-size: .98rem;
+        background: linear-gradient(180deg, transparent, rgba(4, 42, 48, .72));
+      }
+
+      /* ---------- Verse band ---------- */
+      .verse-band { background: var(--panel-2); border-radius: 18px; padding: 26px 22px; text-align: center; margin-top: 28px; }
+      .verse-band .v { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(1.15rem, 3vw, 1.5rem); margin: 0 0 6px; }
+      .verse-band .r { color: var(--coral); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 0; }
+
+      /* ---------- Shop toolbar & grid ---------- */
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+      .search { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; }
+      .search input { border: 0; background: transparent; color: var(--ink); flex: 1; font-size: 1rem; outline: none; min-height: 36px; font-family: inherit; }
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; min-height: 40px; font-family: inherit; }
+      .chip[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .card img { width: 100%; height: 210px; object-fit: cover; background: var(--panel-2); }
+      .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .tag { align-self: flex-start; background: var(--sand); color: var(--teal-deep); font-weight: 700; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+      .card h3 { margin: 2px 0 0; font-size: 1.2rem; }
+      .card .desc { color: var(--ink-soft); font-size: .93rem; margin: 0; flex: 1; }
+      .card .verse-line { font-style: italic; font-size: .86rem; color: var(--ink-soft); margin: 0; }
+      .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+      .price { font-size: 1.25rem; font-weight: 700; }
+      .add-btn { background: var(--teal); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; min-height: 44px; font-family: inherit; }
+      .empty-note { color: var(--ink-soft); text-align: center; padding: 28px 0; }
+
+      /* ---------- Certificate ---------- */
+      .cert-form { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+      .cert-form label { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: .92rem; flex: 1 1 220px; }
+      .cert-form input, .cert-form select { padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font-size: 1rem; font-family: inherit; min-height: 44px; }
+      .cert-card { margin-top: 22px; background: var(--panel); border: 3px double var(--gold); border-radius: 14px; padding: 30px 26px; box-shadow: var(--shadow); max-width: 46em; position: relative; }
+      .cert-card .cert-head { text-align: center; }
+      .cert-card .cert-head .store { letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; font-weight: 700; color: var(--teal); margin: 0; }
+      .cert-card .cert-head h3 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); color: var(--teal-deep); margin-top: 6px; }
+      .cert-card .presented { text-align: center; color: var(--ink-soft); margin: 16px 0 2px; font-size: .95rem; }
+      .cert-card .buyer { text-align: center; font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; font-size: 2rem; color: var(--ink); margin: 0; min-height: 2.4rem; }
+      .cert-rows { margin: 18px auto 0; max-width: 34em; display: grid; gap: 8px; font-size: .98rem; }
+      .cert-rows div { display: grid; grid-template-columns: 168px 1fr; gap: 10px; }
+      .cert-rows dt { font-weight: 700; color: var(--teal-deep); }
+      .cert-rows dd { margin: 0; }
+      @media (max-width: 520px) { .cert-rows div { grid-template-columns: 1fr; gap: 0; } }
+      .cert-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+      .seal { width: 92px; height: 92px; flex: 0 0 auto; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; text-align: center; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 10px; transform: rotate(-8deg); }
+      .sig-block { flex: 1 1 220px; }
+      .sig-block .sig { font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; font-size: 1.7rem; color: var(--teal-deep); border-bottom: 1px solid var(--ink-soft); padding-bottom: 2px; }
+      .sig-block .sig-label { font-size: .82rem; color: var(--ink-soft); margin: 4px 0 0; }
+      .cert-faith { text-align: center; margin: 22px 0 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1rem; }
+      .cert-faith + .cert-by { text-align: center; margin: 2px 0 0; font-size: .85rem; color: var(--ink-soft); }
+      .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+      /* ---------- How ordering works ---------- */
+      .steps { display: grid; gap: 18px; margin-top: 28px; }
+      @media (min-width: 760px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+      .step { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; box-shadow: var(--shadow); }
+      .step .num { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; color: var(--coral); line-height: 1; }
+      .step h3 { font-size: 1.25rem; margin-top: 8px; }
+      .step p { color: var(--ink-soft); margin: 8px 0 0; font-size: .97rem; }
+      .honest { background: var(--panel-2); border-radius: 18px; padding: 22px; margin-top: 18px; }
+      .honest p { margin: 0; font-size: .98rem; }
+      .honest p + p { margin-top: 10px; }
+
+      /* ---------- Owner board ---------- */
+      .owner-board { background: var(--panel); border: 2px solid var(--sand); border-radius: 18px; padding: 24px 22px; box-shadow: var(--shadow); margin-top: 28px; }
+      .owner-board h3 { font-size: 1.4rem; }
+      details.owner-board summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+      details.owner-board summary h3 { display: inline; margin: 0; }
+      .cert-form label { min-width: 0; }
+      .cert-form input, .cert-form select { width: 100%; min-width: 0; }
+      .search { min-width: 0; }
+      .cert-rows div { grid-template-columns: minmax(0, 168px) minmax(0, 1fr); }
+      .sig-block { min-width: 0; }
+      html, body { overflow-x: clip; }
+      .owner-board .note { color: var(--ink-soft); margin: 6px 0 14px; font-size: .95rem; }
+      .split-input { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+      .split-input label { font-weight: 700; }
+      .split-input input { width: 170px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 1.05rem; font-family: inherit; }
+      .bars { display: grid; gap: 12px; }
+      .bar-row { display: grid; grid-template-columns: 118px 1fr 96px; gap: 10px; align-items: center; font-size: .95rem; }
+      .bar-track { background: var(--panel-2); border-radius: 999px; height: 16px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; }
+      .fill-tax { background: #c0392b; } .fill-save { background: var(--teal); } .fill-spend { background: var(--gold); }
+      .bar-amt { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+      @media (max-width: 520px) { .bar-row { grid-template-columns: 92px 1fr 78px; font-size: .86rem; } }
+
+      /* ---------- Get Paid / Bank + Apple Pay ---------- */
+      .pay-alert { background:#fff3e0; border:3px solid var(--coral); border-radius:18px; padding:22px; margin-top:22px; }
+      @media (prefers-color-scheme: dark){ .pay-alert{ background:#3a2418; } }
+      .pay-alert strong.bigwarn { font-size:1.35rem; display:block; line-height:1.3; }
+      .pay-alert p { font-size:1.08rem; margin:8px 0 0; }
+      .pay-grid { display:grid; gap:18px; margin-top:22px; grid-template-columns:minmax(0,1fr); }
+      @media (min-width:760px){ .pay-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } .pay-grid.two{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      .pay-card { background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); min-width:0; overflow-wrap:break-word; }
+      .pay-card code, .pay-link-box code { overflow-wrap:anywhere; }
+      @media (max-width:560px){ .hero-top{ font-size:.66rem; letter-spacing:.07em; padding:12px 14px; } .hero-top a{ padding:8px 2px; } }
+      .pay-card h3 { font-size:1.55rem; color:var(--teal-deep); }
+      .pay-card .pick { display:inline-block; background:var(--teal); color:#fff; font-weight:800; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:5px 12px; margin-bottom:10px; }
+      .pay-card .pick.alt { background:var(--gold); color:#fff; }
+      .phone-steps { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px; counter-reset:step; }
+      .phone-steps li { display:flex; gap:12px; align-items:flex-start; background:var(--panel-2); border-radius:14px; padding:14px; font-size:1.02rem; line-height:1.45; }
+      .phone-steps li b.num { flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--teal-deep); color:#fff; display:grid; place-items:center; font-size:1.15rem; }
+      .phone-steps li span b { color:var(--teal-deep); }
+      .pay-link-box { margin-top:16px; background:var(--bg); border:1px dashed var(--teal); border-radius:12px; padding:14px; font-size:.98rem; }
+      .pay-link-box code { word-break:break-all; font-weight:700; }
+      .checklist { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; }
+      .checklist li { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 48px; position:relative; font-size:1.05rem; }
+      .checklist li::before { content:"✓"; position:absolute; left:14px; top:12px; width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-weight:800; font-size:.95rem; }
+      .apple-box { background:var(--panel); border:2px solid var(--ink); border-radius:18px; padding:24px 22px; box-shadow:var(--shadow); margin-top:22px; }
+      .apple-box h3 { font-size:1.6rem; }
+      .owner-link-form { display:grid; gap:12px; margin-top:16px; }
+      .owner-link-form label { font-weight:700; display:grid; gap:6px; font-size:1rem; }
+      .owner-link-form input { padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:1rem; width:100%; font-family:inherit; }
+      .owner-link-form p { font-size:.92rem; color:var(--ink-soft); margin:0; }
+
+      /* ---------- Letter ---------- */
+      .letter { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 26px; box-shadow: var(--shadow); max-width: 46em; }
+      .letter p { margin: 0 0 14px; font-size: 1.05rem; }
+      .letter .sig { font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; font-size: 1.9rem; color: var(--teal-deep); margin-top: 6px; }
+
+      /* ---------- Basket drawer ---------- */
+      .scrim { position: fixed; inset: 0; background: rgba(10, 30, 34, .55); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+      .drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(420px, 94vw); background: var(--panel); color: var(--ink); z-index: 50; transform: translateX(105%); transition: transform .25s ease; display: flex; flex-direction: column; box-shadow: -12px 0 34px rgba(0,0,0,.25); padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      .drawer.open { transform: none; }
+      .drawer[hidden] { display: none; }
+      .drawer header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+      .drawer header h3 { margin: 0; font-size: 1.3rem; }
+      .x-btn { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; width: 44px; height: 44px; font-size: 1.15rem; cursor: pointer; }
+      .items { flex: 1; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+      .item { display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+      .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+      .item .info { flex: 1; }
+      .item .info strong { display: block; font-size: .98rem; }
+      .item .info span { color: var(--ink-soft); font-size: .9rem; }
+      .qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+      .qty button { width: 36px; height: 36px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font-size: 1.05rem; cursor: pointer; }
+      .drawer footer { border-top: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--panel); color: var(--ink); margin: 0; text-align: left; }
+      .tot { display: flex; justify-content: space-between; font-size: .98rem; }
+      .tot.grand { font-size: 1.2rem; font-weight: 700; border-top: 1px dashed var(--line); padding-top: 8px; }
+      .fine { color: var(--ink-soft); font-size: .84rem; margin: 0; }
+      .toast { font-size:.95rem; line-height:1.35; position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); transform: translate(-50%, 80px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-weight: 600; z-index: 60; transition: transform .25s; max-width: 92vw; text-align: center; }
+      .toast.show { transform: translate(-50%, 0); }
+
+      footer.site {
+        margin-top: 64px; background: var(--teal-deep); color: #eaf6f3; text-align: center;
+        padding: 34px 20px calc(34px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (prefers-color-scheme: dark) { footer.site { background: #04222a; } }
+      footer.site .faith { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-style: italic; margin: 0; }
+      footer.site .by { margin: 8px 0 0; opacity: .85; font-size: .95rem; }
+      footer.site .owner { max-width: 46em; margin: 0 auto; }
+      footer.site .owner .proud { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; margin: 0 0 10px; }
+      footer.site .owner p { margin: 0 0 8px; font-size: .95rem; opacity: .92; }
+      footer.site .owner .gift { margin: 0; font-size: .95rem; }
+      footer.site hr.foot-line { border: none; border-top: 1px solid rgba(234, 246, 243, .25); max-width: 46em; margin: 22px auto; }
+
+      /* ---------- Wave 1 fix: top, gold home-screen box, owner tools ---------- */
+      .btn{min-height:52px;font-size:1.05rem;padding:13px 22px}
+      .add-btn{min-height:52px;padding:13px 20px;font-size:1rem}
+      .top{padding:14px 0 0}
+      .topnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+      .topnav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+      .owner-pill{display:inline-block;background:var(--teal-deep);color:#fff;font-weight:800;border-radius:999px;padding:9px 16px;margin:0 0 12px;font-size:.98rem}
+      @media (prefers-color-scheme:dark){.owner-pill{background:#0d4a52;color:#eafffb}}
+      .store-title{font-size:clamp(2.3rem,8vw,4.2rem);color:var(--teal-deep);line-height:1.05}
+      .store-sub{font-size:clamp(1.05rem,3.4vw,1.3rem);max-width:42em;margin:10px 0 0;color:var(--ink)}
+      .gold-box{background:linear-gradient(180deg,#fff3c4,#ffe08a);color:#3d2c00;border:4px solid #b8862f;border-radius:20px;padding:22px 20px;margin:22px 0 8px;box-shadow:0 12px 30px rgba(120,85,0,.25)}
+      .gold-box h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:900;font-size:clamp(1.55rem,5.5vw,2.3rem);line-height:1.15;color:#4a3400}
+      .gold-box p{font-size:1.12rem;margin:10px 0 0}
+      .gold-box .stop{background:#7a1f1f;color:#fff;border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.12rem;line-height:1.45}
+      .gold-steps{display:grid;gap:14px;margin-top:16px}
+      @media(min-width:760px){.gold-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .gold-step{background:#fffdf4;border:2px solid #d9a441;border-radius:16px;padding:16px;min-width:0}
+      .gold-step h3{font-family:system-ui,sans-serif;font-weight:900;font-size:1.2rem;color:#4a3400}
+      .gold-step ol{margin:10px 0 0;padding-left:1.35em;display:grid;gap:9px;font-size:1.05rem;line-height:1.45}
+      .gold-step .tap{display:inline-block;background:#3d2c00;color:#ffe08a;font-weight:900;border-radius:8px;padding:2px 9px;white-space:nowrap}
+      .gold-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+      .gold-actions a{flex:1 1 200px}
+      .hero-figure{margin:22px 0 0;border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+      .hero-figure img{width:100%;height:min(56vh,520px);object-fit:cover}
+      .hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(180deg,transparent,rgba(4,42,48,.78))}
+      .hero-cap .loves{display:flex;gap:8px;flex-wrap:wrap}
+      .hero-cap .loves span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:700}
+      .hero-cap .hand{font-size:1.55rem;color:#ffe9b8;display:inline-block;margin-top:10px;transform:rotate(-1.5deg)}
+      .honest-label{background:#fff3c4;color:#3d2c00;border:3px solid #b8862f;border-radius:14px;padding:14px 16px;font-size:1.05rem;line-height:1.5;margin-top:16px}
+      @media (prefers-color-scheme:dark){.honest-label{background:#3a2d08;color:#ffeec2}}
+      .owner-tool{background:var(--panel);border:2px solid var(--sand);border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);margin-top:26px}
+      .owner-tool h3{font-size:1.75rem;color:var(--teal-deep)}
+      .tool-form{display:grid;gap:12px;margin-top:16px}
+      .tool-form label{font-weight:800;display:grid;gap:6px;font-size:1rem;min-width:0}
+      .tool-form input,.tool-form select,.tool-form textarea,.reply-box{padding:13px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:1.05rem;width:100%;font-family:inherit;min-width:0}
+      .tool-form textarea,.reply-box{min-height:96px;resize:vertical}
+      @media(min-width:760px){.tool-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+      .big-count{background:var(--teal-deep);color:#fff;border-radius:18px;padding:18px;text-align:center;margin-top:18px}
+      @media (prefers-color-scheme:dark){.big-count{background:#0d4a52}}
+      .big-count .n{font-size:4.2rem;font-weight:900;line-height:1;display:block}
+      .big-count .lbl{font-size:1.25rem;font-weight:900;letter-spacing:.12em}
+      .mail-card,.order-card{border:2px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;background:var(--bg)}
+      .mail-card h4,.order-card h4{margin:0;font-size:1.25rem}
+      .badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:900;font-size:.82rem;letter-spacing:.05em;background:#ffe08a;color:#3d2c00}
+      .badge.done{background:var(--teal);color:#fff}
+      .card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+      .card-actions .btn{flex:1 1 180px}
+      .fill-steps{display:grid;gap:10px;margin-top:14px}
+      @media(min-width:760px){.fill-steps{grid-template-columns:1fr 1fr}}
+      .fill-step{min-height:58px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:1.05rem;padding:12px;text-align:left;cursor:pointer;font-family:inherit}
+      .fill-step[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+      .copy-status{display:none;margin-top:10px;background:#e2f4e8;color:#114d2a;border:2px solid #2e7d4f;border-radius:12px;padding:12px 14px;font-weight:800;font-size:1.02rem}
+      .copy-status.show{display:block}
+      @media (prefers-color-scheme:dark){.copy-status{background:#123526;color:#c9f2d8}}
+      .manual-copy{margin-top:10px}
+      .manual-copy textarea{width:100%;min-height:110px;padding:12px;border:2px dashed var(--gold);border-radius:12px;font-size:1rem;font-family:inherit;background:var(--panel);color:var(--ink)}
+      .empty-box{border:2px dashed var(--line);border-radius:16px;padding:20px;margin-top:14px;color:var(--ink-soft);font-size:1.05rem;text-align:center}
+      .livebanner{background:var(--teal-deep);color:#eafffb;padding:14px 16px;font-weight:700;font-size:.98rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center}
+      .livebanner button{background:#ffe08a;color:#3a2200;border:none;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;cursor:pointer;font-family:inherit}
+      .live-card{border:3px solid var(--gold);border-radius:16px;padding:18px;background:var(--bg);margin:18px 0}
+      .live-card h4{margin:0;font-size:1.35rem;color:var(--teal-deep)}
+      .live-card label{font-weight:800;display:grid;gap:6px;margin-top:12px}
+      .live-card input{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--panel);color:var(--ink);min-height:52px}
+      .live-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+      .live-btns .btn{flex:1 1 180px}
+      .live-status{font-weight:800;margin-top:12px}
+      .live-order{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--panel);overflow-wrap:break-word}
+      .live-order p{margin:4px 0}
+      .basket-form{display:grid;gap:10px}
+      .basket-form label{font-weight:800;display:grid;gap:5px;font-size:.95rem}
+      .basket-form input,.basket-form textarea{padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit;width:100%;min-height:48px}
+      .drawer footer{overflow-y:auto;max-height:68dvh}
+      .send-status{font-weight:800;margin:0}
+    </style>
+  </head>
+  <body>
+    <div class="livebanner" aria-live="polite"><span id="liveBannerText">&#9203; Connecting to Kimberly&rsquo;s live order system&hellip; first load can take up to a minute while the free server wakes up. You can shop right now &mdash; hang tight, don&rsquo;t tap twice.</span><button type="button" id="liveRetryBtn" hidden>Try again</button></div>
+
+    <header class="top">
+      <div class="wrap">
+        <nav class="topnav" aria-label="Store shortcuts">
+          <a href="#shop">Shop &mdash; 73 items</a>
+          <a href="#mailbox">Owner Mailbox</a>
+          <a href="#orders">Order Board</a>
+          <a href="#get-paid">Get Paid</a>
+          <a href="#song">Hear the song &#9835;</a>
+        </nav>
+        <p class="owner-pill">&#9733; Owner: Kimberly (Kim), Brian&rsquo;s sister &mdash; 100% hers</p>
+        <h1 class="store-title">Kimberly&rsquo;s Salt Life Store</h1>
+        <p class="store-sub">Salt Life Livin&rsquo; &mdash; dolphins first, then killer whales, sea turtles and the whole shoreline. Every shelf is ocean: towels, blankets, sand vials, shells and sea glass.</p>
+
+        <div class="gold-box" id="home-screen">
+          <h2>PUT THIS STORE ON YOUR HOME SCREEN FIRST, KIMBERLY</h2>
+          <p><strong>Do this before anything else &mdash; it takes about 30 seconds.</strong> Then this store opens from its own icon on your phone, like an app.</p>
+          <p class="stop">IGNORE the black Muse bar at the top and its &ldquo;Sign up&rdquo; button. NO sign-up is needed &mdash; do not tap Sign up. This store works without any account. And do NOT tap the Share icon to install it &mdash; on Android that only sends the link to people and puts nothing on your home screen. (iPhone Safari is the one exception, below.)</p>
+          <p><strong>First, get out of Messenger / Facebook.</strong> If you opened this inside Messenger or Facebook, buttons and home-screen options may not work there. Open it in <strong>Chrome</strong> instead: tap the <strong>&#8942;</strong> or <strong>&hellip;</strong> menu in Messenger/Facebook and choose <strong>&ldquo;Open in Chrome&rdquo;</strong> / <strong>&ldquo;Open in browser&rdquo;</strong>. No such choice? Long-press the store link, tap <strong>Copy</strong>, open the <strong>Chrome</strong> app, paste the link at the top, and go.</p>
+          <div class="gold-steps">
+            <div class="gold-step">
+              <h3>Android &mdash; Chrome</h3>
+              <ol>
+                <li>Open this store in the <strong>Chrome</strong> app (not Messenger, not Facebook).</li>
+                <li>Tap <span class="tap">&#8942;</span> &mdash; the three dots at the top right of Chrome.</li>
+                <li>Tap <strong>&ldquo;Add to Home screen&rdquo;</strong> (some phones say <strong>&ldquo;Install app&rdquo;</strong>).</li>
+                <li>Tap <strong>Add</strong> (or <strong>Install</strong>), then <strong>Add</strong> again if it asks.</li>
+                <li>Look on your home screen &mdash; the store icon is there. Tap it to open your store.</li>
+              </ol>
+            </div>
+            <div class="gold-step">
+              <h3>Samsung &mdash; Samsung Internet</h3>
+              <ol>
+                <li>Open this store in <strong>Samsung Internet</strong> (or use Chrome, left &mdash; either works).</li>
+                <li>Tap <span class="tap">&#9776;</span> &mdash; the menu at the bottom of Samsung Internet.</li>
+                <li>Tap <strong>&ldquo;Add page to&rdquo;</strong>.</li>
+                <li>Tap <strong>&ldquo;Home screen&rdquo;</strong>, then tap <strong>Add</strong>.</li>
+                <li>Tap the new store icon on your home screen to open your store.</li>
+              </ol>
+            </div>
+            <div class="gold-step">
+              <h3>iPhone &mdash; Safari</h3>
+              <ol>
+                <li>Open this store in <strong>Safari</strong> (not Messenger, not Facebook).</li>
+                <li>Tap <strong>Share</strong> &mdash; the square with the arrow pointing up, at the bottom of Safari. <em>On iPhone this Share button IS the right one.</em></li>
+                <li>Scroll down and tap <strong>&ldquo;Add to Home Screen&rdquo;</strong>.</li>
+                <li>Tap <strong>Add</strong> at the top right.</li>
+                <li>Tap the new store icon on your home screen to open your store.</li>
+              </ol>
+            </div>
+          </div>
+          <p><strong>Buttons not working?</strong> That almost always means the store is still open inside Messenger or Facebook. Close it there, open the link in Chrome (Android) or Safari (iPhone), and try again &mdash; no sign-up, ever.</p>
+          <div class="gold-actions">
+            <a class="btn btn-teal" href="#shop">Shop the 73 items</a>
+            <a class="btn btn-line" href="#mailbox">Owner Mailbox</a>
+            <a class="btn btn-line" href="#orders">Order Board</a>
+            <a class="btn btn-line" href="#get-paid">Get Paid setup</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" loading="lazy" decoding="async" alt="Painted sunset seascape with dolphins leaping, a killer whale surfacing, a sea turtle and jellyfish in turquoise water, a lighthouse on the shore, and starfish and shells on the sand" />
+          <figcaption class="hero-cap">
+            <div class="loves" aria-label="The sea life she loves">
+              <span>Dolphins</span><span>Killer whales &middot; Orcas</span><span>Sea turtles</span><span>Sharks</span><span>Octopus</span><span>Jellyfish</span><span>Seahorses</span><span>Starfish &amp; shells</span><span>Lighthouse shores</span>
+            </div>
+            <span class="hand">for Kimberly/Kim, with all my gratitude &mdash; Brian</span>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <section id="song">
+        <div class="section-head">
+          <h2>The song I wrote for Kimberly/Kim</h2>
+          <p>I wrote these words about my own life &mdash; the streets, the addiction, the nights my sister came looking for me &mdash; and had them sung so she could hear what she means to me. This song is my gratitude for everything she has done. There are two recordings of it; both are here for her.</p>
+        </div>
+
+        <div class="players">
+          <article class="track" data-track>
+            <div class="take">Recording One</div>
+            <h3>She Spent Every Dollar</h3>
+            <p>The full song &mdash; from the streetlights and the cold concrete to the night the Lord became my Savior and my song.</p>
+            <div class="player">
+              <button class="play-btn" type="button" aria-label="Play recording one">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              </button>
+              <div class="progress-wrap">
+                <input type="range" class="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek through recording one" />
+                <div class="times"><span class="now">0:00</span><span class="total">&ndash;:&ndash;</span></div>
+              </div>
+            </div>
+            <audio preload="none" src="data:,"></audio>
+            <a class="download" href="data:," download>Download this recording</a>
+          </article>
+
+          <article class="track" data-track>
+            <div class="take">Recording Two</div>
+            <h3>She Spent Every Dollar &mdash; Second Singing</h3>
+            <p>The same song, sung a second way. She called my name through the rain and the grit &mdash; both versions carry that.</p>
+            <div class="player">
+              <button class="play-btn" type="button" aria-label="Play recording two">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              </button>
+              <div class="progress-wrap">
+                <input type="range" class="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek through recording two" />
+                <div class="times"><span class="now">0:00</span><span class="total">&ndash;:&ndash;</span></div>
+              </div>
+            </div>
+            <audio preload="none" src="data:,"></audio>
+            <a class="download" href="data:," download>Download this recording</a>
+          </article>
+        </div>
+
+        <div class="lyrics">
+          <div class="columns">
+            <p>Streetlights flicker on the cold concrete floor,
+wrapping blankets by the liquor store door,
+far away from the boy that I used to know,
+lost in a shadow where the bitter winds blow.
+He&rsquo;s fighting a war that&rsquo;s tearing his skin,
+but he&rsquo;s got a sister, and her name is Kim.</p>
+            <p>She&rsquo;s counting out quarters, she&rsquo;s clearing the bank,
+wiping her tears at the kitchen table, top blank.</p>
+            <p class="chorus"><span class="label">Chorus</span>She spent every dollar, she gave all her savings,
+to fight off the demons and the ghosts he was chasing,
+through the valleys of addiction, the hunger, the cold,
+she&rsquo;s holding his hand when he&rsquo;s losing his soul.
+But the money ran out and the night grew so long &mdash;
+that&rsquo;s when the Lord became my Savior and song.
+Oh, the Lord is my Savior, He&rsquo;s breaking the chains;
+when the money is gone, His mercy remains.</p>
+            <p>Kim called his name through the rain and the grit,
+searching the alleys where the broken ones sit.
+She gave up her future just to buy him some time,
+to pull her dear brother from that terrible climb.
+He was tangled in shadows, a desperate embrace,
+a haunted reflection on a once hopeful face.</p>
+            <p>She begged him to listen, she begged him to see
+a life worth living, a chance to be free.</p>
+            <p class="chorus"><span class="label">Chorus</span>She spent every dollar, she gave all her savings,
+to fight off the demons and the ghosts he was chasing,
+through the valleys of addiction, the hunger, the cold,
+she&rsquo;s holding his hand when he&rsquo;s losing his soul.
+But the money ran out and the night grew so long &mdash;
+that&rsquo;s when the Lord became my Savior and song.
+Oh, the Lord is my Savior, He&rsquo;s breaking the chains;
+when the money is gone, His mercy remains.</p>
+            <p>Empty pockets and a heart full of prayer,
+a whispered hope hanging in the cold night air.
+When the world turns its back and the shadows descend,
+a hand reaches out &mdash; a faithful friend.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="kim">
+        <div class="section-head">
+          <h2>What Kimberly/Kim carries every day</h2>
+          <p>This store carries her name because she carries everybody else. While she was spending her savings to pull her brother back, she never stopped working, and she never stopped caring for Mom.</p>
+        </div>
+        <div class="days">
+          <div class="day">
+            <div class="big">Two jobs</div>
+            <h3>Two full-time jobs</h3>
+            <p>Kimberly/Kim works two full-time jobs and busts herself doing it &mdash; long days, back to back, with no shortcuts and no quit in her.</p>
+          </div>
+          <div class="day">
+            <div class="big">Caregiver</div>
+            <h3>Mom&rsquo;s caregiver</h3>
+            <p>Our mom is Kimberly/Kim&rsquo;s dependent. She is her caregiver &mdash; the one who shows up for Mom every single day, on top of everything else.</p>
+          </div>
+          <div class="day">
+            <div class="big">Every dollar</div>
+            <h3>She gave it all for me</h3>
+            <p>When I was lost in addiction, Kimberly/Kim spent every dollar and gave all her savings to fight for me &mdash; and when the money ran out, she kept praying.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="saltlife">
+        <div class="section-head">
+          <h2>The salt life she loves</h2>
+          <p>Beaches, sea life, and the animals of the shore &mdash; that&rsquo;s Kimberly/Kim&rsquo;s world. The calm water she&rsquo;s earned a thousand times over.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="A green sea turtle swimming over the sandy ocean floor in clear blue water" />
+            <figcaption>The sea life she loves &mdash; a sea turtle riding the clear water.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Seashells and starfish arranged on beach sand" />
+            <figcaption>Shells and starfish on the sand &mdash; treasures of the shoreline.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Dolphins leaping out of the ocean at sunset" />
+            <figcaption>Dolphins at sunset &mdash; the sight she never gets tired of.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="A lighthouse on a rocky shore above turquoise water under a bright sky" />
+            <figcaption>The lighthouse shore &mdash; her kind of landmark.</figcaption>
+          </figure>
+        </div>
+        <div class="verse-band">
+          <p class="v">&ldquo;She is clothed with strength and dignity; she can laugh at the days to come.&rdquo;</p>
+          <p class="r">Proverbs 31:25</p>
+        </div>
+      </section>
+
+      <section id="shop">
+        <div class="section-head">
+          <h2>Shop &mdash; all ocean, all Salt Life Livin&rsquo;</h2>
+          <p>Right now the whole store is ocean-themed &mdash; every shelf. <strong>Beach towels &amp; blankets</strong> with our own &ldquo;Salt Life Livin&rsquo;&rdquo; lettering, the <strong>sea-life shelf</strong> (dolphin-print underwear, orca hoodie, turtle, shark, octopus, jellyfish, seahorse and lighthouse pieces), and the <strong>Ocean Finds shelf</strong>: bottled sand vials inspired by Waikiki in Hawaii, Clearwater in Florida, and the Outer Banks in North Carolina &mdash; each with its own Certificate of Origin &amp; Authenticity card &mdash; plus fossil shark teeth, a whale-tooth replica, starfish, sand dollars, seashells, sea glass, driftwood and coral-look decor. And the everyday beach-life shelf: sea-life <strong>keychains and necklaces</strong> (dolphin, orca, turtle, shark, starfish, sand dollar, shell, anchor and lighthouse), &ldquo;Salt Life Livin&rsquo;&rdquo; <strong>tees and hoodies</strong>, beach bags, hats, mugs and stickers. Front and center, because she&rsquo;s a dolphin girl through and through: the <strong>Dolphins &amp; Kids Ocean shelf</strong> &mdash; a glowing dolphin salt rock lamp, dolphin underwater decor, dolphin, orca and sea turtle plushies, ocean bath toys, kids ocean toys, picture books and a coloring &amp; activity book.</p>
+          <p><strong>New — the Deep-Sea Home shelf:</strong> the little bathroom rugs, a matching toilet lid cover, shower curtain and towel set, all in the same deep-sea print — plus deep-sea print <strong>sheet sets and blankets in every bed size: Twin, Full, Queen and King</strong>. And all clothing on the store now runs <strong>XS–3XL</strong> where the supplier offers it — check the item notes before you pay.</p>
+          <p><strong>New — character &amp; games shelves, honestly labeled:</strong> a <strong>Lilo &amp; Stitch</strong> shelf and a <strong>Jack &amp; Sally (The Nightmare Before Christmas)</strong> shelf are open as <em>licensed-merch sourcing targets</em> — we only complete an order once a licensed supplier is verified for that exact item, with no counterfeit logos or artwork, ever. The <strong>PS4 &amp; PS5 games shelf</strong> is used-disc, cheap-cost finds: real discs, tested, with the price and availability confirmed before payment — no pirated games and no download codes sold as discs. That&rsquo;s the shelf as she loves it now, until Kimberly changes it herself. Every paid order includes a <strong>$2.99 domain fee</strong>, shown in the basket before you pay.</p>
+          <p><strong>Our sourcing promise, plainly:</strong> the sand vials hold decorative sand from a legal commercial supplier, inspired by each named beach and labeled that way &mdash; the Hawaii vial is inspired-by sand, <strong>not</strong> sand collected in Hawaii, and no certificate from this store will ever claim otherwise. The whale tooth is a <strong>resin replica</strong> &mdash; no real whale ivory or teeth, ever. The coral piece is <strong>coral-look resin decor</strong> &mdash; no real or protected coral. Shark teeth are genuine fossils, millions of years old, from established Florida fossil dealers. Starfish and sand dollars are naturally deceased, dried specimens from licensed shell suppliers &mdash; never taken live.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+          <label class="search">
+            <span aria-hidden="true">&#128269;</span>
+            <input id="search" type="search" placeholder="Search sheets, rugs, shower curtain, Stitch, Jack &amp; Sally, PS5 games&hellip;" aria-label="Search products" />
+          </label>
+          <button class="btn btn-teal" id="openBasket" type="button">Basket &middot; <span id="basketTotal">$0.00</span></button>
+        </div>
+
+        <p style="color:var(--ink-soft);margin:14px 0 0" id="resultCount"></p>
+        <div class="grid" id="grid"></div>
+        <p class="empty-note" id="emptyMsg" hidden>No matches &mdash; try a different word or category.</p>
+      </section>
+
+      <section id="new-shelves">
+        <div class="section-head">
+          <h2>How the new shelves work</h2>
+          <p>Three new shelves joined the store — here is exactly how each one works, in plain words, before you put anything in the basket.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">A</div>
+            <h3>Deep-Sea Home — sizes, plainly</h3>
+            <p><strong>Bathroom:</strong> rug set, toilet lid cover, shower curtain and towel set — buy them one by one or as the bundle. For the lid cover, write <strong>round</strong> or <strong>elongated</strong> in your order note. <strong>Bedding:</strong> sheet sets and blankets each come in <strong>Twin · Full · Queen · King</strong> — every bed size, listed as its own item so you pick the exact one. <strong>Clothing:</strong> tees, hoodies and apparel run <strong>XS–3XL</strong> where the supplier offers it.</p>
+          </div>
+          <div class="step">
+            <div class="num">B</div>
+            <h3>Lilo &amp; Stitch + Jack &amp; Sally — licensed only</h3>
+            <p>Those two shelves are <strong>sourcing targets</strong>, not a promise of stock. Adding one to your basket reserves your interest at the target price. We then check for a <strong>verified licensed supplier</strong> for that exact item and confirm with you before any payment is kept. If no licensed source checks out, the order does not go through — <strong>no counterfeit logos, artwork, plush or prints, ever</strong>, and nothing on those shelves is claimed as licensed until the supplier is verified. Photos on those cards are store placeholders, not the character artwork.</p>
+          </div>
+          <div class="step">
+            <div class="num">C</div>
+            <h3>PS4 &amp; PS5 games — cheap, used, checked</h3>
+            <p>The games shelf hunts the <strong>cheapest honest route</strong>: used discs from resale sources, tested before shipping. The price on each card is a <strong>target cheap price</strong> — the exact price and availability are <strong>price-checked and confirmed with you before payment is kept</strong>, because used stock changes daily. Real discs only — <strong>no pirated games</strong> and no download codes passed off as discs. For PS4/PS5 titles, write your console version in the order note.</p>
+          </div>
+          <div class="step">
+            <div class="num">D</div>
+            <h3>Everything else stays the same</h3>
+            <p>The ocean store, the basket, and the <strong>$2.99 domain fee per paid order</strong> all work exactly as before. Payment is still Venmo business <strong>@Brian-Woods-504</strong> or Square with your order summary pasted in, and items ship direct from their supplier to your name and address.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="get-paid">
+        <div class="section-head">
+          <h2 style="font-size:clamp(2.2rem,6vw,3.2rem)">Get Paid — Set Up Your Bank First, Kimberly</h2>
+          <p style="font-size:1.2rem;color:var(--ink)">This is the part you asked for. Your store does <strong>not</strong> hold your bank account inside this page. You link your bank <strong>inside Venmo, Square, or Stripe</strong> — in those apps, on your own phone — then you paste only your <strong>pay link</strong> (like your Venmo @name) into this store. That pay link is how customers pay you. The money lands in Venmo / Square / Stripe first, then moves to your bank. That movement is your profit payout.</p>
+          <p style="font-size:1.15rem"><strong>Start with Venmo — it is the easiest.</strong> Do Venmo first, do the $1 test, and you can start getting paid today. Add Square or Stripe later if you want cards / Apple Pay at checkout.</p>
+        </div>
+
+        <div class="pay-alert" role="note">
+          <strong class="bigwarn">STOP — NEVER type bank numbers in this page or in any chat</strong>
+          <p>Never type your bank account number, routing number, debit card number, or passwords into this store page, into a text, or into a chat with anyone — not even Brian. You type those <strong>only inside the official Venmo app, Square app, Stripe website, or Apple Wallet on your own iPhone</strong>, where only you can see them. This page only ever needs your public pay link — your Venmo @name or a payment link that starts with https:// — never your bank numbers.</p>
+        </div>
+
+        <h3 style="font-size:1.9rem;margin-top:36px;color:var(--teal-deep)">Part 1 — Bank Account Setup (do this first)</h3>
+        <p style="font-size:1.1rem;max-width:44em">Pick ONE to start. Each card below is written like screenshots — follow the numbered steps top to bottom on your phone. Every step is one tap.</p>
+
+        <div class="pay-grid">
+          <article class="pay-card">
+            <span class="pick">Start here — Easiest</span>
+            <h3>1. Venmo Business</h3>
+            <p>Best first choice. Customers pay your Venmo link, money sits in Venmo, you tap Transfer to Bank.</p>
+            <ol class="phone-steps">
+              <li><b class="num">1</b><span>Open the <b>Venmo app</b> on your phone. Tap your <b>profile picture</b> (top corner).</span></li>
+              <li><b class="num">2</b><span>Tap <b>Settings ⚙️</b>, then tap <b>Payment Methods</b>.</span></li>
+              <li><b class="num">3</b><span>Tap <b>Add a bank or card</b> → tap <b>Bank</b>.</span></li>
+              <li><b class="num">4</b><span>Type your bank login <b>or</b> your routing + account number <b>in Venmo only</b>. Follow Venmo's check — it may send 2 tiny deposits or verify instantly.</span></li>
+              <li><b class="num">5</b><span>Go back to your profile. Your <b>@username</b> is right under your name — example: <code>@Your-Name</code>. That is your pay link: <code>venmo.com/u/Your-Name</code></span></li>
+              <li><b class="num">6</b><span>Give Brian <b>only that @name / link</b> to put in this store — or paste it in the Owner-Only box below. Never give bank numbers.</span></li>
+              <li><b class="num">7</b><span>To get paid out: Venmo → <b>Me</b> → <b>Transfer to Bank</b> → pick your bank → <b>Instant</b> (small fee) or <b>1–3 business days</b> (free).</span></li>
+            </ol>
+            <div class="pay-link-box"><strong>Your Venmo pay link looks like:</strong><br><code>https://venmo.com/u/Your-Name</code><br><a href="https://venmo.com" target="_blank" rel="noopener">Open venmo.com →</a></div>
+          </article>
+
+          <article class="pay-card">
+            <span class="pick alt">For cards + Apple Pay</span>
+            <h3>2. Square</h3>
+            <p>Best if you want customers to pay by card and Apple Pay through a checkout link.</p><p><strong>Kimberly types her bank details inside Square only &mdash; never send bank numbers to Brian or anyone else, in any chat or text.</strong></p>
+            <ol class="phone-steps">
+              <li><b class="num">1</b><span>Open <b>squareup.com</b> or the <b>Square POS app</b>. Tap <b>Get Started / Sign Up</b>. Use your own name + email.</span></li>
+              <li><b class="num">2</b><span>Tap <b>Settings → Account → Bank Account</b> (in the app: More → Settings → Bank Account).</span></li>
+              <li><b class="num">3</b><span>Tap <b>Add Bank Account</b>. Type routing + account number <b>in Square only</b>. Square verifies it.</span></li>
+              <li><b class="num">4</b><span>Tap <b>Online Checkout → Payment Links → Create Link</b>. Name it “Kimberly's Salt Life Store”. Copy the link — it starts <code>https://square.link/…</code></span></li>
+              <li><b class="num">5</b><span>Paste <b>only that Square link</b> in the Owner-Only box below / give it to Brian for the store.</span></li>
+              <li><b class="num">6</b><span>Payout: Square sends money to your linked bank <b>next business day</b> automatically (or Instant in the app for a fee). Square → <b>Balance</b> to see it.</span></li>
+            </ol>
+            <div class="pay-link-box"><strong>Your Square pay link looks like:</strong><br><code>https://square.link/u/xxxxxxxx</code><br><a href="https://squareup.com" target="_blank" rel="noopener">Open squareup.com →</a></div>
+          </article>
+
+          <article class="pay-card">
+            <span class="pick alt">For online checkout</span>
+            <h3>3. Stripe</h3>
+            <p>Best for a full online checkout link. A little more setup, same idea — bank lives in Stripe, not here.</p>
+            <ol class="phone-steps">
+              <li><b class="num">1</b><span>Open <b>stripe.com</b> → <b>Start now / Sign in</b>. Create your account in your own legal name.</span></li>
+              <li><b class="num">2</b><span>In Stripe, tap <b>Settings → Payouts → Add bank account</b>.</span></li>
+              <li><b class="num">3</b><span>Type routing + account number <b>in Stripe only</b>. Finish Stripe's ID check when it asks — that is normal.</span></li>
+              <li><b class="num">4</b><span>Tap <b>Payments → Payment Links → + New</b>. Add a product / amount, tap <b>Create link</b>. Copy it — it starts <code>https://buy.stripe.com/…</code></span></li>
+              <li><b class="num">5</b><span>Paste <b>only that Stripe link</b> in the Owner-Only box below / give it to Brian for the store.</span></li>
+              <li><b class="num">6</b><span>Payout: Stripe pays your bank automatically — first payout 7–14 days, then usually <b>2 business days</b>. Stripe → <b>Payments / Balance</b> to track it.</span></li>
+            </ol>
+            <div class="pay-link-box"><strong>Your Stripe pay link looks like:</strong><br><code>https://buy.stripe.com/xxxxxxxx</code><br><a href="https://stripe.com" target="_blank" rel="noopener">Open stripe.com →</a></div>
+          </article>
+        </div>
+
+        <div class="owner-board">
+          <h3 style="font-size:1.5rem">Owner-Only — Paste Your Pay Links Here (Kimberly only)</h3>
+          <p class="note" style="font-size:1.05rem">Paste <strong>only pay links</strong> — never bank numbers. These boxes are for copying your links together in one place on your phone so you can send them to Brian to make permanent in the store. This page does not save or send your links anywhere by itself.</p>
+          <div class="owner-link-form">
+            <label>Your Venmo @name or link
+              <input id="payVenmo" type="text" placeholder="Example: @Kimberly-…  or  https://venmo.com/u/…" autocomplete="off" />
+            </label>
+            <label>Your Square payment link
+              <input id="paySquare" type="url" placeholder="Example: https://square.link/u/…" autocomplete="off" />
+            </label>
+            <label>Your Stripe payment link
+              <input id="payStripe" type="url" placeholder="Example: https://buy.stripe.com/…" autocomplete="off" />
+            </label>
+            <button class="btn btn-teal" id="copyPayLinks" type="button" style="font-size:1.1rem;padding:14px 22px">Copy My Pay Links — to send to Brian</button><p class="copy-status" id="copyPayStatus" role="status" aria-live="polite"></p><div class="manual-copy" id="copyPayManual" hidden></div>
+            <p>Tap that button, then paste into a message to Brian. That message should contain <strong>only</strong> those 3 links — no bank numbers, no card numbers, no passwords.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.7rem;margin-top:36px;color:var(--teal-deep)">Now do the $1 test — before you sell anything</h3>
+        <ul class="checklist">
+          <li><strong>Ask Brian (or a family member) to send you $1</strong> using your new Venmo / Square / Stripe pay link — exactly like a customer would.</li>
+          <li><strong>Watch it arrive</strong> in that app. If you don't see $1 (minus a few cents fee on Square/Stripe), stop and fix the link — don't take real orders yet.</li>
+          <li><strong>Tap Transfer / Payout to Bank</strong> in that app and move that $1 to your bank.</li>
+          <li><strong>Check your bank</strong> — when the $1 lands in your bank account, you are 100% set up. Screenshot that arrival for yourself so you remember it worked.</li>
+          <li><strong>Only then</strong> tell Brian “my $1 test passed” — now customers can pay that same link.</li>
+        </ul>
+
+        <div class="honest" style="margin-top:20px">
+          <p style="font-size:1.08rem"><strong>How profit payout works, in plain words:</strong> Customer pays your link → money lands in Venmo / Square / Stripe → the item is ordered from its supplier and shipped direct to the customer → what's left after the supplier cost, payment fee, and the $2.99 domain fee is your profit → you transfer that profit to your bank (Venmo: Transfer to Bank · Square: auto next business day · Stripe: auto in ~2 business days). You never stock or ship boxes yourself — you only touch the payout.</p>
+          <p>Until your own link replaces it, the basket on this page still points to the family Venmo <strong>@Brian-Woods-504</strong>. Once your $1 test passes, Brian swaps in your link on this same store link — you don't need a new store.</p>
+        </div>
+
+        <h3 style="font-size:1.9rem;margin-top:44px;color:var(--teal-deep)">Part 2 — Apple Pay, Made Clear</h3>
+        <p style="font-size:1.12rem;max-width:44em">Apple Pay confuses everybody, so here it is straight: <strong>Apple Pay is not a bank account.</strong> It is a wallet on an iPhone. It still needs a real card or bank behind it, and a store still needs Square or Stripe to <em>receive</em> Apple Pay money.</p>
+
+        <div class="apple-box">
+          <h3>What Apple Pay is — and is not</h3>
+          <ul class="checklist">
+            <li><strong>For customers:</strong> Apple Pay is how a customer <em>pays</em> — they tap “Pay with Apple Pay” instead of typing a card number. Fast and private.</li>
+            <li><strong>For you as owner:</strong> Apple Pay by itself does <strong>not</strong> deposit store money into your bank. You receive Apple Pay payments <strong>through Square or Stripe</strong> — the customer taps Apple Pay, Square/Stripe collects it, then Square/Stripe pays out to the bank you linked in Part 1.</li>
+            <li><strong>For your own wallet:</strong> You can add <em>your own</em> debit card to Apple Wallet on <em>your own</em> iPhone so you can tap-to-pay in shops. That card is the one tied to your bank — Apple Wallet just holds a safe copy of it.</li>
+          </ul>
+        </div>
+
+        <div class="pay-grid two">
+          <article class="pay-card">
+            <span class="pick">On your iPhone only</span>
+            <h3>Add your card to Apple Wallet</h3>
+            <p>Kimberly does this herself, on her own iPhone. Nobody else should ever do it for her.</p>
+            <ol class="phone-steps">
+              <li><b class="num">1</b><span>On your iPhone, open the <b>Wallet app</b> (black icon with colorful cards).</span></li>
+              <li><b class="num">2</b><span>Tap the <b>+ plus button</b> in the top corner.</span></li>
+              <li><b class="num">3</b><span>Tap <b>Debit or Credit Card</b> → <b>Continue</b>.</span></li>
+              <li><b class="num">4</b><span>Hold your card in the camera square <b>or</b> tap <b>Enter Card Details Manually</b> — type them <b>only in Wallet</b>, never in this page or a chat.</span></li>
+              <li><b class="num">5</b><span>Your bank may text you a code — type that code in Wallet to finish. Tap <b>Done</b>.</span></li>
+              <li><b class="num">6</b><span>Test it: double-click the side button on your iPhone — your card should pop up ready to pay.</span></li>
+            </ol>
+            <p style="margin-top:12px;font-size:.98rem">You can also go: <b>Settings → Wallet &amp; Apple Pay → Add Card</b> — same thing.</p>
+          </article>
+
+          <article class="pay-card">
+            <span class="pick alt">So customers can tap Apple Pay</span>
+            <h3>Receive Apple Pay in your store</h3>
+            <p>You don't set this up in Apple Wallet. You set it up in Square or Stripe, after Part 1.</p>
+            <ol class="phone-steps">
+              <li><b class="num">1</b><span>Finish <b>Part 1 first</b> — bank linked in Square or Stripe, $1 test passed.</span></li>
+              <li><b class="num">2</b><span><b>Square:</b> Square payment links already show Apple Pay automatically to iPhone customers when it's available — no extra bank typing.</span></li>
+              <li><b class="num">3</b><span><b>Stripe:</b> Stripe → <b>Settings → Payments → Apple Pay</b> → turn Apple Pay <b>On</b>. Stripe may ask you to confirm your store website — follow Stripe's on-screen steps there.</span></li>
+              <li><b class="num">4</b><span>Customer taps <b>Apple Pay</b> at your Square/Stripe link → pays with Face ID → money lands in Square/Stripe.</span></li>
+              <li><b class="num">5</b><span>That money then pays out to <b>the same bank you linked in Part 1</b> — same payout timing, nothing new to learn.</span></li>
+            </ol>
+            <div class="pay-link-box"><strong>Remember:</strong> No Square/Stripe + no linked bank = no place for Apple Pay money to land. Bank first, Apple Pay second — always in that order.</div>
+          </article>
+        </div>
+      </section>
+
+
+      <section id="owner-tools">
+        <div class="section-head">
+          <h2>Kimberly&rsquo;s owner tools</h2>
+          <p>Your live order board, mailbox and order-filling board, Kimberly. Customer orders sent from the basket land on your live board by themselves, phone to phone. All rights, orders and profit are Kimberly&rsquo;s. Big buttons, plain words &mdash; tap your way through each one.</p>
+        </div>
+
+        <div class="owner-tool" id="mailbox">
+          <h3>Owner Mailbox &mdash; read &amp; reply</h3>
+          <p class="honest-label"><strong>Honest label &mdash; in-page for this visit only:</strong> this mailbox does <strong>not</strong> send or receive real messages, and it does <strong>not</strong> save anything. When a customer messages you in Messenger, text or email, paste or type their message here so you can read it and write your reply, then tap <strong>Copy reply</strong> and paste it back to them yourself. Closing or refreshing this page clears the mailbox &mdash; copy anything important before you leave. Never type bank, card or password numbers here.</p>
+          <form class="tool-form" id="mailForm">
+            <label>Customer name
+              <input id="mailName" type="text" placeholder="Example: Aunt Linda" autocomplete="off" />
+            </label>
+            <label>Their message (paste or type it here)
+              <textarea id="mailText" placeholder="Paste the customer&rsquo;s message here&hellip;"></textarea>
+            </label>
+            <button class="btn btn-teal" type="submit">Add message to my mailbox</button>
+            <p class="copy-status" id="mailFormStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div id="mailList"></div>
+          <div class="empty-box" id="mailEmpty">No messages in the mailbox yet this visit. Paste a customer&rsquo;s message above and it will show up here to read and reply to.</div>
+        </div>
+
+        <div class="owner-tool" id="orders">
+          <h3>Order Board &mdash; live orders land here</h3>
+          <div class="live-card">
+            <h4>Live order board &mdash; Kimberly only &#128274;</h4>
+            <p>Orders customers send from the basket land here by themselves, phone to phone. Locked behind your owner code &mdash; customer names and phone numbers are never shown to visitors. All rights are Kimberly&rsquo;s; Brian does not see or touch your orders or your money.</p>
+            <label for="ownerCode">Owner code &mdash; Kimberly only
+              <input type="password" id="ownerCode" placeholder="Your owner code" autocomplete="off" />
+            </label>
+            <div class="live-btns">
+              <button class="btn btn-teal" type="button" id="unlockBoardBtn">Load my live orders</button>
+              <button class="btn btn-line" type="button" id="refreshBoardBtn">Refresh live orders</button>
+            </div>
+            <p class="live-status" id="liveBoardStatus" aria-live="polite">Locked &mdash; enter your owner code above to load live orders.</p>
+            <div id="liveBoardList"></div>
+          </div>
+          <h3>Order-Filling Board (backup, this phone)</h3>
+          <div class="big-count" aria-live="polite"><span class="n" id="stillToFill">0</span><span class="lbl">STILL TO FILL</span></div>
+          <p class="honest-label"><strong>Honest label:</strong> the <strong>live board above is the real one</strong> &mdash; basket orders arrive there from any phone. This filling board under it is a backup on this phone for this visit only: it does <strong>not</strong> save orders and does <strong>not</strong> place orders with suppliers by itself. Add each paid order here, tap each fill step as you do it, and copy the fill summary before you close the page &mdash; closing or refreshing clears this backup board. Confirm payment landed in your account before ordering from the supplier. Never type bank, card or password numbers here.</p>
+          <form class="tool-form" id="orderForm">
+            <div class="two">
+              <label>Customer name *
+                <input id="ordName" type="text" placeholder="Example: Aunt Linda" autocomplete="off" />
+              </label>
+              <label>Total paid ($)
+                <input id="ordTotal" type="number" min="0" step="0.01" placeholder="Example: 31.98" />
+              </label>
+            </div>
+            <label>Item(s) they ordered *
+              <textarea id="ordItems" placeholder="Example: 1 x Dolphin Salt Rock Lamp, 1 x Sea Turtle Mug &mdash; size / color notes here too"></textarea>
+            </label>
+            <div class="two">
+              <label>How they paid
+                <select id="ordPay">
+                  <option>Venmo</option><option>Square</option><option>Stripe</option><option>Cash</option><option>Not paid yet</option>
+                </select>
+              </label>
+              <label>Note (size, address note, tracking &mdash; no bank numbers)
+                <input id="ordNote" type="text" placeholder="Example: Queen size; ship to her home address" autocomplete="off" />
+              </label>
+            </div>
+            <button class="btn btn-teal" type="submit">Add order to the board</button>
+            <p class="copy-status" id="orderFormStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div id="orderList"></div>
+          <div class="empty-box" id="orderEmpty">No orders on the board yet this visit. When a customer pays, add their order above &mdash; it counts in STILL TO FILL until all four fill steps are tapped done.</div>
+        </div>
+      </section>
+
+      <section id="certificate">
+        <div class="section-head">
+          <h2>Certificate of Origin &amp; Authenticity &mdash; with every sand vial</h2>
+          <p>Every sand vial and sand vial set from this store ships with an official printed certificate card, personalized with the buyer&rsquo;s name. It states the beach each vial is inspired by, the sand&rsquo;s color and type, and exactly how the sand was sourced &mdash; a legal commercial supplier. For Hawaii it says what&rsquo;s true: <strong>inspired-by decorative sand, not collected in Hawaii</strong>. Fill in the name below to preview yours, then download or copy it &mdash; a printed card is included in the package too.</p>
+        </div>
+
+        <div class="cert-form">
+          <label>Buyer&rsquo;s name (printed on the certificate)
+            <input id="certName" type="text" placeholder="e.g. Kimberly Woods" autocomplete="name" />
+          </label>
+          <label>Vial
+            <select id="certVial">
+              <option value="waikiki">Waikiki-Inspired Vial &mdash; Hawaii</option>
+              <option value="clearwater">Clearwater-Inspired Vial &mdash; Florida</option>
+              <option value="outerbanks">Outer Banks-Inspired Vial &mdash; North Carolina</option>
+              <option value="trio">Sand Vial Trio &mdash; all three beaches</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cert-card" id="certCard">
+          <div class="cert-head">
+            <p class="store">Kimberly&rsquo;s Salt Life Store</p>
+            <h3>Certificate of Origin &amp; Authenticity</h3>
+          </div>
+          <p class="presented">This certificate is proudly presented to</p>
+          <p class="buyer" id="certBuyer">Your Name Here</p>
+          <dl class="cert-rows">
+            <div><dt>Item</dt><dd id="certItem">Beach Sand Vial &mdash; Waikiki-Inspired</dd></div>
+            <div><dt>Beach / Origin</dt><dd id="certOrigin">Inspired by Waikiki Beach, Oahu, Hawaii</dd></div>
+            <div><dt>Sand color &amp; type</dt><dd id="certSand">Golden, fine-grain decorative sand in a corked glass vial</dd></div>
+            <div><dt>Source &amp; method</dt><dd id="certSource">Decorative sand obtained from a legal commercial supplier. Inspired-by sand &mdash; NOT collected in Hawaii, where removing sand is restricted. No beach was disturbed for this vial.</dd></div>
+            <div><dt>Batch &amp; date</dt><dd>Batch SLV-2026-12 &middot; Prepared December 2026</dd></div>
+          </dl>
+          <div class="cert-foot">
+            <div class="seal">Kimberly&rsquo;s Salt Life Store &middot; Authentic &middot;</div>
+            <div class="sig-block">
+              <div class="sig">Kimberly (Kim)</div>
+              <p class="sig-label">Signature &mdash; Kimberly (Kim), Owner, Kimberly&rsquo;s Salt Life Store</p>
+            </div>
+          </div>
+          <p class="cert-faith">&ldquo;I give God all the glory and I couldn&rsquo;t do it without him&rdquo;</p>
+          <p class="cert-by">Brian J Woods, Second Chance</p>
+        </div>
+
+        <div class="cert-actions">
+          <button class="btn btn-teal" id="certDownload" type="button">Download certificate</button>
+          <button class="btn btn-line" id="certCopy" type="button">Copy certificate text</button>
+          <p class="copy-status" id="certCopyStatus" role="status" aria-live="polite"></p><div class="manual-copy" id="certCopyManual" hidden></div>
+        </div>
+      </section>
+
+      <section id="ordering">
+        <div class="section-head">
+          <h2>How ordering works</h2>
+          <p>Built so Kimberly/Kim never has to stock, pack, or ship a thing by hand. Sales depend on customers ordering &mdash; no amount of sales or income is promised.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>You order &amp; pay</h3>
+            <p>Add what you love to the basket, add your name, phone and delivery address, and tap <strong>Send my order to Kimberly</strong> &mdash; it lands on Kimberly&rsquo;s live owner board by itself. Kimberly confirms with you, then you pay through the family&rsquo;s Venmo business profile, <strong>@Brian-Woods-504</strong>, or Square. The $2.99 domain fee is included in your basket total. Nothing is charged by this page itself &mdash; don&rsquo;t pay until Kimberly confirms.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Order fills from the supplier</h3>
+            <p>Each item is ordered from the place it comes from, in the customer&rsquo;s name, and shipped directly to the customer&rsquo;s address. No boxes pile up at Kimberly/Kim&rsquo;s house.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Shipped straight to you</h3>
+            <p>The supplier ships direct to you, and tracking follows the order. Kimberly/Kim doesn&rsquo;t handle the product &mdash; just the care that it arrives right.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>What&rsquo;s left on an order is hers</h3>
+            <p>On a paid order, what remains after the supplier cost, payment fees and the $2.99 domain fee belongs to Kimberly/Kim and is paid out to the account she links herself (see Get Paid above). Amounts vary by order &mdash; nothing is guaranteed.</p>
+          </div>
+        </div>
+        <div class="honest">
+          <p><strong>Plainly:</strong> orders sent from the basket now go to Kimberly&rsquo;s live owner board on the shared Second Chance backend, phone to phone. Kimberly still confirms payment and places each order with the supplier by tap, in the customer&rsquo;s name and address, shipped direct &mdash; orders do not fill on their own and nothing on this page moves money by itself. The free server sleeps when nobody is using it, so the first load or send can take up to a minute to wake up.</p>
+          <p>Bank linking is done by Kimberly/Kim herself, in her own legal name, confirmed with her at linking time &mdash; this page does not collect or store bank numbers. <strong><a href="#get-paid">See the big step-by-step bank + Apple Pay setup above →</a></strong></p>
+        </div>
+
+        <div class="owner-board">
+          <h3>Owner board &mdash; sales split calculator</h3>
+          <p class="note">Enter any sales amount. The store sets aside an over-estimate for taxes first, then splits what&rsquo;s planned the family way: <strong>30% tax reserve &middot; 50% savings &middot; 20% spending</strong>. The tax slice is figured high on purpose, so April never brings a surprise; what&rsquo;s left after the real tax bill goes to savings.</p>
+          <div class="split-input">
+            <label for="salesInput">Sales amount ($)</label>
+            <input id="salesInput" type="number" min="0" step="0.01" value="1000" />
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span>Tax reserve &middot; 30%</span><div class="bar-track"><div class="bar-fill fill-tax" style="width:30%"></div></div><span class="bar-amt" id="amtTax">$300.00</span></div>
+            <div class="bar-row"><span>Savings &middot; 50%</span><div class="bar-track"><div class="bar-fill fill-save" style="width:50%"></div></div><span class="bar-amt" id="amtSave">$500.00</span></div>
+            <div class="bar-row"><span>Spending &middot; 20%</span><div class="bar-track"><div class="bar-fill fill-spend" style="width:20%"></div></div><span class="bar-amt" id="amtSpend">$200.00</span></div>
+          </div>
+        </div>
+
+        <details class="owner-board owner-only">
+          <summary><h3>Owner view &mdash; sourcing &amp; margin notes (owner only)</h3></summary>
+          <p class="note">Owner-only planning notes (targets to shop against, not quotes): the cheapest route is bulk wholesale, bought once and shipped direct or in one consolidated box &mdash; never retail, never one-off shipping per item.</p>
+          <div class="bars">
+            <div class="bar-row"><span>Sand vial trio</span><div class="bar-track"><div class="bar-fill fill-save" style="width:72%"></div></div><span class="bar-amt">$49.99</span></div>
+            <div class="bar-row"><span>Fossil shark teeth</span><div class="bar-track"><div class="bar-fill fill-save" style="width:66%"></div></div><span class="bar-amt">$34.99</span></div>
+            <div class="bar-row"><span>Salt Life Livin&rsquo; towel</span><div class="bar-track"><div class="bar-fill fill-save" style="width:62%"></div></div><span class="bar-amt">$28.99</span></div>
+          </div>
+          <p class="note" style="margin-top:14px"><strong>Route:</strong> decorative sand, glass vials, shells, starfish, sand dollars and sea glass in bulk from licensed wholesale shell &amp; souvenir suppliers; fossil shark teeth in bulk lots from Florida fossil dealers; towels, blankets and apparel print-on-demand or bulk-printed with our own &ldquo;Salt Life Livin&rsquo;&rdquo; lettering (never the trademarked Salt Life logo); resin whale-tooth and coral-look pieces from wholesale decor suppliers. <strong>Margin targets:</strong> sand vials &mdash; aim for landed cost under $14 a trio against the $49.99 retail (about 70% gross margin before fees); shark teeth &mdash; under $12 a boxed set against $34.99; towels &mdash; under $11 landed against $28.99; keychains &amp; stickers &mdash; pennies-to-a-dollar each in bulk against $17.99 a set and $8.99 a pack, the highest-margin items on the shelf; necklaces &mdash; under $8 landed against $19.99&ndash;$21.99 each; plush &amp; kids ocean &mdash; bulk plush and toy lots, aim under 45% of retail. The $2.99 domain fee on every order is separate and already in the basket. If a supplier quote beats the target, keep the retail price &mdash; the shelf is priced for the highest fair amount the item honestly carries.</p>
+          <p class="note" style="margin-top:14px"><strong>New shelves (Dec 2026):</strong> Deep-Sea Home &mdash; source the bathroom set and bedding as one matching deep-sea print family from a single home-textile supplier where possible (rugs, lid cover, curtain, towels, sheets and blankets in Twin/Full/Queen/King), so the print matches across the room and the bed; aim landed cost under 45% of retail per piece, bundle priced to move the whole bathroom at once. Character shelves &mdash; Lilo &amp; Stitch and Jack &amp; Sally are <strong>targets only</strong>: no listing becomes a real sale until a licensed supplier is verified for that exact item; never buy unlicensed/counterfeit stock to fill an order, even if it is cheaper. Games shelf &mdash; source used PS4/PS5 discs from resale lots and trade-in channels, test every disc, and confirm the exact price and availability with the buyer before keeping payment; target buy cost at or under half the card price; no pirated copies or code-only listings sold as discs.</p>
+        </details>
+      </section>
+
+      <section id="letter">
+        <div class="letter">
+          <p>Kimberly/Kim &mdash; you counted out quarters and cleared the bank for me. You searched the alleys in the rain. You gave up your future to buy me time, and you held my hand when I was losing my soul. When your money ran out, your prayers didn&rsquo;t.</p>
+          <p>You still work two jobs. You still take care of Mom. And you still stand by me. This page, this store, and this song are yours &mdash; both halves of it, the sea and the faith, because both of them are you. Thank you for never letting go.</p>
+          <div class="sig">&mdash; your brother, Brian</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site">
+      <div class="owner">
+        <p class="proud">Proudly owned and represented by Kimberly (Kim), Brian&rsquo;s sister &mdash; Kimberly&rsquo;s Salt Life Store.</p>
+        <p>All rights belong to Kimberly/Kim. Kimberly/Kim is responsible for the products, orders, customer care, business decisions, and taxes on income paid to Kimberly/Kim.</p>
+        <p class="gift">Gifted by Brian J Woods, Second Chance.</p>
+      </div>
+      <hr class="foot-line" />
+      <p class="faith">&ldquo;I give God all the glory and I couldn&rsquo;t do it without him&rdquo;</p>
+      <p class="by">Brian J Woods, Second Chance</p>
+    </footer>
+
+    <!-- BASKET -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-label="Shopping basket" hidden>
+      <header>
+        <h3>Your basket</h3>
+        <button class="x-btn" id="closeBasket" type="button" aria-label="Close basket">&times;</button>
+      </header>
+      <div class="items" id="items"></div>
+      <footer>
+        <div class="tot"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+        <div class="tot"><span>Domain fee (per order)</span><span>$2.99</span></div>
+        <div class="tot grand"><span>Total</span><span id="grandTotal">$0.00</span></div>
+        <form class="basket-form" id="sendOrderForm" novalidate>
+          <label>Your name *
+            <input id="custName" type="text" autocomplete="name" placeholder="Full name" />
+          </label>
+          <label>Phone (so Kimberly can confirm your order) *
+            <input id="custPhone" type="tel" autocomplete="tel" placeholder="555-555-5555" />
+          </label>
+          <label>Delivery address (supplier ships direct to you) *
+            <textarea id="custAddress" autocomplete="street-address" placeholder="Street, town/city, state, ZIP" rows="2"></textarea>
+          </label>
+          <label>Notes &mdash; size, color, gift message (optional)
+            <input id="custNotes" type="text" placeholder="Example: Queen size, dolphin print" />
+          </label>
+          <button class="btn btn-teal" id="sendOrderBtn" type="submit">Send my order to Kimberly</button>
+          <p class="send-status" id="sendOrderStatus" aria-live="polite"></p>
+          <p class="fine">Tapping Send puts your order on Kimberly&rsquo;s live owner board. Kimberly confirms each order personally, arranges payment with you (Venmo business <strong>@Brian-Woods-504</strong> or Square), and places the order with the supplier &mdash; who ships it straight to your door. Don&rsquo;t pay until Kimberly confirms. If the free server is waking up, sending can take up to a minute &mdash; don&rsquo;t tap twice.</p>
+        </form>
+        <button class="btn btn-line" id="copyOrder" type="button">Copy order summary (backup)</button>
+        <p class="copy-status" id="copyOrderStatus" role="status" aria-live="polite"></p><div class="manual-copy" id="copyOrderManual" hidden></div>
+        <a class="btn btn-line" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Open Venmo &mdash; @Brian-Woods-504</a>
+      </footer>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* Hardened copy: clipboard -> fallback -> visible manual-copy box. Always shows confirmation. */
+      (function(){
+        function toast(msg){ var t=document.getElementById("toast"); if(!t) return; t.textContent=(msg&&msg.length>64)?"\u2713 Done \u2014 see the green box on the page":msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},3400); }
+        window.__toast=toast;
+        function showStatus(el,msg){ if(el){ el.textContent=msg; el.classList.add("show"); } toast(msg); }
+        window.__hardCopy=function(text,btn,statusEl,manualEl,successMsg){
+          var original=btn?btn.textContent:"";
+          function ok(){
+            if(btn){ btn.textContent="\u2713 Copied!"; setTimeout(function(){btn.textContent=original;},2600); }
+            if(manualEl){ manualEl.hidden=true; manualEl.innerHTML=""; }
+            showStatus(statusEl, successMsg||"\u2713 Copied \u2014 now paste it where it needs to go.");
+          }
+          function manual(){
+            if(btn){ btn.textContent="Copy blocked \u2014 use the box below"; setTimeout(function(){btn.textContent=original;},3200); }
+            showStatus(statusEl,"Copy was blocked here. Your text is in the box below \u2014 long-press it (or right-click) and tap Copy.");
+            if(manualEl){
+              manualEl.hidden=false; manualEl.innerHTML="";
+              var ta=document.createElement("textarea"); ta.readOnly=true; ta.value=text;
+              ta.setAttribute("aria-label","Text to copy by hand");
+              manualEl.appendChild(ta); ta.focus(); ta.select();
+              try{ ta.setSelectionRange(0,text.length); }catch(e){}
+            }
+          }
+          function fallback(){
+            try{
+              var ta=document.createElement("textarea"); ta.value=text; ta.readOnly=true;
+              ta.style.position="fixed"; ta.style.top="0"; ta.style.left="0"; ta.style.opacity="0";
+              document.body.appendChild(ta); ta.focus(); ta.select();
+              try{ ta.setSelectionRange(0,text.length); }catch(e){}
+              var done=document.execCommand("copy");
+              document.body.removeChild(ta);
+              if(done){ ok(); } else { manual(); }
+            }catch(e){ manual(); }
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext!==false){
+            navigator.clipboard.writeText(text).then(ok,function(){ fallback(); });
+          } else { fallback(); }
+        };
+      })();
+    </script>
+    <script>
+      /* ---------- Song players ---------- */
+      (function () {
+        function fmt(s) {
+          if (!isFinite(s) || s < 0) return "–:––";
+          var m = Math.floor(s / 60), r = Math.floor(s % 60);
+          return m + ":" + (r < 10 ? "0" : "") + r;
+        }
+        var tracks = Array.prototype.slice.call(document.querySelectorAll("[data-track]"));
+        var audios = tracks.map(function (t) { return t.querySelector("audio"); });
+        tracks.forEach(function (track, i) {
+          var audio = audios[i];
+          var btn = track.querySelector(".play-btn");
+          var seek = track.querySelector(".seek");
+          var now = track.querySelector(".now");
+          var total = track.querySelector(".total");
+          var seeking = false;
+          function setLabel() {
+            btn.setAttribute("aria-label", (audio.paused ? "Play " : "Pause ") + track.querySelector("h3").textContent);
+          }
+          btn.addEventListener("click", function () {
+            if (audio.paused) {
+              audios.forEach(function (a, j) { if (j !== i) a.pause(); });
+              audio.play();
+            } else { audio.pause(); }
+          });
+          audio.addEventListener("play", function () { track.classList.add("playing"); setLabel(); });
+          audio.addEventListener("pause", function () { track.classList.remove("playing"); setLabel(); });
+          audio.addEventListener("loadedmetadata", function () { total.textContent = fmt(audio.duration); });
+          audio.addEventListener("timeupdate", function () {
+            now.textContent = fmt(audio.currentTime);
+            if (!seeking && audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+          });
+          audio.addEventListener("ended", function () { seek.value = 0; now.textContent = "0:00"; });
+          seek.addEventListener("input", function () {
+            seeking = true;
+            if (audio.duration) now.textContent = fmt((seek.value / 100) * audio.duration);
+          });
+          seek.addEventListener("change", function () {
+            if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+            seeking = false;
+          });
+          setLabel();
+        });
+      })();
+
+      /* ---------- Shop ---------- */
+      (function () {
+        var PRODUCTS = [
+          {id:"dolphin-underwear", name:"Dolphin-Print Cotton Briefs", cat:"Sea Life", price:16.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded white cotton briefs with a light-blue dolphin, starfish and shell print, laid on linen with seashells",
+           desc:"Soft cotton briefs with a sweet light-blue dolphin print — waves, starfish and little shells all over. Comfortable everyday fit, sizes XS–3XL.",
+           verse:"Her favorite print — dolphins, all the way down."},
+          {id:"orca-hoodie", name:"Orca Splash Hoodie", cat:"Sea Life", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Navy-blue hoodie with a large killer whale leaping through turquoise waves printed on the chest",
+           desc:"A cozy navy hoodie with a killer whale bursting through turquoise waves across the chest. Kangaroo pocket, drawstring hood, sizes XS–3XL.",
+           verse:"The orca look she asked for — bold as the real thing."},
+          {id:"dolphin-print", name:"Dolphins at Sunset Framed Print", cat:"Sea Life", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Dolphins leaping out of the ocean at sunset, framed as a wall print",
+           desc:"Dolphins arcing out of a sunset sea, framed and ready to hang — the view she would pick for every wall in the house.",
+           verse:"Golden hour, her favorite hour."},
+          {id:"turtle-print", name:"Sea Turtle Framed Photo Print", cat:"Sea Life", price:27.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A green sea turtle swimming over the sandy ocean floor in clear blue water, framed as a wall print",
+           desc:"A green sea turtle gliding over the sandy floor in clear blue water. Framed photo print for the bathroom, hallway or beach house.",
+           verse:"Slow, steady, and right at home in the blue."},
+          {id:"shark-tee", name:"Shark Smile Tee", cat:"Sea Life", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded gray t-shirt with a friendly smiling shark print surrounded by little waves",
+           desc:"A soft gray tee with a friendly grinning shark riding little waves. Easy everyday fit, sizes XS–3XL.",
+           verse:"All grin, no bite."},
+          {id:"octopus-tote", name:"Octopus Canvas Tote", cat:"Sea Life", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Natural canvas tote bag with a purple octopus print with curling tentacles",
+           desc:"A sturdy natural-canvas tote with a purple octopus and all eight curling arms. Carries groceries, beach gear or library books with room to spare.",
+           verse:"Eight arms — carries everything."},
+          {id:"jellyfish-lamp", name:"Jellyfish Glow Lamp", cat:"Sea Life", price:27.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A glowing jellyfish-shaped table lamp in soft pink and blue on a round stone base",
+           desc:"A jellyfish-shaped table lamp that glows soft pink and blue, trailing tentacles and all. A calm little night-light for a bedroom or reading corner.",
+           verse:"The prettiest drift in the sea, lit up."},
+          {id:"seahorse-ornament", name:"Golden Seahorse Ornament", cat:"Sea Life", price:14.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A golden seahorse ornament with tiny crystals hanging from a striped ribbon bow",
+           desc:"A golden seahorse with a little sparkle, hanging from a striped ribbon. For the tree, a door knob, or anywhere that needs a touch of the shore.",
+           verse:"Small, golden, and impossible not to smile at."},
+          {id:"shore-set", name:"Starfish & Shells Shore Decor Set", cat:"Sea Life", price:21.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Starfish and seashells gathered on beach sand",
+           desc:"A gathered set of starfish and seashells for a bowl, a shelf or a table centerpiece — the shoreline, brought inside.",
+           verse:"Treasures of the shoreline, by the handful."},
+          {id:"lighthouse-print", name:"Lighthouse Shore Framed Print", cat:"Sea Life", price:32.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse on a rocky shore above turquoise water under a bright sky, framed as a wall print",
+           desc:"A lighthouse standing over turquoise water under a bright sky. Large framed print — a steady light for any room.",
+           verse:"A light that stays on, whatever the weather."},
+          {id:"salt-life-towel", name:"\u201CSalt Life Livin\u2019\u201D Beach Towel", cat:"Beach Towels & Blankets", price:28.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Turquoise and white striped beach towel printed with Salt Life Livin' in navy lettering, spread on sand with shells and sunglasses",
+           desc:"An oversized turquoise-striped beach towel with our own \u201CSalt Life Livin\u2019\u201D lettering across it — Brian\u2019s phrase, our own design, no one else\u2019s logo. Soft, absorbent, and big enough to stretch out on.",
+           verse:"Made for long days with your toes in the sand."},
+          {id:"salt-life-blanket", name:"\u201CSalt Life Livin\u2019\u201D Fleece Beach Blanket", cat:"Beach Towels & Blankets", price:42.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Navy fleece beach blanket with a sunset wave and dolphin design and Salt Life Livin' in cream lettering, folded on a wooden bench",
+           desc:"A cozy navy fleece blanket with a sunset wave, a leaping dolphin, and \u201CSalt Life Livin\u2019\u201D in cream lettering. For cool beach evenings, porches, and couch naps after a salt-water day. 54\u2033 \u00D7 72\u2033.",
+           verse:"Warm as a beach sunset, soft as fleece gets."},
+          {id:"sand-trio", name:"Beach Sand Vial Trio — With Certificates", cat:"Ocean Finds", price:49.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=", cert:true,
+           alt:"Three corked glass vials of golden, white and pink decorative beach sand on a driftwood plank with shells and a starfish",
+           desc:"Three corked glass sand vials — golden, white, and blush-pink decorative sand inspired by Waikiki (Hawaii), Clearwater (Florida), and the Outer Banks (North Carolina). Every vial ships with its own printed Certificate of Origin & Authenticity card, personalized with the buyer\u2019s name. Honestly labeled: decorative sand from a legal commercial supplier, inspired by each beach — the Hawaii vial is inspired-by sand, not sand collected in Hawaii.",
+           verse:"A little bottle of the beach, with the paperwork to prove what it is."},
+          {id:"sand-waikiki", name:"Waikiki-Inspired Sand Vial — Hawaii", cat:"Ocean Finds", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=", cert:true,
+           alt:"Corked glass vials of decorative beach sand in golden, white and pink shades on driftwood with shells",
+           desc:"A single golden sand vial inspired by Waikiki Beach, Hawaii, with a personalized Certificate of Origin & Authenticity card. The certificate states it plainly: decorative sand from a legal commercial supplier, inspired by Waikiki — not collected in Hawaii, where taking sand is restricted.",
+           verse:"Waikiki in spirit, honest on the label."},
+          {id:"shark-teeth", name:"Fossil Shark Teeth Collection", cat:"Ocean Finds", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Dark fossil shark teeth of many sizes arranged on pale sand beside an open wooden display box",
+           desc:"Genuine fossil shark teeth — millions of years old — from established Florida fossil dealers, in a wooden display box. Sizes and shades vary; every tooth is the real fossil thing, never a plastic copy.",
+           verse:"Older than the lighthouse, cooler than the gift shop."},
+          {id:"whale-replica", name:"Whale Tooth Replica — Scrimshaw Waves", cat:"Ocean Finds", price:39.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"White resin whale-tooth replica with blue wave and whale etching on a dark wood stand, with shells nearby",
+           desc:"A whale-tooth-look display piece in solid resin with hand-style wave and whale etching, on a dark wood stand. A replica through and through — no real whale tooth, ivory, or bone, ever.",
+           verse:"All the old-sailor charm, none of the harm."},
+          {id:"sea-glass-jar", name:"Sea Glass & Sand Dollar Treasure Jar", cat:"Ocean Finds", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Glass jar of frosted aqua and seafoam sea glass on sand, surrounded by white sand dollars, a starfish and shells",
+           desc:"A bamboo-lidded glass jar of frosted sea glass in aqua, seafoam and white, with white sand dollars alongside — the shoreline\u2019s softest colors, ready for a shelf or table. Sand dollars are naturally deceased, dried specimens from a licensed shell supplier.",
+           verse:"The ocean tumbled it smooth; we just jarred it pretty."},
+          {id:"shell-mix", name:"Seashell Treasure Mix", cat:"Ocean Finds", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"An assortment of natural seashells and a starfish arranged on beach sand",
+           desc:"A generous mix of natural seashells for bowls, jars, crafts and centerpieces, from a licensed shell supplier. Every mix is a little different — that\u2019s the fun of treasure.",
+           verse:"A handful of the shoreline, by the bag."},
+          {id:"driftwood-hanging", name:"Driftwood, Shell & Starfish Wall Hanging", cat:"Ocean Finds", price:36.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A driftwood branch wall hanging decorated with seashells, starfish and a sand dollar on twine against a white wall",
+           desc:"A weathered driftwood branch dressed with shells, starfish and a sand dollar on twine, with more treasures dangling below. Hangs from a single twine loop — instant beach house, any wall.",
+           verse:"The tide built it; we just tied the twine."},
+          {id:"coral-look", name:"Coral-Look Resin Decor", cat:"Ocean Finds", price:26.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Peach and white coral-look resin decor sculpture on a round wooden base, with shells and a sand dollar beside it",
+           desc:"Branching coral-look decor in soft peach and white, cast in resin on a wooden base. It looks like the reef and harms none of it — no real or protected coral, guaranteed.",
+           verse:"Reef beauty, resin honesty."},
+          {id:"keychain-set", name:"Sea-Life Keychain Set — Nine Designs", cat:"Keychains & Jewelry", price:17.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Silver sea-life keychains on sand — dolphin, anchor, starfish, sand dollar, lighthouse and sea turtle, six of the nine designs shown",
+           desc:"Nine sturdy metal keychains — dolphin, orca, shark, sea turtle, starfish, sand dollar, shell, anchor and lighthouse — in a brushed silver finish (six of the nine shown in the photo). Buy the set, or split it up: one for your keys, the rest for your favorite beach people.",
+           verse:"A whole shoreline, right on your key ring."},
+          {id:"turtle-necklace", name:"Sea Turtle Pendant Necklace", cat:"Keychains & Jewelry", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A silver sea turtle pendant necklace on white linen beside a gold sand dollar necklace, with shells and sand dollars around",
+           desc:"A silver-tone sea turtle pendant on a fine chain — her favorite animal, worn close. Gift-boxed and ready to give.",
+           verse:"The turtle for patience, worn close."},
+          {id:"sand-dollar-necklace", name:"Sand Dollar & Shell Necklace", cat:"Keychains & Jewelry", price:21.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A gold sand dollar and shell pendant necklace on white linen beside a silver sea turtle necklace, with shells around",
+           desc:"A gold-tone sand dollar pendant with a little shell charm on a fine chain — the beach\u2019s own good-luck coin, made to wear.",
+           verse:"The sand dollar for luck, in gold."},
+          {id:"salt-life-tee", name:"\u201CSalt Life Livin\u2019\u201D Tee", cat:"Apparel", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded white t-shirt printed with Salt Life Livin' in navy lettering above a teal hoodie with the same design",
+           desc:"A soft white tee with \u201CSalt Life Livin\u2019\u201D in navy retro lettering over a little wave — our own phrase, our own design. Easy everyday fit, sizes XS–3XL.",
+           verse:"Says exactly how she lives."},
+          {id:"salt-life-hoodie", name:"\u201CSalt Life Livin\u2019\u201D Hoodie — Teal", cat:"Apparel", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded teal hoodie printed with Salt Life Livin' in navy and white lettering, under a folded white tee with the same design",
+           desc:"The teal hoodie version of our \u201CSalt Life Livin\u2019\u201D design — cozy fleece, kangaroo pocket, drawstring hood. For breezy evenings on the pier. Sizes XS–3XL.",
+           verse:"Beach days don\u2019t end just because the sun did."},
+          {id:"dolphin-beach-bag", name:"Dolphin Beach Bag", cat:"Beach Gear", price:23.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Natural canvas beach bag with a watercolor dolphin print, beside a straw hat, a sea turtle mug and a sea-life sticker sheet on sand",
+           desc:"A roomy natural-canvas beach bag with a watercolor dolphin pair riding the waves. Swallows towels, sunscreen, snacks and a paperback with room to spare.",
+           verse:"Carries the whole beach day."},
+          {id:"beach-hat", name:"Straw Beach Hat — Teal Band", cat:"Beach Gear", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Straw beach hat with a teal band on sand beside a dolphin beach bag, sea turtle mug and sticker sheet",
+           desc:"A classic wide-brim straw beach hat with a teal band — real shade for real sun, and it matches everything else on this shelf.",
+           verse:"Shade, Salt Life style."},
+          {id:"turtle-mug", name:"Sea Turtle Mug", cat:"Beach Gear", price:15.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"White ceramic mug with a watercolor sea turtle design, on sand with a beach bag, straw hat and stickers",
+           desc:"A sturdy ceramic mug with a watercolor sea turtle gliding through little waves. Morning coffee tastes better with a turtle on it.",
+           verse:"Slow mornings, warm coffee, one good turtle."},
+          {id:"sticker-pack", name:"Sea-Life Sticker Pack", cat:"Beach Gear", price:8.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A sheet of colorful sea-life stickers — dolphins, sea turtles, shells, starfish, seahorses and waves — on sand with beach gear",
+           desc:"A full sheet of watercolor sea-life stickers — dolphins, turtles, shells, starfish, seahorses, waves and more. For water bottles, laptops, coolers and notebooks.",
+           verse:"Stick a little ocean on everything you own."},
+          {id:"dolphin-salt-lamp", name:"Dolphin Salt Rock Lamp", cat:"Dolphins & Kids Ocean", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A glowing amber salt rock lamp carved as a leaping dolphin on a wooden base, on a table with shells and a starfish",
+           desc:"A salt rock lamp carved in the shape of a leaping dolphin, glowing warm amber on a wooden base. Her favorite animal, lit up soft — a nightstand, desk or nursery glow with pure dolphin joy.",
+           verse:"A dolphin that glows — her two favorite things at once."},
+          {id:"dolphin-decor-panel", name:"Dolphin Reef Underwater Decor Panel", cat:"Dolphins & Kids Ocean", price:27.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Painted underwater seascape panel with dolphins, a killer whale, a sea turtle and jellyfish in turquoise water",
+           desc:"A big underwater-scene decor panel — dolphins, an orca, a sea turtle and jellyfish drifting through turquoise water, with the lighthouse shore above. Instant ocean on any wall, bedroom or beach house.",
+           verse:"The whole reef, right on the wall."},
+          {id:"dolphin-plush", name:"Dolphin Plush — Big & Huggable", cat:"Dolphins & Kids Ocean", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A big gray dolphin plush on a blue blanket beside an orca plush and a sea turtle plush on a child's bed",
+           desc:"A big, soft gray dolphin plush with a sweet smile — made for hugging, napping and riding imaginary waves. One of the three plush friends shown; collect the orca and the turtle too.",
+           verse:"The hug she\u2019d pick first — it\u2019s a dolphin."},
+          {id:"orca-plush", name:"Orca Plush — Killer Whale Cuddles", cat:"Dolphins & Kids Ocean", price:21.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A big black and white orca plush on a child's bed beside a dolphin plush and a sea turtle plush",
+           desc:"A big black-and-white orca plush, soft as a cloud and twice as cuddly. Shown with its dolphin and turtle friends — adopt one or the whole pod.",
+           verse:"A killer whale, minus the killer, all the cuddle."},
+          {id:"turtle-plush", name:"Sea Turtle Plush — Gentle Green", cat:"Dolphins & Kids Ocean", price:19.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A soft green sea turtle plush smiling on a child's bed beside a dolphin plush and an orca plush",
+           desc:"A gentle green sea turtle plush with a soft shell and the sweetest smile. Shown with its dolphin and orca friends — sold on its own or as part of the trio.",
+           verse:"Slow, soft, and ready to be loved."},
+          {id:"plush-trio-set", name:"Plush Trio Set — Dolphin, Orca & Turtle", cat:"Dolphins & Kids Ocean", price:49.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Dolphin, orca and sea turtle plush toys together on a blue blanket on a child's bed",
+           desc:"All three plush friends together — the dolphin, the orca and the sea turtle — for less than buying them one by one. A ready-made ocean cuddle crew for a kid\u2019s bed or a dolphin lover\u2019s couch.",
+           verse:"The whole pod, one happy bundle."},
+          {id:"bath-toy-set", name:"Ocean Bath Toy Set", cat:"Dolphins & Kids Ocean", price:16.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Colorful ocean bath toys on sand — dolphin, octopus, sea turtle, whale, shark and crab squirters with a toy net",
+           desc:"Squeezy ocean bath toys — dolphin, octopus, sea turtle, whale, shark, clownfish and crab — soft, floaty and made for splashing. Bath time becomes ocean time.",
+           verse:"Seven little friends for the tub."},
+          {id:"ocean-toy-set", name:"Kids Ocean Toy & Net Set", cat:"Dolphins & Kids Ocean", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Kids ocean toys on sand — stacking sea animal figures, bath squirters and a blue toy fishing net",
+           desc:"Stacking sea-animal figures plus a kid-sized toy net for scooping, sorting and pretend tide-pool adventures — on the sand, in the yard or in the tub (toys shown with the bath set).",
+           verse:"Tide-pool adventures, no tide required."},
+          {id:"ocean-books", name:"Kids Ocean Picture Books — Set of Four", cat:"Dolphins & Kids Ocean", price:21.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Children's ocean picture books with dolphin, sea turtle and whale covers fanned on a wooden table with a coloring book and pencils",
+           desc:"Four sturdy picture books about dolphins, sea turtles, whales and reef friends — bright art, gentle stories, made for bedtime reading and little ocean lovers.",
+           verse:"Bedtime, but make it the beach."},
+          {id:"coloring-book", name:"Ocean Coloring & Activity Book", cat:"Dolphins & Kids Ocean", price:12.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"An open ocean coloring book with a sea turtle page partly colored, beside ocean picture books and colored pencils",
+           desc:"Dolphins, turtles, whales, starfish and reef scenes to color, plus simple activities and puzzles. Big friendly outlines for little hands — colored pencils not included.",
+           verse:"Color your own reef."},
+          {id:"deepsea-rug-set", name:"Deep-Sea Bathroom Rug Set — 2 Rugs", cat:"Deep-Sea Home", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Two plush deep-sea print bathroom rugs with dolphins, sea turtles and coral on a wooden floor with shells",
+           desc:"The little rugs for the bathroom floor — a bath mat plus a smaller contour rug, both plush and non-slip backed, printed deep-sea dark teal with dolphins, sea turtles, coral and bubbles. The start of the matching bathroom set.",
+           verse:"Soft underfoot, deep-sea all over."},
+          {id:"deepsea-toilet-cover", name:"Deep-Sea Toilet Lid Cover", cat:"Deep-Sea Home", price:18.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A padded deep-sea print toilet lid cover with a dolphin, sea turtles and coral, shown in a bathroom set flat lay",
+           desc:"A padded toilet lid cover in the same deep-sea print — dolphin, sea turtles and coral on dark teal. Elastic fit for standard lids; check your lid shape (round or elongated) in your order note so we source the right fit.",
+           verse:"Even the lid gets the reef."},
+          {id:"deepsea-shower-curtain", name:"Deep-Sea Shower Curtain", cat:"Deep-Sea Home", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded deep-sea print shower curtain with grommets, printed with dolphins, sea turtles and coral",
+           desc:"A full-size shower curtain (about 72 x 72 in) in the deep-sea print — dolphins, sea turtles, coral and rising bubbles on dark teal, with grommet holes across the top. Hooks not included. Matches the rugs, lid cover and towels on this shelf.",
+           verse:"A reef you step into every morning."},
+          {id:"deepsea-towel-set", name:"Deep-Sea Towel Set — Bath, Hand & Washcloth", cat:"Deep-Sea Home", price:32.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded stack of deep-sea print towels with dolphins, sea turtles and coral",
+           desc:"Deep-sea print towels for the bathroom: bath towel, hand towel and washcloth in the matching dolphin-and-turtle print. Soft, absorbent, and made to complete the bathroom set — not the beach towels, these are the everyday bathroom ones.",
+           verse:"Dry off inside the reef."},
+          {id:"deepsea-bathroom-bundle", name:"Deep-Sea Bathroom Bundle — Rugs, Lid Cover, Curtain & Towels", cat:"Deep-Sea Home", price:79.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"The complete deep-sea bathroom set — rugs, toilet lid cover, shower curtain and towels — laid out together",
+           desc:"The whole bathroom in one order: the 2-rug set, toilet lid cover, shower curtain and the bath/hand/washcloth towel set, all in the same deep-sea print — for less than buying the four pieces one by one. Say round or elongated lid in your order note.",
+           verse:"The full bathroom, one deep-sea swoop."},
+          {id:"deepsea-sheets-twin", name:"Deep-Sea Print Sheet Set — Twin", cat:"Deep-Sea Home", price:39.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded deep-sea print sheets with glowing jellyfish, sea turtles and dolphins stacked on a bed",
+           desc:"Deep-sea print sheet set in TWIN: fitted sheet, flat sheet and pillowcase(s) in dark-blue water with glowing jellyfish, sea turtles, dolphins and coral. Soft microfiber-style print — sleep down in the deep.",
+           verse:"Twin bed, deep sea."},
+          {id:"deepsea-sheets-full", name:"Deep-Sea Print Sheet Set — Full", cat:"Deep-Sea Home", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded deep-sea print sheets with glowing jellyfish, sea turtles and dolphins stacked on a bed",
+           desc:"Deep-sea print sheet set in FULL: fitted sheet, flat sheet and pillowcase(s) in dark-blue water with glowing jellyfish, sea turtles, dolphins and coral.",
+           verse:"Full bed, full reef."},
+          {id:"deepsea-sheets-queen", name:"Deep-Sea Print Sheet Set — Queen", cat:"Deep-Sea Home", price:49.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded deep-sea print sheets with glowing jellyfish, sea turtles and dolphins stacked on a bed",
+           desc:"Deep-sea print sheet set in QUEEN: fitted sheet, flat sheet and pillowcase(s) in dark-blue water with glowing jellyfish, sea turtles, dolphins and coral. Our most-ordered bed size.",
+           verse:"Queen bed, queen of the reef."},
+          {id:"deepsea-sheets-king", name:"Deep-Sea Print Sheet Set — King", cat:"Deep-Sea Home", price:54.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Folded deep-sea print sheets with glowing jellyfish, sea turtles and dolphins stacked on a bed",
+           desc:"Deep-sea print sheet set in KING: fitted sheet, flat sheet and pillowcase(s) in dark-blue water with glowing jellyfish, sea turtles, dolphins and coral. Room to swim.",
+           verse:"King bed, whole ocean."},
+          {id:"deepsea-blanket-twin", name:"Deep-Sea Print Blanket — Twin", cat:"Deep-Sea Home", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded deep-sea print blanket with sea turtles, dolphins and glowing jellyfish on a bed",
+           desc:"A soft deep-sea print blanket in TWIN — dark-blue water, sea turtles, dolphins, glowing jellyfish and coral. Pairs with the Twin sheet set on this shelf.",
+           verse:"Twin-size deep-sea warm."},
+          {id:"deepsea-blanket-full", name:"Deep-Sea Print Blanket — Full", cat:"Deep-Sea Home", price:39.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded deep-sea print blanket with sea turtles, dolphins and glowing jellyfish on a bed",
+           desc:"A soft deep-sea print blanket in FULL — dark-blue water, sea turtles, dolphins, glowing jellyfish and coral. Pairs with the Full sheet set on this shelf.",
+           verse:"Full-size deep-sea warm."},
+          {id:"deepsea-blanket-queen", name:"Deep-Sea Print Blanket — Queen", cat:"Deep-Sea Home", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded deep-sea print blanket with sea turtles, dolphins and glowing jellyfish on a bed",
+           desc:"A soft deep-sea print blanket in QUEEN — dark-blue water, sea turtles, dolphins, glowing jellyfish and coral. Pairs with the Queen sheet set on this shelf.",
+           verse:"Queen-size deep-sea warm."},
+          {id:"deepsea-blanket-king", name:"Deep-Sea Print Blanket — King", cat:"Deep-Sea Home", price:49.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A folded deep-sea print blanket with sea turtles, dolphins and glowing jellyfish on a bed",
+           desc:"A soft deep-sea print blanket in KING — dark-blue water, sea turtles, dolphins, glowing jellyfish and coral. The biggest blanket on the shelf, for the biggest bed. Pairs with the King sheet set.",
+           verse:"King-size deep-sea warm."},
+          {id:"stitch-tee-target", name:"Lilo & Stitch Tee — Licensed Sourcing Target", cat:"Lilo & Stitch Targets", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Tropical Hawaiian flat lay with a hibiscus-print towel, plumeria and a ukulele — a placeholder photo, not character artwork",
+           desc:"SOURCING TARGET — reserve your interest at this target price. A Lilo & Stitch tee in sizes XS–3XL, completed only once a licensed supplier is verified for that exact item. No counterfeit logos or artwork, ever. Photo is a tropical-inspired placeholder from our store, not the actual character artwork — availability is confirmed before any payment is kept.",
+           verse:"Ohana style — the licensed way, or not at all."},
+          {id:"stitch-hoodie-target", name:"Lilo & Stitch Hoodie — Licensed Sourcing Target", cat:"Lilo & Stitch Targets", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Tropical Hawaiian flat lay with hibiscus and plumeria — a placeholder photo, not character artwork",
+           desc:"SOURCING TARGET — a Lilo & Stitch hoodie in sizes XS–3XL at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit logos or artwork, ever. Photo is a tropical-inspired placeholder, not the actual character artwork — availability confirmed before payment is kept.",
+           verse:"Island cozy — licensed only."},
+          {id:"stitch-plush-target", name:"Stitch Plush — Licensed Sourcing Target", cat:"Lilo & Stitch Targets", price:21.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Tropical beach flat lay with a small blue plush and hibiscus towel — a placeholder photo, not the actual licensed plush",
+           desc:"SOURCING TARGET — a Stitch plush at this target price, completed only once a licensed supplier is verified. No counterfeit plush, ever. Photo is a tropical-inspired placeholder (a generic blue plush on the beach), not the actual licensed item — availability confirmed before payment is kept.",
+           verse:"The blue little guy — the real licensed one only."},
+          {id:"stitch-towel-blanket-target", name:"Lilo & Stitch Beach Towel & Blanket — Licensed Sourcing Targets", cat:"Lilo & Stitch Targets", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A bright hibiscus-print tropical beach towel on sand with plumeria and sunglasses — a placeholder photo, not character artwork",
+           desc:"SOURCING TARGET — a Lilo & Stitch beach towel or throw blanket at this target price (say which in your order note), completed only once a licensed supplier is verified for that exact item. No counterfeit artwork, ever. Photo is a tropical-inspired placeholder, not the actual item — availability confirmed before payment is kept.",
+           verse:"Beach-day ohana — licensed only."},
+          {id:"stitch-kids-set-target", name:"Lilo & Stitch Kids Set — Licensed Sourcing Target", cat:"Lilo & Stitch Targets", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Tropical Hawaiian beach flat lay for a kids set — a placeholder photo, not character artwork",
+           desc:"SOURCING TARGET — a kids Lilo & Stitch set (tee plus shorts or pajamas, supplier-dependent) at this target price, completed only once a licensed supplier is verified. Put the child's size in your order note. No counterfeit artwork, ever — availability confirmed before payment is kept.",
+           verse:"For the littlest ohana — licensed only."},
+          {id:"stitch-home-target", name:"Lilo & Stitch Home Set — Licensed Sourcing Target", cat:"Lilo & Stitch Targets", price:39.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"Tropical Hawaiian flat lay — a placeholder photo for a home set, not character artwork",
+           desc:"SOURCING TARGET — Lilo & Stitch home goods (pillowcase, throw pillow or kitchen towel set, supplier-dependent) at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit artwork, ever — availability confirmed before payment is kept.",
+           verse:"A little island in the house — licensed only."},
+          {id:"jack-sally-tee-target", name:"Jack & Sally Tee — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a moonlit Jack and Sally tee — not character artwork",
+           desc:"SOURCING TARGET — reserve your interest at this target price. A Jack Skellington & Sally tee (The Nightmare Before Christmas) in sizes XS–3XL, completed only once a licensed supplier is verified for that exact item. No counterfeit logos or artwork, ever. Photo is a moonlit-shore placeholder from our store, not the actual character artwork — availability confirmed before payment is kept.",
+           verse:"Simply meant to be — the licensed way."},
+          {id:"jack-sally-hoodie-target", name:"Jack & Sally Hoodie — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:44.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a Jack and Sally hoodie — not character artwork",
+           desc:"SOURCING TARGET — a Jack & Sally hoodie in sizes XS–3XL at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit logos or artwork, ever. Photo is a placeholder, not the actual character artwork — availability confirmed before payment is kept.",
+           verse:"Halloween Town cozy — licensed only."},
+          {id:"jack-sally-blanket-target", name:"Jack & Sally Blanket — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:39.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a Jack and Sally blanket — not character artwork",
+           desc:"SOURCING TARGET — a Jack & Sally throw blanket at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit artwork, ever. Photo is a placeholder, not the actual item — availability confirmed before payment is kept.",
+           verse:"Spooky-soft — licensed only."},
+          {id:"jack-sally-plush-target", name:"Jack & Sally Plush Pair — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:34.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a Jack and Sally plush pair — not character artwork",
+           desc:"SOURCING TARGET — a Jack & Sally plush pair at this target price, completed only once a licensed supplier is verified. No counterfeit plush, ever. Photo is a placeholder, not the actual licensed items — availability confirmed before payment is kept.",
+           verse:"The pair, together — licensed only."},
+          {id:"jack-sally-decor-target", name:"Jack & Sally Mug & Decor Set — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:27.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a Jack and Sally mug and decor set — not character artwork",
+           desc:"SOURCING TARGET — a Jack & Sally mug and small decor set at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit artwork, ever. Photo is a placeholder, not the actual items — availability confirmed before payment is kept.",
+           verse:"For the shelf and the cocoa — licensed only."},
+          {id:"jack-sally-pajama-target", name:"Jack & Sally Pajama Set — Licensed Sourcing Target", cat:"Jack & Sally Targets", price:32.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A lighthouse shore photo used as a placeholder for a Jack and Sally pajama set — not character artwork",
+           desc:"SOURCING TARGET — a Jack & Sally pajama set in sizes XS–3XL at this target price, completed only once a licensed supplier is verified for that exact item. No counterfeit artwork, ever. Photo is a placeholder, not the actual item — availability confirmed before payment is kept.",
+           verse:"Nightmare-before-bedtime — licensed only."},
+          {id:"ps5-spiderman2", name:"Marvel's Spider-Man 2 — PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic blue and black game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used PS5 disc of Marvel's Spider-Man 2, tested before shipping. Price and availability are price-checked and confirmed before payment is kept — used stock moves fast and is never guaranteed until confirmed. Real disc only: no pirated games, no download codes sold as discs.",
+           verse:"Big game, small price — confirmed first."},
+          {id:"ps5-astrobot", name:"Astro Bot — PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:27.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with black and white controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used PS5 disc of Astro Bot, tested before shipping. Price and availability price-checked and confirmed before payment is kept. Real disc only: no pirated games, no download codes sold as discs.",
+           verse:"The happiest PS5 game, the cheap way."},
+          {id:"ps-gow-ragnarok", name:"God of War Ragnarök — PS4 / PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used disc of God of War Ragnarök — say PS4 or PS5 version in your order note. Tested before shipping; price and availability confirmed before payment is kept. Real disc only: no pirated games.",
+           verse:"Father, son, and a bargain."},
+          {id:"ps-elden-ring", name:"Elden Ring — PS4 / PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used disc of Elden Ring — say PS4 or PS5 version in your order note. Tested before shipping; price and availability confirmed before payment is kept. Real disc only: no pirated games.",
+           verse:"Rise, Tarnished — for less."},
+          {id:"ps5-helldivers2", name:"Helldivers 2 — PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:22.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used PS5 disc of Helldivers 2, tested before shipping. Price and availability price-checked and confirmed before payment is kept. Real disc only: no pirated games.",
+           verse:"Squad up, cheap."},
+          {id:"ps5-gt7", name:"Gran Turismo 7 — PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:24.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used PS5 disc of Gran Turismo 7, tested before shipping. Price and availability price-checked and confirmed before payment is kept. Real disc only: no pirated games.",
+           verse:"Full speed, half price energy."},
+          {id:"ps5-wukong", name:"Black Myth: Wukong — PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used PS5 disc of Black Myth: Wukong, tested before shipping. Price and availability price-checked and confirmed before payment is kept — this one sells out fast used. Real disc only: no pirated games.",
+           verse:"The Monkey King, the cheap route."},
+          {id:"ps-cod-bo6", name:"Call of Duty: Black Ops 6 — PS4 / PS5 (Used Disc, Price-Check)", cat:"PS4 & PS5 Games", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — game covers are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. A used disc of Call of Duty: Black Ops 6 — say PS4 or PS5 version in your order note. Tested before shipping; price and availability confirmed before payment is kept. Real disc only: no pirated games.",
+           verse:"The latest lobby, the lowest shelf price we can find."},
+          {id:"ps4-family-bundle", name:"PS4 Family Game Bundle — 3 Used Discs (Price-Check)", cat:"PS4 & PS5 Games", price:29.99, img:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+           alt:"A stack of generic game cases with controllers — the bundle's exact titles are confirmed at price-check, not pictured",
+           desc:"CHEAP USED FIND — target price shown. Three used PS4 discs bundled cheap — family-friendly mix, exact titles confirmed at price-check before payment is kept, because used stock changes daily. Every disc tested. Real discs only: no pirated games, no codes sold as discs.",
+           verse:"Three games, one little price — titles confirmed first."}
+        ];
+        var DOMAIN_FEE = 2.99;
+        var basket = {};
+        var activeCat = "All";
+        var query = "";
+        var grid = document.getElementById("grid");
+        var chipsEl = document.getElementById("chips");
+        var emptyMsg = document.getElementById("emptyMsg");
+        var resultCount = document.getElementById("resultCount");
+        function money(n){ return "$" + n.toFixed(2); }
+        function cats(){ var s=["All"]; PRODUCTS.forEach(function(p){ if(s.indexOf(p.cat)<0) s.push(p.cat); }); return s; }
+        function renderChips(){
+          chipsEl.innerHTML = "";
+          cats().forEach(function(c){
+            var b=document.createElement("button");
+            b.type="button"; b.className="chip"; b.textContent=c;
+            b.setAttribute("aria-pressed", c===activeCat ? "true":"false");
+            b.addEventListener("click", function(){ activeCat=c; renderChips(); renderGrid(); });
+            chipsEl.appendChild(b);
+          });
+        }
+        function renderGrid(){
+          var list = PRODUCTS.filter(function(p){
+            var okCat = activeCat==="All" || p.cat===activeCat;
+            var q = query.trim().toLowerCase();
+            var okQ = !q || (p.name+" "+p.cat+" "+p.desc).toLowerCase().indexOf(q)>=0;
+            return okCat && okQ;
+          });
+          grid.innerHTML="";
+          list.forEach(function(p){
+            var card=document.createElement("article"); card.className="card";
+            card.innerHTML =
+              '<img loading="lazy" decoding="async" src="'+p.img+'" alt="">' +
+              '<div class="body">' +
+                '<span class="tag"></span>' +
+                '<h3></h3><p class="desc"></p><p class="verse-line"></p>' +
+                '<div class="price-row"><span class="price">'+money(p.price)+'</span>' +
+                '<button class="add-btn" type="button">Add to basket</button></div>' +
+              '</div>';
+            card.querySelector("img").alt = p.alt;
+            card.querySelector(".tag").textContent = p.cat;
+            card.querySelector("h3").textContent = p.name;
+            card.querySelector(".desc").textContent = p.desc;
+            card.querySelector(".verse-line").textContent = p.verse;
+            card.querySelector(".add-btn").addEventListener("click", function(){ var b=this; addToBasket(p.id); var o=b.textContent; b.textContent="\u2713 Added to basket"; setTimeout(function(){b.textContent=o;},1500); });
+            grid.appendChild(card);
+          });
+          emptyMsg.hidden = list.length>0;
+          resultCount.textContent = list.length + (list.length===1 ? " item" : " items");
+        }
+        function basketCount(){ var n=0; for(var k in basket) n+=basket[k]; return n; }
+        function basketSubtotal(){ var s=0; PRODUCTS.forEach(function(p){ if(basket[p.id]) s+=p.price*basket[p.id]; }); return s; }
+        function renderBasket(){
+          document.getElementById("basketTotal").textContent = money(basketSubtotal());
+          var box=document.getElementById("items"); box.innerHTML="";
+          var ids=Object.keys(basket);
+          if(!ids.length){ box.innerHTML='<p class="empty-note">Your basket is empty — add something beautiful.</p>'; }
+          ids.forEach(function(id){
+            var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
+            var row=document.createElement("div"); row.className="item";
+            row.innerHTML='<img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div class="info"><strong></strong><span>'+money(p.price)+' each</span>'+
+              '<div class="qty"><button type="button" data-d="-1" aria-label="One less">&minus;</button><span></span><button type="button" data-d="1" aria-label="One more">+</button></div></div>'+
+              '<strong>'+money(p.price*basket[id])+'</strong>';
+            row.querySelector("img").alt=p.alt;
+            row.querySelector(".info strong").textContent=p.name;
+            row.querySelector(".qty span").textContent=basket[id];
+            row.querySelectorAll(".qty button").forEach(function(btn){
+              btn.addEventListener("click", function(){
+                basket[id]+= parseInt(btn.getAttribute("data-d"),10);
+                if(basket[id]<=0) delete basket[id];
+                renderBasket();
+              });
+            });
+            box.appendChild(row);
+          });
+          var sub=basketSubtotal();
+          document.getElementById("subTotal").textContent=money(sub);
+          document.getElementById("grandTotal").textContent=money(ids.length? sub+DOMAIN_FEE : 0);
+        }
+        function addToBasket(id){
+          basket[id]=(basket[id]||0)+1;
+          renderBasket();
+          var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
+          showToast(p.name+" added to your basket");
+        }
+        var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
+        var closeTimer=null;
+        function openBasket(){
+          clearTimeout(closeTimer);
+          drawer.hidden=false;
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){ drawer.classList.add("open"); scrim.classList.add("open"); }); });
+        }
+        function closeBasket(){
+          drawer.classList.remove("open"); scrim.classList.remove("open");
+          closeTimer=setTimeout(function(){ drawer.hidden=true; }, 280);
+        }
+        document.getElementById("openBasket").addEventListener("click", openBasket);
+        document.getElementById("closeBasket").addEventListener("click", closeBasket);
+        scrim.addEventListener("click", closeBasket);
+        document.getElementById("search").addEventListener("input", function(e){ query=e.target.value; renderGrid(); });
+        document.getElementById("copyOrder").addEventListener("click", function(){
+          var ids=Object.keys(basket);
+          if(!ids.length){ showToast("Your basket is empty"); return; }
+          var lines=["Kimberly's Salt Life Store — Order",""];
+          ids.forEach(function(id){
+            var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
+            lines.push(basket[id]+" x "+p.name+" — "+money(p.price*basket[id]));
+          });
+          var hasCert = ids.some(function(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; return p && p.cert; });
+          if(hasCert){
+            var cn = document.getElementById("certName");
+            var cname = cn && cn.value.trim() ? cn.value.trim() : "(buyer name to be added)";
+            lines.push("", "Includes printed Certificate of Origin & Authenticity card(s) for the sand vial(s), personalized for: "+cname);
+          }
+          lines.push("", "Subtotal: "+money(basketSubtotal()), "Domain fee: "+money(DOMAIN_FEE), "Total: "+money(basketSubtotal()+DOMAIN_FEE));
+          var text=lines.join("\n");
+          window.__hardCopy(text, document.getElementById("copyOrder"),
+            document.getElementById("copyOrderStatus"), document.getElementById("copyOrderManual"),
+            "\u2713 Order summary copied \u2014 paste it with your Venmo or Square payment.");
+        });
+        var sendingOrder=false;
+        document.getElementById("sendOrderForm").addEventListener("submit", function(e){
+          e.preventDefault();
+          if(sendingOrder) return;
+          var st=document.getElementById("sendOrderStatus");
+          var ids=Object.keys(basket);
+          if(!ids.length){ st.textContent="Your basket is empty \u2014 add something from the shelves first."; showToast("Your basket is empty"); return; }
+          var customer=document.getElementById("custName").value.trim();
+          var phone=document.getElementById("custPhone").value.trim();
+          var address=document.getElementById("custAddress").value.trim();
+          var notes=document.getElementById("custNotes").value.trim();
+          if(!customer||!phone||!address){ st.textContent="Please add your name, phone and delivery address so Kimberly can confirm and the supplier can ship direct to you."; return; }
+          var items=ids.map(function(id){
+            var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
+            return {name:p.name, qty:basket[id], price:p.price};
+          });
+          var hasCert=ids.some(function(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; return p && p.cert; });
+          var extra="Deliver to: "+address+(notes?" \u00b7 Notes: "+notes:"");
+          if(hasCert){
+            var cn=document.getElementById("certName");
+            extra+=" \u00b7 Certificate card for: "+(cn&&cn.value.trim()?cn.value.trim():customer);
+          }
+          items.push({name:extra, qty:1, price:0});
+          var total=+(basketSubtotal()+DOMAIN_FEE).toFixed(2);
+          var btn=document.getElementById("sendOrderBtn");
+          sendingOrder=true; btn.disabled=true; btn.textContent="Sending order\u2026";
+          st.textContent="Sending your order to Kimberly\u2019s live board\u2026";
+          var slow=setTimeout(function(){ st.textContent="Still sending \u2014 the free server is waking up, this can take up to a minute. Don\u2019t tap again."; },4000);
+          var fetchFn=window.liveFetch||function(path,opts){ return fetch("https://second-chance-backend-sjqc.onrender.com"+path,opts); };
+          fetchFn("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({store:"kim",customer:customer,phone:phone,items:items,total:total})})
+          .then(function(res){ if(!res.ok) throw new Error("order "+res.status); return res.json().catch(function(){return {};}); })
+          .then(function(){
+            clearTimeout(slow);
+            if(window.setLiveBanner) window.setLiveBanner("live",null);
+            st.textContent="\u2713 Order sent \u2014 it\u2019s on Kimberly\u2019s live owner board. Total: "+money(total)+". Kimberly will confirm with you at "+phone+" \u2014 don\u2019t pay until she confirms. Thank you!";
+            showToast("Order sent to Kimberly \u2713");
+            if(window.loadLiveOrdersIfUnlocked) window.loadLiveOrdersIfUnlocked();
+          }).catch(function(){
+            clearTimeout(slow);
+            if(window.setLiveBanner) window.setLiveBanner("error");
+            st.textContent="\u26a0\ufe0f Your order did NOT reach the server yet \u2014 it may still be waking up. Your basket and details are still here. Wait a few seconds and tap Send again, or copy the order summary below and send it to Kimberly. Don\u2019t pay until Kimberly confirms.";
+          }).then(function(){ sendingOrder=false; btn.disabled=false; btn.textContent="Send my order to Kimberly"; });
+        });
+        var toastTimer=null;
+        function showToast(msg){
+          var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+          clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600);
+        }
+        var salesInput=document.getElementById("salesInput");
+        function renderSplit(){
+          var v=parseFloat(salesInput.value)||0; if(v<0) v=0;
+          document.getElementById("amtTax").textContent=money(v*0.30);
+          document.getElementById("amtSave").textContent=money(v*0.50);
+          document.getElementById("amtSpend").textContent=money(v*0.20);
+        }
+        salesInput.addEventListener("input", renderSplit);
+        renderChips(); renderGrid(); renderBasket(); renderSplit();
+      })();
+    </script>
+
+    <script>
+      /* ---------- Certificate of Origin & Authenticity ---------- */
+      (function () {
+        var VIALS = {
+          waikiki: { item: "Beach Sand Vial — Waikiki-Inspired",
+            origin: "Inspired by Waikiki Beach, Oahu, Hawaii",
+            sand: "Golden, fine-grain decorative sand in a corked glass vial",
+            source: "Decorative sand obtained from a legal commercial supplier. Inspired-by sand — NOT collected in Hawaii, where removing sand is restricted. No beach was disturbed for this vial." },
+          clearwater: { item: "Beach Sand Vial — Clearwater-Inspired",
+            origin: "Inspired by Clearwater Beach, Florida",
+            sand: "White, fine-grain decorative sand in a corked glass vial",
+            source: "Decorative sand obtained from a legal commercial supplier, inspired by Clearwater Beach and labeled as such. No beach was disturbed for this vial." },
+          outerbanks: { item: "Beach Sand Vial — Outer Banks-Inspired",
+            origin: "Inspired by the Outer Banks, North Carolina",
+            sand: "Blush-pink, fine-grain decorative sand in a corked glass vial",
+            source: "Decorative sand obtained from a legal commercial supplier, inspired by the Outer Banks and labeled as such. No beach was disturbed for this vial." },
+          trio: { item: "Beach Sand Vial Trio — Waikiki, Clearwater & Outer Banks (Inspired-By)",
+            origin: "Inspired by Waikiki Beach (Hawaii), Clearwater Beach (Florida), and the Outer Banks (North Carolina)",
+            sand: "Golden, white, and blush-pink fine-grain decorative sand in three corked glass vials",
+            source: "Decorative sand obtained from a legal commercial supplier. The Hawaii vial is inspired-by sand — NOT collected in Hawaii, where removing sand is restricted. No beach was disturbed for these vials." }
+        };
+        var nameInput = document.getElementById("certName");
+        var vialSel = document.getElementById("certVial");
+        if (!nameInput || !vialSel) return;
+        function current() { return VIALS[vialSel.value] || VIALS.waikiki; }
+        function buyer() { var v = nameInput.value.trim(); return v || "Your Name Here"; }
+        function render() {
+          var v = current();
+          document.getElementById("certBuyer").textContent = buyer();
+          document.getElementById("certItem").textContent = v.item;
+          document.getElementById("certOrigin").textContent = v.origin;
+          document.getElementById("certSand").textContent = v.sand;
+          document.getElementById("certSource").textContent = v.source;
+        }
+        function certText() {
+          var v = current();
+          return ["Kimberly's Salt Life Store", "Certificate of Origin & Authenticity", "",
+            "Presented to: " + buyer(), "",
+            "Item: " + v.item,
+            "Beach / Origin: " + v.origin,
+            "Sand color & type: " + v.sand,
+            "Source & method: " + v.source,
+            "Batch & date: Batch SLV-2026-12 · Prepared December 2026", "",
+            "Signed: Kimberly (Kim), Owner — Kimberly's Salt Life Store",
+            "Seal: Kimberly's Salt Life Store · Authentic", "",
+            "\u201CI give God all the glory and I couldn\u2019t do it without him\u201D",
+            "Brian J Woods, Second Chance"].join("\n");
+        }
+        nameInput.addEventListener("input", render);
+        vialSel.addEventListener("change", render);
+        render();
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg; toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+        }
+        document.getElementById("certCopy").addEventListener("click", function () {
+          window.__hardCopy(certText(), this,
+            document.getElementById("certCopyStatus"), document.getElementById("certCopyManual"),
+            "\u2713 Certificate text copied \u2014 paste it anywhere.");
+        });
+        document.getElementById("certDownload").addEventListener("click", function () {
+          var v = current();
+          var html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\" />" +
+            "<title>Certificate of Origin &amp; Authenticity — Kimberly's Salt Life Store</title>" +
+            "<style>body{font-family:Georgia,serif;color:#10333a;max-width:680px;margin:40px auto;padding:0 20px}" +
+            ".card{border:3px double #b8862f;border-radius:14px;padding:36px 30px;text-align:center}" +
+            ".store{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#0b6e6b}" +
+            "h1{font-weight:400;color:#074e52} .buyer{font-size:1.9rem;font-style:italic}" +
+            "table{margin:20px auto;text-align:left} td{padding:4px 10px;vertical-align:top} td.k{font-weight:700;color:#074e52}" +
+            ".sig{margin-top:28px;font-style:italic} .faith{margin-top:22px;font-style:italic} .by{font-size:.85rem;color:#44626a}</style></head><body>" +
+            "<div class=\"card\"><p class=\"store\">Kimberly's Salt Life Store</p>" +
+            "<h1>Certificate of Origin &amp; Authenticity</h1>" +
+            "<p>This certificate is proudly presented to</p><p class=\"buyer\"></p>" +
+            "<table>" +
+            "<tr><td class=\"k\">Item</td><td class=\"i1\"></td></tr>" +
+            "<tr><td class=\"k\">Beach / Origin</td><td class=\"i2\"></td></tr>" +
+            "<tr><td class=\"k\">Sand color &amp; type</td><td class=\"i3\"></td></tr>" +
+            "<tr><td class=\"k\">Source &amp; method</td><td class=\"i4\"></td></tr>" +
+            "<tr><td class=\"k\">Batch &amp; date</td><td>Batch SLV-2026-12 · Prepared December 2026</td></tr></table>" +
+            "<p class=\"sig\">Signed: Kimberly (Kim), Owner — Kimberly's Salt Life Store · Store Seal: Authentic</p>" +
+            "<p class=\"faith\">\u201CI give God all the glory and I couldn\u2019t do it without him\u201D</p>" +
+            "<p class=\"by\">Brian J Woods, Second Chance</p></div></body></html>";
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          doc.querySelector(".buyer").textContent = buyer();
+          doc.querySelector(".i1").textContent = v.item;
+          doc.querySelector(".i2").textContent = v.origin;
+          doc.querySelector(".i3").textContent = v.sand;
+          doc.querySelector(".i4").textContent = v.source;
+          var finalHtml = "<!doctype html>\n" + doc.documentElement.outerHTML;
+          var blob = new Blob([finalHtml], { type: "text/html" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "salt-life-certificate.html";
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          showToast("Certificate downloaded — open it to view or print it");
+        });
+      })();
+    </script>
+    <script>
+      (function(){
+        var btn=document.getElementById("copyPayLinks");
+        if(!btn) return;
+        btn.addEventListener("click", function(){
+          var v=(document.getElementById("payVenmo").value||"").trim();
+          var s=(document.getElementById("paySquare").value||"").trim();
+          var st=(document.getElementById("payStripe").value||"").trim();
+          var status=document.getElementById("copyPayStatus");
+          if(!v && !s && !st){
+            if(status){ status.textContent="Paste at least one pay link first \u2014 never bank numbers."; status.classList.add("show"); }
+            if(window.__toast) window.__toast("Paste at least one pay link first \u2014 never bank numbers");
+            return;
+          }
+          var lines=["Kimberly's Salt Life Store \u2014 My Pay Links","","Venmo: "+(v||"(not set up yet)"),"Square: "+(s||"(not set up yet)"),"Stripe: "+(st||"(not set up yet)"),"","$1 test: not done yet \u2014 please help me test before swapping the store link."];
+          window.__hardCopy(lines.join("\n"), btn, status, document.getElementById("copyPayManual"),
+            "\u2713 Pay links copied \u2014 now paste them in a message to Brian. Links only, no bank numbers.");
+        });
+      })();
+    </script>
+    <script>
+      /* ---------- Owner mailbox + order-filling board (in-page, this visit only) ---------- */
+      (function(){
+        function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
+        function status(id,msg){ var e=document.getElementById(id); if(e){e.textContent=msg;e.classList.add("show");} if(window.__toast)window.__toast(msg); }
+
+        /* Mailbox */
+        var mails=[], mailSeq=0;
+        var mailList=document.getElementById("mailList"), mailEmpty=document.getElementById("mailEmpty");
+        function renderMail(){
+          mailList.innerHTML=""; mailEmpty.hidden=mails.length>0;
+          mails.forEach(function(m){
+            var card=el("article","mail-card");
+            var head=el("h4",null,m.name+"  ");
+            var badge=el("span","badge"+(m.state==="Replied"?" done":""),m.state.toUpperCase());
+            head.appendChild(badge); card.appendChild(head);
+            var body=el("p",null,m.text); body.style.whiteSpace="pre-wrap"; body.hidden=!m.open; card.appendChild(body);
+            var reply=el("textarea","reply-box"); reply.placeholder="Write your reply to "+m.name+" here\u2026";
+            reply.value=m.reply; reply.hidden=!m.open; reply.setAttribute("aria-label","Reply to "+m.name);
+            reply.addEventListener("input",function(){ m.reply=reply.value; });
+            card.appendChild(reply);
+            var st=el("p","copy-status"); st.setAttribute("role","status"); st.setAttribute("aria-live","polite");
+            var manual=el("div","manual-copy"); manual.hidden=true;
+            var actions=el("div","card-actions");
+            var readBtn=el("button","btn btn-line",m.open?"Hide message":"Read message"); readBtn.type="button";
+            readBtn.addEventListener("click",function(){ m.open=!m.open; if(m.open&&m.state==="New")m.state="Read"; renderMail(); });
+            var copyBtn=el("button","btn btn-teal","Copy reply"); copyBtn.type="button";
+            copyBtn.addEventListener("click",function(){
+              m.reply=reply.value;
+              if(!m.reply.trim()){ st.textContent="Write your reply in the box first, then tap Copy reply."; st.classList.add("show"); return; }
+              window.__hardCopy(m.reply,copyBtn,st,manual,"\u2713 Reply copied \u2014 paste it to "+m.name+" in Messenger, text or email.");
+            });
+            var doneBtn=el("button","btn btn-line",m.state==="Replied"?"Replied \u2713":"Mark replied"); doneBtn.type="button";
+            doneBtn.addEventListener("click",function(){ m.state="Replied"; m.open=false; renderMail(); status("mailFormStatus","\u2713 Marked replied: "+m.name); });
+            var delBtn=el("button","btn btn-line","Delete"); delBtn.type="button";
+            delBtn.addEventListener("click",function(){ mails=mails.filter(function(x){return x.id!==m.id;}); renderMail(); });
+            actions.appendChild(readBtn); actions.appendChild(copyBtn); actions.appendChild(doneBtn); actions.appendChild(delBtn);
+            card.appendChild(actions); card.appendChild(st); card.appendChild(manual);
+            mailList.appendChild(card);
+          });
+        }
+        document.getElementById("mailForm").addEventListener("submit",function(e){
+          e.preventDefault();
+          var name=document.getElementById("mailName").value.trim()||"Customer";
+          var text=document.getElementById("mailText").value.trim();
+          if(!text){ status("mailFormStatus","Paste or type the customer\u2019s message first."); return; }
+          mails.unshift({id:++mailSeq,name:name,text:text,reply:"Hi "+name+", thank you for messaging Kimberly\u2019s Salt Life Store! ",state:"New",open:true});
+          document.getElementById("mailName").value=""; document.getElementById("mailText").value="";
+          renderMail();
+          status("mailFormStatus","\u2713 Message from "+name+" added below \u2014 read it, write your reply, tap Copy reply.");
+        });
+        renderMail();
+
+        /* Order board */
+        var orders=[], ordSeq=0;
+        var STEPS=["1. Payment checked","2. Ordered from supplier","3. Shipped / tracking sent","4. Done \u2014 customer taken care of"];
+        var orderList=document.getElementById("orderList"), orderEmpty=document.getElementById("orderEmpty");
+        function isDone(o){ return o.steps.every(function(x){return x;}); }
+        function renderOrders(){
+          var still=orders.filter(function(o){return !isDone(o);}).length;
+          document.getElementById("stillToFill").textContent=still;
+          orderList.innerHTML=""; orderEmpty.hidden=orders.length>0;
+          orders.forEach(function(o){
+            var done=isDone(o);
+            var card=el("article","order-card");
+            var head=el("h4",null,o.name+"  ");
+            head.appendChild(el("span","badge"+(done?" done":""),done?"DONE \u2713":"STILL TO FILL"));
+            card.appendChild(head);
+            var info=o.items+(o.total?"  \u00b7  Paid: $"+o.total:"")+"  \u00b7  "+o.pay+(o.note?"  \u00b7  Note: "+o.note:"");
+            var p=el("p",null,info); p.style.whiteSpace="pre-wrap"; card.appendChild(p);
+            var doneCount=o.steps.filter(function(x){return x;}).length;
+            card.appendChild(el("p",null,"Fill steps tapped done: "+doneCount+" of 4"+(done?" \u2014 this order is filled.":" \u2014 tap each step below as you do it.")));
+            var wrap=el("div","fill-steps");
+            STEPS.forEach(function(label,i){
+              var b=el("button","fill-step",(o.steps[i]?"\u2713 ":"")+label); b.type="button";
+              b.setAttribute("aria-pressed",o.steps[i]?"true":"false");
+              b.addEventListener("click",function(){ o.steps[i]=!o.steps[i]; renderOrders(); });
+              wrap.appendChild(b);
+            });
+            card.appendChild(wrap);
+            var st=el("p","copy-status"); st.setAttribute("role","status"); st.setAttribute("aria-live","polite");
+            var manual=el("div","manual-copy"); manual.hidden=true;
+            var actions=el("div","card-actions");
+            var copyBtn=el("button","btn btn-teal","Copy fill summary"); copyBtn.type="button";
+            copyBtn.addEventListener("click",function(){
+              var lines=["Kimberly\u2019s Salt Life Store \u2014 Order to fill","","Customer: "+o.name,"Items: "+o.items,
+                "Total paid: "+(o.total?"$"+o.total:"(not entered)"),"Paid by: "+o.pay,"Note: "+(o.note||"(none)"),"",
+                "Fill steps:"];
+              STEPS.forEach(function(label,i){ lines.push((o.steps[i]?"[x] ":"[ ] ")+label); });
+              lines.push("",done?"Status: DONE":"Status: STILL TO FILL");
+              window.__hardCopy(lines.join("\n"),copyBtn,st,manual,"\u2713 Fill summary copied \u2014 paste it somewhere safe before closing this page.");
+            });
+            var delBtn=el("button","btn btn-line","Delete order"); delBtn.type="button";
+            delBtn.addEventListener("click",function(){ orders=orders.filter(function(x){return x.id!==o.id;}); renderOrders(); });
+            actions.appendChild(copyBtn); actions.appendChild(delBtn);
+            card.appendChild(actions); card.appendChild(st); card.appendChild(manual);
+            orderList.appendChild(card);
+          });
+        }
+        document.getElementById("orderForm").addEventListener("submit",function(e){
+          e.preventDefault();
+          var name=document.getElementById("ordName").value.trim();
+          var items=document.getElementById("ordItems").value.trim();
+          if(!name||!items){ status("orderFormStatus","Add the customer name and the item(s) first \u2014 both are needed."); return; }
+          orders.unshift({id:++ordSeq,name:name,items:items,
+            total:document.getElementById("ordTotal").value.trim(),
+            pay:document.getElementById("ordPay").value,
+            note:document.getElementById("ordNote").value.trim(),
+            steps:[false,false,false,false]});
+          ["ordName","ordTotal","ordItems","ordNote"].forEach(function(id){document.getElementById(id).value="";});
+          renderOrders();
+          status("orderFormStatus","\u2713 Order for "+name+" added to the board \u2014 tap the fill steps as you do them.");
+          document.getElementById("orders").scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        renderOrders();
+      })();
+    </script>
+
+    <script>
+      /* Live backend — Kimberly's orders sync phone-to-phone. All rights Kimberly's. */
+      (function(){
+        var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+        var ownerCodeValue="", liveUnlocked=false, liveLoading=false, liveOrders=[];
+        function $(id){ return document.getElementById(id); }
+        function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+        function setLiveBanner(state,count){
+          var t=$("liveBannerText"), r=$("liveRetryBtn"); if(!t) return;
+          if(state==="live"){ t.textContent="\uD83D\uDFE2 Live order system connected"+(count!=null?" \u2014 "+count+" live order"+(count===1?"":"s")+" on Kimberly\u2019s board":"")+". Orders sent here land on Kimberly\u2019s owner board by themselves."; if(r) r.hidden=true; }
+          else if(state==="error"){ t.textContent="\u26a0\ufe0f Couldn\u2019t reach the live order system just now \u2014 the free server may still be waking up (it sleeps when nobody is using it). Wait a few seconds and tap Try again. You can still shop."; if(r) r.hidden=false; }
+          else { t.textContent="\u23f3 Connecting to Kimberly\u2019s live order system\u2026 first load can take up to a minute while the free server wakes up. You can shop right now \u2014 hang tight, don\u2019t tap twice."; if(r) r.hidden=true; }
+        }
+        function liveFetch(path,opts){
+          opts=opts||{};
+          if(window.AbortController){ var ctrl=new AbortController(); opts.signal=ctrl.signal; setTimeout(function(){ try{ctrl.abort();}catch(e){} },90000); }
+          return fetch(LIVE_API+path,opts);
+        }
+        window.liveFetch=liveFetch; window.setLiveBanner=setLiveBanner;
+        function pingLive(){ setLiveBanner("waking"); liveFetch("/health").then(function(res){ if(!res.ok) throw new Error("bad"); setLiveBanner("live",liveUnlocked?liveOrders.length:null); }).catch(function(){ setLiveBanner("error"); }); }
+        if($("liveRetryBtn")) $("liveRetryBtn").onclick=pingLive;
+        pingLive();
+        function itemsText(items){
+          if(typeof items==="string"){ try{ items=JSON.parse(items); }catch(e){ return items; } }
+          if(Array.isArray(items)) return items.map(function(it){
+            if(it&&typeof it==="object") return (it.name||it.item||"Item")+((it.qty&&it.qty>1)?" x"+it.qty:"")+((it.price)?" \u2014 $"+Number(it.price).toFixed(2):"");
+            return String(it);
+          }).join("; ");
+          return String(items==null?"":items);
+        }
+        function renderLive(){
+          var list=$("liveBoardList"); if(!list) return;
+          if(!liveOrders.length){ list.innerHTML='<p>No live orders yet, Kimberly.</p>'; return; }
+          list.innerHTML=liveOrders.map(function(o){
+            var when=o.createdAt||o.created_at||o.time||o.date||"";
+            var whenTxt=when?new Date(when).toLocaleString():"";
+            if(whenTxt==="Invalid Date") whenTxt=String(when);
+            var t=Number(o.total)||0;
+            return '<div class="live-order"><p><strong>'+esc(itemsText(o.items))+'</strong></p><p>'+esc(o.customer||o.name||"Customer")+(o.phone?" \u00b7 "+esc(o.phone):"")+(t?" \u00b7 $"+t.toFixed(2):"")+(o.status?" \u00b7 "+esc(o.status):"")+(whenTxt?"<br>"+esc(whenTxt):"")+'</p></div>';
+          }).join("");
+        }
+        function loadLiveOrders(manual){
+          var st=$("liveBoardStatus");
+          if(!ownerCodeValue){ if(manual&&st) st.textContent="Locked \u2014 enter your owner code above first, then tap Load my live orders. Customer names and phones are never shown to visitors."; return; }
+          if(liveLoading) return; liveLoading=true;
+          if(manual&&st) st.textContent="Loading your live orders\u2026 if the server was asleep this can take up to a minute.";
+          liveFetch("/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
+            if(res.status===401||res.status===403){ ownerCodeValue=""; liveUnlocked=false; liveOrders=[]; renderLive(); if(st) st.textContent="That owner code didn\u2019t work \u2014 check it and try again."; throw new Error("unauthorized"); }
+            if(!res.ok) throw new Error("bad");
+            return res.json();
+          }).then(function(data){
+            var all=(data&&data.orders)||data||[];
+            liveOrders=all.filter(function(o){ return o&&String(o.store||"").toLowerCase()==="kim"; });
+            liveUnlocked=true; renderLive(); setLiveBanner("live",liveOrders.length);
+            if(st) st.textContent=liveOrders.length?(liveOrders.length+" live order"+(liveOrders.length===1?"":"s")+" \u2014 newest first. Confirm payment landed in YOUR account, then order from your supplier."):"No live orders yet, Kimberly.";
+          }).catch(function(err){
+            if(err&&err.message==="unauthorized") return;
+            if(!liveUnlocked){ setLiveBanner("error"); if(st) st.textContent="Couldn\u2019t reach the live order system \u2014 the free server may still be waking up. Wait a few seconds and tap Load my live orders again."; }
+            else if(st) st.textContent="Refresh didn\u2019t go through \u2014 showing the last live orders loaded. Tap Refresh to try again.";
+          }).then(function(){ liveLoading=false; });
+        }
+        window.loadLiveOrdersIfUnlocked=function(){ if(ownerCodeValue&&liveUnlocked) loadLiveOrders(false); };
+        function unlockBoard(){ ownerCodeValue=$("ownerCode").value.replace(/^\s+|\s+$/g,""); if(!ownerCodeValue){ $("liveBoardStatus").textContent="Enter your owner code first, then tap Load my live orders."; return; } loadLiveOrders(true); }
+        if($("unlockBoardBtn")) $("unlockBoardBtn").onclick=unlockBoard;
+        if($("refreshBoardBtn")) $("refreshBoardBtn").onclick=function(){ if(!ownerCodeValue) unlockBoard(); else loadLiveOrders(true); };
+        if($("ownerCode")) $("ownerCode").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); unlockBoard(); } });
+        setInterval(function(){ if(ownerCodeValue&&liveUnlocked) loadLiveOrders(false); },60000);
+      })();
+    </script>
+  </body>
+</html>
