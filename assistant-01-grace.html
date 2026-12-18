@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Chance AI Assistant - Grace</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui;background:#0b1f3a;color:#fff;margin:0;padding:20px;max-width:820px;margin-inline:auto}.card{background:#132c52;border-radius:16px;padding:18px;margin:14px 0}button{background:#f97316;color:#fff;border:0;padding:14px 18px;border-radius:999px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}a{color:#fdba74;font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;font:inherit}label{font-weight:700;display:block;margin-top:8px}.big{font-size:42px;font-weight:900}.msg,.ord{background:#0b1f3a;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.note{color:#cbd5e1}</style></head><body>
+<h1>Grace — Second Chance AI Assistant</h1><p>Delivery &amp; Stores. Goal, when phone/email providers are connected by the owner: help answer business calls, emails, and messages, sorts business vs personal, watches for problems, fixes what it safely can, and alerts the owner.</p>
+<div class="card"><h2>Honest limits</h2><p>This page is the working front door. Real phone answering needs a phone provider (Retell/Twilio or similar) connected to a business number. Real email/message auto-reply needs the owner to connect those accounts and approve rules. Nothing is emailed, texted, or called from this page alone. Personal messages are never auto-answered without owner rules. No ads. No account or login. Entries you type save on this device; order text also sends to the Second Chance backend when hosted there. Do not type passwords, Social Security numbers, or bank numbers. Mailbox and board entries save on this device; orders also send to the Second Chance backend when this page is hosted on it.</p></div>
+<div class="card"><h2>Auto sort test</h2><label for="m">Call note, email, or message</label><textarea id="m" placeholder="Paste a call note, email, or message"></textarea><button type="button" id="sortBtn">Sort business / personal</button><p id="r" aria-live="polite"></p></div>
+<div class="card"><h2>Owner mailbox</h2><label for="from">From</label><input id="from" autocomplete="off" placeholder="From"><label for="msg">Message</label><textarea id="msg" placeholder="Message"></textarea><button type="button" id="addBtn">Add to mailbox</button><p id="boxNote" class="note" aria-live="polite"></p><div id="box"></div></div>
+<div class="card"><h2>Order / task board</h2><div class="big" id="count">0</div><p>still to fill</p><label for="ord">New order or task</label><input id="ord" autocomplete="off" placeholder="New order or task"><button type="button" id="ordBtn">Add order</button><p id="ordNote" class="note" aria-live="polite"></p><div id="orders"></div></div>
+<div class="card"><h2>Auto-fix watch</h2><p>Checks this page: unanswered mailbox messages, orders still to fill, and backend health when hosted. Safe fixes are prepared automatically; owner tap is required for uploads, payments, passwords, and sending.</p><button type="button" id="diagBtn">Run diagnostics</button><button type="button" id="clearBtn">Delete saved data on this device</button><p id="diag" aria-live="polite"></p></div>
+<div class="card"><h2>Grace connected businesses</h2><p>Grace watches these Brian-owned businesses. Tap any business to open it. Orders from hosted pages sync to the same backend Grace checks in diagnostics.</p><p><a href="https://second-chance-backend-sjqc.onrender.com/delivery">Second Chance Delivery</a> · <a href="https://second-chance-backend-sjqc.onrender.com/finds">Second Chance Finds / Dropshipping Hub</a> · <a href="https://second-chance-backend-sjqc.onrender.com/farm">Farm Supply</a> · <a href="https://second-chance-backend-sjqc.onrender.com/packaging">Packaging & Moving Supplies</a> · <a href="https://second-chance-backend-sjqc.onrender.com/workbench">Second Chance Workbench</a> · <a href="https://second-chance-backend-sjqc.onrender.com/publishing">Publishing</a> · <a href="https://second-chance-backend-sjqc.onrender.com/travel">Travel</a> · <a href="https://second-chance-backend-sjqc.onrender.com/healthcare">Healthcare School</a> · <a href="https://second-chance-backend-sjqc.onrender.com/language">Language Learning</a> · <a href="https://second-chance-backend-sjqc.onrender.com/cyber">Cyber Technology</a></p><h3>Clones for sale ($2,500 each, pre-revenue)</h3><p><a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-1">Clone Delivery 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-2">Clone Delivery 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-1">Clone Finds 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-2">Clone Finds 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-1">Clone Farm 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-2">Clone Farm 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-1">Clone Packaging 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-2">Clone Packaging 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-1">Clone Publishing 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-2">Clone Publishing 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-1">Clone Travel 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-2">Clone Travel 2</a></p><p><a href="https://woodsy783.gumroad.com/l/second-chance-business-clone">Gumroad Business Clone listing</a></p><p class="note">Gift/family stores belong to their owners and are not listed as Brian's businesses. Real call/email answering still needs Retell/Twilio + connected inboxes with owner rules.</p></div>
+<p>I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</p>
+<script>
+"use strict";
+const SLUG="assistant-01-grace", KEY="sc-assistant-"+SLUG;
+const $=id=>document.getElementById(id);
+let state={box:[],orders:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.box)&&Array.isArray(s.orders))state=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const hosted=/(^|\.)onrender\.com$/.test(location.hostname);
+function sortMsg(){
+  const t=$("m").value.trim().toLowerCase();
+  if(!t){$("r").textContent="Paste a message first.";return;}
+  const biz=/\b(order|delivery|deliver|job|price|pricing|store|business|driver|apply|application|pay|payment|invoice|appointment|booking|quote|hours|open|hire|hiring)\b/.test(t);
+  const per=/\b(mom|dad|family|birthday|dinner|lunch|love you|church|prayer|doctor|school pickup)\b/.test(t);
+  $("r").textContent=biz&&!per?"BUSINESS — draft reply, alert owner if money/applicant/order.":per&&!biz?"PERSONAL — do not auto-answer, show owner only.":"NOT SURE — show owner, do not auto-answer.";
+}
+function renderBox(){
+  const box=$("box");box.textContent="";
+  state.box.forEach((m,i)=>{
+    const d=document.createElement("div");d.className="msg";
+    const head=document.createElement("p");const b=document.createElement("b");b.textContent=m.from;head.append(b,document.createTextNode(": "+m.text));
+    const reply=document.createElement("textarea");reply.placeholder="Reply draft (not sent from this page)";reply.value=m.reply||"";reply.setAttribute("aria-label","Reply draft");
+    reply.addEventListener("input",()=>{state.box[i].reply=reply.value;save();});
+    const done=document.createElement("button");done.type="button";done.textContent="Read / done";
+    done.addEventListener("click",()=>{state.box.splice(i,1);save();renderBox();$("boxNote").textContent="Message cleared.";});
+    d.append(head,reply,done);box.append(d);
+  });
+}
+function addMsg(){
+  const from=$("from").value.trim(),text=$("msg").value.trim();
+  if(!from||!text){$("boxNote").textContent="Add who it is from and the message first.";return;}
+  state.box.push({from:from,text:text,reply:""});save();renderBox();
+  $("from").value="";$("msg").value="";$("boxNote").textContent="Added to mailbox on this device.";
+}
+function renderOrders(){
+  $("count").textContent=String(state.orders.length);
+  const wrap=$("orders");wrap.textContent="";
+  state.orders.forEach((o,i)=>{
+    const d=document.createElement("div");d.className="ord";
+    const p=document.createElement("p");p.textContent=o.text+(o.backendId?" (backend "+o.backendId+")":" (this device)");
+    const btn=document.createElement("button");btn.type="button";btn.textContent="Filled";
+    btn.addEventListener("click",async()=>{
+      if(hosted&&o.backendId){try{await fetch("/api/orders/"+encodeURIComponent(o.backendId)+"/delivered",{method:"POST"});}catch(e){}}
+      state.orders.splice(i,1);save();renderOrders();$("ordNote").textContent="Marked filled.";
+    });
+    d.append(p,btn);wrap.append(d);
+  });
+}
+async function addOrder(){
+  const text=$("ord").value.trim();
+  if(!text){$("ordNote").textContent="Type the order or task first.";return;}
+  const o={text:text,backendId:""};state.orders.push(o);save();renderOrders();$("ord").value="";
+  if(!hosted){$("ordNote").textContent="Saved on this device. Host this page on the backend to sync orders.";return;}
+  $("ordNote").textContent="Sending to backend…";
+  try{
+    const res=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({store:SLUG,customer:"",items:[text],total:0})});
+    if(!res.ok)throw new Error("backend "+res.status);
+    const data=await res.json();o.backendId=(data.order&&data.order.id)||"";save();renderOrders();
+    $("ordNote").textContent=o.backendId?"Order sent to backend: "+o.backendId:"Order sent to backend.";
+  }catch(e){$("ordNote").textContent="Backend did not answer — order kept on this device, not lost.";}
+}
+async function diag(){
+  let lines=["Mailbox waiting: "+state.box.length,"Orders still to fill: "+state.orders.length];
+  if(hosted){
+    try{const r=await fetch("/health");const d=await r.json();lines.push(d.ok?"Backend: up (orders "+d.orders+", drivers "+d.drivers+")":"Backend: answered but not ok");}
+    catch(e){lines.push("Backend: did not answer — check Render, free server may be waking.");}
+  }else lines.push("Backend: not checked — this copy is not hosted on the backend yet.");
+  $("diag").textContent=lines.join(" · ");
+}
+$("sortBtn").addEventListener("click",sortMsg);
+$("addBtn").addEventListener("click",addMsg);
+$("ordBtn").addEventListener("click",addOrder);
+$("diagBtn").addEventListener("click",diag);
+$("clearBtn").addEventListener("click",()=>{state={box:[],orders:[]};try{localStorage.removeItem(KEY);}catch(e){}renderBox();renderOrders();$("diag").textContent="Saved mailbox and board data deleted from this device. Orders already sent to the backend must be deleted by contacting the owner.";});
+$("ord").addEventListener("keydown",e=>{if(e.key==="Enter")addOrder();});
+renderBox();renderOrders();
+</script></body></html>

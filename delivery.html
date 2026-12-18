@@ -796,6 +796,15 @@ input,select,textarea{font-size:16px}
           <input id="cInHours" name="checkin-hours" placeholder="Example: Now until 11 PM">
         </div>
       </div>
+      <div style="margin-top:14px">
+        <label for="cInPhoto">Driver ID photo (optional, helps customers feel safe)</label>
+        <input id="cInPhoto" type="file" accept="image/*" onchange="previewDriverPhoto(this)">
+        <p class="small" style="margin:4px 0 0">Customers only ever see your <strong>first name, vehicle, and this photo</strong> — never your last name, phone, or address. Your photo stays on this phone and on your ID card below; screenshot it and text it to Brian so he can send it to your customer before you arrive. No photo? No problem — first name and vehicle still go out.</p>
+        <div id="driverIdCard" style="display:none;margin-top:10px;border:2px solid var(--line);border-radius:14px;padding:12px;align-items:center;gap:12px">
+          <img id="driverIdPhoto" alt="Driver ID photo" style="width:72px;height:72px;border-radius:50%;object-fit:cover">
+          <div><strong id="driverIdName" style="font-size:20px">Driver</strong><br><span class="small" id="driverIdVehicle">Second Chance Delivery — W-2 employee</span><br><span class="small">Licensed &amp; insured (car routes) • Federal fidelity bonded</span></div>
+        </div>
+      </div>
       <div class="quick-error" id="quickCheckinError" role="alert" aria-live="polite"></div>
       <div class="quick-confirm" id="quickCheckinConfirm" aria-live="polite"></div>
       <div class="clocked-banner" id="clockedInBanner" aria-live="polite"></div>
@@ -1335,9 +1344,17 @@ input,select,textarea{font-size:16px}
 
   <!-- CUSTOMER ORDERING -->
   <section id="order">
-    <h2 style="font-size:36px;margin-bottom:6px">Order Delivery — Any Store, Any City, Any Country</h2>
-    <p style="font-weight:600;margin:0 0 16px;max-width:760px"><strong>Pick a place below.</strong> Order and pay for your items on <strong>that store&rsquo;s own website or app</strong> and choose <strong>curbside pickup</strong> under your name. Then come back here, fill in the order name, ready time, and pickup spot, and pay the delivery charge up front. You do <strong>not</strong> order by text and you do <strong>not</strong> order through Questions / Messages — that section is for questions only. The <strong>store / facility employees pick and pack your order</strong> and have it ready at the curb under your order name. Brian's team does not fill or pack orders. Our driver only picks up the packed order curbside and brings it straight to your door — no driver wandering the aisles. <strong>Worldwide, honestly:</strong> your order can be delivered <strong>only where a cleared driver is Available for your country + city</strong> (check the banner below for your area). If no driver covers your area yet, don't pay yet — join that area's waitlist and Continue when one does.</p>
-
+    <h2 style="font-size:36px;margin-bottom:6px">Order Delivery in 3 Easy Steps</h2>
+    <div class="panel" style="margin-bottom:16px">
+      <ol style="margin:0;padding-left:22px;font-size:19px;font-weight:700;line-height:1.55">
+        <li><strong>Pick a store below</strong> and order/pay for your items on that store&rsquo;s own app or website. Choose <strong>curbside pickup</strong> under your name.</li>
+        <li><strong>Come back here</strong> and fill in the short form: order name, ready time, pickup spot, and your address. <strong>Leave at door is the normal choice</strong> — nobody has to come inside or knock.</li>
+        <li><strong>See your full price, then pay.</strong> We text you your driver&rsquo;s <strong>first name and vehicle</strong> before they arrive, and your order status updates on this page: Received &rarr; Driver Assigned &rarr; Ready at Curb &rarr; Delivered.</li>
+      </ol>
+      <p style="margin:14px 0 0;font-weight:700">Price, plain and clear — every line shows before you pay:</p>
+      <p class="small" style="margin:6px 0 0">Items estimate + <strong>$6.99 delivery</strong> + <strong>15% service</strong> + <strong>$2.99 domain fee</strong> + your tip (100% to your driver). Example: $35 of groceries + $6.99 + $5.25 + $2.99 + $5 tip = <strong>$55.23 total shown up front</strong>. Minimums: $25 fast food, $35 groceries/retail. No driver in your area yet? Don&rsquo;t pay — save to the waitlist.</p>
+      <p class="small" style="margin:10px 0 0"><strong>Who shows up at your door:</strong> a Second Chance <strong>W-2 employee</strong> — not a stranger off the street. Car drivers carry a valid license and insurance, hires are covered by the free federal fidelity bond, and you get your driver&rsquo;s <strong>first name and vehicle by text before arrival</strong>. Prefer no contact at all? Choose <strong>Leave at door</strong> below and we&rsquo;ll set it down and text you it&rsquo;s there. Our drivers are neighbors earning a second chance with dignity — judged on the work they do today, treated with respect, and paid fairly: $8 minimum per delivery plus 100% of tips.</p>
+    </div>
     <div class="far-banner" role="note">
       <p>Where a cleared driver covers your area, even a far delivery in that area can be run. If it's really far, I request that you <strong>tip at least $20 to my drivers — no less</strong> (outside the US, the local-currency equivalent Brian confirms with you before payment). That tip goes 100% to the driver making the long trip. <strong>If no driver covers your country / city yet, no order is promised — the waitlist below is the honest next step.</strong> — Brian</p>
     </div>
@@ -1501,6 +1518,14 @@ input,select,textarea{font-size:16px}
             <p class="small" style="margin:6px 0 0">Totals below are calculated in <strong>USD base prices</strong>. If you picked another currency, <strong>Brian confirms the equivalent in your currency before you pay</strong> — nothing is converted or charged at a made-up rate on this page.</p>
           </div>
         </div>
+        <label for="cDropoff">How should we drop it off?</label>
+        <select id="cDropoff">
+          <option value="Leave at door" selected>Leave at door — no knock needed (most people pick this)</option>
+          <option value="Leave at door and knock/text">Leave at door, then knock or text me</option>
+          <option value="Hand it to me">Hand it to me at the door</option>
+          <option value="Meet outside">Meet me outside / at the curb</option>
+        </select>
+        <p class="small" style="margin:4px 0 0">Tobacco is the one exception: 21+ photo ID must be shown at the door before handoff.</p>
         <label for="cNotes">Comments / Notes for your driver (gate code, where to leave it, ID ready for tobacco, etc.)</label>
         <div class="notice" style="margin:0 0 8px"><strong>Written in the comments for every order:</strong> Where a cleared driver covers your country / city, even far deliveries in that area can be run. If it's really far, I request that you at least tip $20 to my drivers — no less (or the confirmed local-currency equivalent). If no driver covers your area yet, your order goes to the waitlist with no payment taken. — Brian J Woods, Second Chance Delivery</div>
         <textarea id="cNotes" placeholder="Example: Leave at front door. I'll have my ID ready for the cigarettes."></textarea>
@@ -1511,7 +1536,7 @@ input,select,textarea{font-size:16px}
         <h3 style="margin-top:20px">Pay Up Front</h3>
         <p class="small" style="margin-top:0">Pay the <strong>total due</strong> shown above up front, before pickup. <strong>Put your phone number in the payment note</strong> so Brian can match your payment to your order fast.</p>
         <label class="payopt"><input type="radio" name="pay" value="Venmo" checked><span><strong>Venmo — @Brian-Woods-504</strong><br><span class="small">Send the total to <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">@Brian-Woods-504 on Venmo</a> and put your phone number in the note.</span></span></label>
-        <label class="payopt"><input type="radio" name="pay" value="Stripe"><span><strong>Card via Stripe</strong><br><span class="small">Place your order on this page and Brian will send you a secure Stripe payment link for the exact total — pay it up front, before pickup. Nothing is charged until you complete it.</span></span></label>
+        <label class="payopt"><input type="radio" name="pay" value="Square"><span><strong>Card via Square</strong><br><span class="small">Place your order on this page and Brian will send you a secure Square payment link for the exact total — pay it up front, before pickup. Nothing is charged until you complete it.</span></span></label>
 
         <div id="orderAvailWarning" aria-live="polite" style="margin-top:16px"></div>
         <p class="small" style="margin:10px 0 0"><strong>Pay up front once a driver is confirmed for your order — before the store packs it for pickup.</strong> If no driver is available in your area right now, Place Order saves your order as a draft on the waitlist below instead of taking payment — when a driver becomes available, you choose <strong>Continue Order</strong> to finish and pay, or <strong>Cancel</strong>.</p>
@@ -1536,7 +1561,7 @@ input,select,textarea{font-size:16px}
           <h3>How It Works</h3>
           <ol style="margin:0;padding-left:20px;font-weight:600">
             <li style="margin-bottom:8px"><strong>You order on this page</strong> — any store, your list, your estimate, plus the order name, ready time, and pickup spot. Not by text, and not through Questions / Messages.</li>
-            <li style="margin-bottom:8px"><strong>You pay up front</strong> — the total due by Venmo or Stripe, phone number in the note, before pickup.</li>
+            <li style="margin-bottom:8px"><strong>You pay up front</strong> — the total due by Venmo or Square, phone number in the note, before pickup.</li>
             <li style="margin-bottom:8px"><strong>The store employees pick &amp; pack it</strong> — the store / facility staff pack everything and have it waiting at the curbside pickup spot under your order name by the ready time. Brian's team does not fill or pack orders.</li>
             <li style="margin-bottom:8px"><strong>Your driver only picks up and delivers</strong> — pulls up to the spot, gives the order name, checks the bag count on the packed order, and goes. No parking, no going inside, no shopping, no packing.</li>
             <li style="margin-bottom:8px"><strong>Receipt check:</strong> items cost less → difference refunded or credited. Cost more → we call you before anything extra is charged.</li>
@@ -1572,7 +1597,7 @@ input,select,textarea{font-size:16px}
       <div class="team-card">
         <span class="badge">Car, Bike &amp; E-Bike Routes</span>
         <h3 style="margin-top:8px">Routes Open</h3>
-        <p style="margin:0;font-weight:600;font-size:14px">Car routes need a valid license and proof of insurance. Bike and e-bike routes need neither for bike runs. A record does not disqualify you.</p>
+        <p style="margin:0;font-weight:600;font-size:14px">Car routes need a valid license and proof of insurance. Bike and e-bike routes need neither for bike runs. A record does not disqualify you — you are judged on the work you do today, paid fairly, and treated with respect. Customers see only your first name, vehicle, and ID photo.</p>
       </div>
       <div class="team-card">
         <span class="badge">Next Step</span>
@@ -1806,7 +1831,7 @@ input,select,textarea{font-size:16px}
 
         <div class="panel">
           <h3>Banking &amp; Payouts</h3>
-          <p class="small" style="margin-top:0">Your ledger for this business. Real money still moves by Venmo, Stripe, or Square into Found or IFCU — this board tracks what came in, what drivers are owed, and what you've paid, and exports the payroll list.</p>
+          <p class="small" style="margin-top:0">Your ledger for this business. Real money still moves by Venmo or Square into Found or IFCU — this board tracks what came in, what drivers are owed, and what you've paid, and exports the payroll list.</p>
           <div id="bankSummary"></div>
           <div id="bankEntries"></div>
 
@@ -2081,7 +2106,7 @@ input,select,textarea{font-size:16px}
         <p style="font-weight:600;margin:0 0 8px"><strong>Example — a $20.00 order:</strong> $20.00 items + $6.99 delivery + $3.00 service (15%) + $2.99 domain = <strong>$32.98</strong>, plus your tip. Your driver earns at least $8.00 on the run, plus 100% of the tip.</p>
         <ol style="margin:0;padding-left:20px;font-weight:600">
           <li style="margin-bottom:6px"><strong>Order on our page</strong> — store name, your list, your address, and the order name, ready time, and pickup spot. You do <strong>not</strong> order by text or through Questions / Messages.</li>
-          <li style="margin-bottom:6px"><strong>Pay up front</strong> — the total by Venmo @Brian-Woods-504 (phone number in the note) or by card via a Stripe link Brian sends you, before pickup.</li>
+          <li style="margin-bottom:6px"><strong>Pay up front</strong> — the total by Venmo @Brian-Woods-504 (phone number in the note) or by card via a Square link Brian sends you, before pickup.</li>
           <li style="margin-bottom:6px"><strong>The store employees pack it; our driver grabs it curbside.</strong> Your packed order is waiting at the curb — our driver never goes inside to shop or pack, so it reaches you faster.</li>
           <li><strong>We deliver to your door.</strong> Final item total is confirmed from the receipt — pay less if it costs less.</li>
         </ol>
@@ -2116,7 +2141,7 @@ input,select,textarea{font-size:16px}
   <div class="wrap">
     <div style="display:grid;gap:14px">
       <div><strong style="font-family:system-ui,sans-serif;font-size:26px;letter-spacing:.03em">SECOND CHANCE DELIVERY</strong><br><span style="opacity:.9">Any-store delivery, worldwide where a cleared driver is available in your country / city • No drugs, no alcohol — ever. Tobacco 21+ with ID at the door (where local law allows).</span></div>
-      <div>Customers pay Brian: Venmo <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">@Brian-Woods-504</a> (put your phone number in the note) • Card via Stripe link — pay up front before pickup<br>Questions or applications: text Brian at <a href="sms:7658398707">765-839-8707</a> or email <a href="mailto:Brianwoods6867@outlook.com">Brianwoods6867@outlook.com</a>.</div>
+      <div>Customers pay Brian: Venmo <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">@Brian-Woods-504</a> (put your phone number in the note) • Card via Square link — pay up front before pickup<br>Questions or applications: text Brian at <a href="sms:7658398707">765-839-8707</a> or email <a href="mailto:Brianwoods6867@outlook.com">Brianwoods6867@outlook.com</a>.</div>
       <div style="border-top:1px solid rgba(255,255,255,.25);padding-top:14px;font-weight:700">Founded and owned by Brian J Woods.</div>
       <div style="border-top:1px solid rgba(255,255,255,.25);padding-top:16px;text-align:center;font-size:18px;line-height:1.5;font-weight:600;font-style:italic">I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</div>
     </div>
@@ -2848,6 +2873,7 @@ input,select,textarea{font-size:16px}
     var tobacco = document.getElementById("cTobacco").checked;
     var pay = document.querySelector('input[name="pay"]:checked').value;
     var notes = document.getElementById("cNotes").value.trim();
+    var dropoffEl = document.getElementById("cDropoff"); var dropoff = dropoffEl ? dropoffEl.value : "Leave at door";
     var itemText = items.join(", ");
     var subject = "NEW DELIVERY ORDER — " + name + " — " + store + " — " + city + ", " + country;
     var smsBody = "SECOND CHANCE DELIVERY — NEW ORDER (WORLDWIDE)\nFrom: " + name + "\nPhone: " + phone +
@@ -2863,6 +2889,7 @@ input,select,textarea{font-size:16px}
       "\nItems: " + itemText +
       "\nSubstitution: " + document.getElementById("oSubOk").value +
       "\nDeliver to: " + addr + ", " + city + ", " + state + " " + postal + ", " + country +
+      "\nDrop-off: " + dropoff + (dropoff.indexOf("Leave at door") === 0 ? " — set it down, text customer it is there, no need to knock unless asked" : "") +
       "\nPreferred Language: " + (custLang || "—") + "\nTimezone: " + (custTz || "—") + "\nCurrency: " + custCurrency + " (total below is USD base — Brian confirms local equivalent before payment if not USD)" +
       "\nDelivery Distance: " + document.getElementById("oDistance").value +
       (isFarDelivery() ? "\nFAR DELIVERY — where a driver covers this area: really far = at least $20 tip to the driver, no less (or confirmed local equivalent)." : "") +
@@ -2873,15 +2900,15 @@ input,select,textarea{font-size:16px}
       (tobacco ? "\nTOBACCO — I am 21+ and will show valid photo ID at the door." : "") +
       (notes ? "\nNotes: " + notes : "");
     lastOrderText = smsBody;
-    addOrderToBoard({customer:name, phone:phone, store:store, items:itemText, address:addr + ", " + city + ", " + state + " " + postal + ", " + country, total:t.total, tip:t.tip, pay:driverPay({feeShare:t.fee, tip:t.tip}), step:0, paid:false, custPaid:false, driver:"", driverId:"", est:t.est, fee:t.fee, svc:t.svc, domain:t.domain, orderName:orderName, readyTime:readyTime, pickupSpot:pickupSpot});
+    addOrderToBoard({customer:name, phone:phone, store:store, items:itemText, address:addr + ", " + city + ", " + state + " " + postal + ", " + country, total:t.total, tip:t.tip, pay:driverPay({feeShare:t.fee, tip:t.tip}), step:0, paid:false, custPaid:false, driver:"", driverId:"", est:t.est, fee:t.fee, svc:t.svc, domain:t.domain, orderName:orderName, readyTime:readyTime, pickupSpot:pickupSpot, dropoff:dropoff});
     lastOrderIdx = boardOrders.length - 1;
     var mailtoHref = "mailto:" + BRIAN_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(smsBody);
     document.getElementById("orderConfirm").innerHTML =
       '<div class="notice"><strong>Order placed on this page — now pay up front, then send Brian your confirmation:</strong> Pay <strong>' + money(t.total) + '</strong> by ' + esc(pay) +
-      (pay === "Venmo" ? ' — send to <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">@Brian-Woods-504</a> and put your phone number (' + esc(phone) + ') in the payment note.' : ' — Brian will send your Stripe payment link for this exact total.') +
+      (pay === "Venmo" ? ' — send to <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">@Brian-Woods-504</a> and put your phone number (' + esc(phone) + ') in the payment note.' : ' — Brian will send your Square payment link for this exact total.') +
       '<br>Then tap COPY first and paste your order confirmation into a text to 765-839-8707 so Brian has your confirmation — your order also goes straight onto the Order Pickup Board where a driver picks it up. That copy is your confirmation, not ordering by text. The store employees pick and pack your order; your driver only picks up the packed order curbside and delivers it.' +
       sendStackHtml("copyOrderText", "COPY MY ORDER CONFIRMATION", smsBody, mailtoHref) +
-      '<div id="myOrderStatus" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Your order status on this page: Received</strong> — it is on the Order Pickup Board now, ready for a driver to pick up. This line updates right here as a driver picks your order up and runs it: Driver Assigned → Ready at Curb → Delivered. Brian also confirms by text once you send the confirmation above.</div></div>';
+      '<div id="myOrderStatus" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Track your order here: Received ✓</strong> — next: Driver Assigned → Ready at Curb → Delivered. When a driver takes it, this line shows their <strong>first name</strong>, and Brian texts you their first name and vehicle before they arrive. Drop-off: <strong>' + esc(dropoff) + '</strong>.</div></div>';
     toast("Order placed — pay up front, then tap COPY and paste your confirmation to Brian");
   }
 
@@ -3227,7 +3254,7 @@ input,select,textarea{font-size:16px}
             : '<p class="small" style="margin:6px 0 0">No cleared driver on the board yet. On the <a href="#driverboard">Driver Board</a>, verify a driver\'s license + insurance (bike routes need neither) and check them in — then they can be assigned here.</p>');
       var custPayLine = o.custPaid
         ? '<p class="small" style="margin:10px 0 0">Customer payment: <strong>' + money(o.total) + ' received ✓</strong> — logged in Banking &amp; Payouts below.</p>'
-        : '<p class="small" style="margin:10px 0 0">Customer payment: <strong>' + money(o.total) + ' not logged yet.</strong> When the Venmo / Stripe money lands, log it so your revenue is real:</p>' +
+        : '<p class="small" style="margin:10px 0 0">Customer payment: <strong>' + money(o.total) + ' not logged yet.</strong> When the Venmo / Square money lands, log it so your revenue is real:</p>' +
           '<button type="button" class="btn btn-gold" style="width:100%;margin-top:8px" onclick="markCustPaid(' + i + ')">Log Customer Payment — ' + money(o.total) + ' Received</button>';
       var custText = "";
       if(o.phone && o.step > 0 && o.step < 3){
@@ -3251,6 +3278,7 @@ input,select,textarea{font-size:16px}
         '<div style="font-weight:600;font-size:14px;margin-top:4px">' + esc(o.items) + '</div>' +
         '<div class="small">Deliver to: ' + esc(o.address) + (o.phone ? ' • ' + esc(o.phone) : '') + '<br>Total due: <strong>' + money(o.total) + '</strong> • Tip: ' + money(o.tip) + '</div>' +
         ((o.orderName || o.readyTime || o.pickupSpot) ? '<div class="small" style="margin-top:6px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Curbside pickup:</strong>' + (o.orderName ? ' Bags under <strong>' + esc(o.orderName) + '</strong>' : '') + (o.readyTime ? ' • Ready: <strong>' + esc(o.readyTime) + '</strong>' : '') + (o.pickupSpot ? ' • Spot: <strong>' + esc(o.pickupSpot) + '</strong>' : '') + '<br>Driver: pull up to the spot, give the order name, check the bag count, and go — no parking, no going inside.</div>' : '<div class="small" style="margin-top:6px">Curbside pickup — no order name / ready time / pickup spot logged yet. Get them from the store before dispatching the driver.</div>') +
+        (o.dropoff ? '<div class="small" style="margin-top:6px"><strong>Drop-off: ' + esc(o.dropoff) + '</strong>' + (String(o.dropoff).indexOf("Leave at door") === 0 ? ' — set it down gently, text the customer it is there, and head out. No knock unless they asked.' : '') + '</div>' : '') +
         driverLine +
         '<div class="steps-row">' + steps + '</div>' + custText + custPayLine + payLine + '</div>';
     }).join("");
@@ -3258,7 +3286,7 @@ input,select,textarea{font-size:16px}
     if(mos && lastOrderIdx >= 0 && boardOrders[lastOrderIdx]){
       var lo = boardOrders[lastOrderIdx];
       mos.innerHTML = "<strong>Your order status on this page: " + esc(ORDER_STEPS[lo.step]) + "</strong>" +
-        (lo.driver ? " — your driver is <strong>" + esc(lo.driver) + "</strong>." : " — it is on the Order Pickup Board and a driver can pick it up now.") +
+        (lo.driver ? " — your driver is <strong>" + esc(String(lo.driver).split(/\s+/)[0]) + "</strong> (first name shown for privacy; Brian texts you their vehicle before arrival)." : " — it is on the Order Pickup Board and a driver can pick it up now.") + (lo.dropoff ? " Drop-off: <strong>" + esc(lo.dropoff) + "</strong>." : "") +
         (lo.step === 3 ? " Delivered ✓ — thank you for ordering with Second Chance Delivery!" : " This line updates right here as the run moves — your order is on the live board drivers see on their phones. Brian also confirms by text.");
     }
     updateStats(); renderBank(); renderDispatch();
@@ -3489,6 +3517,30 @@ input,select,textarea{font-size:16px}
     list.innerHTML = html;
   }
   /* ---------- Clock-in that survives a refresh ---------- */
+  function previewDriverPhoto(input){
+    var f = input && input.files && input.files[0]; if(!f) return;
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement("canvas"); var sz = 256; c.width = sz; c.height = sz;
+      var ctx = c.getContext("2d"); var m = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, sz, sz);
+      var url = c.toDataURL("image/jpeg", 0.82);
+      try{ localStorage.setItem("scDriverPhoto", url); }catch(e){}
+      showDriverIdCard(url);
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(f);
+  }
+  function showDriverIdCard(url){
+    var card = document.getElementById("driverIdCard"); if(!card) return;
+    var nameEl = document.getElementById("cInName"); var vehEl = document.getElementById("cInVehicle");
+    var first = nameEl && nameEl.value.trim() ? nameEl.value.trim().split(/\s+/)[0] : "Driver";
+    document.getElementById("driverIdPhoto").src = url;
+    document.getElementById("driverIdName").textContent = first;
+    document.getElementById("driverIdVehicle").textContent = "Second Chance Delivery — W-2 employee" + (vehEl && vehEl.value ? " • " + vehEl.value : "");
+    card.style.display = "flex";
+  }
+  (function(){ try{ var p = localStorage.getItem("scDriverPhoto"); if(p) showDriverIdCard(p); }catch(e){} })();
   function clockInFromForm(){
     function v(id){ var e = document.getElementById(id); return e ? String(e.value || "").trim() : ""; }
     var name = v("cInName"), vehicle = v("cInVehicle"), area = v("cInArea"), hours = v("cInHours");
@@ -3516,6 +3568,7 @@ input,select,textarea{font-size:16px}
       renderDriverBoard();
     }
     showClockedInBanner();
+    try{ var _p = localStorage.getItem("scDriverPhoto"); if(_p) showDriverIdCard(_p); }catch(e){}
     toast("Clocked in ✓ " + name + " — refresh all you want, you stay clocked in. Now pick up orders on the Pickup Board below.");
     var p = document.getElementById("pickup");
     if(p) setTimeout(function(){ p.scrollIntoView({behavior:"smooth", block:"start"}); }, 400);
@@ -3560,7 +3613,7 @@ input,select,textarea{font-size:16px}
     var o = boardOrders[i];
     if(!o || o.custPaid) return;
     o.custPaid = true;
-    bankEntries.push({type:"received", label:"Customer payment — " + o.customer + " — " + o.store, amount:o.total, note:"Order total received (Venmo / Stripe — match the phone number in the payment note)"});
+    bankEntries.push({type:"received", label:"Customer payment — " + o.customer + " — " + o.store, amount:o.total, note:"Order total received (Venmo / Square — match the phone number in the payment note)"});
     renderOrders();
     toast("Payment logged ✓ — " + money(o.total) + " from " + o.customer + " is in Banking & Payouts.");
   }
@@ -4076,7 +4129,7 @@ input,select,textarea{font-size:16px}
     better.push(adviceItem('Cover the gaps in the week. ', 'Check the hours each driver gives you when they apply and look for thin days — weekends especially. Line up coverage for the gaps before an order on a thin day forces the issue.', '#team', 'See the Driver Team →'));
     better.push(adviceItem('Push Freddy\'s and partner shops for steady orders. ', 'Freddy\'s is your featured pickup. Every partner shop that posts the customer flyer is a standing order source that costs the shop nothing — work the pitch and one-page agreement in the partner section, and get one new shop signed this week.', '#partners', 'Open Partner Pitch & Agreement →'));
     better.push(adviceItem('Protect the far-delivery money. ', 'Your promise is that surrounding-area customers always get their order, with at least a $20 tip — 100% to the driver — on really far trips. The order form already enforces it; when you add an order by hand, check the tip before you dispatch so a long run never pays short.', '#order', 'Open the Order Form →'));
-    if(bank.received > 0 || bank.payouts > 0) better.push(adviceItem('Keep the money log honest. ', 'Logged this visit: ' + money(bank.received) + ' received, ' + money(bank.payouts) + ' paid out to drivers, ' + money(bank.transfers) + ' transferred to your bank. Log money the day it moves — Venmo / Stripe into Found or IFCU — and export the payroll CSV weekly so tax time is already done.', '#manager', 'Open Banking & Payouts →'));
+    if(bank.received > 0 || bank.payouts > 0) better.push(adviceItem('Keep the money log honest. ', 'Logged this visit: ' + money(bank.received) + ' received, ' + money(bank.payouts) + ' paid out to drivers, ' + money(bank.transfers) + ' transferred to your bank. Log money the day it moves — Venmo / Square into Found or IFCU — and export the payroll CSV weekly so tax time is already done.', '#manager', 'Open Banking & Payouts →'));
     else better.push(adviceItem('Start the money log today. ', 'Nothing is logged under Banking & Payouts yet this visit. Log each order payment as it lands (the Venmo note carries the customer\'s phone number — match it to the order), and the advisor can start tracking what drivers are owed automatically.', '#manager', 'Open Banking & Payouts →'));
     better.push(adviceItem('Make check-in a habit, not a rescue. ', 'The board only helps if drivers check in before orders arrive. Ask every driver to check in at the start of their availability window and text you their status from their card — then this page always answers “who is driving?” at a glance.', '#driverboard', 'Open the Driver Board →'));
 
@@ -4200,7 +4253,7 @@ input,select,textarea{font-size:16px}
         "List every item and your best-guess item total. The real total is confirmed from the store receipt — pay less if it costs less.",
         "Pick your tip — 100% goes to the driver. Really far delivery? The tip minimum is $20, no less, and the form sets it for you.",
         "Add your name, phone, and delivery address, then tap <strong>Place Order</strong> — ordering happens on this page, never by text and never through Questions / Messages (that section is for questions only).",
-        "Pay the total due <strong>up front</strong>, before pickup: Venmo <strong>@Brian-Woods-504</strong> with your phone number in the note, or choose Stripe and Brian sends you a payment link. Then tap the big COPY button and paste your order confirmation to Brian so he can dispatch your driver.",
+        "Pay the total due <strong>up front</strong>, before pickup: Venmo <strong>@Brian-Woods-504</strong> with your phone number in the note, or choose Square and Brian sends you a payment link. Then tap the big COPY button and paste your order confirmation to Brian so he can dispatch your driver.",
         "The <strong>store / facility employees pick and pack</strong> your order ready at the curbside spot — Brian's team does not fill or pack orders. Your driver only picks up the packed order and delivers it to your door."
       ], "#order", "Go to the Order Form →"));
       return;
@@ -4255,7 +4308,7 @@ input,select,textarea{font-size:16px}
         "Every delivered order shows the driver's pay on its card: fee share + 100% of the tip, with an <strong>$8.00 minimum per delivery</strong> guaranteed.",
         "Type the driver's name on the order card and tap <strong>Mark Driver Paid</strong> — it lands in the ledger automatically.",
         "Under <strong>Banking &amp; Payouts</strong>, log money the day it moves: payments received, extra driver payouts, and transfers to Found or IFCU.",
-        "Real money still moves by Venmo, Stripe, or Square — this board is the ledger that tracks it.",
+        "Real money still moves by Venmo or Square — this board is the ledger that tracks it.",
         "Tap <strong>Download Payroll CSV</strong> weekly so payroll and tax time are already done."
       ], "#manager", "Go to Banking &amp; Payouts →"));
       return;
@@ -4338,7 +4391,7 @@ input,select,textarea{font-size:16px}
     } else if(/partner|shop|business|store owner/.test(q)){
       answer("<strong>Partner shops:</strong> local businesses pay nothing to join. Your team picks, bags, and labels each order and has it at your pickup spot; our W-2 driver grabs it curbside and delivers. You get named as a featured pickup place. The pitch and one-page agreement are in the “For Mom-and-Pop Shops” section.");
     } else if(/phone|contact|call|text brian|email/.test(q)){
-      answer("<strong>Contact Brian:</strong> text <a href='sms:7658398707'>765-839-8707</a> or email <a href='mailto:Brianwoods6867@outlook.com'>Brianwoods6867@outlook.com</a>. Customers pay by Venmo <a href='https://venmo.com/u/Brian-Woods-504' target='_blank' rel='noopener'>@Brian-Woods-504</a> (phone number in the note) or by a Stripe link Brian sends.");
+      answer("<strong>Contact Brian:</strong> text <a href='sms:7658398707'>765-839-8707</a> or email <a href='mailto:Brianwoods6867@outlook.com'>Brianwoods6867@outlook.com</a>. Customers pay by Venmo <a href='https://venmo.com/u/Brian-Woods-504' target='_blank' rel='noopener'>@Brian-Woods-504</a> (phone number in the note) or by a Square link Brian sends.");
     } else if(/flyer|print|poster/.test(q)){
       answer("<strong>Flyers:</strong> two print-ready pages are at the bottom of this page — a customer flyer for shop windows and Brian's letter to local businesses. Use your browser's Print and only the flyers print, one per page.");
     } else {
@@ -4874,7 +4927,7 @@ document.addEventListener('keydown', function(e){
       customer: o.customer, phone: o.phone, storeName: o.store, items: o.items,
       address: o.address, total: o.total, tip: o.tip, pay: o.pay,
       est: o.est, fee: o.fee, svc: o.svc, domain: o.domain,
-      orderName: o.orderName || "", readyTime: o.readyTime || "", pickupSpot: o.pickupSpot || ""
+      orderName: o.orderName || "", readyTime: o.readyTime || "", pickupSpot: o.pickupSpot || "", dropoff: o.dropoff || "Leave at door"
     };
     return {
       store: STORE, storeId: STORE, business: "Second Chance Delivery",
@@ -4882,11 +4935,11 @@ document.addEventListener('keydown', function(e){
       storeName: o.store, pickupStore: o.store,
       items: "STORE: " + o.store + " | BAGS UNDER: " + (o.orderName || "—") +
         " | READY: " + (o.readyTime || "—") + " | SPOT: " + (o.pickupSpot || "—") +
-        " | ITEMS: " + o.items + " | DELIVER TO: " + o.address +
+        " | ITEMS: " + o.items + " | DELIVER TO: " + o.address + " | DROP-OFF: " + (o.dropoff || "Leave at door") +
         " | TIP: $" + Number(o.tip || 0).toFixed(2) +
         " | DRIVER EARNS: $" + Number(o.pay || 0).toFixed(2),
       address: o.address, total: o.total, tip: o.tip, pay: o.pay,
-      orderName: o.orderName || "", readyTime: o.readyTime || "", pickupSpot: o.pickupSpot || "",
+      orderName: o.orderName || "", readyTime: o.readyTime || "", pickupSpot: o.pickupSpot || "", dropoff: o.dropoff || "Leave at door",
       status: "Received", details: details
     };
   }
