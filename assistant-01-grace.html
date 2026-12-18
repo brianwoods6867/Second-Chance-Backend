@@ -1,12 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Second Chance AI Assistant - Grace</title>
-<style>*{box-sizing:border-box}body{font-family:system-ui;background:#0b1f3a;color:#fff;margin:0;padding:20px;max-width:820px;margin-inline:auto}.card{background:#132c52;border-radius:16px;padding:18px;margin:14px 0}button{background:#f97316;color:#fff;border:0;padding:14px 18px;border-radius:999px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}a{color:#fdba74;font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;font:inherit}label{font-weight:700;display:block;margin-top:8px}.big{font-size:42px;font-weight:900}.msg,.ord{background:#0b1f3a;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.note{color:#cbd5e1}</style></head><body>
+<style>*{box-sizing:border-box}body{font-family:system-ui;background:#0b1f3a;color:#fff;margin:0;padding:20px;max-width:820px;margin-inline:auto}.card{background:#132c52;border-radius:16px;padding:18px;margin:14px 0}button{background:#f97316;color:#fff;border:0;padding:14px 18px;border-radius:999px;font-weight:700;margin:6px 6px 6px 0;cursor:pointer}a{color:#fdba74;font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}select,input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;font:inherit}label{font-weight:700;display:block;margin-top:8px}.big{font-size:42px;font-weight:900}.msg,.ord{background:#0b1f3a;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.note{color:#cbd5e1}</style></head><body>
 <h1>Grace — Second Chance AI Assistant</h1><p>Delivery &amp; Stores. Goal, when phone/email providers are connected by the owner: help answer business calls, emails, and messages, sorts business vs personal, watches for problems, fixes what it safely can, and alerts the owner.</p>
 <div class="card"><h2>Honest limits</h2><p>This page is the working front door. Real phone answering needs a phone provider (Retell/Twilio or similar) connected to a business number. Real email/message auto-reply needs the owner to connect those accounts and approve rules. Nothing is emailed, texted, or called from this page alone. Personal messages are never auto-answered without owner rules. No ads. No account or login. Entries you type save on this device; order text also sends to the Second Chance backend when hosted there. Do not type passwords, Social Security numbers, or bank numbers. Mailbox and board entries save on this device; orders also send to the Second Chance backend when this page is hosted on it.</p></div>
 <div class="card"><h2>Auto sort test</h2><label for="m">Call note, email, or message</label><textarea id="m" placeholder="Paste a call note, email, or message"></textarea><button type="button" id="sortBtn">Sort business / personal</button><p id="r" aria-live="polite"></p></div>
 <div class="card"><h2>Owner mailbox</h2><label for="from">From</label><input id="from" autocomplete="off" placeholder="From"><label for="msg">Message</label><textarea id="msg" placeholder="Message"></textarea><button type="button" id="addBtn">Add to mailbox</button><p id="boxNote" class="note" aria-live="polite"></p><div id="box"></div></div>
 <div class="card"><h2>Order / task board</h2><div class="big" id="count">0</div><p>still to fill</p><label for="ord">New order or task</label><input id="ord" autocomplete="off" placeholder="New order or task"><button type="button" id="ordBtn">Add order</button><p id="ordNote" class="note" aria-live="polite"></p><div id="orders"></div></div>
+<div class="card" id="driverSafety"><h2>Grace driver safety check — before hire, before first delivery</h2>
+<p><strong>No PASS, no first delivery.</strong> Grace tracks the check; Brian makes the final hire decision. A record alone does not disqualify anyone — Grace requires an individual review of what happened, how long ago, evidence of change, and whether it affects safe driving or customer/product safety.</p>
+<p class="note"><strong>No sensitive storage:</strong> do not type or upload a Social Security number, license/ID number, insurance policy number, bank number, date of birth, or home address here. Sight documents in person or through a secure provider; Grace saves only first name + last initial, route, check statuses, dates, and the result on this device.</p>
+<label for="safeName">Applicant first name + last initial only</label><input id="safeName" autocomplete="off" placeholder="Example: Jennifer D.">
+<label for="safeRoute">Route</label><select id="safeRoute"><option value="">Choose route…</option><option value="car">Car</option><option value="bike">Bike / e-bike</option><option value="shopper">Curbside pickup helper (no driving)</option></select>
+<label for="safeDate">Check date</label><input id="safeDate" type="date">
+<label for="safeRecheck">License / insurance recheck month (car only — month/year only, no numbers)</label><input id="safeRecheck" type="month">
+<label for="safeIdentity">1. Identity sighted in person — photo matches the applicant (do not copy ID numbers)</label><select id="safeIdentity" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeLicense">2. Car only: valid license sighted, correct class, not expired/suspended</label><select id="safeLicense" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option><option value="na">N/A for this route</option></select>
+<label for="safeInsurance">3. Car only: active insurance sighted and it covers this driver + this vehicle</label><select id="safeInsurance" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option><option value="na">N/A for this route</option></select>
+<label for="safeDrivingConsent">4. Separate written consent for driving-record check signed (car; bike/helper may mark N/A)</label><select id="safeDrivingConsent" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option><option value="na">N/A for this route</option></select>
+<label for="safeDrivingResult">5. Driving record reviewed — no unresolved pattern that makes delivery driving unsafe</label><select id="safeDrivingResult" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option><option value="na">N/A for this route</option></select>
+<label for="safeRecordConsent">6. Separate written consent for record check signed before any third-party check</label><select id="safeRecordConsent" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeRecordReview">7. Record individually reviewed — nature, time passed, change/rehab, job relevance; not a blanket ban</label><select id="safeRecordReview" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeReferences">8. Two references contacted and notes kept outside Grace (names/numbers not stored here)</label><select id="safeReferences" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeVehicle">9. Vehicle/bike safety checked — lights, brakes, tires, mirrors, seat belt; bike helmet/lights</label><select id="safeVehicle" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeProduct">10. Product-safety training done — sealed bags only, never open/tamper, keep food upright and temperature-safe, fragile handled gently, report damaged/leaking items, tobacco 21+ ID, no drugs/alcohol ever</label><select id="safeProduct" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeCustomer">11. Customer-safety rules acknowledged — first name + vehicle texted before arrival, leave-at-door default, never enter a home, no cash handling, respectful contact, report incidents to Brian immediately</label><select id="safeCustomer" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safePaperwork">12. Hiring paperwork status ready — I-9/W-4 handled in person/secure flow; federal bonding requested where eligible</label><select id="safePaperwork" class="safe-check"><option value="">Not checked yet</option><option value="pass">Pass / done</option><option value="hold">Hold — waiting</option><option value="concern">Concern — owner review</option></select>
+<label for="safeOwner">Brian final sign-off</label><select id="safeOwner"><option value="">Not signed off</option><option value="pass">Brian signs off</option><option value="hold">Brian has not signed off</option><option value="concern">Brian concern — do not clear</option></select>
+<button type="button" id="safeEvalBtn">Run Grace safety decision</button><button type="button" id="safeSaveBtn">Save result on this device</button>
+<p id="safeResult" aria-live="polite"><strong>HOLD</strong> — complete the check. Nobody makes a first delivery on a HOLD.</p>
+<label for="safeSummary">Copy-ready summary (no sensitive numbers)</label><textarea id="safeSummary" readonly placeholder="Run the decision and the summary appears here"></textarea>
+<div id="safeList"></div></div>
 <div class="card"><h2>Auto-fix watch</h2><p>Checks this page: unanswered mailbox messages, orders still to fill, and backend health when hosted. Safe fixes are prepared automatically; owner tap is required for uploads, payments, passwords, and sending.</p><button type="button" id="diagBtn">Run diagnostics</button><button type="button" id="clearBtn">Delete saved data on this device</button><p id="diag" aria-live="polite"></p></div>
 <div class="card"><h2>Grace connected businesses</h2><p>Grace watches these Brian-owned businesses. Tap any business to open it. Orders from hosted pages sync to the same backend Grace checks in diagnostics.</p><p><a href="https://second-chance-backend-sjqc.onrender.com/delivery">Second Chance Delivery</a> · <a href="https://second-chance-backend-sjqc.onrender.com/finds">Second Chance Finds / Dropshipping Hub</a> · <a href="https://second-chance-backend-sjqc.onrender.com/farm">Farm Supply</a> · <a href="https://second-chance-backend-sjqc.onrender.com/packaging">Packaging & Moving Supplies</a> · <a href="https://second-chance-backend-sjqc.onrender.com/workbench">Second Chance Workbench</a> · <a href="https://second-chance-backend-sjqc.onrender.com/publishing">Publishing</a> · <a href="https://second-chance-backend-sjqc.onrender.com/travel">Travel</a> · <a href="https://second-chance-backend-sjqc.onrender.com/healthcare">Healthcare School</a> · <a href="https://second-chance-backend-sjqc.onrender.com/language">Language Learning</a> · <a href="https://second-chance-backend-sjqc.onrender.com/cyber">Cyber Technology</a></p><h3>Clones for sale ($2,500 each, pre-revenue)</h3><p><a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-1">Clone Delivery 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-2">Clone Delivery 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-1">Clone Finds 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-2">Clone Finds 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-1">Clone Farm 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-2">Clone Farm 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-1">Clone Packaging 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-2">Clone Packaging 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-1">Clone Publishing 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-2">Clone Publishing 2</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-1">Clone Travel 1</a> · <a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-2">Clone Travel 2</a></p><p><a href="https://woodsy783.gumroad.com/l/second-chance-business-clone">Gumroad Business Clone listing</a></p><p class="note">Gift/family stores belong to their owners and are not listed as Brian's businesses. Real call/email answering still needs Retell/Twilio + connected inboxes with owner rules.</p></div>
 <p>I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</p>
@@ -14,8 +38,8 @@
 "use strict";
 const SLUG="assistant-01-grace", KEY="sc-assistant-"+SLUG;
 const $=id=>document.getElementById(id);
-let state={box:[],orders:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.box)&&Array.isArray(s.orders))state=s;}catch(e){}
+let state={box:[],orders:[],safety:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.box)&&Array.isArray(s.orders)){state=s;if(!Array.isArray(state.safety))state.safety=[];}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 const hosted=/(^|\.)onrender\.com$/.test(location.hostname);
 function sortMsg(){
@@ -70,8 +94,49 @@ async function addOrder(){
     $("ordNote").textContent=o.backendId?"Order sent to backend: "+o.backendId:"Order sent to backend.";
   }catch(e){$("ordNote").textContent="Backend did not answer — order kept on this device, not lost.";}
 }
+
+const SAFE_CHECKS=[["safeIdentity","Identity sighted"],["safeLicense","License"],["safeInsurance","Insurance"],["safeDrivingConsent","Driving-record consent"],["safeDrivingResult","Driving record reviewed"],["safeRecordConsent","Record-check consent"],["safeRecordReview","Individual record review"],["safeReferences","Two references contacted"],["safeVehicle","Vehicle/bike safety"],["safeProduct","Product-safety training"],["safeCustomer","Customer-safety rules"],["safePaperwork","Paperwork/bonding status"]];
+function safetyDecision(){
+  const name=$("safeName").value.trim(),route=$("safeRoute").value,date=$("safeDate").value,recheck=$("safeRecheck").value;
+  const missing=[],concerns=[];
+  if(!name)missing.push("applicant first name + last initial");
+  if(!route)missing.push("route");
+  if(!date)missing.push("check date");
+  if(route==="car"&&!recheck)missing.push("license/insurance recheck month");
+  SAFE_CHECKS.forEach(([id,label])=>{
+    const v=$(id).value;
+    const carOnly=["safeLicense","safeInsurance","safeDrivingConsent","safeDrivingResult"].includes(id);
+    if(v==="concern")concerns.push(label);
+    else if(v==="pass")return;
+    else if(v==="na"&&route&&route!=="car"&&carOnly)return;
+    else missing.push(label);
+  });
+  const owner=$("safeOwner").value;
+  if(owner==="concern")concerns.push("Brian final sign-off");
+  else if(owner!=="pass")missing.push("Brian final sign-off");
+  let status="PASS",detail="Clear to hire and make a first delivery. Recheck license/insurance by the month saved; report any incident, ticket, lapse, or vehicle change to Brian immediately.";
+  if(concerns.length){status="OWNER REVIEW — DO NOT CLEAR";detail="Concern needs Brian's individual decision and a written safety plan or a different role. Do not assign deliveries yet. Concerns: "+concerns.join(", ")+".";}
+  else if(missing.length){status="HOLD — DO NOT CLEAR";detail="Still needed: "+missing.join(", ")+". Nobody makes a first delivery on a HOLD.";}
+  const summary="GRACE DRIVER SAFETY CHECK\nApplicant: "+(name||"—")+"\nRoute: "+(route||"—")+"\nCheck date: "+(date||"—")+(route==="car"?"\nLicense/insurance recheck month: "+(recheck||"—"):"")+"\nResult: "+status+"\n"+detail+"\nNo SSN, license/ID numbers, policy numbers, bank numbers, DOB, or home address stored in Grace.";
+  $("safeResult").textContent=status+" — "+detail;
+  $("safeSummary").value=summary;
+  return {name:name,route:route,date:date,recheck:recheck,status:status,detail:detail,summary:summary};
+}
+function renderSafety(){
+  const wrap=$("safeList");wrap.textContent="";
+  state.safety.forEach((e,i)=>{
+    const d=document.createElement("div");d.className="msg";
+    const p=document.createElement("p");p.textContent=e.name+" · "+e.route+" · "+e.date+" · "+e.status;
+    const del=document.createElement("button");del.type="button";del.textContent="Delete this check";
+    del.addEventListener("click",()=>{state.safety.splice(i,1);save();renderSafety();});
+    d.append(p,del);wrap.append(d);
+  });
+}
+$("safeEvalBtn").addEventListener("click",safetyDecision);
+document.querySelectorAll(".safe-check,#safeRoute,#safeOwner").forEach(e=>e.addEventListener("change",safetyDecision));
+$("safeSaveBtn").addEventListener("click",()=>{const r=safetyDecision();if(!r.name||!r.route||!r.date)return;state.safety.push({name:r.name,route:r.route,date:r.date,recheck:r.recheck,status:r.status});save();renderSafety();});
 async function diag(){
-  let lines=["Mailbox waiting: "+state.box.length,"Orders still to fill: "+state.orders.length];
+  let lines=["Mailbox waiting: "+state.box.length,"Orders still to fill: "+state.orders.length,"Driver safety checks saved: "+state.safety.length,"Safety HOLD/review: "+state.safety.filter(e=>e.status!=="PASS").length];
   if(hosted){
     try{const r=await fetch("/health");const d=await r.json();lines.push(d.ok?"Backend: up (orders "+d.orders+", drivers "+d.drivers+")":"Backend: answered but not ok");}
     catch(e){lines.push("Backend: did not answer — check Render, free server may be waking.");}
@@ -82,7 +147,7 @@ $("sortBtn").addEventListener("click",sortMsg);
 $("addBtn").addEventListener("click",addMsg);
 $("ordBtn").addEventListener("click",addOrder);
 $("diagBtn").addEventListener("click",diag);
-$("clearBtn").addEventListener("click",()=>{state={box:[],orders:[]};try{localStorage.removeItem(KEY);}catch(e){}renderBox();renderOrders();$("diag").textContent="Saved mailbox and board data deleted from this device. Orders already sent to the backend must be deleted by contacting the owner.";});
+$("clearBtn").addEventListener("click",()=>{state={box:[],orders:[],safety:[]};try{localStorage.removeItem(KEY);}catch(e){}renderBox();renderOrders();renderSafety();$("diag").textContent="Saved mailbox, board, and driver safety-check data deleted from this device. Orders already sent to the backend must be deleted by contacting the owner.";});
 $("ord").addEventListener("keydown",e=>{if(e.key==="Enter")addOrder();});
-renderBox();renderOrders();
+renderBox();renderOrders();renderSafety();
 </script></body></html>

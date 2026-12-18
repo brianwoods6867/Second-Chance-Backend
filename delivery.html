@@ -690,7 +690,7 @@ input,select,textarea{font-size:16px}
   <!-- SIMPLE DRIVER APPLICATION — no login, nothing redirects, works by text/email/copy -->
   <section class="quick-shell" id="apply" aria-labelledby="quickApplyTitle">
     <h2 id="quickApplyTitle">Driver Application — <span>No Login Needed</span></h2>
-    <p class="quick-lead">Fill this in and send it to Brian by text. That is the whole application — no account, no password, nothing to log out of, and refreshing will warn you before anything you typed is lost. A record does <strong>not</strong> disqualify you. Never put your Social Security number or ID numbers on this page — Brian does that part with you in person.</p>
+    <p class="quick-lead">Fill this in and send it to Brian by text. That is the whole application — no account, no password, nothing to log out of, and refreshing will warn you before anything you typed is lost. A record does <strong>not</strong> disqualify you. <strong>Grace runs a thorough safety check before anyone is hired or makes a first delivery</strong> — identity, license and insurance for car routes, record/driving-record consent and individual review, two references, vehicle safety, and customer/product-safety training. <strong>No PASS from Grace + Brian sign-off = no first delivery.</strong> Never put your Social Security number or ID numbers on this page — Brian does that part with you in person.</p>
     <div class="quick-price" aria-label="Driver pay and order minimums">
       <span>Driver pay: $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips</span>
       <span>Customer pays: $6.99 delivery + 15% service + $2.99 domain fee</span>
@@ -749,6 +749,11 @@ input,select,textarea{font-size:16px}
         <label><input type="radio" name="qConsent" value="Yes — I consent"> Yes — I consent</label>
         <label><input type="radio" name="qConsent" value="No"> No</label>
       </div>
+      <div class="quick-grid">
+        <div><label for="qRef1">Reference 1 — name, relationship, phone *</label><input id="qRef1" autocomplete="off" placeholder="Ask them first. Example: Sam Lee, former boss, 765-555-0101"></div>
+        <div><label for="qRef2">Reference 2 — name, relationship, phone *</label><input id="qRef2" autocomplete="off" placeholder="Ask them first. Example: Pat Ray, neighbor, 765-555-0102"></div>
+      </div>
+      <label style="display:block;margin:12px 0"><input type="checkbox" id="qSafetyAck" style="width:auto"> I understand Grace will run a thorough safety check before hire/first delivery, I will show license/insurance (car route) without sending ID or policy numbers on this page, and I agree to customer/product safety: sealed orders only, never open or tamper, leave-at-door default, never enter a customer home, tobacco 21+ with ID, no drugs or alcohol ever. *</label>
       <div class="quick-error" id="quickApplyError" role="alert" aria-live="polite"></div>
       <div class="quick-confirm" id="quickApplyConfirm" aria-live="polite"></div>
       <p class="send-help"><strong>How to send — Copy works every time:</strong> <strong>1)</strong> Tap the big orange <strong>COPY</strong> button. <strong>2)</strong> Open your own text app yourself. <strong>3)</strong> Paste, and send to <strong>765-839-8707</strong>. Some phones (especially inside Facebook/Messenger) block the Text button from opening Messages — if that happens, nothing is wrong with your application: Copy, paste, send.</p>
@@ -983,7 +988,7 @@ input,select,textarea{font-size:16px}
   <div class="steps" aria-label="How applying works">
     <div class="step"><div class="num">1</div><strong>Apply</strong><div class="small">Fill out the application below — car route, bike route, or curbside pickup helper. A record does not disqualify you.</div></div>
     <div class="step"><div class="num">2</div><strong>Brian Reviews</strong><div class="small">Brian reads every application himself and texts or calls you back at the number you give.</div></div>
-    <div class="step"><div class="num">3</div><strong>ID &amp; Vehicle Check</strong><div class="small">Photo ID for everyone. Car drivers: valid license, driving record check, and proof of full coverage insurance. Bike routes need no license or insurance.</div></div>
+    <div class="step"><div class="num">3</div><strong>Grace Safety Check</strong><div class="small">Before hire/first delivery: identity sighted, car license + active insurance, record/driving-record consent and individual review, two references, vehicle safety, and customer/product-safety training. PASS + Brian sign-off required; HOLD means no deliveries. Bike routes need no license or insurance.</div></div>
     <div class="step"><div class="num">4</div><strong>W-2 &amp; Free Bond</strong><div class="small">Hired as a W-2 employee, with a free U.S. Department of Labor federal fidelity bond if you have a record.</div></div>
     <div class="step"><div class="num">5</div><strong>Start Earning — Curbside Only</strong><div class="small">Choose the deliveries you want. Every order is picked, bagged, and waiting at the curb — you pull up, load, and go. $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips.</div></div>
   </div>
@@ -1353,7 +1358,7 @@ input,select,textarea{font-size:16px}
       </ol>
       <p style="margin:14px 0 0;font-weight:700">Price, plain and clear — every line shows before you pay:</p>
       <p class="small" style="margin:6px 0 0">Items estimate + <strong>$6.99 delivery</strong> + <strong>15% service</strong> + <strong>$2.99 domain fee</strong> + your tip (100% to your driver). Example: $35 of groceries + $6.99 + $5.25 + $2.99 + $5 tip = <strong>$55.23 total shown up front</strong>. Minimums: $25 fast food, $35 groceries/retail. No driver in your area yet? Don&rsquo;t pay — save to the waitlist.</p>
-      <p class="small" style="margin:10px 0 0"><strong>Who shows up at your door:</strong> a Second Chance <strong>W-2 employee</strong> — not a stranger off the street. Car drivers carry a valid license and insurance, hires are covered by the free federal fidelity bond, and you get your driver&rsquo;s <strong>first name and vehicle by text before arrival</strong>. Prefer no contact at all? Choose <strong>Leave at door</strong> below and we&rsquo;ll set it down and text you it&rsquo;s there. Our drivers are neighbors earning a second chance with dignity — judged on the work they do today, treated with respect, and paid fairly: $8 minimum per delivery plus 100% of tips.</p>
+      <p class="small" style="margin:10px 0 0"><strong>Who shows up at your door:</strong> a Second Chance <strong>W-2 employee</strong> — not a stranger off the street. <strong>Before hire and before a first delivery, Grace runs a thorough safety check and Brian signs off:</strong> identity sighted, car license + active insurance sighted, record/driving-record consent and individual review, two references contacted, vehicle safety, and customer/product-safety training. A record alone is not a blanket ban; unsafe driving, no license/insurance for a car route, refused consent, or an unresolved safety concern means <strong>HOLD — no deliveries</strong>. Federal fidelity bonding is requested where eligible. You get your driver&rsquo;s <strong>first name and vehicle by text before arrival</strong>, your order stays <strong>sealed — drivers never open or tamper with it</strong>, and damaged/leaking items are reported instead of quietly delivered. Prefer no contact at all? Choose <strong>Leave at door</strong> below and we&rsquo;ll set it down and text you it&rsquo;s there. Our drivers are neighbors earning a second chance with dignity — judged on the work they do today, treated with respect, and paid fairly: $8 minimum per delivery plus 100% of tips.</p>
     </div>
     <div class="far-banner" role="note">
       <p>Where a cleared driver covers your area, even a far delivery in that area can be run. If it's really far, I request that you <strong>tip at least $20 to my drivers — no less</strong> (outside the US, the local-currency equivalent Brian confirms with you before payment). That tip goes 100% to the driver making the long trip. <strong>If no driver covers your country / city yet, no order is promised — the waitlist below is the honest next step.</strong> — Brian</p>
@@ -1587,7 +1592,7 @@ input,select,textarea{font-size:16px}
   <!-- DRIVER TEAM STATUS -->
   <section id="team" style="padding-top:4px">
     <h2 style="font-size:32px;margin-bottom:6px">Our Driver Team — Applications In</h2>
-    <p style="font-weight:600;margin:0;max-width:720px">Second Chance Delivery is building its driver team starting in Lafayette / West Lafayette, Indiana, USA, and is open to drivers in any country / city who apply and get cleared for their own area. <strong>9 drivers</strong> — Kristian Deeann Davis, Jason Weidenburner, Tonya Crabtree, Courtneay Davis, Garrett Bone (bike / e-bike only), Wendi Thompson (from Dec 18), Lindsey Eacret, Perry Taylor in Detroit, MI, and Dalton Davis — are entered on the <a href="#applications-board">Driver Applications Board</a> and <a href="#driverboard">Driver Board</a> above as READY TO DRIVE — for privacy, no phone numbers, emails, dates of birth, addresses, or emergency contacts are published here. Brian adds each other applicant by hand when their application comes in by text or email. This is an open driving board — drivers with a valid license and proof of insurance for their country can drive now and square the paperwork away with Brian later. Apply above to join the team.</p>
+    <p style="font-weight:600;margin:0;max-width:720px">Second Chance Delivery is building its driver team starting in Lafayette / West Lafayette, Indiana, USA, and is open to drivers in any country / city who apply and get cleared for their own area. <strong>9 drivers</strong> — Kristian Deeann Davis, Jason Weidenburner, Tonya Crabtree, Courtneay Davis, Garrett Bone (bike / e-bike only), Wendi Thompson (from Dec 18), Lindsey Eacret, Perry Taylor in Detroit, MI, and Dalton Davis — are entered on the <a href="#applications-board">Driver Applications Board</a> and <a href="#driverboard">Driver Board</a> above as READY TO DRIVE — for privacy, no phone numbers, emails, dates of birth, addresses, or emergency contacts are published here. Brian adds each other applicant by hand when their application comes in by text or email. New applicants finish Grace&rsquo;s thorough safety check, paperwork, and Brian sign-off <strong>before</strong> a first paid run — no PASS, no delivery. Apply above to join the team.</p>
     <div class="team-grid">
       <div class="team-card">
         <span class="badge" style="background:var(--gold);color:#14231C;border-color:var(--gold)">Applications In</span>
@@ -2243,6 +2248,9 @@ input,select,textarea{font-size:16px}
       "Hours available: " + (val("qHours") || "—") + "\n" +
       "Start date I want: " + (val("qStart") || "—") + "\n" +
       "Record / driving-record check consent: " + (radio("qConsent") || "—") + "\n" +
+      "Reference 1: " + (val("qRef1") || "—") + "\n" +
+      "Reference 2: " + (val("qRef2") || "—") + "\n" +
+      "Grace thorough safety check understood: " + (el("qSafetyAck") && el("qSafetyAck").checked ? "Yes" : "No") + "\n" +
       "Pay understood: $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips. No drugs or alcohol ever. Cigarettes 21+ with ID.";
   }
   function appMissing(){
@@ -2256,6 +2264,9 @@ input,select,textarea{font-size:16px}
     if(!val("qHours")) m.push(["your hours available", "qHours"]);
     if(!val("qStart")) m.push(["your start date", "qStart"]);
     if(!radio("qConsent")) m.push(["record-check consent yes / no", null]);
+    if(!val("qRef1")) m.push(["reference 1", "qRef1"]);
+    if(!val("qRef2")) m.push(["reference 2", "qRef2"]);
+    if(!(el("qSafetyAck") && el("qSafetyAck").checked)) m.push(["safety-check agreement", "qSafetyAck"]);
     return m;
   }
   function checkinText(){
@@ -2338,7 +2349,7 @@ input,select,textarea{font-size:16px}
     if(val("qHours") && !val("cInHours")) el("cInHours").value = val("qHours");
   }
 
-  ["qName","qPhone","qVehicle","qArea","qHours","qStart","cInName","cInVehicle","cInArea","cInHours"].forEach(function(id){
+  ["qName","qPhone","qVehicle","qArea","qHours","qStart","qRef1","qRef2","qSafetyAck","cInName","cInVehicle","cInArea","cInHours"].forEach(function(id){
     var e = el(id);
     if(e){ e.addEventListener("input", refresh); e.addEventListener("change", refresh); }
   });
@@ -2404,7 +2415,7 @@ input,select,textarea{font-size:16px}
      No storage is used: the browser itself may restore the fields, and the
      text to Brian is the lasting copy. */
   function dirty(){
-    var ids = ["qName","qPhone","qArea","qHours","qStart","cInName","cInArea","cInHours"];
+    var ids = ["qName","qPhone","qArea","qHours","qStart","qRef1","qRef2","cInName","cInArea","cInHours"];
     for(var i = 0; i < ids.length; i++){ if(val(ids[i])) return true; }
     return !!(val("qVehicle") || val("cInVehicle") || radio("qLicense") || radio("qInsurance") || radio("qConsent"));
   }
