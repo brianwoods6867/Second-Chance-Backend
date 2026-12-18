@@ -1336,7 +1336,7 @@ input,select,textarea{font-size:16px}
   <!-- CUSTOMER ORDERING -->
   <section id="order">
     <h2 style="font-size:36px;margin-bottom:6px">Order Delivery — Any Store, Any City, Any Country</h2>
-    <p style="font-weight:600;margin:0 0 16px;max-width:760px"><strong>Order and pay up front right here on this page.</strong> You do <strong>not</strong> order by text and you do <strong>not</strong> order through Questions / Messages — that section is for questions only. After you order and pay here, the <strong>store / facility employees pick and pack your order</strong> and have it ready at the curb under your order name. Brian's team does not fill or pack orders. Our driver only picks up the packed order curbside and brings it straight to your door — no driver wandering the aisles. <strong>Worldwide, honestly:</strong> your order can be delivered <strong>only where a cleared driver is Available for your country + city</strong> (check the banner below for your area). If no driver covers your area yet, don't pay yet — join that area's waitlist and Continue when one does.</p>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px"><strong>Pick a place below.</strong> Order and pay for your items on <strong>that store&rsquo;s own website or app</strong> and choose <strong>curbside pickup</strong> under your name. Then come back here, fill in the order name, ready time, and pickup spot, and pay the delivery charge up front. You do <strong>not</strong> order by text and you do <strong>not</strong> order through Questions / Messages — that section is for questions only. The <strong>store / facility employees pick and pack your order</strong> and have it ready at the curb under your order name. Brian's team does not fill or pack orders. Our driver only picks up the packed order curbside and brings it straight to your door — no driver wandering the aisles. <strong>Worldwide, honestly:</strong> your order can be delivered <strong>only where a cleared driver is Available for your country + city</strong> (check the banner below for your area). If no driver covers your area yet, don't pay yet — join that area's waitlist and Continue when one does.</p>
 
     <div class="far-banner" role="note">
       <p>Where a cleared driver covers your area, even a far delivery in that area can be run. If it's really far, I request that you <strong>tip at least $20 to my drivers — no less</strong> (outside the US, the local-currency equivalent Brian confirms with you before payment). That tip goes 100% to the driver making the long trip. <strong>If no driver covers your country / city yet, no order is promised — the waitlist below is the honest next step.</strong> — Brian</p>
@@ -1345,6 +1345,19 @@ input,select,textarea{font-size:16px}
     <div class="policy" role="note"><strong>Our rules, plain:</strong> We will <strong>never</strong> purchase or deliver drugs or alcohol — no exceptions, ever. <strong>Cigarettes and tobacco:</strong> yes, for customers 21+ — you must show valid photo ID at the door <em>before</em> handoff. <strong>No valid ID = no tobacco handoff.</strong> Drivers may also decline a tobacco run with no penalty.</div>
 
     <div id="custAvailBanner" class="avail-banner avail-none" aria-live="polite"></div>
+
+    <div class="panel" id="vendorPicker" style="margin-bottom:16px">
+      <h3 style="margin-top:0">Where Do You Want To Order From?</h3>
+      <p class="small" style="margin-top:0"><strong>Tap a place.</strong> It fills in the order form below. Then order and pay for your items on that store&rsquo;s own website or app, choose <strong>curbside pickup</strong>, and come back here with your order name and ready time. Our driver only picks up the packed order at the curb and delivers it — the driver does not shop inside. Any other store works too, just type it in the form.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button type="button" class="btn btn-orange" onclick="pickVendor('Walmart','Grocery store')">Walmart</button>
+        <button type="button" class="btn btn-orange" onclick="pickVendor('Kroger','Grocery store')">Kroger</button>
+        <button type="button" class="btn btn-orange" onclick="pickVendor('Dollar General','Pharmacy / dollar store')">Dollar General</button>
+        <button type="button" class="btn btn-orange" onclick="pickVendor('','Fast food')">Fast Food</button>
+        <button type="button" class="btn btn-orange" onclick="pickVendor('','Gas station / convenience')">Gas Stations</button>
+      </div>
+      <p class="small" style="margin-bottom:0"><strong>Fast food / gas station:</strong> tap the button, then type the restaurant or gas station name in the form. Gas station orders are convenience items only — we do not deliver gasoline. No drugs or alcohol ever. Tobacco 21+ with photo ID at the door.</p>
+    </div>
 
     <div class="featured">
       <div>
@@ -1358,10 +1371,10 @@ input,select,textarea{font-size:16px}
     <div class="grid">
       <div class="panel" id="orderForm">
         <h3>Place Your Order — On This Page</h3>
-        <p class="small" style="margin-top:0"><strong>This form is where you order.</strong> Fill it in, tap Place Order, and pay the total up front. The store&rsquo;s employees then pick and pack your order ready for curbside pickup; your driver only picks up the packed order and delivers it. After you place the order, tap the big <strong>COPY</strong> button first and paste your order confirmation into a text to <strong>765-839-8707</strong> so Brian can dispatch your driver — that copy is your confirmation for dispatch, it is not ordering by text. Copy works even when a phone blocks the Text button from opening Messages.</p>
+        <p class="small" style="margin-top:0"><strong>Order your items on the store&rsquo;s own website or app first</strong> for curbside pickup under your name. Then fill in this form, tap Place Order, and pay the delivery charge up front here. The store&rsquo;s employees then pick and pack your order ready for curbside pickup; your driver only picks up the packed order and delivers it. After you place the order, tap the big <strong>COPY</strong> button first and paste your order confirmation into a text to <strong>765-839-8707</strong> so Brian can dispatch your driver — that copy is your confirmation for dispatch, it is not ordering by text. Copy works even when a phone blocks the Text button from opening Messages.</p>
 
         <label for="oStore">Store / restaurant name *</label>
-        <input id="oStore" placeholder="Example: Freddy's, your local diner, Meijer, a mom-and-pop shop — any store" oninput="calcTotals()">
+        <input id="oStore" placeholder="Example: Walmart, Kroger, Dollar General, Freddy's, a gas station — any store" oninput="calcTotals()">
         <label for="oStoreType">What kind of place is it?</label>
         <select id="oStoreType">
           <option>Fast food</option><option>Grocery store</option><option>Gas station / convenience</option><option>Restaurant</option><option>Pharmacy / dollar store</option><option>Other store</option>
@@ -2690,6 +2703,18 @@ input,select,textarea{font-size:16px}
   }
 
   /* ---------- Customer order ---------- */
+  function pickVendor(name, type){
+    if(name){ document.getElementById("oStore").value = name; }
+    document.getElementById("oStoreType").value = type;
+    if(typeof calcTotals === "function"){ calcTotals(); }
+    document.getElementById("orderForm").scrollIntoView({behavior:"smooth"});
+    if(name){
+      toast(name + " filled in — order on their site/app for curbside pickup, then finish here \u2713");
+    } else {
+      toast("Type the " + (type === "Fast food" ? "restaurant" : "gas station") + " name in the form \u2713");
+      setTimeout(function(){ document.getElementById("oStore").focus(); }, 600);
+    }
+  }
   function pickFreddys(){
     document.getElementById("oStore").value = "Freddy's Frozen Custard & Steakburgers";
     document.getElementById("oStoreType").value = "Fast food";
