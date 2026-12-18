@@ -690,10 +690,10 @@ input,select,textarea{font-size:16px}
   <!-- SIMPLE DRIVER APPLICATION — no login, nothing redirects, works by text/email/copy -->
   <section class="quick-shell" id="apply" aria-labelledby="quickApplyTitle">
     <h2 id="quickApplyTitle">Driver Application — <span>No Login Needed</span></h2>
-    <p class="quick-lead">Fill this in and send it to Brian by text. That is the whole application — no account, no password, nothing to log out of, and refreshing will warn you before anything you typed is lost. A record does <strong>not</strong> disqualify you. <strong>Grace runs a thorough safety check before anyone is hired or makes a first delivery</strong> — identity, license and insurance for car routes, record/driving-record consent and individual review, two references, vehicle safety, and customer/product-safety training. <strong>No PASS from Grace + Brian sign-off = no first delivery.</strong> Never put your Social Security number or ID numbers on this page — Brian does that part with you in person.</p>
+    <p class="quick-lead">Fill this in and send it to Brian by text. That is the whole application — no account, no password, nothing to log out of, and refreshing will warn you before anything you typed is lost. Most records do <strong>not</strong> disqualify you, but there is one settled rule: <strong>Second Chance Delivery does not hire rapists or sex offenders for Delivery roles.</strong> <strong>Grace runs a thorough safety check before anyone is hired or makes a first delivery</strong> — identity, license and insurance for car routes, record/driving-record consent and individual review, two references, vehicle safety, and customer/product-safety training. <strong>No PASS from Grace + Brian sign-off = no first delivery.</strong> Never put your Social Security number or ID numbers on this page — Brian does that part with you in person.</p>
     <div class="quick-price" aria-label="Driver pay and order minimums">
       <span>Driver pay: $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips</span>
-      <span>Customer pays: $6.99 delivery + 15% service + $2.99 domain fee</span>
+      <span>Customer pays: $4.99 delivery + 10% service — no domain fee on first orders</span>
       <span>$25 minimum fast food</span>
       <span>$35 minimum groceries / Walmart / retail</span>
       <span>Really far: $20 tip minimum</span>
@@ -753,6 +753,7 @@ input,select,textarea{font-size:16px}
         <div><label for="qRef1">Reference 1 — name, relationship, phone *</label><input id="qRef1" autocomplete="off" placeholder="Ask them first. Example: Sam Lee, former boss, 765-555-0101"></div>
         <div><label for="qRef2">Reference 2 — name, relationship, phone *</label><input id="qRef2" autocomplete="off" placeholder="Ask them first. Example: Pat Ray, neighbor, 765-555-0102"></div>
       </div>
+      <label style="display:block;margin:12px 0"><input type="checkbox" id="qSexRuleAck" style="width:auto"> I understand the settled rule: Second Chance Delivery does not hire rapists or sex offenders for Delivery roles, and Grace will check this before hire/first delivery. *</label>
       <label style="display:block;margin:12px 0"><input type="checkbox" id="qSafetyAck" style="width:auto"> I understand Grace will run a thorough safety check before hire/first delivery, I will show license/insurance (car route) without sending ID or policy numbers on this page, and I agree to customer/product safety: sealed orders only, never open or tamper, leave-at-door default, never enter a customer home, tobacco 21+ with ID, no drugs or alcohol ever. *</label>
       <div class="quick-error" id="quickApplyError" role="alert" aria-live="polite"></div>
       <div class="quick-confirm" id="quickApplyConfirm" aria-live="polite"></div>
@@ -939,7 +940,7 @@ input,select,textarea{font-size:16px}
   <!-- EXPLORE DASHBOARD — Wallet-style digital home -->
   <div class="promo" aria-label="Highlights">
     <div class="promo-card">
-      <div class="promo-slide active" data-slide="0"><h2>Order and pay up front on this page</h2><p>The store employees pick and pack your order — our driver only picks up the packed order curbside and delivers. Any store, any city, any country where a cleared driver is available. $6.99 delivery + 15% service + $2.99 domain — driver keeps 100% of tips.</p></div>
+      <div class="promo-slide active" data-slide="0"><h2>Order and pay up front on this page</h2><p>The store employees pick and pack your order — our driver only picks up the packed order curbside and delivers. Any store, any city, any country where a cleared driver is available. $4.99 delivery + 10% service — no domain fee on first orders — driver keeps 100% of tips.</p></div>
       <div class="promo-slide" data-slide="1"><h2>Drivers available near you</h2><p><span id="promoAvailCount">1</span> driver(s) available right now on this device. Check the Driver Board for who is checked in, driving, and covering your area.</p></div>
       <div class="promo-slide" data-slide="2"><h2>$8 MINIMUM per delivery</h2><p>Never less, can go UP, no maximum, plus 100% of tips — $20 minimum tip on really far trips. Felony records welcome. Apply below and start with curbside pickups.</p></div>
     </div>
@@ -979,7 +980,7 @@ input,select,textarea{font-size:16px}
     <div class="curb-grid">
       <div class="curb-card"><strong>For customers — by your area</strong><div class="small">Availability is checked for <strong>your country + city</strong>, not the whole world. If a cleared driver is Available there, you see who it is and an estimated pickup window. If not, you are warned <strong>before</strong> you pay and offered that area's waitlist.</div></div>
       <div class="curb-card"><strong>For drivers — cover your own city</strong><div class="small">Apply from any country, name the country / city / postal area you can actually cover, your language(s) and timezone, and set Available / Busy / Offline for that area. You only create coverage where you really are.</div></div>
-      <div class="curb-card"><strong>Prices — local currency note</strong><div class="small">Base prices on this page are shown in <strong>USD</strong> ($6.99 delivery + 15% service + $2.99 domain; driver $8.00 minimum + 100% tips; far trips $20 minimum tip). Outside the US, pick your currency on the order form and <strong>Brian confirms the local-currency equivalent with you before any payment</strong> — no made-up exchange rate is charged here.</div></div>
+      <div class="curb-card"><strong>Prices — local currency note</strong><div class="small">Base prices on this page are shown in <strong>USD</strong> ($4.99 delivery + 10% service — no domain fee on first orders; driver $8.00 minimum + 100% tips; far trips $20 minimum tip). Outside the US, pick your currency on the order form and <strong>Brian confirms the local-currency equivalent with you before any payment</strong> — no made-up exchange rate is charged here.</div></div>
     </div>
     <p class="small" style="margin:12px 0 0">US hiring note: W-2, I-9 / W-4, and the free U.S. federal fidelity bond described on this page are <strong>United States</strong> paperwork. Drivers in other countries: Brian confirms your country's local ID, tax, insurance, and work rules with you before your first paid run — those US forms are not assumed to apply worldwide.</p>
   </div>
@@ -988,7 +989,7 @@ input,select,textarea{font-size:16px}
   <div class="steps" aria-label="How applying works">
     <div class="step"><div class="num">1</div><strong>Apply</strong><div class="small">Fill out the application below — car route, bike route, or curbside pickup helper. A record does not disqualify you.</div></div>
     <div class="step"><div class="num">2</div><strong>Brian Reviews</strong><div class="small">Brian reads every application himself and texts or calls you back at the number you give.</div></div>
-    <div class="step"><div class="num">3</div><strong>Grace Safety Check</strong><div class="small">Before hire/first delivery: identity sighted, car license + active insurance, record/driving-record consent and individual review, two references, vehicle safety, and customer/product-safety training. PASS + Brian sign-off required; HOLD means no deliveries. Bike routes need no license or insurance.</div></div>
+    <div class="step"><div class="num">3</div><strong>Grace Safety Check</strong><div class="small">Before hire/first delivery: identity sighted, car license + active insurance, record/driving-record consent and individual review, the settled no-rapists/sex-offenders rule, two references, vehicle safety, and customer/product-safety training. PASS + Brian sign-off required; HOLD means no deliveries. Bike routes need no license or insurance.</div></div>
     <div class="step"><div class="num">4</div><strong>W-2 &amp; Free Bond</strong><div class="small">Hired as a W-2 employee, with a free U.S. Department of Labor federal fidelity bond if you have a record.</div></div>
     <div class="step"><div class="num">5</div><strong>Start Earning — Curbside Only</strong><div class="small">Choose the deliveries you want. Every order is picked, bagged, and waiting at the curb — you pull up, load, and go. $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips.</div></div>
   </div>
@@ -1133,7 +1134,7 @@ input,select,textarea{font-size:16px}
     <div class="grid">
       <div class="panel">
         <h2>Full Application + Paperwork Info</h2>
-        <p class="small" style="margin-top:0"><strong>New drivers:</strong> start with the simple <a href="#apply">Driver Application at the top</a> — that is all you need to apply. This longer form is the paperwork step Brian asks for after he talks with you.</p>
+        <p class="small" style="margin-top:0"><strong>New drivers:</strong> start with the simple <a href="#apply">Driver Application at the top</a> — that is all you need to apply. This longer form is the paperwork step Brian asks for after he talks with you. <strong>Settled rule: Second Chance Delivery does not hire rapists or sex offenders for Delivery roles; Grace checks this before hire/first delivery.</strong></p>
         <p class="small" style="margin-top:0">Tap Submit, then tap the big <strong>COPY</strong> button first, open your text app, paste, and send to <strong>765-839-8707</strong> — Copy works even when a phone blocks the Text button from opening Messages. This is a <strong>curbside delivery position</strong>: stores pick and bag every order ready to go, so drivers pull up to the pickup spot, get the bags handed out, and deliver — no parking, no going inside, no shopping the aisles. Car route or bike route.</p>
 
         <label for="wName">Full Name *</label>
@@ -1323,7 +1324,7 @@ input,select,textarea{font-size:16px}
             <li>Delivery fee share on every run you take</li>
             <li><strong>100% of every customer tip</strong> — Second Chance keeps none of it</li>
             <li><strong>$8.00 minimum pay per delivery</strong>, guaranteed — if fee share + tip is under $8, Second Chance tops it up</li>
-            <li>Every order pays the $6.99 delivery fee — you get your full share on every run</li>
+            <li>Every order pays the $4.99 delivery fee — you get your full share on every run</li>
           </ul>
         </div>
         <div class="panel" style="margin-bottom:16px">
@@ -1357,8 +1358,8 @@ input,select,textarea{font-size:16px}
         <li><strong>See your full price, then pay.</strong> We text you your driver&rsquo;s <strong>first name and vehicle</strong> before they arrive, and your order status updates on this page: Received &rarr; Driver Assigned &rarr; Ready at Curb &rarr; Delivered.</li>
       </ol>
       <p style="margin:14px 0 0;font-weight:700">Price, plain and clear — every line shows before you pay:</p>
-      <p class="small" style="margin:6px 0 0">Items estimate + <strong>$6.99 delivery</strong> + <strong>15% service</strong> + <strong>$2.99 domain fee</strong> + your tip (100% to your driver). Example: $35 of groceries + $6.99 + $5.25 + $2.99 + $5 tip = <strong>$55.23 total shown up front</strong>. Minimums: $25 fast food, $35 groceries/retail. No driver in your area yet? Don&rsquo;t pay — save to the waitlist.</p>
-      <p class="small" style="margin:10px 0 0"><strong>Who shows up at your door:</strong> a Second Chance <strong>W-2 employee</strong> — not a stranger off the street. <strong>Before hire and before a first delivery, Grace runs a thorough safety check and Brian signs off:</strong> identity sighted, car license + active insurance sighted, record/driving-record consent and individual review, two references contacted, vehicle safety, and customer/product-safety training. A record alone is not a blanket ban; unsafe driving, no license/insurance for a car route, refused consent, or an unresolved safety concern means <strong>HOLD — no deliveries</strong>. Federal fidelity bonding is requested where eligible. You get your driver&rsquo;s <strong>first name and vehicle by text before arrival</strong>, your order stays <strong>sealed — drivers never open or tamper with it</strong>, and damaged/leaking items are reported instead of quietly delivered. Prefer no contact at all? Choose <strong>Leave at door</strong> below and we&rsquo;ll set it down and text you it&rsquo;s there. Our drivers are neighbors earning a second chance with dignity — judged on the work they do today, treated with respect, and paid fairly: $8 minimum per delivery plus 100% of tips.</p>
+      <p class="small" style="margin:6px 0 0">Items estimate + <strong>$4.99 delivery</strong> + <strong>10% service</strong> + <strong>no domain fee on first orders</strong> + your tip (100% to your driver). Example: $35 of groceries + $4.99 + $3.50 + $0 domain fee + $5 tip = <strong>$48.49 total shown up front</strong>. Minimums: $25 fast food, $35 groceries/retail. No driver in your area yet? Don&rsquo;t pay — save to the waitlist.</p>
+      <p class="small" style="margin:10px 0 0"><strong>Who shows up at your door:</strong> a Second Chance <strong>W-2 employee</strong> — not a stranger off the street. <strong>Before hire and before a first delivery, Grace runs a thorough safety check and Brian signs off:</strong> identity sighted, car license + active insurance sighted, record/driving-record consent and individual review, two references contacted, vehicle safety, and customer/product-safety training. Settled rule: <strong>we do not hire rapists or sex offenders for Delivery roles</strong>. Other records are reviewed individually, not as a blanket ban; unsafe driving, no license/insurance for a car route, refused consent, or an unresolved safety concern means <strong>HOLD — no deliveries</strong>. Federal fidelity bonding is requested where eligible. You get your driver&rsquo;s <strong>first name and vehicle by text before arrival</strong>, your order stays <strong>sealed — drivers never open or tamper with it</strong>, and damaged/leaking items are reported instead of quietly delivered. Prefer no contact at all? Choose <strong>Leave at door</strong> below and we&rsquo;ll set it down and text you it&rsquo;s there. Our drivers are neighbors earning a second chance with dignity — judged on the work they do today, treated with respect, and paid fairly: $8 minimum per delivery plus 100% of tips.</p>
     </div>
     <div class="far-banner" role="note">
       <p>Where a cleared driver covers your area, even a far delivery in that area can be run. If it's really far, I request that you <strong>tip at least $20 to my drivers — no less</strong> (outside the US, the local-currency equivalent Brian confirms with you before payment). That tip goes 100% to the driver making the long trip. <strong>If no driver covers your country / city yet, no order is promised — the waitlist below is the honest next step.</strong> — Brian</p>
@@ -1554,9 +1555,9 @@ input,select,textarea{font-size:16px}
           <h3>Pricing — Shown Plainly</h3>
           <div class="price-cards">
             <div class="price-card"><span><strong>Your items</strong><br><span class="small">You estimate the total; driver confirms from the receipt</span></span><b>Your $</b></div>
-            <div class="price-card"><span><strong>Delivery fee</strong><br><span class="small">Charged on every order, every time</span></span><b>$6.99</b></div>
-            <div class="price-card"><span><strong>Service fee</strong><br><span class="small">15% of your item total — what Second Chance keeps to run the service</span></span><b>15%</b></div>
-            <div class="price-card"><span><strong>Domain fee</strong><br><span class="small">Per paid order — covers domain and protection costs</span></span><b>$2.99</b></div>
+            <div class="price-card"><span><strong>Delivery fee</strong><br><span class="small">Charged on every order, every time</span></span><b>$4.99</b></div>
+            <div class="price-card"><span><strong>Service fee</strong><br><span class="small">10% of your item total — what Second Chance keeps to run the service</span></span><b>10%</b></div>
+            <div class="price-card"><span><strong>Domain fee</strong><br><span class="small">Waived on first orders — launch special</span></span><b>$0</b></div>
             <div class="price-card"><span><strong>Driver tip</strong><br><span class="small">Goes 100% to your driver</span></span><b>100% theirs</b></div>
             <div class="price-card"><span><strong>Order minimums</strong><br><span class="small">$25 minimum fast food. $35 minimum groceries / Walmart / retail.</span></span><b>$25 / $35</b></div>
             <div class="price-card"><span><strong>Really far delivery?</strong><br><span class="small">Where a cleared driver covers your area, a really far trip in that area asks at least a $20 tip, no less. Outside the US: local-currency equivalent, confirmed by Brian before payment.</span></span><b>$20 min tip</b></div>
@@ -1575,7 +1576,7 @@ input,select,textarea{font-size:16px}
         </div>
         <div class="panel" style="margin-top:16px;background:var(--green);color:#fff;border:none">
           <h3 style="color:#fff">What Your Driver Earns</h3>
-          <p style="margin:0;font-weight:600">Your driver is paid the delivery fee share on your order <strong>plus 100% of your tip</strong> — with a guaranteed <strong>minimum of $8.00 pay per delivery</strong>. Every order pays the $6.99 delivery fee, so your driver earns their share on every run.</p>
+          <p style="margin:0;font-weight:600">Your driver is paid the delivery fee share on your order <strong>plus 100% of your tip</strong> — with a guaranteed <strong>minimum of $8.00 pay per delivery</strong>. Every order pays the $4.99 delivery fee, so your driver earns their share on every run.</p>
         </div>
       </div>
     </div>
@@ -1959,9 +1960,9 @@ input,select,textarea{font-size:16px}
         <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
         <h3>What Customers Pay — Plainly</h3>
         <div class="price-cards">
-          <div class="price-card"><span><strong>Delivery fee</strong><br><span class="small">On every order, every time</span></span><b>$6.99</b></div>
-          <div class="price-card"><span><strong>Service fee</strong><br><span class="small">On the customer's item total</span></span><b>15%</b></div>
-          <div class="price-card"><span><strong>Domain fee</strong><br><span class="small">Per paid order — covers domain and protection costs</span></span><b>$2.99</b></div>
+          <div class="price-card"><span><strong>Delivery fee</strong><br><span class="small">On every order, every time</span></span><b>$4.99</b></div>
+          <div class="price-card"><span><strong>Service fee</strong><br><span class="small">On the customer's item total</span></span><b>10%</b></div>
+          <div class="price-card"><span><strong>Domain fee</strong><br><span class="small">Waived on first orders — launch special</span></span><b>$0</b></div>
           <div class="price-card"><span><strong>Driver tip</strong><br><span class="small">100% to the driver. Really far deliveries: at least $20, no less</span></span><b>100% theirs</b></div>
         </div>
         <p style="font-weight:600;margin:14px 0 0">And our promise to your customers is the same one we make everywhere: <strong>no matter where you're at in the surrounding areas, if you place an order, you will get your order</strong> — if it's really far, we ask for at least a $20 tip for the driver, no less.</p>
@@ -2015,7 +2016,7 @@ input,select,textarea{font-size:16px}
         <div class="doc-box" id="pitchLetter">
           <p>Dear Neighbor,</p>
           <p>I'm Brian J Woods, founder and owner of Second Chance Delivery here in Lafayette / West Lafayette. I started this service to do two things at once: give local shops a delivery driver without the cost of hiring one, and give local people — including folks rebuilding their lives after a record — steady, honest W-2 work.</p>
-          <p><strong>How it works for your shop:</strong> a customer orders from your business through Second Chance Delivery and pays us a $6.99 delivery fee, a 15% service fee, and a $2.99 domain fee per order. Your team picks the order, bags it, labels it with the customer's order name, and has it at your curbside or pickup spot at the ready time. Our driver pulls up, gives the order name, checks the bag count, and delivers it to the customer's door. Your sale rings up exactly as if the customer walked in — we just handle the trip.</p>
+          <p><strong>How it works for your shop:</strong> a customer orders from your business through Second Chance Delivery and pays us a $4.99 delivery fee and a 10% service fee per order, with no domain fee on first orders. Your team picks the order, bags it, labels it with the customer's order name, and has it at your curbside or pickup spot at the ready time. Our driver pulls up, gives the order name, checks the bag count, and delivers it to the customer's door. Your sale rings up exactly as if the customer walked in — we just handle the trip.</p>
           <p><strong>What it costs you:</strong> nothing to start, and nothing per order. <strong>What you get:</strong> delivery for customers who can't come in, and promotion — partner shops are named as featured pickup places on our page and flyers, in front of our customers, right alongside our own business.</p>
           <p><strong>Why you can trust us:</strong> our drivers are W-2 employees — not strangers off the street — paid a guaranteed $8.00 minimum per delivery plus 100% of their tips, and hires with a record are covered by a free U.S. Department of Labor federal fidelity bond. We never purchase or deliver drugs or alcohol, ever, and tobacco goes only to customers 21+ who show valid photo ID at the door.</p>
           <p>The attached one-page partnership agreement spells all of this out in plain words, and either side can end it with a simple written notice. I'd be glad to stop by, shake your hand, and answer anything in person.</p>
@@ -2054,7 +2055,7 @@ input,select,textarea{font-size:16px}
           <p><strong>3. Money — plain and simple</strong></p>
           <ul>
             <li>The Partner Shop keeps 100% of its own sale price for its items, exactly as if the customer walked in.</li>
-            <li>The customer pays Second Chance: a $6.99 delivery fee on every order, a 15% service fee on the item total, and a $2.99 domain fee per paid order, plus a tip for the driver.</li>
+            <li>The customer pays Second Chance: a $4.99 delivery fee on every order and a 10% service fee on the item total, with no domain fee on first orders, plus a tip for the driver.</li>
             <li>The Partner Shop pays Second Chance nothing to join and nothing per order under this agreement.</li>
             <li>The final item total is confirmed from the Partner Shop's receipt: if items cost less than the customer's estimate, the difference is refunded or credited to the customer; if more, Second Chance calls the customer before anything extra is charged.</li>
           </ul>
@@ -2092,7 +2093,7 @@ input,select,textarea{font-size:16px}
   <!-- PRINTABLE FLYERS — FOR LOCAL BUSINESSES -->
   <section id="flyers" style="padding-top:4px">
     <h2 style="font-size:32px;margin-bottom:6px">Flyers — For Local Businesses to Post</h2>
-    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Two print-ready pages with the current prices — now updated for the <strong>curbside model</strong>: Page 1 tells customers to order and pay up front on the page, that the store employees pick and pack the order, and that our driver only grabs the packed order curbside, and Page 2 tells the business owner exactly how the curbside handoff works for their team (pick it, bag it, label it with the order name, have it at the pickup spot at the ready time — our driver never parks or shops inside). Print them from your browser or device and hand them out. Prices on both pages: <strong>$6.99 delivery fee on every order + 15% service fee + $2.99 domain fee</strong>. Drivers earn a <strong>$8.00 minimum per delivery + 100% of tips</strong>. Both pages carry the far-delivery promise: surrounding-area customers always get their order, and really far deliveries ask for at least a <strong>$20 driver tip, no less</strong>. The full partnership pitch and agreement for local shops are in the <a href="#partners">section above</a>.</p>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Two print-ready pages with the current prices — now updated for the <strong>curbside model</strong>: Page 1 tells customers to order and pay up front on the page, that the store employees pick and pack the order, and that our driver only grabs the packed order curbside, and Page 2 tells the business owner exactly how the curbside handoff works for their team (pick it, bag it, label it with the order name, have it at the pickup spot at the ready time — our driver never parks or shops inside). Print them from your browser or device and hand them out. Prices on both pages: <strong>$4.99 delivery fee on every order + 10% service fee — no domain fee on first orders</strong>. Drivers earn a <strong>$8.00 minimum per delivery + 100% of tips</strong>. Both pages carry the far-delivery promise: surrounding-area customers always get their order, and really far deliveries ask for at least a <strong>$20 driver tip, no less</strong>. The full partnership pitch and agreement for local shops are in the <a href="#partners">section above</a>.</p>
 
     <div class="flyer-grid">
       <div class="flyer" aria-label="Customer flyer — page 1">
@@ -2103,12 +2104,12 @@ input,select,textarea{font-size:16px}
         </div>
         <p style="font-weight:600;margin:0">Order and pay up front on our page — the store's employees pick and pack your order and have it ready at the curb, and a local driver only picks up the packed order curbside and brings it to your door. Brian's team does not fill or pack orders. Food, groceries, pharmacy, dollar store — any store in Lafayette / West Lafayette we have drivers in.</p>
         <div class="flyer-price">
-          <div><span>Delivery fee — every order, every time</span><b>$6.99</b></div>
-          <div><span>Service fee — on your item total</span><b>15%</b></div>
-          <div><span>Domain fee — per paid order</span><b>$2.99</b></div>
+          <div><span>Delivery fee — every order, every time</span><b>$4.99</b></div>
+          <div><span>Service fee — on your item total</span><b>10%</b></div>
+          <div><span>Domain fee — waived on first orders</span><b>$0</b></div>
           <div><span>Driver tip — 100% goes to your driver</span><b>You choose</b></div>
         </div>
-        <p style="font-weight:600;margin:0 0 8px"><strong>Example — a $20.00 order:</strong> $20.00 items + $6.99 delivery + $3.00 service (15%) + $2.99 domain = <strong>$32.98</strong>, plus your tip. Your driver earns at least $8.00 on the run, plus 100% of the tip.</p>
+        <p style="font-weight:600;margin:0 0 8px"><strong>Example — a $20.00 order:</strong> $20.00 items + $4.99 delivery + $2.00 service (10%) + $0 domain fee on first orders = <strong>$26.99</strong>, plus your tip. Your driver earns at least $8.00 on the run, plus 100% of the tip.</p>
         <ol style="margin:0;padding-left:20px;font-weight:600">
           <li style="margin-bottom:6px"><strong>Order on our page</strong> — store name, your list, your address, and the order name, ready time, and pickup spot. You do <strong>not</strong> order by text or through Questions / Messages.</li>
           <li style="margin-bottom:6px"><strong>Pay up front</strong> — the total by Venmo @Brian-Woods-504 (phone number in the note) or by card via a Square link Brian sends you, before pickup.</li>
@@ -2129,7 +2130,7 @@ input,select,textarea{font-size:16px}
         <div class="flyer-letter">
           <p>I'm Brian Woods, and I run Second Chance Delivery right here in Lafayette / West Lafayette. My drivers pick up from local stores and restaurants — including yours — and deliver to customers' doors. When a customer orders from your business through us, you make the sale exactly as if they walked in; we handle the trip.</p>
           <p><strong>We work curbside — here's all we ask of your team:</strong> pick the order, bag it, label it with the customer's order name, and have it waiting at your curbside or pickup spot at the ready time. That's it. Our driver pulls up to the spot, gives the order name, takes the bags, and goes — <strong>no parking in your lot, no driver wandering your aisles, no shopping inside your store</strong>. It's the same curbside handoff you already run for your own pickup customers, just with our driver at the curb instead of theirs. Orders move faster, your staff isn't tied up, and your pickup spots keep turning over.</p>
-          <p><strong>What customers pay us, plainly:</strong> a <strong>$6.99 delivery fee on every order</strong>, a <strong>15% service fee</strong> on the item total, and a <strong>$2.99 domain fee</strong> per paid order. There is no charge to your business. We do sign a simple one-page partnership agreement together — plain words, no fine print, and either side can end it with a written note — so you know exactly who's at your curb and what we promise your customers. Our drivers are W-2 employees, paid a <strong>$8.00 minimum per delivery plus 100% of their tips</strong> — and we proudly hire people rebuilding their lives, with free federal fidelity bonding.</p>
+          <p><strong>What customers pay us, plainly:</strong> a <strong>$4.99 delivery fee on every order</strong> and a <strong>10% service fee</strong> on the item total, with <strong>no domain fee on first orders</strong>. There is no charge to your business. We do sign a simple one-page partnership agreement together — plain words, no fine print, and either side can end it with a written note — so you know exactly who's at your curb and what we promise your customers. Our drivers are W-2 employees, paid a <strong>$8.00 minimum per delivery plus 100% of their tips</strong> — and we proudly hire people rebuilding their lives, with free federal fidelity bonding.</p>
           <p><strong>We get your business out there, too:</strong> partner shops are named as featured pickup places on our page and flyers, in front of our customers, right alongside our own business. And our promise to your customers: <strong>no matter where they're at in the surrounding areas, if they place an order, they will get their order</strong> — if it's really far, we ask them to tip the driver at least $20, no less.</p>
           <p><strong>Would you post Page 1 in your window or by your register?</strong> It costs you nothing and sends your customers a way to buy from you when they can't come in. If you'd like your store named as a featured pickup place, just text me and we'll set it up.</p>
           <p>Thank you for serving our community — and for helping give local drivers a second chance at steady work.</p>
@@ -2250,6 +2251,7 @@ input,select,textarea{font-size:16px}
       "Record / driving-record check consent: " + (radio("qConsent") || "—") + "\n" +
       "Reference 1: " + (val("qRef1") || "—") + "\n" +
       "Reference 2: " + (val("qRef2") || "—") + "\n" +
+      "No rapists/sex offenders Delivery rule understood: " + (el("qSexRuleAck") && el("qSexRuleAck").checked ? "Yes" : "No") + "\n" +
       "Grace thorough safety check understood: " + (el("qSafetyAck") && el("qSafetyAck").checked ? "Yes" : "No") + "\n" +
       "Pay understood: $8 MINIMUM per delivery — never less, can go UP, no maximum, plus 100% of tips. No drugs or alcohol ever. Cigarettes 21+ with ID.";
   }
@@ -2266,6 +2268,7 @@ input,select,textarea{font-size:16px}
     if(!radio("qConsent")) m.push(["record-check consent yes / no", null]);
     if(!val("qRef1")) m.push(["reference 1", "qRef1"]);
     if(!val("qRef2")) m.push(["reference 2", "qRef2"]);
+    if(!(el("qSexRuleAck") && el("qSexRuleAck").checked)) m.push(["no rapists/sex offenders rule agreement", "qSexRuleAck"]);
     if(!(el("qSafetyAck") && el("qSafetyAck").checked)) m.push(["safety-check agreement", "qSafetyAck"]);
     return m;
   }
@@ -2349,7 +2352,7 @@ input,select,textarea{font-size:16px}
     if(val("qHours") && !val("cInHours")) el("cInHours").value = val("qHours");
   }
 
-  ["qName","qPhone","qVehicle","qArea","qHours","qStart","qRef1","qRef2","qSafetyAck","cInName","cInVehicle","cInArea","cInHours"].forEach(function(id){
+  ["qName","qPhone","qVehicle","qArea","qHours","qStart","qRef1","qRef2","qSexRuleAck","qSafetyAck","cInName","cInVehicle","cInArea","cInHours"].forEach(function(id){
     var e = el(id);
     if(e){ e.addEventListener("input", refresh); e.addEventListener("change", refresh); }
   });
@@ -2809,16 +2812,16 @@ input,select,textarea{font-size:16px}
   }
   function calcTotals(){
     var est = parseFloat(document.getElementById("oEst").value) || 0;
-    var fee = est === 0 ? 0 : 6.99;
-    var svc = est * 0.15;
-    var domain = est === 0 ? 0 : 2.99;
+    var fee = est === 0 ? 0 : 4.99;
+    var svc = est * 0.10;
+    var domain = 0; /* domain fee waived on first orders — launch special */
     var total = est + fee + svc + domain + tipValue;
     var dPay = Math.max(8, fee + tipValue);
     document.getElementById("totals").innerHTML =
       '<div><span>Estimated item total</span><span>' + money(est) + '</span></div>' +
       '<div><span>Delivery fee</span><span>' + money(fee) + '</span></div>' +
-      '<div><span>Service fee (15%)</span><span>' + money(svc) + '</span></div>' +
-      '<div><span>Domain fee</span><span>' + money(domain) + '</span></div>' +
+      '<div><span>Service fee (10%)</span><span>' + money(svc) + '</span></div>' +
+      '<div><span>Domain fee (waived on first orders)</span><span>' + money(domain) + '</span></div>' +
       '<div><span>Driver tip (100% to your driver)</span><span>' + money(tipValue) + '</span></div>' +
       '<div class="grand"><span>Total due</span><span>' + money(total) + '</span></div>' +
       (est > 0 ? '<p class="small" style="margin:8px 0 0">Your driver earns ' + money(dPay) + ' on this order (fee share + 100% of tip, $8.00 minimum, USD base). Final item total is confirmed from the receipt.</p>' : '<p class="small" style="margin:8px 0 0">Enter your estimated item total above and your full total due appears here before you pay.</p>') +
@@ -2905,7 +2908,7 @@ input,select,textarea{font-size:16px}
       "\nDelivery Distance: " + document.getElementById("oDistance").value +
       (isFarDelivery() ? "\nFAR DELIVERY — where a driver covers this area: really far = at least $20 tip to the driver, no less (or confirmed local equivalent)." : "") +
       "\nEstimated items: " + money(t.est) + "\nDelivery fee: " + money(t.fee) +
-      "\nService fee (15%): " + money(t.svc) + "\nDomain fee: " + money(t.domain) + "\nTip: " + money(t.tip) +
+      "\nService fee (10%): " + money(t.svc) + "\nDomain fee (waived on first orders): " + money(t.domain) + "\nTip: " + money(t.tip) +
       "\nTOTAL DUE (USD base): " + money(t.total) + "\nPay by: " + pay +
       "\nTobacco (21+ ID at door): " + (tobacco ? "YES" : "No") +
       (tobacco ? "\nTOBACCO — I am 21+ and will show valid photo ID at the door." : "") +
@@ -3320,7 +3323,7 @@ input,select,textarea{font-size:16px}
     addOrderToBoard({customer:name, phone:"", store:store,
       items:document.getElementById("moItems").value.trim() || "—",
       address:document.getElementById("moAddr").value.trim() || "—",
-      total:total, tip:tip, pay:driverPay({feeShare:6.99, tip:tip}), step:0, paid:false, custPaid:false, driver:"", driverId:"", est:null, fee:null, svc:null, domain:null,
+      total:total, tip:tip, pay:driverPay({feeShare:4.99, tip:tip}), step:0, paid:false, custPaid:false, driver:"", driverId:"", est:null, fee:null, svc:null, domain:null,
       orderName:document.getElementById("moOrderName").value.trim(),
       readyTime:document.getElementById("moReadyTime").value.trim(),
       pickupSpot:document.getElementById("moPickupSpot").value.trim()});
@@ -3649,7 +3652,7 @@ input,select,textarea{font-size:16px}
       revEl.innerHTML =
         '<div class="ledger-row"><span>Delivered order value (totals customers owe / paid)</span><span>' + money(grossDelivered) + '</span></div>' +
         '<div class="ledger-row"><span>Customer payments logged as received</span><span>' + money(t.received) + '</span></div>' +
-        (keepKnown ? '<div class="ledger-row"><span>Second Chance keeps — service + domain fees, after driver pay (orders placed on the order form)</span><span>' + money(keep) + '</span></div>' : '') +
+        (keepKnown ? '<div class="ledger-row"><span>Second Chance keeps — service fee (domain fee waived on first orders), after driver pay (orders placed on the order form)</span><span>' + money(keep) + '</span></div>' : '') +
         '<div class="ledger-row"><span>Driver pay still owed</span><span>' + money(t.pending) + '</span></div>' +
         '<div class="ledger-row"><span>Driver pay already paid out</span><span>' + money(t.payouts) + '</span></div>' +
         (delivered.some(function(o){ return !o.custPaid; }) ? '<p class="small" style="margin:8px 0 0;color:var(--red)"><strong>' + delivered.filter(function(o){ return !o.custPaid; }).length + ' delivered order(s) still need their customer payment logged</strong> — use “Log Customer Payment” on the order card below so the money is counted.</p>' : '');
@@ -4179,7 +4182,7 @@ input,select,textarea{font-size:16px}
       miss.push('In-person paperwork meetings: every hire still needs their ID meeting with you to finish the start date and W-4 / I-9 — keep those moving.');
       html = '<strong>What you are most likely missing:</strong><br>' + miss.map(function(x){ return '• ' + esc(x); }).join('<br>');
     } else if(topic === "money"){
-      html = '<strong>Money on this board, this visit:</strong> ' + money(bank.received) + ' received (logged), ' + money(bank.pending) + ' still owed to drivers on delivered orders, ' + money(bank.payouts) + ' already paid out, ' + money(bank.transfers) + ' transferred to your bank. Every order carries the $6.99 delivery fee + 15% service fee + $2.99 domain fee, drivers keep 100% of tips with an $8.00 minimum per delivery, and really far trips require at least a $20 tip. ' + (unpaid.length ? 'Next money move: pay the ' + money(bank.pending) + ' owed and mark it paid on the order card.' : 'Next money move: log each payment the day it lands so this answer stays true.');
+      html = '<strong>Money on this board, this visit:</strong> ' + money(bank.received) + ' received (logged), ' + money(bank.pending) + ' still owed to drivers on delivered orders, ' + money(bank.payouts) + ' already paid out, ' + money(bank.transfers) + ' transferred to your bank. Every order carries the $4.99 delivery fee + 10% service fee — no domain fee on first orders, drivers keep 100% of tips with an $8.00 minimum per delivery, and really far trips require at least a $20 tip. ' + (unpaid.length ? 'Next money move: pay the ' + money(bank.pending) + ' owed and mark it paid on the order card.' : 'Next money move: log each payment the day it lands so this answer stays true.');
     } else if(topic === "grow"){
       html = '<strong>Getting more orders, in the order that works:</strong><br>1. Get one more local shop to sign the one-page partnership agreement and post the customer flyer — partner shops are free, standing order sources.<br>2. Keep Freddy\'s featured and ask every happy customer for one referral — your promise (surrounding areas always get their order) is the line to repeat.<br>3. Recruit one more driver <em>before</em> the orders spike — with ' + drivers.length + ' drivers, coverage is your limit, not demand.<br>4. Post the flyers where drivers and customers both pass: partner counters, laundromats, and community boards.';
     }
@@ -4348,19 +4351,19 @@ input,select,textarea{font-size:16px}
     if(topic === "flyers"){
       guideShow(guideSteps("The flyers — for shop windows & counters", [
         "There are two ready-made pages: Page 1 for customers (post it in a shop window or by the register) and Page 2, Brian's letter to local businesses explaining the curbside handoff.",
-        "Both carry the current prices: $6.99 delivery fee + 15% service fee + $2.99 domain fee, drivers earn the $8.00 minimum + 100% of tips, and really far deliveries ask at least a $20 tip.",
+        "Both carry the current prices: $4.99 delivery fee + 10% service fee — no domain fee on first orders, drivers earn the $8.00 minimum + 100% of tips, and really far deliveries ask at least a $20 tip.",
         "The flyers section at the bottom of this page is laid out for printing from your own browser or device — open it there and print from your device as you normally would, and only the flyers come out, one per page."
       ], "#flyers", "Go to the Flyers →"));
       return;
     }
     if(topic === "pricing"){
       guideShow(guideSteps("Prices & driver pay — plainly", [
-        "<strong>Delivery fee: $6.99</strong> on every order, every time.",
-        "<strong>Service fee: 15%</strong> of the item total — what Second Chance keeps to run the service.",
-        "<strong>Domain fee: $2.99</strong> per paid order — covers domain and protection costs.",
+        "<strong>Delivery fee: $4.99</strong> on every order, every time.",
+        "<strong>Service fee: 10%</strong> of the item total — what Second Chance keeps to run the service.",
+        "<strong>Domain fee: $0 on first orders</strong> — waived as a launch special.",
         "<strong>Tip: 100% to the driver.</strong> Really far deliveries: at least $20, no less.",
         "<strong>Driver pay:</strong> delivery fee share + 100% of tips, with a guaranteed <strong>$8.00 minimum per delivery</strong> — Second Chance tops it up if a run comes in under.",
-        "Example: a $20.00 order with a $5 tip = $20.00 + $6.99 + $3.00 service + $2.99 domain + $5.00 tip = <strong>$37.98 total due</strong>, and the driver earns $11.99 on the run."
+        "Example: a $20.00 order with a $5 tip = $20.00 + $4.99 + $2.00 service + $0 domain fee on first orders + $5.00 tip = <strong>$31.99 total due</strong>, and the driver earns $9.99 on the run."
       ], "#order", "See Pricing on the Order Form →"));
       return;
     }
@@ -4376,7 +4379,7 @@ input,select,textarea{font-size:16px}
       box.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
     if(/price|cost|fee|charge|how much/.test(q)){
-      answer("<strong>Prices, plainly:</strong> $6.99 delivery fee on every order + 15% service fee on the item total + $2.99 domain fee per paid order, plus your tip — 100% of the tip goes to the driver. The order form totals it all up before you pay.");
+      answer("<strong>Prices, plainly:</strong> $4.99 delivery fee on every order + 10% service fee on the item total, no domain fee on first orders, plus your tip — 100% of the tip goes to the driver. The order form totals it all up before you pay.");
     } else if(/tip|far/.test(q)){
       answer("<strong>Tips:</strong> 100% of every tip goes straight to the driver — Second Chance keeps none of it. If your delivery is really far out, please tip at least <strong>$20, no less</strong> — long trips take real time and gas, and you will still get your order no matter where you're at in the surrounding areas.");
     } else if(/tobacco|cigarette|smoke/.test(q)){
@@ -4892,7 +4895,7 @@ document.addEventListener('keydown', function(e){
       address: String(pick(r, ["address","deliveryAddress","deliverTo"]) || packed["DELIVER TO"] || "—"),
       total: num(pick(r, ["total","totalDue","amount"])),
       tip: tip,
-      pay: num(pick(r, ["pay","driverPay"])) || num(String(packed["DRIVER EARNS"] || "").replace(/[^0-9.]/g, "")) || Math.max(8, 6.99 + tip),
+      pay: num(pick(r, ["pay","driverPay"])) || num(String(packed["DRIVER EARNS"] || "").replace(/[^0-9.]/g, "")) || Math.max(8, 4.99 + tip),
       step: stepFromStatus(r),
       paid: false, custPaid: false,
       driver: String(driverName || (stepFromStatus(r) >= 1 && stepFromStatus(r) < 3 ? "Another driver" : "")),
