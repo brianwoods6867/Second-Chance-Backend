@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Kelsie's Bakery — Fresh Baked Goods, Lafayette / West Lafayette</title>
+<style>
+:root{
+  --bg:#180f0a;--panel:#251710;--panel2:#33200f;--ink:#fbf3e7;--muted:#d3bda6;
+  --gold:#f2b04a;--gold-ink:#2a1802;--accent:#e0657f;--good:#35c759;--bad:#ff6b5e;
+  --line:#4a3220;--radius:18px;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#fdf6ec;--panel:#ffffff;--panel2:#f7ead6;--ink:#2b1a10;--muted:#6d5744;--line:#e3d0b4;--accent:#b23a52}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.goldbox{background:linear-gradient(160deg,#ffd98a,#f2b04a);color:var(--gold-ink);border-radius:var(--radius);padding:18px;margin:6px 0 18px;box-shadow:0 8px 24px rgba(242,176,74,.25)}
+.goldbox h2{margin:0 0 8px;font-size:1.35rem}
+.goldbox p{margin:6px 0;font-weight:600}
+.goldbox ol{margin:8px 0;padding-left:22px;font-weight:600}
+.hero{border-radius:22px;margin-bottom:18px;background:linear-gradient(150deg,#3a1f0d,#59331a 55%,#7a4a21);color:#fff;padding:30px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero h1{margin:0;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+.hero p{margin:10px 0 0;font-size:1.1rem;color:#ffeeda;max-width:36em}
+.owner-pill{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:800;border-radius:999px;padding:8px 16px;margin:0 0 14px;font-size:.98rem}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 22px;border:0;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:1.05rem;text-decoration:none}
+.bigbtn.blue{background:var(--accent);color:#fff}
+.bigbtn.ghost{background:var(--panel2);color:var(--ink);border:2px solid var(--line)}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn:disabled{opacity:.55;cursor:wait}
+section{margin:26px 0}
+h2.sec{font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.grid2{display:grid;gap:0 14px}
+@media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--panel2);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.totalbox{background:var(--panel2);border:2px dashed var(--gold);border-radius:14px;padding:14px 16px;margin:16px 0}
+.totalbox .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.totalbox .grand{font-size:1.3rem;font-weight:900;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btnrow .bigbtn{flex:1 1 160px}
+.note{color:var(--muted);font-size:.95rem}
+.warn{background:rgba(255,107,94,.14);border:2px solid var(--bad);border-radius:14px;padding:14px 16px;font-weight:700}
+.ok{background:rgba(53,199,89,.14);border:2px solid var(--good);border-radius:14px;padding:14px 16px;font-weight:700}
+.count{font-size:3.2rem;font-weight:900;line-height:1;color:var(--gold)}
+@media (prefers-color-scheme: light){.count{color:#9a6200}}
+.steps{display:grid;gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%}
+.step .n{flex:0 0 44px;height:44px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.step.done .n{background:var(--good);color:#fff}
+.step h3{margin:2px 0 4px;font-size:1.1rem}
+.step p{margin:0;color:var(--muted)}
+.step .fill{margin-left:auto;flex:0 0 auto;font-weight:800;color:var(--accent)}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item b{display:block}
+.item .meta{color:var(--muted);font-size:.93rem;white-space:pre-wrap;word-break:break-word}
+.empty{color:var(--muted);border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+.item .doneTag{color:var(--good);font-weight:800}
+footer{margin-top:36px;text-align:center;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}
+footer .faith{color:var(--ink);font-size:1.05rem;font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);font-weight:800;padding:14px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.livebanner{background:var(--panel);border:2px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin:6px 0 14px;font-weight:700}
+.livebanner button{margin-top:10px}
+.script{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.script p{white-space:pre-wrap;margin:6px 0 10px}
+.shopgrid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:680px){.shopgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.shopgrid{grid-template-columns:repeat(3,1fr)}}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+.prod .cat{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:999px;color:var(--muted)}
+.prod h3{margin:0;font-size:1.12rem}
+.prod p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.prod .price{font-size:1.6rem;font-weight:900;color:var(--gold)}
+@media (prefers-color-scheme: light){.prod .price{color:#9a6200}}
+.qtyrow{display:flex;align-items:center;gap:10px}
+.qtyrow button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);font-weight:900;font-size:1.1rem}
+.basketline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.payslot{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 22px;border-radius:14px;border:2px dashed var(--line);background:var(--panel2);color:var(--muted);font-weight:800;font-size:1.02rem;text-align:center;width:100%}
+.statgrid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:680px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat .n{font-size:2rem;font-weight:900;line-height:1.1}
+.stat .l{color:var(--muted);font-weight:700;font-size:.9rem}
+.ordsteps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ordstep{flex:1 1 110px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;padding:10px}
+.ordstep[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.ordstep.done{background:var(--good);border-color:var(--good);color:#fff}
+.mailreply{margin-top:10px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="livebanner" role="status">
+    <span id="liveBannerText">⏳ Connecting to Kelsie&rsquo;s live order system&hellip; first load can take up to a minute while the free server wakes up. You can look at the menu right now &mdash; hang tight, don&rsquo;t tap twice.</span>
+    <br><button class="bigbtn ghost" id="liveRetryBtn" hidden>Try again</button>
+  </div>
+
+  <!-- GOLD HOME-SCREEN BOX FIRST -->
+  <div class="goldbox" id="top">
+    <h2>⭐ Kelsie — put this store on your home screen FIRST</h2>
+    <p>This is YOUR bakery app. One tap from your home screen, no login, no password.</p>
+    <ol>
+      <li><b>Android:</b> open this link in <b>Chrome</b> (not Messenger, not Facebook). Tap the <b>three dots ⋮</b> at the top right → <b>Add to Home screen</b> → Add.</li>
+      <li><b>iPhone:</b> open this link in <b>Safari</b>. Tap <b>Share</b> → <b>Add to Home Screen</b> → Add.</li>
+      <li>If you see a Muse sign-up bar at the very top, ignore it — that&rsquo;s just the shell. Your store is right below it. No sign-up needed to use your store.</li>
+    </ol>
+    <p>Customers: the menu and order form are right below. 👇</p>
+  </div>
+
+  <header class="hero">
+    <p class="owner-pill">★ Owner: Kelsie Sanders — 100% hers</p>
+    <h1>🧁 Kelsie&rsquo;s Bakery</h1>
+    <p>Fresh-baked cookies, brownies, cupcakes, cakes, pies and breads — baked to order by Kelsie Sanders, right here at home. Pick what you love, send your order, and pick it up fresh.</p>
+    <p style="font-weight:800">📍 Pickup in the Lafayette / West Lafayette area &nbsp;•&nbsp; Baked to order — order ahead</p>
+    <p style="margin-top:14px"><a class="bigbtn" href="#menu">See the menu &amp; order</a>
+    <a class="bigbtn ghost" href="#pay">How to pay</a>
+    <a class="bigbtn ghost" href="#owner">Kelsie&rsquo;s Owner Board</a></p>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu">
+    <h2 class="sec">🍪 The menu</h2>
+    <p class="sub">Starter menu with starter prices — <b>Kelsie can change any item or price any time</b> in her Owner Board below. Tap <b>+</b> and <b>Add</b> to fill your basket, then send your order at the bottom. Kelsie confirms your order and pickup time with you before you pay.</p>
+    <label for="menuSearch">Search the menu</label>
+    <input id="menuSearch" type="search" placeholder="Try: cookies, cake, pie, cinnamon…">
+    <div class="chips" id="menuCats" aria-label="Menu categories"></div>
+    <div class="shopgrid" id="menuGrid"></div>
+    <p class="empty" id="menuEmpty" hidden>Nothing on the menu matches that — try a shorter word or tap All.</p>
+
+    <div class="panel" style="margin-top:18px" id="basketPanel">
+      <h3 style="margin-top:0">🧺 Your basket <span id="basketCount"></span></h3>
+      <div id="basketList"><div class="empty">Your basket is empty — tap Add on anything above.</div></div>
+      <div class="totalbox" id="basketTotal"></div>
+      <div class="grid2">
+        <div><label for="sName">Your name</label><input id="sName" autocomplete="name" placeholder="e.g. Jamie Lee"></div>
+        <div><label for="sPhone">Your phone</label><input id="sPhone" type="tel" autocomplete="tel" placeholder="e.g. 765-555-0123"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="sDate">Pickup day you want</label><input id="sDate" type="date"></div>
+        <div><label for="sTime">Pickup time (roughly)</label><input id="sTime" type="text" placeholder="e.g. Saturday afternoon"></div>
+      </div>
+      <label for="sNotes">Anything Kelsie should know?</label>
+      <textarea id="sNotes" placeholder="Colors for a cake, a name to write on it, allergies, pickup spot — anything that helps"></textarea>
+      <div class="btnrow">
+        <button class="bigbtn" id="sendOrder">✅ Send my order to Kelsie</button>
+      </div>
+      <p class="note" id="orderStatus" aria-live="polite"></p>
+      <div class="btnrow">
+        <button class="bigbtn ghost" id="copyOrder">📋 Copy order</button>
+      </div>
+      <p class="note">Copy is a backup — paste it into a message to Kelsie&rsquo;s Facebook page if sending ever fails. <b>Don&rsquo;t pay until Kelsie confirms your order.</b> Never pay anybody who asks for bank numbers, passwords, or codes — Kelsie will never ask for those.</p>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="pay">
+    <h2 class="sec">💵 How to pay Kelsie</h2>
+    <p class="sub">All the money goes to <b>Kelsie herself</b> — her own Venmo and her own Square, in her name, to her bank. Kelsie confirms every order first; pay only after she confirms, using the link she gives you.</p>
+    <div class="panel">
+      <div class="btnrow" style="margin-top:0">
+        <span class="payslot">💚 Pay Kelsie by Venmo — her Venmo link goes here (she&rsquo;s setting it up)</span>
+      </div>
+      <div class="btnrow">
+        <span class="payslot">💳 Pay Kelsie by card (Square) — her Square link goes here (she&rsquo;s setting it up)</span>
+      </div>
+      <p class="note" style="margin-top:12px">Those two spots are saved for Kelsie&rsquo;s real pay links. When she sets up her Venmo and Square (the steps are in her Owner Board below), her links drop right into these spots and customers pay her directly. Until then: order on this page, Kelsie confirms with you, and she&rsquo;ll tell you how to pay her.</p>
+    </div>
+  </section>
+
+  <!-- OWNER BOARD -->
+  <section id="owner">
+    <h2 class="sec">👑 Kelsie&rsquo;s Owner Board</h2>
+    <p class="sub">Kelsie, this part is yours — all rights, all decisions, all money yours. Customer orders land on your <b>live board</b> below by themselves, phone-to-phone, locked behind your owner code so only you see customer names and numbers. Brian J Woods (Second Chance) is your mentor — he built this store for you, but the bakery is <b>yours</b>.</p>
+
+    <div class="panel" style="margin-bottom:14px">
+      <h3 style="margin-top:0">🧁 Live orders — Kelsie only</h3>
+      <div style="text-align:center"><div class="count" id="liveCount">🔒</div>
+      <p style="font-weight:800;margin:6px 0 0">orders still to fill</p></div>
+      <div class="statgrid">
+        <div class="stat"><div class="n" id="statTotal">–</div><div class="l">Orders on board</div></div>
+        <div class="stat"><div class="n" id="statOpen">–</div><div class="l">Still to fill</div></div>
+        <div class="stat"><div class="n" id="statDone">–</div><div class="l">Picked up</div></div>
+        <div class="stat"><div class="n" id="statMoney">–</div><div class="l">Open orders worth</div></div>
+      </div>
+      <label for="ownerCode">Owner code — Kelsie only (Brian gives you this)</label>
+      <input id="ownerCode" type="password" placeholder="Your owner code" autocomplete="off">
+      <div class="btnrow">
+        <button class="bigbtn" id="loadLive">Load my live orders</button>
+        <button class="bigbtn ghost" id="refreshLive">Refresh</button>
+      </div>
+      <p class="note" id="liveStatus" aria-live="polite">Locked — enter your owner code, then tap Load my live orders. If the free server was asleep, loading can take up to a minute.</p>
+      <p class="note">On each order, tap the step you&rsquo;re on — <b>Received → Baking → Ready → Picked up</b>. Tapping <b>Picked up</b> saves it as done on your live board; the steps before it show on this visit so you can track where each order stands while you work.</p>
+      <div class="list" id="liveList"></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3 style="margin-top:0">➕ Add an order by hand</h3>
+      <p class="note">Got an order by text, Messenger, or in person? Add it here and it lands on your live board with the rest.</p>
+      <div class="grid2">
+        <div><label for="aName">Customer name</label><input id="aName" placeholder="Name"></div>
+        <div><label for="aPhone">Customer phone</label><input id="aPhone" type="tel" placeholder="Phone (so you can reach them)"></div>
+        <div><label for="aItem">What they ordered</label><input id="aItem" placeholder="e.g. Chocolate Chip Cookies"></div>
+        <div><label for="aQty">How many</label><input id="aQty" type="number" min="1" value="1"></div>
+        <div><label for="aPrice">Price each $</label><input id="aPrice" type="number" min="0" step="0.01" placeholder="12"></div>
+        <div><label for="aDate">Pickup day</label><input id="aDate" type="date"></div>
+      </div>
+      <label for="aNotes">Notes</label>
+      <textarea id="aNotes" placeholder="Pickup time, colors, name on the cake — anything"></textarea>
+      <div class="btnrow"><button class="bigbtn blue" id="addOrder">Add order to my board</button></div>
+      <p class="note" id="addOrderStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3 style="margin-top:0">📬 Owner mailbox</h3>
+      <p class="note"><b>Honest label — in-page for this visit only:</b> this mailbox does <b>not</b> send or receive real messages, and it does <b>not</b> save anything. Orders sent from this page drop a copy here while you&rsquo;re looking. When a customer messages you on your Facebook page, text, or anywhere else, paste their message here to read it and write your reply, then tap <b>Copy reply</b> and paste it back to them yourself. Closing or refreshing this page clears the mailbox — copy anything important before you leave. Never type bank, card, or password numbers here.</p>
+      <div class="list" id="mailbox"><div class="empty">No messages yet this visit.</div></div>
+      <label for="mFrom">Add a message — from who?</label><input id="mFrom" placeholder="Customer name">
+      <label for="mText">What did they say?</label><textarea id="mText" placeholder="Paste or type the message"></textarea>
+      <div class="btnrow"><button class="bigbtn blue" id="addMail">Add to mailbox</button></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3 style="margin-top:0">🍰 Your menu, prices &amp; details</h3>
+      <p class="note">Change any price and the menu above updates right away for this visit. Then tap <b>Copy my details</b> and send it to Brian — he makes your changes permanent on the page. Your pay links are safe to share. Your bank numbers, passwords, and codes are NEVER safe to share — with anybody, ever.</p>
+      <div id="priceEditor"></div>
+      <div class="grid2">
+        <div><label for="oPhone">Your phone (customers reach you here)</label><input id="oPhone" type="tel" placeholder="Your phone number"></div>
+        <div><label for="oFB">Your bakery Facebook page (name or link)</label><input id="oFB" placeholder="Your Facebook page"></div>
+        <div><label for="oVenmo">Your Venmo @name</label><input id="oVenmo" placeholder="@Your-Venmo-Name"></div>
+        <div><label for="oSquare">Your Square pay link</label><input id="oSquare" placeholder="https://square.link/u/…"></div>
+        <div><label for="oArea">Pickup area</label><input id="oArea" value="Lafayette / West Lafayette"></div>
+        <div><label for="oHours">Your baking days / hours</label><input id="oHours" placeholder="e.g. Bake days Fri–Sat, pickup Sat–Sun"></div>
+      </div>
+      <div class="panel" style="text-align:center;margin-top:14px">
+        <div class="count" id="fillCount">0</div>
+        <p style="font-weight:800;margin:6px 0 0">details still to fill in above</p>
+        <p class="note">Tap any step below — it takes you straight to the box to fill.</p>
+      </div>
+      <div class="steps" id="fillSteps" style="margin-top:14px"></div>
+      <div class="btnrow">
+        <button class="bigbtn" id="copyDetails">📋 Copy my details to send to Brian</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3 style="margin-top:0">🧮 Split every payment: 30 / 50 / 20</h3>
+      <p class="note">Every paid order carries a <b>$2.99 domain fee</b> — it&rsquo;s already in the customer&rsquo;s basket total, so it&rsquo;s covered. What&rsquo;s yours, split like this the same day you get paid:</p>
+      <label for="splitAmt">Amount you got paid $</label>
+      <input id="splitAmt" type="number" min="0" value="25">
+      <div class="totalbox" id="splitBox"></div>
+      <p class="note">30% set aside for taxes so tax time never scares you. 50% savings — ingredients, supplies, and your future. 20% yours to spend, guilt-free. No income is promised by this page — what you earn depends on the baking you sell. But money handled this way stays handled.</p>
+    </div>
+  </section>
+
+  <!-- SETUP + GET PAID -->
+  <section id="setup">
+    <h2 class="sec">🚀 Set up your bakery, step by step</h2>
+    <p class="sub">Kelsie, do these in order. One step at a time. You own this business — every step here puts the money and the decisions in your hands.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Put the store on your home screen</h3><p>Gold box at the top of this page. Chrome on Android, Safari on iPhone. This is your shop door — keep it one tap away.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Make the menu and prices yours</h3><p>The starter menu is a beginning, not a rule. Change prices in the Owner Board above so they pay you right for your time and ingredients, then send Brian the copy so they&rsquo;re permanent.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Open your own bank account (if you don&rsquo;t have one)</h3><p>Walk into a local bank or credit union with your ID, or open one in their app. A separate account just for the bakery makes taxes and saving way easier. Only YOU set this up, only YOU know the password.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Set up how customers pay you — Get Paid below</h3><p>Venmo and Square, in YOUR name, linked to YOUR bank, by YOUR hands. Full directions right below this list.</p></div></div>
+      <div class="step"><div class="n">5</div><div><h3>Do the $1 test</h3><p>Have a friend pay you $1 through your pay link. Watch it land. Then pay it back. Now you KNOW getting paid works before a real customer is waiting on a cake.</p></div></div>
+      <div class="step"><div class="n">6</div><div><h3>Stock your kitchen lean</h3><p>Flour, sugar, butter, eggs, cocoa, vanilla, boxes and bags. Buy for the orders you have, and let the bakery&rsquo;s own money buy the rest.</p></div></div>
+      <div class="step"><div class="n">7</div><div><h3>Tell everybody</h3><p>Post your menu on your Facebook page, tell family, coworkers, and church. Use the copy-send scripts below. Take a photo of everything you bake (ask the customer first) and post it — your baking is your best ad.</p></div></div>
+      <div class="step"><div class="n">8</div><div><h3>Keep a money notebook</h3><p>Every order: date, customer, what you baked, what you got paid, what ingredients cost. Five minutes an order saves you a headache at tax time. Split every payment 30 / 50 / 20 — calculator above.</p></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin-top:0">💵 Get Paid — your money, your accounts</h3>
+      <div class="warn">🔒 Golden rule: YOU set up your own Venmo / Square and YOU link your own bank yourself, inside those apps. NEVER send your bank numbers, card numbers, passwords, or text codes to anyone — not Brian, not a customer, not &ldquo;support.&rdquo; Real support never asks. The only thing you ever share is your pay LINK.</div>
+      <p><b>Venmo (easiest first):</b></p>
+      <ol>
+        <li>Download the Venmo app and sign up with YOUR name, YOUR email, YOUR phone.</li>
+        <li>Settings → Payment Methods → add YOUR bank right there inside Venmo — that screen is the only place it ever goes.</li>
+        <li>Your <b>@username</b> on your profile is your pay link: <b>venmo.com/u/Your-Name</b>.</li>
+        <li>Paste your @name into the Owner Board above and send Brian the copy — he puts it in the &ldquo;Pay Kelsie by Venmo&rdquo; spot on this page.</li>
+        <li>To get your money out: Venmo → Me → Transfer to Bank.</li>
+      </ol>
+      <p><b>Square (best for cards — customers pay by card through a link):</b></p>
+      <ol>
+        <li>Download the Square Point of Sale app, or go to squareup.com. Sign up with YOUR name, YOUR email, YOUR phone.</li>
+        <li>When it asks where to send your money, enter YOUR bank info right there inside Square — that screen is the only place it ever goes.</li>
+        <li>Online Checkout → Payment Links → Create Link. Name it after your bakery. Copy the link — it starts <b>https://square.link/…</b></li>
+        <li>Paste only that link into the Owner Board above and send Brian the copy — he puts it in the &ldquo;Pay Kelsie by card&rdquo; spot on this page.</li>
+        <li>Square sends your money to your linked bank the next business day, all by itself.</li>
+      </ol>
+      <p><b>Then:</b> $1 test with a friend → confirm it lands → you&rsquo;re open for business. 🎉</p>
+      <p class="note">Fees: Venmo and Square may take a small cut on business payments — that&rsquo;s normal, it&rsquo;s how they get paid. Check the fee inside whichever app you use so there are no surprises.</p>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section id="scripts">
+    <h2 class="sec">✉️ Copy-send scripts</h2>
+    <p class="sub">Tap copy, paste into a post, a text, or Messenger, change the name, send. Done.</p>
+    <div class="script"><b>Tell everybody you&rsquo;re open</b>
+      <p>Hi everybody! I&rsquo;m Kelsie Sanders and I just opened my own bakery — Kelsie&rsquo;s Bakery! 🧁 I bake cookies, brownies, cupcakes, cakes, pies and breads to order, with pickup in Lafayette / West Lafayette. My menu and order form are on my store page — I&rsquo;d love to bake for you!</p>
+      <button class="bigbtn ghost copyScript">📋 Copy</button></div>
+    <div class="script"><b>Price reply</b>
+      <p>Thanks for asking! Cookies are $12 a dozen, brownies $15 a pan, cupcakes start at $15 for six, pies $18, and custom cakes start at $45. Tell me what you&rsquo;re thinking and the day you need it, and I&rsquo;ll confirm your order. — Kelsie</p>
+      <button class="bigbtn ghost copyScript">📋 Copy</button></div>
+    <div class="script"><b>Your order is ready</b>
+      <p>Hi [name], your order from Kelsie&rsquo;s Bakery is baked and ready for pickup! 🧁 Thank you so much for ordering from me. If you loved it, telling one friend means the world to a new small business. — Kelsie</p>
+      <button class="bigbtn ghost copyScript">📋 Copy</button></div>
+  </section>
+
+  <footer>
+    <p><b>Kelsie&rsquo;s Bakery</b> — proudly owned by <b>Kelsie Sanders</b>. All rights are hers, and all responsibilities are hers: her baked goods, her orders, her customer care, her business decisions, and her taxes.</p>
+    <p>📍 Pickup in the Lafayette / West Lafayette area</p>
+    <p>Gifted by Brian J Woods, Second Chance — her mentor.</p>
+    <p class="faith">&ldquo;I give God all the glory and I couldn&rsquo;t do it without him&rdquo;</p>
+    <p>— Brian J Woods, Second Chance</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var toastT;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3200)}
+function money(n){return "$"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"")}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function copyText(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast(msg)},function(){fallbackCopy(txt,msg)});
+  }else fallbackCopy(txt,msg);
+}
+function fallbackCopy(txt,msg){
+  var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast(msg)}catch(e){toast("Copy didn't work — long-press the text to copy it")}
+  document.body.removeChild(ta);
+}
+
+/* ===== Store identity — to rename the bakery, change these two lines and the headings ===== */
+var STORE_NAME="Kelsie's Bakery";
+var STORE_ID="kelsie";
+var FEE=2.99;
+var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+
+/* ===== Menu catalog (starter prices — Kelsie's to change) ===== */
+var CATALOG=[
+ {id:"ccc",name:"Chocolate Chip Cookies",cat:"Cookies",desc:"One dozen, baked fresh, soft in the middle.",price:12},
+ {id:"sugar",name:"Sugar Cookies",cat:"Cookies",desc:"One dozen classic sugar cookies, rolled and sprinkled.",price:10},
+ {id:"tray",name:"Cookie Tray",cat:"Cookies",desc:"Party tray — three dozen mixed cookies for a crowd.",price:30},
+ {id:"cup6",name:"Cupcakes — Half Dozen",cat:"Cakes & Cupcakes",desc:"Six cupcakes — tell Kelsie your flavors in the order notes.",price:15},
+ {id:"cup12",name:"Cupcakes — One Dozen",cat:"Cakes & Cupcakes",desc:"Twelve cupcakes for the whole crew.",price:28},
+ {id:"cake",name:"Custom Cake",cat:"Cakes & Cupcakes",desc:"Made to order — flavor, colors, and a name on top. Price starts here; Kelsie confirms the final price with you.",price:45},
+ {id:"banana",name:"Banana Bread",cat:"Breads & Rolls",desc:"One moist loaf of homemade banana bread.",price:10},
+ {id:"cinn",name:"Cinnamon Rolls",cat:"Breads & Rolls",desc:"Four big cinnamon rolls with icing.",price:12},
+ {id:"pie",name:"Apple Pie",cat:"Pies & Brownies",desc:"One whole homemade apple pie with a flaky crust.",price:18},
+ {id:"brownie",name:"Fudge Brownies",cat:"Pies & Brownies",desc:"A pan of 9 rich, fudgy brownies.",price:15}
+];
+var CATS=["All","Cookies","Cakes & Cupcakes","Breads & Rolls","Pies & Brownies"];
+function catItem(id){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].id===id)return CATALOG[i];return null}
+
+/* ===== Menu render + basket ===== */
+var activeCat="All",pendingQty={},basket={};
+CATALOG.forEach(function(it){pendingQty[it.id]=1});
+function renderCats(){
+  $("menuCats").innerHTML=CATS.map(function(c){
+    return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(c===activeCat?"true":"false")+'">'+esc(c)+'</button>';
+  }).join("");
+  $("menuCats").querySelectorAll("[data-cat]").forEach(function(b){
+    b.addEventListener("click",function(){activeCat=b.dataset.cat;renderCats();renderMenu();});
+  });
+}
+function renderMenu(){
+  var q=($("menuSearch").value||"").toLowerCase(),shown=0,h="";
+  CATALOG.forEach(function(it){
+    if(activeCat!=="All"&&it.cat!==activeCat)return;
+    if(q&&(it.name+" "+it.cat+" "+it.desc).toLowerCase().indexOf(q)<0)return;
+    shown++;
+    h+='<div class="prod"><span class="cat">'+esc(it.cat)+'</span><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p>'+
+      '<div class="price">'+money(it.price)+'</div>'+
+      '<div class="qtyrow"><button type="button" data-minus="'+it.id+'" aria-label="One less">−</button>'+
+      '<b id="pq-'+it.id+'">'+pendingQty[it.id]+'</b>'+
+      '<button type="button" data-plus="'+it.id+'" aria-label="One more">+</button>'+
+      '<button type="button" class="bigbtn" style="flex:1" data-add="'+it.id+'">Add</button></div></div>';
+  });
+  $("menuGrid").innerHTML=h;
+  $("menuEmpty").hidden=shown>0;
+  $("menuGrid").querySelectorAll("[data-plus]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.plus;pendingQty[id]=Math.min(99,pendingQty[id]+1);$("pq-"+id).textContent=pendingQty[id];});});
+  $("menuGrid").querySelectorAll("[data-minus]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.minus;pendingQty[id]=Math.max(1,pendingQty[id]-1);$("pq-"+id).textContent=pendingQty[id];});});
+  $("menuGrid").querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.add;basket[id]=(basket[id]||0)+pendingQty[id];renderBasket();toast(catItem(id).name+" added to your basket 🧺");});});
+}
+function basketLines(){
+  var out=[];
+  Object.keys(basket).forEach(function(id){var it=catItem(id);if(it&&basket[id]>0)out.push({item:it,qty:basket[id]});});
+  return out;
+}
+function basketGoodsTotal(){var s=0;basketLines().forEach(function(l){s+=l.item.price*l.qty});return s}
+function renderBasket(){
+  var lines=basketLines(),count=0;
+  lines.forEach(function(l){count+=l.qty});
+  $("basketCount").textContent=count?"• "+count+" item"+(count===1?"":"s"):"";
+  if(!lines.length){
+    $("basketList").innerHTML='<div class="empty">Your basket is empty — tap Add on anything above.</div>';
+  }else{
+    $("basketList").innerHTML=lines.map(function(l){
+      return '<div class="basketline"><span><b>'+esc(l.item.name)+'</b> × '+l.qty+'</span><span><b>'+money(l.item.price*l.qty)+'</b> '+
+        '<button type="button" class="chip" style="min-height:40px" data-remove="'+l.item.id+'">Remove</button></span></div>';
+    }).join("");
+    $("basketList").querySelectorAll("[data-remove]").forEach(function(b){b.addEventListener("click",function(){delete basket[b.dataset.remove];renderBasket();});});
+  }
+  var goods=basketGoodsTotal(),total=lines.length?goods+FEE:0;
+  $("basketTotal").innerHTML=lines.length?
+    '<div class="row"><span>Baked goods</span><b>'+money(goods)+'</b></div>'+
+    '<div class="row"><span>Domain fee</span><b>$2.99</b></div>'+
+    '<div class="row grand"><span>Total due to Kelsie</span><span>'+money(total)+'</span></div>':
+    '<div class="row"><span>Your total shows here once you add something.</span></div>';
+}
+$("menuSearch").addEventListener("input",renderMenu);
+renderCats();renderMenu();renderBasket();
+
+/* ===== Order text / send ===== */
+function pickupText(){
+  var parts=[];
+  if($("sDate").value)parts.push("Pickup day: "+$("sDate").value);
+  if($("sTime").value.trim())parts.push("Pickup time: "+$("sTime").value.trim());
+  if($("sNotes").value.trim())parts.push("Notes: "+$("sNotes").value.trim());
+  return parts.join(" • ");
+}
+function orderItems(){
+  var items=basketLines().map(function(l){return {name:l.item.name,qty:l.qty,price:l.item.price}});
+  var pk=pickupText();
+  if(pk)items.push({name:pk,qty:1,price:0});
+  items.push({name:"Domain fee",qty:1,price:FEE});
+  return items;
+}
+function orderTotal(){return Math.round((basketGoodsTotal()+FEE)*100)/100}
+function orderText(){
+  var lines=["Hi Kelsie! I'd like to order from "+STORE_NAME+".","",
+    "Name: "+($("sName").value.trim()||"(your name)"),
+    "Phone: "+($("sPhone").value.trim()||"(your phone)")];
+  basketLines().forEach(function(l){lines.push(l.qty+" × "+l.item.name+" — "+money(l.item.price*l.qty))});
+  lines.push("Domain fee: $2.99","Total: "+money(orderTotal()));
+  var pk=pickupText();if(pk)lines.push(pk);
+  lines.push("","Please confirm my order and pickup time. Thanks!");
+  return lines.join("\n");
+}
+var sending=false;
+$("sendOrder").addEventListener("click",function(){
+  if(sending)return;
+  var name=$("sName").value.trim(),phone=$("sPhone").value.trim();
+  if(!basketLines().length){toast("Your basket is empty — add something from the menu first");return}
+  if(!name||!phone){toast("Add your name and phone first so Kelsie can reach you");return}
+  var btn=this,st=$("orderStatus");
+  sending=true;btn.disabled=true;btn.textContent="Sending…";
+  st.textContent="Sending your order to Kelsie's live board…";
+  var slow=setTimeout(function(){st.textContent="Still sending — the free server is waking up, this can take up to a minute. Don't tap again.";},4000);
+  liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({store:STORE_ID,customer:name,phone:phone,items:orderItems(),total:orderTotal()})})
+  .then(function(res){if(!res.ok)throw new Error("order "+res.status);return res.json().catch(function(){return{}});})
+  .then(function(){
+    clearTimeout(slow);setLiveBanner("live",liveUnlocked?liveOrders.length:null);
+    st.textContent="✓ Sent — your order is on Kelsie's private live board. She'll confirm your order and pickup time at "+phone+" before you pay anything.";
+    toast("Order sent ✓ It's on Kelsie's board");
+    addMail(name+" — order",orderText());
+    basket={};renderBasket();
+    if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);
+  })
+  .catch(function(){
+    clearTimeout(slow);setLiveBanner("error");
+    st.textContent="⚠️ That did NOT reach Kelsie yet — the server may still be waking up. Your basket and details are still filled in. Wait a few seconds and tap Send again, or use Copy order below and paste it to Kelsie's Facebook page. Don't pay anything until Kelsie confirms.";
+  })
+  .then(function(){sending=false;btn.disabled=false;btn.textContent="✅ Send my order to Kelsie";});
+});
+$("copyOrder").addEventListener("click",function(){
+  if(!basketLines().length){toast("Your basket is empty — add something from the menu first");return}
+  if(!$("sName").value.trim()||!$("sPhone").value.trim()){toast("Add your name and phone first so Kelsie can reach you");return}
+  copyText(orderText(),"Order copied — paste it to Kelsie in a message 📋");
+  addMail(($("sName").value.trim()||"Customer")+" — order (copied)",orderText());
+});
+
+/* ===== Live backend helpers ===== */
+function liveFetch(path,opts){
+  opts=opts||{};
+  if(window.AbortController){var ctrl=new AbortController();opts.signal=ctrl.signal;setTimeout(function(){try{ctrl.abort()}catch(e){}},90000);}
+  return fetch(LIVE_API+path,opts);
+}
+function setLiveBanner(state,count){
+  var t=$("liveBannerText"),r=$("liveRetryBtn");if(!t)return;
+  if(state==="live"){t.textContent="🟢 Live order system connected"+(count!=null?" — "+count+" order"+(count===1?"":"s")+" on Kelsie's board":"")+". Orders sent here land on Kelsie's private owner board by themselves.";r.hidden=true;}
+  else if(state==="error"){t.textContent="⚠️ Couldn't reach the live order system just now — the free server may still be waking up (it sleeps when nobody is using it). Wait a few seconds and tap Try again. You can still read the menu and use Copy order as a backup.";r.hidden=false;}
+  else{t.textContent="⏳ Connecting to Kelsie's live order system… first load can take up to a minute while the free server wakes up. You can look at the menu right now — hang tight, don't tap twice.";r.hidden=true;}
+}
+function pingLive(){setLiveBanner("waking");liveFetch("/health").then(function(res){if(!res.ok)throw new Error("bad");setLiveBanner("live",liveUnlocked?liveOrders.length:null)}).catch(function(){setLiveBanner("error")});}
+$("liveRetryBtn").addEventListener("click",pingLive);
+
+/* ===== Owner live board ===== */
+var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],localSteps={};
+var STEP_NAMES=["Received","Baking","Ready","Picked up"];
+function isFilled(o){return o&&(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered/i.test(String(o.status||"")));}
+function itemsText(items){
+  if(typeof items==="string"){try{items=JSON.parse(items)}catch(e){return items}}
+  if(items&&items.length!==undefined&&typeof items!=="string"){
+    var out=[];
+    for(var j=0;j<items.length;j++){var it=items[j];
+      out.push(typeof it==="string"?it:((it.qty&&it.qty>1?it.qty+" × ":"")+(it.name||it.title||"Order")));}
+    return out.join(", ");
+  }
+  return String(items==null?"":items);
+}
+function stepOf(o){
+  if(isFilled(o))return 3;
+  var s=localSteps[o.id];
+  return (s===1||s===2)?s:0;
+}
+function renderLive(){
+  var open=liveOrders.filter(function(o){return !isFilled(o)}).length;
+  var done=liveOrders.length-open,openMoney=0;
+  liveOrders.forEach(function(o){if(!isFilled(o))openMoney+=Number(o.total)||0});
+  $("liveCount").textContent=liveUnlocked?open:"🔒";
+  $("statTotal").textContent=liveUnlocked?liveOrders.length:"–";
+  $("statOpen").textContent=liveUnlocked?open:"–";
+  $("statDone").textContent=liveUnlocked?done:"–";
+  $("statMoney").textContent=liveUnlocked?money(openMoney):"–";
+  var list=$("liveList");
+  if(!liveUnlocked){list.innerHTML="";return}
+  if(!liveOrders.length){list.innerHTML='<div class="empty">No live orders yet. When a customer orders on this page, it shows up here by itself.</div>';return}
+  list.innerHTML=liveOrders.map(function(o,i){
+    var filled=isFilled(o),when=o.created||o.createdAt||o.created_at||o.date||o.time||"",whenTxt=when?new Date(when).toLocaleString():"";
+    if(whenTxt==="Invalid Date")whenTxt=String(when);
+    var total=Number(o.total)||0,step=stepOf(o);
+    var stepsHtml=filled?'<span class="doneTag">Picked up ✓ — done</span>':
+      '<div class="ordsteps" role="group" aria-label="Order steps">'+STEP_NAMES.map(function(sn,si){
+        return '<button type="button" class="ordstep" data-order="'+i+'" data-step="'+si+'" aria-pressed="'+(si===step?"true":"false")+'">'+(si+1)+". "+sn+'</button>';
+      }).join("")+'</div>';
+    return '<div class="item"><b>'+esc(itemsText(o.items))+'</b><div class="meta">'+
+      esc(o.customer||o.name||"Customer")+(o.phone?" • "+esc(o.phone):"")+
+      (total?" • "+money(total):"")+(whenTxt?" • "+esc(whenTxt):"")+'</div>'+stepsHtml+'</div>';
+  }).join("");
+  list.querySelectorAll("[data-step]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var o=liveOrders[+b.dataset.order],si=+b.dataset.step;
+      if(!o)return;
+      if(si===3){markPickedUp(o,b);}
+      else{localSteps[o.id]=si;renderLive();}
+    });
+  });
+}
+function loadLiveOrders(manual){
+  var st=$("liveStatus");
+  if(!ownerCodeValue){if(manual)st.textContent="Locked — enter your owner code above first, then tap Load my live orders.";return}
+  if(liveLoading)return;liveLoading=true;
+  if(manual)st.textContent="Loading your live orders… if the server was asleep this can take up to a minute.";
+  liveFetch("/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
+    if(res.status===401||res.status===403){ownerCodeValue="";liveUnlocked=false;liveOrders=[];renderLive();st.textContent="That owner code didn't work — check it and try again.";throw new Error("unauthorized");}
+    if(!res.ok)throw new Error("bad");
+    return res.json();
+  }).then(function(data){
+    var all=(data&&data.orders)||data||[];liveOrders=[];
+    for(var j=0;j<all.length;j++){if(all[j]&&String(all[j].store||"").toLowerCase()===STORE_ID)liveOrders.push(all[j]);}
+    liveOrders.reverse();liveUnlocked=true;setLiveBanner("live",liveOrders.length);renderLive();
+    var open=liveOrders.filter(function(o){return !isFilled(o)}).length;
+    st.textContent=liveOrders.length?liveOrders.length+" on your board, "+open+" still to fill — newest first. Confirm each order and pickup time with the customer before you bake.":"No live orders yet, Kelsie — your board is connected and ready. Go get that first order. 💪";
+  }).catch(function(err){
+    if(err&&err.message==="unauthorized")return;
+    if(!liveUnlocked){setLiveBanner("error");st.textContent="Couldn't reach the live order system — the free server may still be waking up. Wait a few seconds and tap Load my live orders again.";}
+    else st.textContent="Refresh didn't go through — showing the last orders loaded. Tap Refresh to try again.";
+  }).then(function(){liveLoading=false;});
+}
+function unlockBoard(){
+  ownerCodeValue=$("ownerCode").value.trim();
+  if(!ownerCodeValue){$("liveStatus").textContent="Enter your owner code first, then tap Load my live orders.";return}
+  loadLiveOrders(true);
+}
+$("loadLive").addEventListener("click",unlockBoard);
+$("refreshLive").addEventListener("click",function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);});
+$("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlockBoard();}});
+setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);},60000);
+function markPickedUp(o,btn){
+  var id=o&&(o.id||o._id||o.orderId);
+  if(!id){toast("No server id on that one — tap Refresh");return}
+  btn.disabled=true;btn.textContent="Saving…";
+  liveFetch("/api/orders/"+encodeURIComponent(id)+"/pickup",
+    {method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:"{}"})
+  .then(function(res){if(!res.ok)throw new Error("bad");delete localSteps[id];loadLiveOrders(false);toast("Order marked picked up ✓");})
+  .catch(function(){btn.disabled=false;btn.textContent="4. Picked up";
+    $("liveStatus").textContent="Couldn't save that — the server may be waking up. Tap Refresh in a minute.";});
+}
+
+/* ===== Add an order by hand ===== */
+var addingOrder=false;
+$("addOrder").addEventListener("click",function(){
+  if(addingOrder)return;
+  var name=$("aName").value.trim(),itemWhat=$("aItem").value.trim();
+  if(!name){toast("Add the customer name first");return}
+  if(!itemWhat){toast("Add what they ordered");return}
+  var qty=Math.max(1,+$("aQty").value||1),price=+$("aPrice").value||0;
+  var detail=itemWhat;
+  var extras=[];
+  if($("aDate").value)extras.push("Pickup day: "+$("aDate").value);
+  if($("aNotes").value.trim())extras.push("Notes: "+$("aNotes").value.trim());
+  extras.push("Added by Kelsie");
+  var items=[{name:detail+" ("+extras.join(" • ")+")",qty:qty,price:price}];
+  var total=Math.round(qty*price*100)/100,btn=this,st=$("addOrderStatus");
+  addingOrder=true;btn.disabled=true;btn.textContent="Adding…";
+  liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({store:STORE_ID,customer:name,phone:$("aPhone").value.trim(),items:items,total:total})})
+  .then(function(res){if(!res.ok)throw new Error("bad");return res.json().catch(function(){return{}});})
+  .then(function(){
+    st.textContent="✓ Added to your live board."+(liveUnlocked?"":" Unlock your board above to see it.");
+    toast("Order added to your board 🧁");
+    addMail(name+" — order (added by hand)",qty+" × "+itemWhat+(total?" — "+money(total):"")+(extras.length?"\n"+extras.join(" • "):""));
+    ["aName","aPhone","aItem","aNotes","aDate"].forEach(function(id){$(id).value=""});
+    $("aQty").value=1;$("aPrice").value="";
+    if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);
+  })
+  .catch(function(){st.textContent="⚠️ That did NOT reach your live board — the server may still be waking up. Wait a few seconds and tap Add again.";})
+  .then(function(){addingOrder=false;btn.disabled=false;btn.textContent="Add order to my board";});
+});
+
+/* ===== Owner mailbox (in-page, this visit) ===== */
+var mail=[];
+function renderMail(){
+  var el=$("mailbox");
+  if(!mail.length){el.innerHTML='<div class="empty">No messages yet this visit.</div>';return}
+  el.innerHTML=mail.map(function(m,i){
+    return '<div class="item"><b>'+esc(m.title)+'</b><div class="meta">'+esc(m.meta)+'</div>'+
+      '<textarea class="mailreply" id="reply-'+i+'" placeholder="Write your reply to them here…"></textarea>'+
+      '<div class="btnrow"><button type="button" class="bigbtn ghost" data-copyreply="'+i+'">📋 Copy reply</button></div></div>';
+  }).join("");
+  el.querySelectorAll("[data-copyreply]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ta=$("reply-"+b.dataset.copyreply),txt=(ta&&ta.value||"").trim();
+      if(!txt){toast("Write your reply first, then tap Copy reply");return}
+      copyText(txt,"Reply copied — paste it back to them 📋");
+    });
+  });
+}
+function addMail(title,meta){mail.unshift({title:title,meta:meta});renderMail();}
+$("addMail").addEventListener("click",function(){
+  var f=$("mFrom").value.trim(),t=$("mText").value.trim();
+  if(!t){toast("Type or paste the message first");return}
+  addMail(f||"Customer",t);$("mFrom").value="";$("mText").value="";toast("Added to your mailbox 📬");
+});
+
+/* ===== Menu prices + owner details + fill steps ===== */
+function renderPriceEditor(){
+  $("priceEditor").innerHTML=CATALOG.map(function(it){
+    return '<div class="grid2"><div><label for="pr-'+it.id+'">'+esc(it.name)+' $</label>'+
+      '<input id="pr-'+it.id+'" type="number" min="0" step="0.01" value="'+it.price+'"></div>'+
+      '<div><label>&nbsp;</label><p class="note" style="margin:0">'+esc(it.cat)+' — on the menu now at <b id="prv-'+it.id+'">'+money(it.price)+'</b></p></div></div>';
+  }).join("");
+  CATALOG.forEach(function(it){
+    $("pr-"+it.id).addEventListener("input",function(){
+      var v=+$("pr-"+it.id).value||0;it.price=v;
+      var pv=$("prv-"+it.id);if(pv)pv.textContent=money(v);
+      renderMenu();renderBasket();
+    });
+  });
+}
+renderPriceEditor();
+var detailFields=[
+  {id:"oPhone",title:"Your phone number",why:"So customers can reach you about orders and pickup."},
+  {id:"oFB",title:"Your bakery Facebook page",why:"The page you already started — customers find you there."},
+  {id:"oVenmo",title:"Your Venmo @name",why:"Set up in Get Paid below. @name only, never bank numbers."},
+  {id:"oSquare",title:"Your Square pay link",why:"Set up in Get Paid below. The https://square.link/… link only."},
+  {id:"oArea",title:"Pickup area",why:"Where customers pick up — town or a meeting spot."},
+  {id:"oHours",title:"Your baking days / hours",why:"Which days you bake and when pickup happens — around your work schedule."}
+];
+function renderFill(){
+  var left=0,h="";
+  detailFields.forEach(function(f,i){
+    var done=$(f.id).value.trim().length>0;
+    if(!done)left++;
+    h+='<button type="button" class="step'+(done?" done":"")+'" data-goto="'+f.id+'"><span class="n">'+(done?"✓":(i+1))+'</span><span><h3>'+f.title+'</h3><p>'+f.why+'</p></span><span class="fill">'+(done?"Done":"Fill →")+'</span></button>';
+  });
+  $("fillSteps").innerHTML=h;
+  $("fillCount").textContent=left;
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var el=$(b.dataset.goto);el.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){el.focus()},450);
+    });
+  });
+}
+detailFields.forEach(function(f){$(f.id).addEventListener("input",renderFill)});
+renderFill();
+$("copyDetails").addEventListener("click",function(){
+  var lines=[STORE_NAME+" — my details for Brian to make permanent","",
+    "Phone: "+($("oPhone").value.trim()||"(not set yet)"),
+    "Facebook page: "+($("oFB").value.trim()||"(not set yet)"),
+    "Venmo: "+($("oVenmo").value.trim()||"(not set yet)"),
+    "Square link: "+($("oSquare").value.trim()||"(not set yet)"),
+    "Pickup area: "+($("oArea").value.trim()||"(not set yet)"),
+    "Baking days / hours: "+($("oHours").value.trim()||"(not set yet)"),"","My menu prices:"];
+  CATALOG.forEach(function(it){lines.push("• "+it.name+" — "+money(it.price))});
+  copyText(lines.join("\n"),"Details copied — send them to Brian 📋");
+});
+
+/* ===== Split calculator ===== */
+function renderSplit(){
+  var amt=+$("splitAmt").value||0;
+  var tax=amt*.30,save=amt*.50,spend=amt*.20;
+  $("splitBox").innerHTML=
+    '<div class="row"><span>Taxes — set aside (30%)</span><b>'+money(tax)+'</b></div>'+
+    '<div class="row"><span>Savings (50%)</span><b>'+money(save)+'</b></div>'+
+    '<div class="row"><span>Yours to spend (20%)</span><b>'+money(spend)+'</b></div>'+
+    '<div class="row grand"><span>Total</span><span>'+money(amt)+'</span></div>';
+}
+$("splitAmt").addEventListener("input",renderSplit);
+renderSplit();
+
+/* ===== Copy-send scripts ===== */
+document.querySelectorAll(".copyScript").forEach(function(b){
+  b.addEventListener("click",function(){
+    var p=b.parentElement.querySelector("p");
+    if(p)copyText(p.textContent,"Script copied — paste it anywhere 📋");
+  });
+});
+
+pingLive();
+renderLive();
+})();
+</script>
+</body>
+</html>
