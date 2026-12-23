@@ -67,6 +67,24 @@
   .kicker{font-weight:800;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
   h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:900;margin-bottom:12px}
   .sub{color:var(--muted);max-width:68ch}
+  /* Founder story */
+  .founder-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+  .founder-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .founder-story p{margin:0 0 14px;font-size:1.02rem;line-height:1.65}
+  .founder-story p:last-child{margin-bottom:0}
+  .founder-story .lead-line{font-size:1.18rem;font-weight:700;line-height:1.45;color:var(--ink)}
+  .founder-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .founder-facts span{font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--line)}
+  .founder-owner{background:var(--teal);color:#fff;border-radius:var(--radius);padding:24px}
+  .founder-owner .owner-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  .founder-owner h3{margin:0 0 6px;font-size:1.5rem;line-height:1.15;color:#fff}
+  .founder-owner p{margin:0 0 12px;color:#dceee9;font-size:.96rem}
+  .founder-owner ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+  .founder-owner li{margin-bottom:10px;font-size:.93rem;color:#dceee9}
+  .founder-owner li b{color:#fff;display:block;font-size:.95rem}
+  .founder-owner .owner-sig{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.92rem;color:#cfe3de}
+  .founder-owner .owner-sig b{color:#fff;font-size:1.05rem}
+  @media (max-width:860px){.founder-grid{grid-template-columns:1fr}}
   /* ladder */
   .ladder-grid{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:24px;align-items:start}
   .rungs{display:flex;flex-direction:column;gap:8px}
@@ -432,6 +450,7 @@
       <span class="school-tag">SCHOOL 12 OF 18 · SECOND CHANCE SCHOOLS</span>
       <h1>Healthcare &amp; Community Health Worker <em>School</em></h1>
       <p class="lede">Care work is second-chance work. Hospitals, clinics, and neighborhoods need people who know what it means to be helped back up — and this school trains them, from the front desk to the bedside to the doctorate at the top of the ladder.</p>
+      <p style="margin:18px 0 0;font-size:1rem"><b>Founded and owned by Brian J Woods</b> <span style="color:var(--muted)">— built from his own story, for people who need a real second chance.</span></p>
       <div class="newtrack">
         <strong>New track:</strong> the <b>Medical Billing &amp; Coding Specialist</b> track now sits inside this school, paired with Nursing — one medical ladder, two ways in, all the way up.
       </div>
@@ -454,6 +473,41 @@
 </div></header>
 
 <main class="wrap">
+
+  <!-- FOUNDER STORY -->
+  <section id="founder">
+    <h2>My story — why I built Second Chance</h2>
+    <p class="sub">This school was not built by a company looking in from the outside. It was built by a man who lived it.</p>
+    <div class="founder-grid">
+      <article class="founder-story">
+        <p class="lead-line">I was a troubled child growing up. From the time I was 5 until I was 17, I lived in youth centers, group homes, and juvenile detention, on top of boys school.</p>
+        <p>I did not grow up in a home the way most kids do — I grew up in institutions. At 17, in the middle of the year, I was released from boys school and graduated high school that same day, on my birthday.</p>
+        <p>I was out only 10 months before I was arrested and went to prison for the first time. After that, it continued on and off — in and out — for years. Altogether, I have spent 22 years of my 43 years of existence locked up.</p>
+        <p>I was most recently released on June 18, 2026. Since my release, I have struggled to find both a job and a home. I have 43 applications in for a job — and nothing.</p>
+        <p>I was trained in case management by the government, and I am using that training now. I am building Second Chance for my fellow brothers and sisters who are homeless and jobless, in the same position I am in today.</p>
+        <p><b>— Brian J Woods, Founder &amp; Owner</b></p>
+        <div class="founder-facts" aria-label="Founder facts">
+          <span>Ages 5–17: grew up in institutions</span>
+          <span>22 of 43 years locked up</span>
+          <span>Released June 18, 2026</span>
+          <span>43 job applications in — and nothing</span>
+        </div>
+      </article>
+      <aside class="founder-owner" aria-label="Ownership">
+        <p class="owner-label">Founder &amp; Owner</p>
+        <h3>Brian J Woods</h3>
+        <p>Second Chance Healthcare &amp; Community Health Worker School is founded and owned by Brian J Woods, under the Second Chance Workbench umbrella.</p>
+        <ul>
+          <li><b>Founded by</b> Brian J Woods</li>
+          <li><b>Owned by</b> Brian J Woods</li>
+          <li><b>Part of</b> Second Chance — one platform, 18 schools under one umbrella corporation</li>
+          <li><b>Based in</b> West Lafayette, Indiana</li>
+          <li><b>Reach</b> Worldwide — every U.S. state, every language, everywhere across the world, online</li>
+        </ul>
+        <div class="owner-sig">Built by <b>Brian J Woods</b> — for people starting over.</div>
+      </aside>
+    </div>
+  </section>
 
   <!-- LADDER -->
   <section id="ladder">
@@ -881,6 +935,7 @@
 
 <footer><div class="wrap">
   <p><b>Second Chance Healthcare &amp; Community Health Worker School</b> — School 12 of the 18 Second Chance schools. Medical Billing &amp; Coding · Nursing · Community Health Work. One ladder, certificate to doctorate, open to students with or without a diploma or GED.</p>
+  <p style="margin-top:8px"><b>Founded and owned by Brian J Woods.</b> School 12 of 18 in the Second Chance multi-school platform, under the Second Chance Workbench umbrella. Mentorship and apprenticeship in every program. Based in West Lafayette, Indiana — reaching every state, in every language, everywhere across the world.</p>
   <p style="margin-top:8px">Program approvals proceed in order: IBPE authorization, accreditation, then Title IV eligibility. Licensing for nursing is granted by the state board of nursing; national coding credentials are granted by AAPC, AHIMA, and NHA through their exams.</p>
   <p style="margin-top:8px"><b>Application $25 + enrollment $100 ($125 total, standard).</b> This school is not accredited yet — IBPE authorization first, then accreditation — and no federal financial aid is promised yet.</p>
   <p style="margin-top:18px;text-align:center;font-size:1.02rem;color:var(--ink)"><b>"I give God all the glory and I couldn't do it without him" — Brian J Woods, Second Chance</b></p>

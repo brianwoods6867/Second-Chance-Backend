@@ -47,6 +47,23 @@ footer{color:var(--muted);font-size:.9rem;margin-top:28px;text-align:center}
 .livebanner{background:#fff7e6;border:1px solid #f0d48a;color:#3d2f05;border-radius:14px;padding:12px 16px;margin:16px 0 4px;font-size:.95rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media(prefers-color-scheme:dark){.livebanner{background:#2a2410;color:#f5e6b8;border-color:#5a4d1f}}
 .livebanner button{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font-weight:800}
+.founder-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start;margin:18px 0 4px}
+.founder-story{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.founder-story p{margin:0 0 14px;font-size:1.02rem;line-height:1.65}
+.founder-story p:last-child{margin-bottom:0}
+.founder-story .lead-line{font-size:1.18rem;font-weight:700;line-height:1.45;color:var(--ink)}
+.founder-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.founder-facts span{font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--teal2);border:1px solid var(--line)}
+.founder-owner{background:var(--teal);color:#fff;border-radius:var(--radius);padding:24px}
+.founder-owner .owner-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.founder-owner h3{margin:0 0 6px;font-size:1.5rem;line-height:1.15;color:#fff}
+.founder-owner p{margin:0 0 12px;color:#d7efeb;font-size:.96rem}
+.founder-owner ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+.founder-owner li{margin-bottom:10px;font-size:.93rem;color:#d7efeb}
+.founder-owner li b{color:#fff;display:block;font-size:.95rem}
+.founder-owner .owner-sig{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.92rem;color:#d7efeb}
+.founder-owner .owner-sig b{color:#fff;font-size:1.05rem}
+@media(max-width:860px){.founder-grid{grid-template-columns:1fr}}
 .disclosure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;color:var(--muted);font-size:.94rem}
 .apply-card,.owner-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:28px 0 0}
 .apply-card h2,.owner-card h2{font-family:"Bricolage Grotesque",sans-serif;margin:4px 0 6px;font-size:1.6rem}
@@ -69,6 +86,7 @@ footer{color:var(--muted);font-size:.9rem;margin-top:28px;text-align:center}
     <span class="badge">6 languages • One app • Free to learn</span>
     <h1>Learn a new language the easy way.</h1>
     <p>Short, friendly lessons in <strong>Spanish, German, Cantonese, Mandarin, Hindi, and Arabic</strong> — with real pronunciation, flashcards, and quizzes. Tap any speaker to hear it out loud. <strong>Every language runs the full progression — Beginner → Intermediate → Advanced</strong> — so you can start at zero and work all the way to fluent, in German and in Spanish, Cantonese, Mandarin, Hindi, and Arabic too. German's advanced level goes furthest: advanced verbs, connectors, opinions, work language, idioms, Konjunktiv II, and the passive. Free for everyone, including Lexi — no sign-up, no paywall. Works on iPhone &amp; Android — add it to your Home Screen to use it like an app.</p>
+    <p style="margin:14px 0 0;font-size:1rem"><b>Founded and owned by Brian J Woods</b> <span style="color:var(--muted)">— built from his own story, for people who need a real second chance.</span></p>
     <div class="disclosure"><b>Honest disclosure:</b> Second Chance Language Learning is <b>not accredited yet</b> — IBPE authorization comes first, then accreditation — so there is <b>no federal financial aid promise</b> yet, and certificates here are certificates of course completion, not accredited credentials or diplomas. Learning on this page stays <b>free</b>; applying to the school program below is standard <b>$25 application + $100 enrollment = $125</b>, confirmed by Brian before any payment (free family / qualifying $0 only if Brian pre-entered and confirms you). No payment is taken on this page.</div>
     <div class="stats">
       <div class="stat"><b id="statWords">180</b><span>words &amp; phrases</span></div>
@@ -79,6 +97,41 @@ footer{color:var(--muted);font-size:.9rem;margin-top:28px;text-align:center}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:700" id="progressLabel">Your progress — 0%</span><span style="color:var(--muted);font-size:.9rem">Tap “Got it” on words you know</span></div>
     <div class="progress" style="margin-top:8px"><i id="progressBar"></i></div>
   </header>
+
+  <!-- FOUNDER STORY -->
+  <section id="founder">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;margin:6px 0 4px">My story — why I built Second Chance</h2>
+    <p style="color:var(--muted);margin:0">This school was not built by a company looking in from the outside. It was built by a man who lived it.</p>
+    <div class="founder-grid">
+      <article class="founder-story">
+        <p class="lead-line">I was a troubled child growing up. From the time I was 5 until I was 17, I lived in youth centers, group homes, and juvenile detention, on top of boys school.</p>
+        <p>I did not grow up in a home the way most kids do — I grew up in institutions. At 17, in the middle of the year, I was released from boys school and graduated high school that same day, on my birthday.</p>
+        <p>I was out only 10 months before I was arrested and went to prison for the first time. After that, it continued on and off — in and out — for years. Altogether, I have spent 22 years of my 43 years of existence locked up.</p>
+        <p>I was most recently released on June 18, 2026. Since my release, I have struggled to find both a job and a home. I have 43 applications in for a job — and nothing.</p>
+        <p>I was trained in case management by the government, and I am using that training now. I am building Second Chance for my fellow brothers and sisters who are homeless and jobless, in the same position I am in today.</p>
+        <p><b>— Brian J Woods, Founder &amp; Owner</b></p>
+        <div class="founder-facts" aria-label="Founder facts">
+          <span>Ages 5–17: grew up in institutions</span>
+          <span>22 of 43 years locked up</span>
+          <span>Released June 18, 2026</span>
+          <span>43 job applications in — and nothing</span>
+        </div>
+      </article>
+      <aside class="founder-owner" aria-label="Ownership">
+        <p class="owner-label">Founder &amp; Owner</p>
+        <h3>Brian J Woods</h3>
+        <p>Second Chance Language Learning School is founded and owned by Brian J Woods, under the Second Chance Workbench umbrella.</p>
+        <ul>
+          <li><b>Founded by</b> Brian J Woods</li>
+          <li><b>Owned by</b> Brian J Woods</li>
+          <li><b>Part of</b> Second Chance — one platform, 18 schools under one umbrella corporation</li>
+          <li><b>Based in</b> West Lafayette, Indiana</li>
+          <li><b>Reach</b> Worldwide — every U.S. state, every language, everywhere across the world, online</li>
+        </ul>
+        <div class="owner-sig">Built by <b>Brian J Woods</b> — for people starting over.</div>
+      </aside>
+    </div>
+  </section>
 
   <div class="daily">
     <div><small>⭐ Phrase of the moment</small><strong id="dailyPhrase">¡Mucho gusto! — Nice to meet you</strong><span id="dailyLang" style="opacity:.9">Spanish</span></div>
