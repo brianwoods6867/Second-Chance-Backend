@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Second Chance Mentorship — One Umbrella, Every Second Chance</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{--bg:#f6f7f9;--surface:#fff;--surface2:#eef2f5;--ink:#14212e;--muted:#54636f;--line:#d9e0e6;--navy:#0f2a44;--teal:#0e7c7b;--teal-dark:#0a5f5e;--gold:#c98a1b;--gold-bg:#fdf3e0;--teal-bg:#e6f4f3;--radius:14px;--shadow:0 1px 3px rgba(15,42,68,.08),0 8px 24px rgba(15,42,68,.06)}
+  @media (prefers-color-scheme: dark){:root{--bg:#0d141c;--surface:#15222f;--surface2:#1b2c3d;--ink:#e8eef3;--muted:#a7b6c2;--line:#2a3d4f;--navy:#0a1c2f;--teal:#2bb3b1;--teal-dark:#2bb3b1;--gold:#e0a83e;--gold-bg:#2c2410;--teal-bg:#123231}}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  a{color:var(--teal-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .hero{background:var(--navy);color:#fff;padding:44px 0 40px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:#bcd0e2;margin-bottom:18px}
+  .crumb .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;color:#fff}
+  .crumb .pill.gold{background:var(--gold);border-color:var(--gold);color:#1c1503;font-weight:700}
+  h1{font-size:2.3rem;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em;max-width:820px}
+  .hero p.lede{font-size:1.12rem;color:#d7e4f0;max-width:760px;margin:0 0 22px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font:inherit}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  section{padding:44px 0 8px}
+  h2{font-size:1.65rem;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--muted);max-width:760px;margin:0 0 22px}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:1.12rem}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:.96rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal-dark);margin-bottom:10px}
+  .tag.gold{background:var(--gold-bg);color:var(--gold)}
+  .tag.red{background:#fde8e8;color:#9b1c1c}
+  .honest{background:var(--teal-bg);border:1px dashed var(--teal);border-radius:12px;padding:16px 18px;font-size:.95rem}
+  .founder-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .founder-story p{margin:0 0 14px;font-size:1.02rem;line-height:1.65}
+  .founder-story .lead-line{font-size:1.18rem;font-weight:700;line-height:1.45}
+  .bigquote{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .bigquote p{font-size:1.35rem;line-height:1.45;margin:0 0 10px;font-weight:700}
+  .bigquote small{color:#bcd0e2;font-size:.95rem}
+  .livebanner{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:22px 0 4px;font-size:.96rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .livebanner .btn{padding:9px 16px;min-height:44px;background:var(--navy);color:#fff}
+  .apply-card{background:var(--surface);border:2px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+  .apply-card label,.owner-board label{font-size:.86rem;font-weight:700;display:block;margin-bottom:5px}
+  .apply-card input,.apply-card select,.apply-card textarea,.owner-board input,.owner-board textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:48px;font:inherit}
+  .apply-card textarea,.owner-board textarea{min-height:76px;resize:vertical}
+  .statusline{font-size:.95rem;margin:14px 0 0;min-height:1.4em}
+  .owner-board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .boardhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bignum{flex:0 0 auto;min-width:76px;height:76px;padding:0 14px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .live-entry{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;flex-wrap:wrap}
+  .live-entry small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .live-entry.done{opacity:.65}
+  .room{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .room .n{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:var(--muted)}
+  .room b{display:block;font-size:.98rem}
+  .room span{font-size:.85rem;color:var(--muted)}
+  .plain-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .plain-list a{display:inline-block;margin:0 14px 8px 0;font-size:.95rem}
+  footer{margin-top:48px;background:var(--navy);color:#c9d9e8;padding:34px 0 40px;font-size:.92rem}
+  footer b{color:#fff}
+  @media (max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}h1{font-size:1.9rem}}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="crumb"><span class="pill">Second Chance Mentorship</span><span class="pill gold">One big umbrella</span><span class="pill gold">Founded &amp; owned by Brian J Woods</span></div>
+  <h1>Second Chance Mentorship — everything under one umbrella</h1>
+  <p class="lede">One name. One roof. Every Second Chance business, school, and app is a room under this one umbrella — and mentorship runs through every room. Jobs, delivery, stores, 18 schools, businesses for sale, and one founder who has lived it: <b style="color:#fff">Brian J Woods</b>.</p>
+  <p style="margin:0 0 22px;color:#fff"><b>Founded and owned by Brian J Woods</b> <span style="color:#bcd0e2">— the umbrella behind brianssecondchancementorship.com, built for people who are homeless, jobless, or carrying a record.</span></p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#signup">Sign up for mentorship — one signup</a>
+    <a class="btn btn-ghost" href="#rooms">See every room under the umbrella</a>
+    <a class="btn btn-ghost" href="#founder">Read my story</a>
+    <a class="btn btn-ghost" href="#owner">Owner board — Brian</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="livebanner" role="status"><span id="liveBannerText">⏳ <b>Waking up the server…</b></span><button class="btn" type="button" id="liveRetryBtn" hidden>Try again</button></div>
+
+  <section>
+    <div class="bigquote">
+      <p>"Can't change the world unless we change ourselves — and you can only change the world one person at a time."</p>
+      <small>— Brian J Woods. That is the whole idea behind this umbrella: one person at a time, with a mentor who has been where you are.</small>
+    </div>
+  </section>
+
+  <section id="mentorship">
+    <h2>The mentorship that runs through everything</h2>
+    <p class="sub">Second Chance is not a pile of separate businesses. It is one mentorship, carried into every room under the umbrella:</p>
+    <div class="grid grid-3">
+      <div class="card"><span class="tag">In the schools</span><h3>Mentorship &amp; apprenticeship, built in</h3><p>Every one of the 18 Second Chance schools pairs students with a mentor and points them toward a real apprenticeship — not just lessons, but a person in their corner while they learn a trade.</p></div>
+      <div class="card"><span class="tag">In the stores</span><h3>Brian mentors store owners, one at a time</h3><p>Brian built stores for family and gift-store owners — Terry, LaKrisha, Kim, and others — and mentors each owner personally while they learn to run their own business. Their stores are theirs; Brian is the mentor, not the owner.</p></div>
+      <div class="card"><span class="tag">For buyers</span><h3>Clone buyers get a mentor, not just a business</h3><p>Every Second Chance business clone for sale comes with Brian mentoring the buyer one person at a time as they start — because a business without a mentor is where most people get stuck.</p></div>
+    </div>
+  </section>
+
+  <section id="founder">
+    <h2>My story — why I built Second Chance</h2>
+    <p class="sub">This umbrella was not built by a company looking in from the outside. It was built by a man who lived it.</p>
+    <article class="founder-story">
+      <p class="lead-line">I was a troubled child growing up. From the time I was 5 until I was 17, I lived in youth centers, group homes, and juvenile detention, on top of boys school.</p>
+      <p>I did not grow up in a home the way most kids do — I grew up in institutions. At 17, in the middle of the year, I was released from boys school and graduated high school that same day, on my birthday.</p>
+      <p>I was out only 10 months before I was arrested and went to prison for the first time. After that, it continued on and off — in and out — for years. Altogether, I have spent 22 years of my 43 years of existence locked up.</p>
+      <p>I was most recently released on June 18, 2026. Since my release, I have struggled to find both a job and a home. I have put in application after application — and nothing.</p>
+      <p>I was trained in case management by the government, and I am using that training now. I am building Second Chance for my fellow brothers and sisters who are homeless and jobless, in the same position I am in today.</p>
+      <p><b>— Brian J Woods, Founder &amp; Owner</b></p>
+    </article>
+  </section>
+
+  <section id="rooms">
+    <h2>Every room under the umbrella</h2>
+    <p class="sub">One umbrella, one founder, one story — and every door below opens a real Second Chance room. Start wherever you are; the mentorship meets you there.</p>
+
+    <h3 style="margin:26px 0 10px">Room 1 — Jobs: find work, keep work</h3>
+    <div class="grid grid-2">
+      <div class="card"><span class="tag">Jobs</span><h3>Second Chance Workbench</h3><p>A USA-wide job board and tool for case managers and employers hiring people with records. Job seekers are always free; programs and facilities pay $14/$29/$79 a month, with a free 2–4 week pilot and no card required.</p><a href="https://second-chance-backend-sjqc.onrender.com/workbench">Open the Workbench →</a></div>
+      <div class="card"><span class="tag">Under the Workbench roof</span><h3>Workbench Junior &amp; Shift Swap</h3><p><b>Brian's Second Chance Workbench Junior</b> carries the same help into juvenile facilities and the employers who hire young people coming out of them. <b>Second Chance Shift Swap</b> helps workers trade shifts and helps employers fill them — workers free, employers $14/$29/$79 a month. Both live under the Workbench roof above — one door, one signup, one mentor behind all three.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Room 2 — Delivery: work that comes to you</h3>
+    <div class="grid grid-2">
+      <div class="card"><span class="tag">Delivery</span><h3>Second Chance Delivery</h3><p>Customers order and pay the store directly, the store packs, and a Second Chance driver picks up the packed order and delivers it. $4.99 + 10% for the customer, drivers earn an $8 minimum per delivery plus 100% of tips. Every driver passes a thorough safety check and Brian's own sign-off before a first run.</p><a href="https://second-chance-backend-sjqc.onrender.com/delivery">Open Second Chance Delivery →</a></div>
+      <div class="card"><span class="tag">Mentorship in delivery</span><h3>Drivers are mentored, not just dispatched</h3><p>Drivers come in through the same one-person-at-a-time door as everybody else: paperwork help, a safety check that protects them and the customer, and Brian personally signing off before they roll.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Room 3 — Stores: build a business of your own</h3>
+    <div class="grid grid-3">
+      <div class="card"><span class="tag">Store</span><h3>Second Chance Finds</h3><p>The dropshipping store inside the Dropshipping Hub — real products, honest prices, and a booth program for sellers starting from zero.</p><a href="https://second-chance-backend-sjqc.onrender.com/finds">Open Finds →</a></div>
+      <div class="card"><span class="tag">Store</span><h3>Second Chance Farm Supply</h3><p>Farm equipment and supplies, sold the Second Chance way — honest listings and a mentor behind the store.</p><a href="https://second-chance-backend-sjqc.onrender.com/farm">Open Farm Supply →</a></div>
+      <div class="card"><span class="tag">Store</span><h3>Second Chance Packaging &amp; Moving Supplies</h3><p>Boxes, tape, and moving supplies for families and small businesses on the move.</p><a href="https://second-chance-backend-sjqc.onrender.com/packaging">Open Packaging →</a></div>
+      <div class="card"><span class="tag">Store</span><h3>Second Chance Publishing</h3><p>Christian eBooks and children's books by Brian J Woods — publishing that carries the same story as everything else under this roof.</p><a href="https://second-chance-backend-sjqc.onrender.com/publishing">Open Publishing →</a></div>
+      <div class="card"><span class="tag">Store</span><h3>Second Chance Travel</h3><p>Flights, hotels, and rental cars through trusted partners — travel deals under the Second Chance name.</p><a href="https://second-chance-backend-sjqc.onrender.com/travel">Open Travel →</a></div>
+      <div class="card"><span class="tag gold">Mentorship in the stores</span><h3>Your store, your name, Brian mentoring</h3><p>The gift-store owners Brian built stores for keep full ownership of their businesses. Brian's part is the mentorship — walking with each owner while the store becomes real income.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Room 4 — Schools: learn a trade, with a mentor</h3>
+    <div class="card">
+      <span class="tag">18 schools</span><h3>Second Chance Schools — all 18 under one roof</h3>
+      <p>Certificate programs first — trades, healthcare, cyber, culinary, trucking, business, and more — every school with mentorship and apprenticeship built in, and one application that works for all 18 ($25 application + $100 enrollment). Sage, the Second Chance AI tutor, is free for students in any Second Chance school.</p>
+      <p><b>Stated honestly:</b> the schools are <b>not accredited</b> and <b>not state authorized yet</b> — authorization is in progress, there is no federal financial aid, and no credential or job is guaranteed.</p>
+      <a href="https://second-chance-backend-sjqc.onrender.com/schools">Open the Schools hub — all 18 schools →</a>
+      <p style="margin-top:14px;font-size:.92rem">
+        <a href="https://second-chance-backend-sjqc.onrender.com/cyber">Cyber Technology</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/construction">Building Construction</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/maintenance">Building Maintenance</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/electrical">Electrical Trades</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/plumbing">Plumbing</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/hvac">HVAC</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/carpentry">Carpentry</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/welding">Welding &amp; Metalwork</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/masonry">Masonry</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/heavy-equipment">Heavy Equipment</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/culinary">Culinary Arts</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/healthcare">Healthcare &amp; Community Health</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/business">Business &amp; Entrepreneurship</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/trucking">Trucking &amp; CDL</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/general-education">General Education</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/online-university">Online University</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/bea">Bail Enforcement Agent</a> ·
+        <a href="https://second-chance-backend-sjqc.onrender.com/language">Language Learning</a>
+      </p>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Room 5 — Own a business: clones for sale, mentor included</h3>
+    <div class="honest" style="margin-bottom:16px"><b>🎄 Christmas half-off:</b> every clone below is <b>$1,250 through December 25</b> (regular price $2,500). Stated honestly: these businesses are <b>pre-revenue</b> — they are built and ready, and no income is guaranteed. What is guaranteed is the mentorship: Brian walks with every buyer, one person at a time.</div>
+    <div class="grid grid-3">
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Delivery Clone 1</h3><p>Your own Second Chance Delivery business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-1">See Delivery Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Delivery Clone 2</h3><p>Your own Second Chance Delivery business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-delivery-2">See Delivery Clone 2 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Finds Clone 1</h3><p>Your own Second Chance Finds dropshipping store.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-1">See Finds Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Finds Clone 2</h3><p>Your own Second Chance Finds dropshipping store.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-finds-2">See Finds Clone 2 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Farm Supply Clone 1</h3><p>Your own Second Chance Farm Supply business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-1">See Farm Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Farm Supply Clone 2</h3><p>Your own Second Chance Farm Supply business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-farm-2">See Farm Clone 2 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Packaging Clone 1</h3><p>Your own Second Chance Packaging &amp; Moving Supplies business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-1">See Packaging Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Packaging Clone 2</h3><p>Your own Second Chance Packaging &amp; Moving Supplies business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-packaging-2">See Packaging Clone 2 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Publishing Clone 1</h3><p>Your own Second Chance Publishing business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-1">See Publishing Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Publishing Clone 2</h3><p>Your own Second Chance Publishing business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-publishing-2">See Publishing Clone 2 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Travel Clone 1</h3><p>Your own Second Chance Travel business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-1">See Travel Clone 1 →</a></div>
+      <div class="card"><span class="tag red">Christmas $1,250</span><h3>Travel Clone 2</h3><p>Your own Second Chance Travel business.</p><a href="https://second-chance-backend-sjqc.onrender.com/clone-travel-2">See Travel Clone 2 →</a></div>
+    </div>
+    <p class="sub" style="margin-top:14px">The Second Chance Workbench itself is <b>not for sale</b> — it is the heart of the mission, and it stays Brian's.</p>
+  </section>
+
+  <section id="glassware">
+    <h2>A separate section under the umbrella — glassware shops (adults 21+ only)</h2>
+    <p class="sub">These 36 glassware shops sit under the Second Chance umbrella as businesses, in their own section of their own — <b>adults 21 and over only</b>, kept separate from the mentorship, the schools, and the faith side of Second Chance, out of respect for everybody who does not smoke. Each shop is $2,500 (full price up front, or a $500 deposit plus $250 a month for 8 months — the same $2,500 total), honestly pre-revenue, with no income guaranteed.</p>
+    <div class="plain-list">
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-1">1. Second Chance Glassworks</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-2">2. Hoosier Glass House</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-3">3. Midnight Smoke Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-4">4. Riverbend Glass Co.</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-5">5. Legacy Glass Studio</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-6">6. Clearwater Glass Supply</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-7">7. Ember & Ash Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-8">8. New Start Glass Shop</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-9">9. Hoosier Haze Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-10">10. Wabash River Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-11">11. Crossroads Glass Co.</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-12">12. Bluegrass Glass House</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-13">13. Ironworks Glass Studio</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-14">14. Slate & Smoke Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-15">15. Lakefront Glass Supply</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-16">16. Scarlet Glass House</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-17">17. Evergreen Glass Co.</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-18">18. Royal Purple Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-19">19. Harvest Gold Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-20">20. Rosewood Glass Shop</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-21">21. Deepwater Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-22">22. Orchard Glass Co.</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-23">23. Magenta Moon Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-24">24. Granite Glass Supply</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-25">25. Cobalt Corner Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-26">26. Copper Canyon Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-27">27. Lagoon Glass House</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-28">28. Walnut Creek Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-29">29. Mulberry Glass Studio</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-30">30. Moss & Stone Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-31">31. Steel Blue Glass Co.</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-32">32. Brickhouse Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-33">33. Ultraviolet Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-34">34. Abyss Glass Supply</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-35">35. Fuchsia Fire Glass</a>
+      <a href="https://second-chance-backend-sjqc.onrender.com/glass-36">36. Onyx Glass House</a>
+    </div>
+  </section>
+
+  <section><div class="honest"><b>Stated honestly, all under one roof:</b> the Second Chance schools are <b>not accredited</b> and <b>not state authorized yet</b> (authorization in progress; no federal financial aid; no guaranteed credential or job). The business clones are <b>pre-revenue</b> and no business under this umbrella carries an income guarantee. Mentorship is a person walking with you — it is not a promise of money, a job, or a credential. What is promised is what Brian promises everywhere: honesty, and one person at a time.</div></section>
+
+  <section id="signup">
+    <div class="apply-card">
+      <span class="tag">One signup — the whole umbrella</span>
+      <h2>Sign up for Second Chance Mentorship</h2>
+      <p style="color:var(--muted);margin:0">One signup covers the whole umbrella — a school, a job search, a store, or buying a business. Tell Brian where you are and what you need a mentor for, and he will reach out at your phone number. Signing up is free and takes no payment.</p>
+      <form id="mentorForm" novalidate>
+        <div class="form-grid">
+          <div><label for="mName">Your full name</label><input id="mName" type="text" placeholder="e.g. Jordan Smith" autocomplete="name"></div>
+          <div><label for="mPhone">Mobile phone</label><input id="mPhone" type="tel" placeholder="765-555-0123" autocomplete="tel" inputmode="tel"></div>
+          <div><label for="mNeed">What do you need a mentor for?</label><select id="mNeed"><option>Learning a trade / a Second Chance school</option><option>Finding a job — the Workbench</option><option>Driving for Second Chance Delivery</option><option>Starting or running a store</option><option>Buying a Second Chance business clone</option><option>Something else — I'll explain below</option></select></div>
+          <div><label for="mWhere">Where are you right now? (optional)</label><input id="mWhere" type="text" placeholder="City / situation — only what you want to share"></div>
+        </div>
+        <label for="mMsg">Your message for Brian (optional)</label>
+        <textarea id="mMsg" placeholder="Tell Brian what you're aiming for…"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" type="submit" id="mentorBtn">Send my signup to Brian</button></div>
+        <p class="statusline" id="mentorStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="message">
+    <div class="apply-card" style="border-color:var(--gold)">
+      <span class="tag gold">Owner mailbox</span>
+      <h2>Message Brian</h2>
+      <p style="color:var(--muted);margin:0">Questions about anything under the umbrella? Send Brian a message — it lands on his mentorship owner board, and he reads and replies from there.</p>
+      <form id="msgForm" novalidate>
+        <div class="form-grid">
+          <div><label for="msgName">Your full name</label><input id="msgName" type="text" autocomplete="name"></div>
+          <div><label for="msgPhone">Mobile phone</label><input id="msgPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <label for="msgText">Your message</label>
+        <textarea id="msgText" placeholder="Write your message to Brian…"></textarea>
+        <div class="btn-row"><button class="btn btn-navy" type="submit" id="msgBtn">Send message to Brian</button></div>
+        <p class="statusline" id="msgStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="owner-board">
+      <div class="boardhead">
+        <div class="bignum" id="stillCount">🔒</div>
+        <div style="flex:1;min-width:220px"><h2 style="margin:0">Owner board — Brian only</h2>
+        <p style="color:var(--muted);margin:4px 0 0">Mentorship signups and messages sent from this umbrella page load here, behind your owner code. <b>Still to help</b> is the big number — one person at a time, Brian.</p></div>
+      </div>
+      <label for="ownerCode">Owner code — Brian only</label>
+      <input id="ownerCode" type="password" placeholder="Your owner code" autocomplete="off">
+      <div class="btn-row">
+        <button class="btn btn-navy" type="button" id="liveUnlock">Load my signups</button>
+        <button class="btn btn-outline" type="button" id="liveRefresh">Refresh</button>
+        <button class="btn btn-outline" type="button" id="liveCopy">Copy board</button>
+      </div>
+      <p class="statusline" id="liveBoardStatus" aria-live="polite">Locked. Enter your owner code to load mentorship signups.</p>
+      <div id="liveList"></div>
+      <h3 style="margin:24px 0 6px">Add to your board</h3>
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div><label for="addName">Full name</label><input id="addName" type="text"></div>
+          <div><label for="addPhone">Mobile phone</label><input id="addPhone" type="tel" inputmode="tel"></div>
+        </div>
+        <label for="addWhat">What they need / what this is</label>
+        <input id="addWhat" type="text" placeholder="e.g. Mentorship signup — wants the Welding School">
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Add to my board</button></div>
+        <p class="statusline" id="addStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 8px"><b>Second Chance Mentorship</b></p>
+  <p style="margin:0"><b style="color:#fff">Founded and owned by Brian J Woods.</b> One umbrella over every Second Chance business, school, and app — Workbench, Delivery, the stores, all 18 schools, and the businesses for sale — with mentorship running through all of it. Based in West Lafayette, Indiana, reaching everywhere. The glassware shops listed on this page are a separate adults-only (21+) business section and are not part of the mentorship or faith outreach.</p>
+  <p style="margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:1.05rem;line-height:1.5;color:#fff"><b>"I give God all the glory and I couldn't do it without him" — Brian J Woods, Second Chance</b></p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var LIVE_API="https://second-chance-backend-sjqc.onrender.com", STORE="mentorship";
+  var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],mentorSending=false,msgSending=false;
+  function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function liveFetch(path,opts){opts=opts||{};if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},90000);}return fetch(LIVE_API+path,opts);}
+  function setLiveBanner(state,count){var t=document.getElementById("liveBannerText"),r=document.getElementById("liveRetryBtn");if(!t)return;
+    if(state==="live"){t.innerHTML="🟢 <b>Server is awake.</b> Signups and messages from this page go straight to Brian's owner board"+(count!=null?" — "+count+" on the mentorship board":"")+".";if(r)r.hidden=true;}
+    else if(state==="error"){t.innerHTML="⚠️ <b>Server is still waking up.</b> The free server sleeps and can take up to a minute. If sending doesn't go through, wait a minute and tap Send again.";if(r)r.hidden=false;}
+    else{t.innerHTML="⏳ <b>Waking up the server…</b> First load can take up to a minute because the free server sleeps.";if(r)r.hidden=true;}}
+  function pingLive(){setLiveBanner("waking");liveFetch("/health").then(function(res){if(!res.ok)throw new Error("bad");setLiveBanner("live",liveUnlocked?liveOrders.length:null);}).catch(function(){setLiveBanner("error");});}
+  document.getElementById("liveRetryBtn").onclick=pingLive; pingLive();
+  function validPhone(p){var d=p.replace(/\D/g,"");if(d.length===11&&d.charAt(0)==="1")d=d.slice(1);return d.length===10;}
+  document.getElementById("mentorForm").addEventListener("submit",function(e){
+    e.preventDefault();if(mentorSending)return;
+    var name=document.getElementById("mName").value.trim(),phone=document.getElementById("mPhone").value.trim(),need=document.getElementById("mNeed").value,where=document.getElementById("mWhere").value.trim(),msg=document.getElementById("mMsg").value.trim();
+    var status=document.getElementById("mentorStatus"),btn=document.getElementById("mentorBtn");
+    if(!name||!validPhone(phone)){status.textContent="Signup not sent yet: enter your full name and a valid 10-digit mobile number, then tap Send again.";return;}
+    mentorSending=true;btn.disabled=true;btn.textContent="Sending…";status.textContent="Sending your signup to Brian's board…";
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({store:STORE,customer:name,phone:phone,items:[{name:"Mentorship signup — "+need,qty:1,price:0}],total:0,notes:"MENTORSHIP SIGNUP | Needs a mentor for: "+need+(where?" | Where they are: "+where:"")+(msg?" | Message: "+msg:"")+" | One signup, whole umbrella. Free — no payment taken on page."})})
+    .then(function(res){if(!res.ok)throw new Error("bad");status.textContent="✓ Signup sent to Brian! He'll reach out at "+phone+". One person at a time — you're on his board now.";if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){setLiveBanner("error");status.textContent="⚠️ Your signup did NOT reach the server yet — it may still be waking up. Wait a minute and tap Send again.";})
+    .then(function(){mentorSending=false;btn.disabled=false;btn.textContent="Send my signup to Brian";});
+  });
+  document.getElementById("msgForm").addEventListener("submit",function(e){
+    e.preventDefault();if(msgSending)return;
+    var name=document.getElementById("msgName").value.trim(),phone=document.getElementById("msgPhone").value.trim(),msg=document.getElementById("msgText").value.trim();
+    var status=document.getElementById("msgStatus"),btn=document.getElementById("msgBtn");
+    if(!name||!validPhone(phone)||!msg){status.textContent="Message not sent yet: enter your name, a valid 10-digit mobile number, and your message.";return;}
+    msgSending=true;btn.disabled=true;btn.textContent="Sending…";
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({store:STORE,customer:name,phone:phone,items:[{name:"Message for Brian — Second Chance Mentorship",qty:1,price:0}],total:0,notes:"MESSAGE: "+msg})})
+    .then(function(res){if(!res.ok)throw new Error("bad");status.textContent="✓ Message sent to Brian's board.";if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){status.textContent="⚠️ Message didn't reach the server yet — wait a minute and tap Send again.";})
+    .then(function(){msgSending=false;btn.disabled=false;btn.textContent="Send message to Brian";});
+  });
+  function isFilled(o){return o&&(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered|helped/i.test(String(o.status||"")));}
+  function itemsText(items){if(typeof items==="string"){try{items=JSON.parse(items);}catch(e){return items;}}if(items&&items.length!==undefined&&typeof items!=="string"){var out=[];for(var j=0;j<items.length;j++){var it=items[j];out.push(typeof it==="string"?it:((it.qty&&it.qty>1?it.qty+" × ":"")+(it.name||it.title||"Signup")));}return out.join(", ");}return String(items==null?"":items);}
+  function renderLive(){
+    var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
+    document.getElementById("stillCount").textContent=liveUnlocked?open:"🔒";
+    var list=document.getElementById("liveList");
+    if(!liveUnlocked){list.innerHTML="";return;}
+    if(!liveOrders.length){list.innerHTML='<div class="live-entry"><div><strong>Still to help: 0</strong><small>No mentorship signups yet.</small></div></div>';return;}
+    list.innerHTML=liveOrders.map(function(o,i){
+      var filled=isFilled(o),when=o.createdAt||o.created||"",whenTxt=when?new Date(when).toLocaleString():"";if(whenTxt==="Invalid Date")whenTxt=String(when);
+      return '<div class="live-entry'+(filled?' done':'')+'"><div><strong>'+escHtml(itemsText(o.items))+'</strong><small>'+escHtml(o.customer||o.name||"Person")+(o.phone?" • "+escHtml(o.phone):"")+(whenTxt?" • "+escHtml(whenTxt):"")+(o.notes?'<br>'+escHtml(o.notes):"")+'</small></div>'+(filled?'<span style="font-weight:800">Helped ✓</span>':'<button class="btn btn-primary" type="button" data-filled="'+i+'">Mark helped ✓</button>')+'</div>';
+    }).join("");
+    var bs=list.querySelectorAll("[data-filled]");for(var k=0;k<bs.length;k++){bs[k].onclick=function(){markFilled(Number(this.getAttribute("data-filled")),this);};}
+  }
+  function loadLiveOrders(manual){
+    var st=document.getElementById("liveBoardStatus");
+    if(!ownerCodeValue){if(manual)st.textContent="Locked — enter your owner code first.";return;}
+    if(liveLoading)return;liveLoading=true;if(manual)st.textContent="Loading… (server may take up to a minute to wake)";
+    liveFetch("/api/orders?store="+encodeURIComponent(STORE),{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
+      if(res.status===401||res.status===403){ownerCodeValue="";liveUnlocked=false;liveOrders=[];renderLive();st.textContent="That owner code didn't work — your master owner code opens this board.";throw new Error("unauthorized");}
+      if(!res.ok)throw new Error("bad");return res.json();
+    }).then(function(data){
+      var all=(data&&data.orders)||data||[];liveOrders=[];
+      for(var j=0;j<all.length;j++){if(all[j]&&String(all[j].store||"").toLowerCase()===STORE)liveOrders.push(all[j]);}
+      liveOrders.reverse();liveUnlocked=true;setLiveBanner("live",liveOrders.length);renderLive();
+      st.textContent=liveOrders.length?liveOrders.length+" person(s) on your mentorship board.":"No mentorship signups yet, Brian — board is connected and ready.";
+    }).catch(function(err){if(err&&err.message==="unauthorized")return;st.textContent="Couldn't reach the server yet — it may still be waking up. Tap Refresh in a minute.";}).then(function(){liveLoading=false;});
+  }
+  function unlockBoard(){ownerCodeValue=document.getElementById("ownerCode").value.trim();if(!ownerCodeValue){document.getElementById("liveBoardStatus").textContent="Enter your owner code first.";return;}loadLiveOrders(true);}
+  function markFilled(i,btn){var o=liveOrders[i],id=o&&(o.id||o._id||o.orderId);if(!id)return;btn.disabled=true;btn.textContent="Saving…";
+    liveFetch("/api/orders/"+encodeURIComponent(id)+"/pickup",{method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:"{}"})
+    .then(function(res){if(!res.ok)throw new Error("bad");loadLiveOrders(false);}).catch(function(){btn.disabled=false;btn.textContent="Mark helped ✓";});}
+  document.getElementById("liveUnlock").onclick=unlockBoard;
+  document.getElementById("liveRefresh").onclick=function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);};
+  document.getElementById("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlockBoard();}});
+  document.getElementById("addForm").addEventListener("submit",function(e){e.preventDefault();
+    var name=document.getElementById("addName").value.trim(),phone=document.getElementById("addPhone").value.trim(),what=document.getElementById("addWhat").value.trim(),st=document.getElementById("addStatus");
+    if(!name||!what){st.textContent="Add a name and what they need.";return;}
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({store:STORE,customer:name,phone:phone,items:[{name:what,qty:1,price:0}],total:0,notes:"Added by Brian on the owner board."})})
+    .then(function(res){if(!res.ok)throw new Error("bad");st.textContent="✓ Added.";if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){st.textContent="⚠️ Couldn't add that yet — try again in a minute.";});});
+  document.getElementById("liveCopy").onclick=function(){var st=document.getElementById("liveBoardStatus");if(!liveUnlocked){st.textContent="Unlock your board first, Brian.";return;}
+    var text="SECOND CHANCE MENTORSHIP — BOARD\n"+liveOrders.map(function(o,i){return (i+1)+". "+(isFilled(o)?"[HELPED] ":"[TO HELP] ")+itemsText(o.items)+" — "+(o.customer||"")+(o.phone?" • "+o.phone:"");}).join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){st.textContent="Board copied ✓";}).catch(function(){st.textContent=text;});}else st.textContent=text;};
+  setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);},60000);
+  renderLive();
+})();
+</script>
+</body>
+</html>

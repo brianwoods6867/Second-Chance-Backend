@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Second Chance General Education School</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{--bg:#f6f7f9;--surface:#fff;--surface2:#eef2f5;--ink:#14212e;--muted:#54636f;--line:#d9e0e6;--navy:#0f2a44;--teal:#0e7c7b;--teal-dark:#0a5f5e;--gold:#c98a1b;--gold-bg:#fdf3e0;--teal-bg:#e6f4f3;--radius:14px;--shadow:0 1px 3px rgba(15,42,68,.08),0 8px 24px rgba(15,42,68,.06)}
+  @media (prefers-color-scheme: dark){:root{--bg:#0d141c;--surface:#15222f;--surface2:#1b2c3d;--ink:#e8eef3;--muted:#a7b6c2;--line:#2a3d4f;--navy:#0a1c2f;--teal:#2bb3b1;--teal-dark:#2bb3b1;--gold:#e0a83e;--gold-bg:#2c2410;--teal-bg:#123231}}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  a{color:var(--teal-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .hero{background:var(--navy);color:#fff;padding:44px 0 40px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:#bcd0e2;margin-bottom:18px}
+  .crumb .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;color:#fff}
+  .crumb .pill.gold{background:var(--gold);border-color:var(--gold);color:#1c1503;font-weight:700}
+  h1{font-size:2.3rem;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em;max-width:780px}
+  .hero p.lede{font-size:1.12rem;color:#d7e4f0;max-width:680px;margin:0 0 22px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:48px;font:inherit}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  section{padding:44px 0 8px}
+  h2{font-size:1.65rem;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--muted);max-width:720px;margin:0 0 22px}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:1.12rem}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:.96rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal-dark);margin-bottom:10px}
+  .tag.gold{background:var(--gold-bg);color:var(--gold)}
+  .meta{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+  .meta b{color:var(--ink)}
+  .note{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:.95rem}
+  .honest{background:var(--teal-bg);border:1px dashed var(--teal);border-radius:12px;padding:16px 18px;font-size:.95rem}
+  .founder-story{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .founder-story p{margin:0 0 14px;font-size:1.02rem;line-height:1.65}
+  .founder-story .lead-line{font-size:1.18rem;font-weight:700;line-height:1.45}
+  .tl{border-left:3px solid var(--line);margin-left:8px;padding-left:22px}
+  .tl-item{position:relative;padding-bottom:22px}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+  .tl-item h3{margin:0 0 4px;font-size:1.05rem}
+  .tl-item p{margin:0;color:var(--muted);font-size:.95rem;max-width:680px}
+  .tl-item .when{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+  details p{color:var(--muted);margin:0 0 14px;font-size:.96rem}
+  .livebanner{background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:22px 0 4px;font-size:.96rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .livebanner .btn{padding:9px 16px;min-height:44px;background:var(--navy);color:#fff}
+  .apply-card{background:var(--surface);border:2px solid var(--teal);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+  .apply-card label,.owner-board label{font-size:.86rem;font-weight:700;display:block;margin-bottom:5px}
+  .apply-card input,.apply-card select,.apply-card textarea,.owner-board input,.owner-board select,.owner-board textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:48px;font:inherit}
+  .apply-card textarea,.owner-board textarea{min-height:76px;resize:vertical}
+  .statusline{font-size:.95rem;margin:14px 0 0;min-height:1.4em}
+  .owner-board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .boardhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bignum{flex:0 0 auto;min-width:76px;height:76px;padding:0 14px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .live-entry{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;flex-wrap:wrap}
+  .live-entry small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .live-entry.done{opacity:.65}
+  .school{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .school .n{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:var(--muted)}
+  .school.here{border-color:var(--teal);border-width:2px}
+  .school.here .n{background:var(--teal);color:#fff}
+  .school b{display:block;font-size:.98rem}
+  .school span{font-size:.85rem;color:var(--muted)}
+  footer{margin-top:48px;background:var(--navy);color:#c9d9e8;padding:34px 0 40px;font-size:.92rem}
+  footer b{color:#fff}
+  footer a{color:#8fd8d7}
+  @media (max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}h1{font-size:1.9rem}}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="crumb">
+    <span class="pill">Second Chance Schools</span>
+    <span class="pill gold">School 15 of 18</span>
+    <span class="pill gold">Founded &amp; owned by Brian J Woods</span>
+    <a class="pill" href="schools.html" style="text-decoration:none">All 18 schools</a>
+  </div>
+  <h1>Second Chance General Education School</h1>
+  <p class="lede">The bridge school. If school was interrupted — by life, by the system, by anything — this is where you pick it back up: diploma and equivalency prep inside the same Second Chance platform.</p>
+  <p style="margin:0 0 22px;color:#fff"><b>Founded and owned by Brian J Woods</b> <span style="color:#bcd0e2">— built from his own story, for people who need a real second chance.</span></p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#apply">Apply now</a>
+    <a class="btn btn-ghost" href="#founder">Read my story</a>
+    <a class="btn btn-ghost" href="#programs">Programs</a>
+    <a class="btn btn-ghost" href="#admissions">Admissions — no diploma needed</a>
+    <a class="btn btn-ghost" href="#message">Message Brian</a>
+    <a class="btn btn-ghost" href="#owner">Owner board — Brian</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="livebanner" role="status"><span id="liveBannerText">⏳ <b>Waking up the application server…</b></span><button class="btn" type="button" id="liveRetryBtn" hidden>Try again</button></div>
+
+  <section><div class="honest"><b>Stated honestly:</b> this is a <b>certificate program</b>. This school is <b>not accredited</b> and <b>not state authorized yet</b> — authorization is in progress (an Indiana OCTS determination found our nonprofit certificate training exempt from OCTS authorization, valid two years; that is <b>not</b> accreditation or endorsement, and other boards may still regulate specific training). There is <b>no federal financial aid</b>, and we promise <b>no guaranteed credential and no guaranteed job</b>. Credentials and licenses named on this page are earned through their own state or national testing bodies.</div></section>
+
+  <section id="founder">
+    <h2>My story — why I built Second Chance</h2>
+    <p class="sub">This school was not built by a company looking in from the outside. It was built by a man who lived it.</p>
+    <article class="founder-story">
+<p class="lead-line">I was a troubled child growing up. From the time I was 5 until I was 17, I lived in youth centers, group homes, and juvenile detention, on top of boys school.</p>
+<p>I did not grow up in a home the way most kids do — I grew up in institutions. At 17, in the middle of the year, I was released from boys school and graduated high school that same day, on my birthday.</p>
+<p>I was out only 10 months before I was arrested and went to prison for the first time. After that, it continued on and off — in and out — for years. Altogether, I have spent 22 years of my 43 years of existence locked up.</p>
+<p>I was most recently released on June 18, 2026. Since my release, I have struggled to find both a job and a home. I have put in application after application — and nothing.</p>
+<p>I was trained in case management by the government, and I am using that training now. I am building Second Chance for my fellow brothers and sisters who are homeless and jobless, in the same position I am in today.</p>
+<p><b>— Brian J Woods, Founder &amp; Owner</b></p>
+    </article>
+  </section>
+
+  <section id="programs">
+    <h2>Programs at this school</h2>
+    <p class="sub">Certificate programs first — mentorship and apprenticeship in every program, online-friendly with hands-on practice where the trade demands it.</p>
+    <div class="grid grid-3">
+      <article class="card"><span class="tag">Start here</span><h3>Diploma / Equivalency Bridge</h3><p>Reading, writing, and math built back up step by step toward a high school diploma or equivalency.</p><div class="meta"><b>Format:</b> Bridge program · Mentorship built in · The diploma/equivalency itself is earned through its own testing/issuing body</div></article>
+      <article class="card"><span class="tag">College ready</span><h3>College Readiness</h3><p>The study skills and subject base to walk into any other Second Chance school — or any college — ready.</p><div class="meta"><b>Format:</b> Bridge program · Feeds every other Second Chance school</div></article>
+      <article class="card"><span class="tag">Your pace</span><h3>Adult Basic Education</h3><p>Foundations for adults returning to learning after years away — no judgment, no rush, real support.</p><div class="meta"><b>Format:</b> Bridge program · No diploma or GED required — that is the point of this school</div></article>
+    </div>
+  </section>
+
+  <section id="admissions">
+    <h2>Admissions — no diploma or GED required</h2>
+    <p class="sub">All 18 Second Chance schools accept students without a diploma or GED, through Ability to Benefit (an approved test, 6 credits toward your credential, or an approved state process), dual credit, or the state pathway. The General Education School (School 15) is the bridge if you want your diploma or equivalency too.</p>
+    <div class="grid grid-3">
+      <article class="card"><span class="tag">Cost, plainly</span><h3>$25 + $100 = $125 to start</h3><p>One student application for all 18 schools: <b>$25 application + $100 enrollment</b>. No payment is taken on this page — Brian confirms your status and how to pay after your application reaches his board.</p><div class="meta"><b>Free routes:</b> free family and qualifying low/no-income students pay $0 when Brian has pre-entered and confirmed them.</div></article>
+      <article class="card"><span class="tag">Phone first</span><h3>Registration starts with your phone number</h3><p>Brian runs his schools phone-first so he knows who he is talking to. Register with your name and mobile number, then set a PIN or password. Brian pre-enters people himself with their status already set.</p><div class="meta"><b>Privacy:</b> no private number is ever shown on this page.</div></article>
+      <article class="card"><span class="tag gold">Mentorship</span><h3>A mentor from day one</h3><p>Every student gets a mentor: weekly check-ins on coursework and life logistics, help with apprenticeship applications and interviews, and support through your first months on the job.</p><div class="meta"><b>Tutor:</b> Sage, the Second Chance AI tutor, is free for students in Second Chance schools.</div></article>
+    </div>
+  </section>
+
+  <section id="accreditation">
+    <h2>Authorization &amp; accreditation — the honest path, in order</h2>
+    <p class="sub">Accreditation has a set order, and operating time only counts once a school is actually running. Here is exactly where this school stands.</p>
+    <div class="tl">
+      <div class="tl-item"><span class="when">Step 1 · Where we are</span><h3>Certificate programs, operating now</h3><p>This school teaches certificate programs first. An Indiana OCTS determination (December 2026) found our nonprofit certificate training exempt from OCTS authorization, valid two years — that is not endorsement or accreditation.</p></div>
+      <div class="tl-item"><span class="when">Step 2 · State authorization</span><h3>Indiana authorization where a program requires it</h3><p>Degree programs go through the Indiana Board for Proprietary Education (BPE) later, only if authorized. Other boards may regulate specific occupational training, and we follow their rules program by program.</p></div>
+      <div class="tl-item"><span class="when">Step 3 · Accreditation</span><h3>Accreditation after operating</h3><p>Accreditation (for example through ACCSC) requires state authorization plus about two consecutive years of operating and graduating students, then an 18–24 month review. We will never claim it before it is earned.</p></div>
+      <div class="tl-item"><span class="when">Step 4 · Paid routes</span><h3>Registered Apprenticeships</h3><p>The U.S. Department of Labor registers apprenticeship programs — it does not accredit schools. Paid apprenticeship routes run through DOL, Indiana DWD, and WorkOne.</p></div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="apply-card">
+      <span class="tag">Apply — Second Chance General Education School</span>
+      <h2>Apply to learn with Brian</h2>
+      <p style="color:var(--muted);margin:0">Send this form and it lands straight on Brian's live owner board. Standard terms: <b>$25 application + $100 enrollment = $125 total</b>. <b>Not accredited and not state authorized yet</b> — no federal aid promise, no guaranteed credential or job. No payment is taken here.</p>
+      <form id="applyForm" novalidate>
+        <div class="form-grid">
+          <div><label for="appName">Your full name</label><input id="appName" type="text" placeholder="e.g. Jordan Smith" autocomplete="name"></div>
+          <div><label for="appPhone">Mobile phone</label><input id="appPhone" type="tel" placeholder="765-555-0123" autocomplete="tel" inputmode="tel"></div>
+          <div><label for="appProg">Program you want</label><select id="appProg"><option>Diploma / Equivalency Bridge</option><option>College Readiness</option><option>Adult Basic Education</option><option>Not sure — help me pick</option></select></div>
+          <div><label for="appType">Applicant type</label><select id="appType"><option>Standard — $25 application + $100 enrollment</option><option>Free family — Brian pre-entered me</option><option>Qualifying low / no income — $0, Brian to confirm</option></select></div>
+        </div>
+        <label for="appNote">Your goal / note for Brian (optional)</label>
+        <textarea id="appNote" placeholder="e.g. I want to get into the trade — evenings are best to reach me…"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" type="submit" id="applyBtn">Send my application to Brian</button></div>
+        <p class="statusline" id="applyStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="message">
+    <div class="apply-card" style="border-color:var(--gold)">
+      <span class="tag gold">Owner mailbox</span>
+      <h2>Message Brian</h2>
+      <p style="color:var(--muted);margin:0">Questions about this school? Send Brian a message — it lands on his owner board for this school, and he reads and replies from there.</p>
+      <form id="msgForm" novalidate>
+        <div class="form-grid">
+          <div><label for="msgName">Your full name</label><input id="msgName" type="text" autocomplete="name"></div>
+          <div><label for="msgPhone">Mobile phone</label><input id="msgPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <label for="msgText">Your message</label>
+        <textarea id="msgText" placeholder="Write your message to Brian…"></textarea>
+        <div class="btn-row"><button class="btn btn-navy" type="submit" id="msgBtn">Send message to Brian</button></div>
+        <p class="statusline" id="msgStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="owner-board">
+      <div class="boardhead">
+        <div class="bignum" id="stillCount">🔒</div>
+        <div style="flex:1;min-width:220px"><h2 style="margin:0">Owner board — Brian only</h2>
+        <p style="color:var(--muted);margin:4px 0 0">Live applications and messages for this school load here from the server, behind your owner code — names and phone numbers are never shown to visitors. <b>Still to help</b> is the big number. Tap <b>Mark helped ✓</b> as you work each one.</p></div>
+      </div>
+      <label for="ownerCode">Owner code — Brian only</label>
+      <input id="ownerCode" type="password" placeholder="Your owner code" autocomplete="off">
+      <div class="btn-row">
+        <button class="btn btn-navy" type="button" id="liveUnlock">Load my applications</button>
+        <button class="btn btn-outline" type="button" id="liveRefresh">Refresh</button>
+        <button class="btn btn-outline" type="button" id="liveCopy">Copy board</button>
+      </div>
+      <p class="statusline" id="liveBoardStatus" aria-live="polite">Locked. Enter your owner code to load live applications for this school.</p>
+      <div id="liveList"></div>
+      <h3 style="margin:24px 0 6px">Add to your board</h3>
+      <p style="color:var(--muted);margin:0 0 6px">Pre-enter a person or add anything you need to work — it goes on this school's board.</p>
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div><label for="addName">Full name</label><input id="addName" type="text"></div>
+          <div><label for="addPhone">Mobile phone</label><input id="addPhone" type="tel" inputmode="tel"></div>
+        </div>
+        <label for="addWhat">What they need / what this is</label>
+        <input id="addWhat" type="text" placeholder="e.g. Application — program name — Free family">
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Add to my board</button></div>
+        <p class="statusline" id="addStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="schools">
+    <h2>One platform, 18 schools</h2>
+    <p class="sub">Every school sits under the one Second Chance umbrella, follows the same honest authorization path, and carries mentorship and apprenticeship in its design. Founded and owned by Brian J Woods.</p>
+    <div class="grid grid-3">
+      <a class="school" href="cyber.html"><span class="n">1</span><span><b>Second Chance Cyber Technology Institute</b><span>School 1 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="construction.html"><span class="n">2</span><span><b>Second Chance Building Construction School</b><span>School 2 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="maintenance.html"><span class="n">3</span><span><b>Second Chance Building Maintenance &amp; Facilities School</b><span>School 3 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="electrical.html"><span class="n">4</span><span><b>Second Chance Electrical Trades School</b><span>School 4 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="plumbing.html"><span class="n">5</span><span><b>Second Chance Plumbing School</b><span>School 5 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="hvac.html"><span class="n">6</span><span><b>Second Chance HVAC School</b><span>School 6 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="carpentry.html"><span class="n">7</span><span><b>Second Chance Carpentry School</b><span>School 7 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="welding.html"><span class="n">8</span><span><b>Second Chance Welding &amp; Metalwork School</b><span>School 8 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="masonry.html"><span class="n">9</span><span><b>Second Chance Masonry School</b><span>School 9 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="heavy-equipment.html"><span class="n">10</span><span><b>Second Chance Heavy Equipment School</b><span>School 10 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="culinary.html"><span class="n">11</span><span><b>Second Chance Culinary Arts School</b><span>School 11 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="healthcare.html"><span class="n">12</span><span><b>Second Chance Healthcare &amp; Community Health Worker School</b><span>School 12 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="business.html"><span class="n">13</span><span><b>Second Chance Business &amp; Entrepreneurship School</b><span>School 13 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="trucking.html"><span class="n">14</span><span><b>Second Chance Trucking &amp; CDL School</b><span>School 14 of 18 · Second Chance Schools</span></span></a>
+      <a class="school here" href="general-education.html"><span class="n">15</span><span><b>Second Chance General Education School</b><span>School 15 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="online-university.html"><span class="n">16</span><span><b>Second Chance Online University</b><span>School 16 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="bea.html"><span class="n">17</span><span><b>Second Chance Bail Enforcement Agent School</b><span>School 17 of 18 · Second Chance Schools</span></span></a>
+      <a class="school" href="language.html"><span class="n">18</span><span><b>Second Chance Language Learning School</b><span>School 18 of 18 · Second Chance Schools</span></span></a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions, answered plainly</h2>
+    <details><summary>Who founded and owns this school?</summary><p>Brian J Woods — see his full story at the top of this page. This school is founded and owned by him, as part of the Second Chance multi-school platform.</p></details>
+    <details><summary>Is this school accredited or state approved right now?</summary><p>No — not yet, and we won't claim otherwise. Certificate programs run first; an Indiana OCTS determination found our nonprofit certificate training exempt from OCTS authorization (valid two years, not an endorsement or accreditation), degree authorization through BPE comes later only if granted, and accreditation comes after about two years of operating. See the path above.</p></details>
+    <details><summary>I don't have a high school diploma or GED. Can I still enroll?</summary><p>Yes — through Ability to Benefit, dual credit, or the state pathway. If you want your diploma or equivalency too, the General Education School (School 15) is the bridge.</p></details>
+    <details><summary>What does it cost?</summary><p>Standard: $25 application + $100 enrollment = $125 to start, confirmed by Brian after you apply — no payment is taken on this page. Free family and qualifying low/no-income students pay $0 when Brian has pre-entered and confirmed them. There is no federal financial aid yet.</p></details>
+    <details><summary>Does a record keep me out?</summary><p>No. Second Chance schools are built for people with records and people starting over.</p></details>
+    <details><summary>Will I get a credential or a job?</summary><p>We promise training, mentorship, and an honest route — never a guaranteed credential or a guaranteed job. Licenses and certifications are earned through their own state or national bodies, and we help you prepare for them.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 8px"><b>Second Chance General Education School</b></p>
+  <p style="margin:0"><b style="color:#fff">Founded and owned by Brian J Woods.</b> School 15 of 18 in the Second Chance multi-school platform. Based in West Lafayette, Indiana — teaching online, everywhere. Accreditation status is stated honestly on this page: not accredited and not state authorized yet; authorization in progress.</p>
+  <p style="margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:1.05rem;line-height:1.5;color:#fff"><b>"I give God all the glory and I couldn't do it without him" — Brian J Woods, Second Chance</b></p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+  var STORE="general-education";
+  var SCHOOL="Second Chance General Education School";
+  var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],applySending=false,msgSending=false;
+  function js_str_done(){}
+  function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function liveFetch(path,opts){opts=opts||{};if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},90000);}return fetch(LIVE_API+path,opts);}
+  function setLiveBanner(state,count){var t=document.getElementById("liveBannerText"),r=document.getElementById("liveRetryBtn");if(!t)return;
+    if(state==="live"){t.innerHTML="🟢 <b>Application server is awake.</b> Applications from this page go straight to Brian's owner board"+(count!=null?" — "+count+" application"+(count===1?"":"s")+" for this school on the board":"")+".";if(r)r.hidden=true;}
+    else if(state==="error"){t.innerHTML="⚠️ <b>Application server is still waking up.</b> The free server sleeps and can take up to a minute. Fill in the form — if sending doesn't go through, wait a minute and tap Send again.";if(r)r.hidden=false;}
+    else{t.innerHTML="⏳ <b>Waking up the application server…</b> First load can take up to a minute because the free server sleeps. You can read everything right now — applications send once it's awake.";if(r)r.hidden=true;}}
+  function pingLive(){setLiveBanner("waking");liveFetch("/health").then(function(res){if(!res.ok)throw new Error("bad");setLiveBanner("live",liveUnlocked?liveOrders.length:null);}).catch(function(){setLiveBanner("error");});}
+  document.getElementById("liveRetryBtn").onclick=pingLive; pingLive();
+  function validPhone(p){var d=p.replace(/\D/g,"");if(d.length===11&&d.charAt(0)==="1")d=d.slice(1);return d.length===10;}
+  document.getElementById("applyForm").addEventListener("submit",function(e){
+    e.preventDefault();if(applySending)return;
+    var name=document.getElementById("appName").value.trim(),phone=document.getElementById("appPhone").value.trim();
+    var prog=document.getElementById("appProg").value,note=document.getElementById("appNote").value.trim();
+    var status=document.getElementById("applyStatus"),btn=document.getElementById("applyBtn");
+    if(!name||!validPhone(phone)){status.textContent="Application not sent yet: enter your full name and a valid 10-digit mobile number, then tap Send again.";return;}
+    applySending=true;btn.disabled=true;btn.textContent="Sending…";status.textContent="Sending your application to Brian's board…";
+    var slow=setTimeout(function(){status.textContent="Still sending — the free server is waking up, up to a minute. Don't tap again.";},4000);
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({store:STORE,customer:name,phone:phone,
+        items:[{name:"Application — "+SCHOOL+" — "+prog,qty:1,price:25},{name:"Enrollment — "+SCHOOL,qty:1,price:100}],total:125,
+        notes:"Program: "+prog+(note?" | Goal/note: "+note:"")+" | $25 application + $100 enrollment = $125 standard; not accredited / not state authorized yet; Brian to confirm status/payment (free family / qualifying $0 only if pre-entered and confirmed). No payment taken on page."})})
+    .then(function(res){if(!res.ok)throw new Error("order "+res.status);return res.json().catch(function(){return{};});})
+    .then(function(){clearTimeout(slow);setLiveBanner("live",liveUnlocked?liveOrders.length:null);
+      status.textContent="✓ Application sent to Brian! It is on his live owner board now. He'll confirm your status at "+phone+" — standard is $25 application + $100 enrollment ($125). No payment was taken on this page.";
+      if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){clearTimeout(slow);setLiveBanner("error");
+      status.textContent="⚠️ Your application did NOT reach the server yet — it may still be waking up. Your words are still filled in. Wait a minute and tap Send again.";})
+    .then(function(){applySending=false;btn.disabled=false;btn.textContent="Send my application to Brian";});
+  });
+  document.getElementById("msgForm").addEventListener("submit",function(e){
+    e.preventDefault();if(msgSending)return;
+    var name=document.getElementById("msgName").value.trim(),phone=document.getElementById("msgPhone").value.trim(),msg=document.getElementById("msgText").value.trim();
+    var status=document.getElementById("msgStatus"),btn=document.getElementById("msgBtn");
+    if(!name||!validPhone(phone)||!msg){status.textContent="Message not sent yet: enter your name, a valid 10-digit mobile number, and your message.";return;}
+    msgSending=true;btn.disabled=true;btn.textContent="Sending…";
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({store:STORE,customer:name,phone:phone,items:[{name:"Message for Brian — "+SCHOOL,qty:1,price:0}],total:0,notes:"MESSAGE: "+msg})})
+    .then(function(res){if(!res.ok)throw new Error("bad");status.textContent="✓ Message sent to Brian's board. He reads and replies from his owner board.";if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){status.textContent="⚠️ Message didn't reach the server yet — it may be waking up. Wait a minute and tap Send again.";})
+    .then(function(){msgSending=false;btn.disabled=false;btn.textContent="Send message to Brian";});
+  });
+  function isFilled(o){return o&&(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered|helped/i.test(String(o.status||"")));}
+  function itemsText(items){
+    if(typeof items==="string"){try{items=JSON.parse(items);}catch(e){return items;}}
+    if(items&&items.length!==undefined&&typeof items!=="string"){var out=[];for(var j=0;j<items.length;j++){var it=items[j];out.push(typeof it==="string"?it:((it.qty&&it.qty>1?it.qty+" × ":"")+(it.name||it.title||"Application")));}return out.join(", ");}
+    return String(items==null?"":items);
+  }
+  function renderLive(){
+    var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
+    document.getElementById("stillCount").textContent=liveUnlocked?open:"🔒";
+    var list=document.getElementById("liveList");
+    if(!liveUnlocked){list.innerHTML="";return;}
+    if(!liveOrders.length){list.innerHTML='<div class="live-entry"><div><strong>Still to help: 0</strong><small>No live applications for this school yet — when someone applies from this page, it shows up here by itself.</small></div></div>';return;}
+    list.innerHTML=liveOrders.map(function(o,i){
+      var filled=isFilled(o),when=o.createdAt||o.created||o.created_at||o.date||"",whenTxt=when?new Date(when).toLocaleString():"";
+      if(whenTxt==="Invalid Date")whenTxt=String(when);
+      var total=Number(o.total)||0;
+      return '<div class="live-entry'+(filled?' done':'')+'"><div><strong>'+escHtml(itemsText(o.items))+'</strong><small>'+
+        escHtml(o.customer||o.name||"Applicant")+(o.phone?" • "+escHtml(o.phone):"")+(total?" • $"+total.toFixed(2):" • $0 / message")+(whenTxt?" • "+escHtml(whenTxt):"")+(o.notes?'<br>'+escHtml(o.notes):"")+'</small></div>'+
+        (filled?'<span style="font-weight:800">Helped ✓</span>':'<button class="btn btn-primary" type="button" data-filled="'+i+'">Mark helped ✓</button>')+'</div>';
+    }).join("");
+    var bs=list.querySelectorAll("[data-filled]");
+    for(var k=0;k<bs.length;k++){bs[k].onclick=function(){markFilled(Number(this.getAttribute("data-filled")),this);};}
+  }
+  function loadLiveOrders(manual){
+    var st=document.getElementById("liveBoardStatus");
+    if(!ownerCodeValue){if(manual)st.textContent="Locked — enter your owner code above first, then tap Load my applications.";return;}
+    if(liveLoading)return;liveLoading=true;
+    if(manual)st.textContent="Loading live applications… (server may take up to a minute to wake)";
+    liveFetch("/api/orders?store="+encodeURIComponent(STORE),{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
+      if(res.status===401||res.status===403){ownerCodeValue="";liveUnlocked=false;liveOrders=[];renderLive();st.textContent="That owner code didn't work for this school — your master owner code opens every school. Check it and try again.";throw new Error("unauthorized");}
+      if(!res.ok)throw new Error("bad");
+      return res.json();
+    }).then(function(data){
+      var all=(data&&data.orders)||data||[];liveOrders=[];
+      for(var j=0;j<all.length;j++){if(all[j]&&String(all[j].store||"").toLowerCase()===STORE)liveOrders.push(all[j]);}
+      liveOrders.reverse();liveUnlocked=true;setLiveBanner("live",liveOrders.length);renderLive();
+      var open=liveOrders.filter(function(o){return !isFilled(o);}).length;
+      st.textContent=liveOrders.length?liveOrders.length+" item"+(liveOrders.length===1?"":"s")+" on your board for this school, "+open+" still to help — newest first.":"No live applications yet, Brian — your board is connected and ready.";
+    }).catch(function(err){
+      if(err&&err.message==="unauthorized")return;
+      if(!liveUnlocked){setLiveBanner("error");st.textContent="Couldn't reach the server yet — it may still be waking up. This does NOT mean there are no applications. Tap Refresh in a minute.";}
+      else st.textContent="Refresh didn't go through — showing the last applications loaded.";
+    }).then(function(){liveLoading=false;});
+  }
+  function unlockBoard(){ownerCodeValue=document.getElementById("ownerCode").value.trim();
+    if(!ownerCodeValue){document.getElementById("liveBoardStatus").textContent="Enter your owner code first, then tap Load my applications.";return;}
+    loadLiveOrders(true);}
+  function markFilled(i,btn){
+    var o=liveOrders[i],id=o&&(o.id||o._id||o.orderId);
+    if(!id){document.getElementById("liveBoardStatus").textContent="No server id on that one — tap Refresh.";return;}
+    btn.disabled=true;btn.textContent="Saving…";
+    liveFetch("/api/orders/"+encodeURIComponent(id)+"/pickup",{method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:"{}"})
+    .then(function(res){if(!res.ok)throw new Error("bad");loadLiveOrders(false);})
+    .catch(function(){btn.disabled=false;btn.textContent="Mark helped ✓";document.getElementById("liveBoardStatus").textContent="Couldn't save that — the server may be waking up. Tap Refresh in a minute.";});
+  }
+  document.getElementById("liveUnlock").onclick=unlockBoard;
+  document.getElementById("liveRefresh").onclick=function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);};
+  document.getElementById("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlockBoard();}});
+  document.getElementById("addForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("addName").value.trim(),phone=document.getElementById("addPhone").value.trim(),what=document.getElementById("addWhat").value.trim();
+    var st=document.getElementById("addStatus");
+    if(!name||!what){st.textContent="Add the person's name and what they need, then tap Add.";return;}
+    liveFetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({store:STORE,customer:name,phone:phone,items:[{name:what,qty:1,price:0}],total:0,notes:"Added by Brian on the owner board."})})
+    .then(function(res){if(!res.ok)throw new Error("bad");st.textContent="✓ Added to your board.";document.getElementById("addName").value="";document.getElementById("addPhone").value="";document.getElementById("addWhat").value="";if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);})
+    .catch(function(){st.textContent="⚠️ Couldn't add that yet — server may be waking up. Try again in a minute.";});
+  });
+  document.getElementById("liveCopy").onclick=function(){
+    var st=document.getElementById("liveBoardStatus");
+    if(!liveUnlocked){st.textContent="Unlock your board first, Brian.";return;}
+    if(!liveOrders.length){st.textContent="Nothing to copy yet.";return;}
+    var text=SCHOOL.toUpperCase()+" — LIVE BOARD\n"+liveOrders.map(function(o,i){return (i+1)+". "+(isFilled(o)?"[HELPED] ":"[TO HELP] ")+itemsText(o.items)+" — "+(o.customer||o.name||"")+(o.phone?" • "+o.phone:"");}).join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){st.textContent="Board copied ✓";}).catch(function(){st.textContent=text;});}
+    else st.textContent=text;
+  };
+  setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);},60000);
+  renderLive();
+})();
+</script>
+
+</body>
+</html>
