@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Second Chance Publishing Clone 1 — For Sale $2,500</title>
+<title>Second Chance Publishing Clone 1 — For Sale $1,250</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -74,11 +74,12 @@ footer .faith{font-family:"Playfair Display",serif;font-size:20px;color:var(--in
 </style>
 </head>
 <body>
+<div style="background:#b3001b;color:#fff;text-align:center;padding:12px 16px;font-family:system-ui,sans-serif;font-size:17px;font-weight:700">&#127876; Christmas half-off — was $2,500, now $1,250 through Dec 25 &#127876;</div>
 
 <header class="banner">
   <span class="tag">BUSINESS FOR SALE — CLONE 1</span>
   <h1>Second Chance Publishing</h1>
-  <div class="price">$2,500</div>
+  <div class="price">$1,250</div>
   <p>A complete Christian eBook publishing storefront — children's, teen, and adult books — built better than the original, with a live order board and owner mailbox already wired in.</p>
   <p><b>Honest, plain:</b> this clone is <b>pre-revenue</b>. It has no verified sales yet, and nobody is going to pretend otherwise. You're buying a ready-to-run store, not a promise.</p>
   <div class="cta">
@@ -115,7 +116,7 @@ footer .faith{font-family:"Playfair Display",serif;font-size:20px;color:var(--in
         <li>Any revenue, customer list, or sales history — this clone is honestly pre-revenue</li>
         <li>Book rights terms are confirmed in writing with Brian before any payment — don't pay until that's settled</li>
       </ul>
-      <p><b>Price: $2,500</b> — or make Brian an offer below. When the original shows verified revenue, clones like this will be priced higher.</p></div>
+      <p><b>Price: $1,250</b> — or make Brian an offer below. When the original shows verified revenue, clones like this will be priced higher.</p></div>
     </div>
     <div class="honest"><b>Why buy pre-revenue?</b> Because the store is already built, wired, and taking orders the day you own it — catalog, cart, mailbox, and order board included. The price reflects that the sales are yours to make.</div>
   </section>
@@ -167,12 +168,12 @@ footer .faith{font-family:"Playfair Display",serif;font-size:20px;color:var(--in
 
   <section id="offer">
     <h2>Make Brian an offer</h2>
-    <p class="sub">Asking <b>$2,500</b> for Publishing Clone 1, honestly pre-revenue. Serious offers go straight to Brian's owner board — he'll get back to you himself.</p>
+    <p class="sub">Asking <b>$1,250</b> for Publishing Clone 1, honestly pre-revenue. Serious offers go straight to Brian's owner board — he'll get back to you himself.</p>
     <div class="card">
       <form id="offerForm">
         <label for="fName">Your name</label><input id="fName" required autocomplete="name">
         <label for="fContact">Phone or email Brian can reach you at</label><input id="fContact" required>
-        <label for="fAmount">Your offer ($)</label><input id="fAmount" type="number" min="1" step="1" placeholder="2500" required inputmode="numeric">
+        <label for="fAmount">Your offer ($)</label><input id="fAmount" type="number" min="1" step="1" placeholder="1250" required inputmode="numeric">
         <label for="fMsg">Anything Brian should know</label><textarea id="fMsg" placeholder="Your plans for the store, questions, timeline…"></textarea>
         <button class="btn" id="fSubmit" type="submit" style="width:100%;margin-top:14px">Send my offer to Brian →</button>
         <p class="status" id="fStatus" role="status"></p>
@@ -218,7 +219,7 @@ footer .faith{font-family:"Playfair Display",serif;font-size:20px;color:var(--in
   <footer>
     <p class="faith">“I give God all the glory and I couldn't do it without him”</p>
     <p>— Brian J Woods, Second Chance</p>
-    <p>Second Chance Publishing Clone 1 — for sale, $2,500, honestly pre-revenue.<br>
+    <p>Second Chance Publishing Clone 1 — for sale, $1,250, honestly pre-revenue.<br>
     Text Brian: <a href="sms:+17658398707">765-839-8707</a> · Email: <a href="mailto:Brianwoods6867@outlook.com">Brianwoods6867@outlook.com</a> · Venmo @Brian-Woods-504</p>
   </footer>
 </div>
@@ -311,7 +312,7 @@ $("offerForm").addEventListener("submit",function(e){e.preventDefault();
   var amt=Number($("fAmount").value)||0,btn=$("fSubmit"),st=$("fStatus");
   btn.disabled=true;btn.textContent="Sending… (server may take up to a minute to wake)";st.textContent="Sending your offer to Brian's board…";
   postOrder({store:STORE,customer:$("fName").value.trim(),phone:$("fContact").value.trim(),email:"",
-    items:[{name:"💰 MAKE OFFER — Second Chance Publishing Clone 1 (asking $2,500)",qty:1,price:amt}],total:amt,
+    items:[{name:"💰 MAKE OFFER — Second Chance Publishing Clone 1 (asking $1,250)",qty:1,price:amt}],total:amt,
     notes:"OFFER "+money(amt)+" for Publishing Clone 1. Contact: "+$("fContact").value.trim()+". "+$("fMsg").value.trim()})
   .then(function(){st.innerHTML="✓ <b>Offer sent to Brian!</b> He'll reach out at "+esc($("fContact").value.trim())+". Don't send any payment until terms are agreed in writing.";$("offerForm").reset()})
   .catch(function(){st.innerHTML=failText("offer")})
@@ -367,5 +368,63 @@ function loadBoard(){
 }
 $("ownerForm").addEventListener("submit",function(e){e.preventDefault();ownerCode=$("ownerCode").value.trim();loadBoard()});
 </script>
-<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this business clone — $2,500 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $2,500 on Square</a></section><!--/SQUARE-PAY--></body>
+<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this business clone — $1,250 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $1,250 on Square</a></section><!--/SQUARE-PAY-->
+<!-- DEPOSIT-FIRST BUSINESS SALE — added Dec 22, 2026 per Brian's standing rule: deposit first, nothing transfers until paid in full -->
+<style>
+#dp-wrap{max-width:1100px;margin:24px auto;padding:0 16px;font-family:inherit}
+#dp-wrap .dp-card{background:var(--card,#fff);border:2px solid #b8860b;border-radius:16px;padding:20px;color:inherit}
+#dp-wrap h2{margin-top:0}
+#dp-wrap input,#dp-wrap select{width:100%;padding:10px;border:1px solid #bbb;border-radius:10px;margin:4px 0 10px;min-height:44px}
+#dp-wrap label{font-weight:600}
+#dp-wrap .dp-btn{display:inline-block;background:#0b7f86;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px}
+#dp-wrap .dp-sale{border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0}
+#dp-wrap .dp-rule{font-size:1.05em}
+</style>
+<div id="dp-wrap"><section class="dp-card">
+<h2>Buy This Business — Deposit First, Then a Payment Plan</h2>
+<p class="dp-rule"><b>DEPOSIT FIRST — Brian's rule on every sale: your deposit is paid before anything is shipped or transferred to you. Nothing is handed over on a promise. The business, files, and store transfer to you ONLY when the full price is paid. If a payment is missed, the plan pauses and no transfer happens until the balance is $0.</b></p>
+<p><b>Option 1 — Pay in full:</b> $1,250 Christmas price (through Dec 25, 2026) or the regular $2,500 price after Dec 25. Pay by Square or Venmo @Brian-Woods-504 to Brian J Woods. This business is honestly pre-revenue — no income is promised or guaranteed.</p>
+<p><b>Option 2 — Deposit + payment plan (same total, nothing added):</b></p>
+<p>Christmas price plan (through Dec 25, 2026): <b>$250 deposit</b> to start, then <b>$125 a month for 8 months</b> ($250 + 8 × $125 = $1,250 total).<br>
+Regular price plan: <b>$500 deposit</b> to start, then <b>$250 a month for 8 months</b> ($500 + 8 × $250 = $2,500 total).</p>
+<p>Payments are due on the same day of each month as your deposit date. Payments go through the real rails — Square or Venmo to Brian — <b>this page only tracks your schedule, it never holds your money.</b></p>
+<h3>Send a Purchase Offer</h3>
+<label>Your name</label><input id="dp-bname">
+<label>Phone or email</label><input id="dp-bcontact">
+<label>Plan</label><select id="dp-bplan">
+<option value="full1250">Full payment — $1,250 Christmas price up front (through Dec 25, 2026)</option>
+<option value="sched1250">Deposit + plan — $250 deposit, then $125/month for 8 months ($1,250 Christmas total)</option>
+<option value="full2500">Full payment — $2,500 regular price up front</option>
+<option value="sched2500">Deposit + plan — $500 deposit, then $250/month for 8 months ($2,500 regular total)</option>
+</select>
+<label>Start date (deposit date)</label><input id="dp-bstart" type="date">
+<p><label><input type="checkbox" id="dp-bagree" style="width:auto"> I agree to the plan I picked above. I understand the deposit is paid first, before anything is shipped or transferred, the business transfers only when paid in full, and this business is pre-revenue with no income guarantee.</label></p>
+<button class="dp-btn" onclick="dpSendOffer()">Send Offer to Owner</button><div id="dp-offermsg"></div>
+<h3>Owner Board — Payment Schedule Tracker</h3>
+<p>Tracks what each buyer has paid vs still owed. Money itself moves on Square/Venmo — this board only tracks the schedule. <b>Nothing transfers until a buyer is paid in full.</b></p>
+<div id="dp-sales"></div>
+<h4>Add a Buyer Manually</h4>
+<input id="dp-sbuyer" placeholder="Buyer name">
+<select id="dp-splan">
+<option value="full1250">Full payment $1,250 (Christmas)</option>
+<option value="sched1250">Plan: $250 deposit + $125/mo x 8 ($1,250)</option>
+<option value="full2500">Full payment $2,500</option>
+<option value="sched2500">Plan: $500 deposit + $250/mo x 8 ($2,500)</option>
+</select>
+<button class="dp-btn" onclick="dpAddSale()">Add Buyer</button>
+</section></div>
+<script>
+var DP_STORE="clone-publishing-1";
+var DP_PLANS={full1250:{total:1250,text:"Full payment: $1,250 Christmas price up front"},sched1250:{total:1250,text:"Deposit + plan: $250 deposit first, then $125/month for 8 months = $1,250 Christmas total"},full2500:{total:2500,text:"Full payment: $2,500 regular price up front"},sched2500:{total:2500,text:"Deposit + plan: $500 deposit first, then $250/month for 8 months = $2,500 regular total"}};
+var dpSales=[];try{dpSales=JSON.parse(localStorage.getItem("dp-sales-"+DP_STORE)||"[]")}catch(e){dpSales=[]}
+function dpEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function dpSave(){try{localStorage.setItem("dp-sales-"+DP_STORE,JSON.stringify(dpSales))}catch(e){}}
+function dpDraw(){var el=document.getElementById("dp-sales");if(!el)return;el.innerHTML=dpSales.map(function(s,i){var t=(DP_PLANS[s.plan]||DP_PLANS.full2500).total;var owed=Math.max(0,t-(+s.paid||0));return '<div class="dp-sale"><b>'+dpEsc(s.buyer||"Buyer")+'</b> — '+dpEsc((DP_PLANS[s.plan]||{}).text||"")+'<br>Total $'+t.toFixed(2)+' · Paid $'+(+s.paid||0).toFixed(2)+' · <b>Still owed $'+owed.toFixed(2)+'</b><br>Status: <b>'+(owed>0?"Deposit/plan in progress — transfers when paid in full":"PAID IN FULL — ready to transfer")+'</b><br><input id="dp-sp'+i+'" placeholder="Payment amount $" inputmode="decimal" style="max-width:200px"> <button class="dp-btn" onclick="dpPay('+i+')">Record Payment</button></div>'}).join("")||"<p>No business-sale buyers tracked yet.</p>"}
+function dpAddSale(){var n=document.getElementById("dp-sbuyer").value.trim();if(!n)return;dpSales.push({buyer:n,plan:document.getElementById("dp-splan").value,paid:0});dpSave();dpDraw()}
+function dpPay(i){var v=parseFloat(document.getElementById("dp-sp"+i).value);if(!(v>0))return;dpSales[i].paid=(+dpSales[i].paid||0)+v;dpSave();dpDraw()}
+async function dpSendOffer(){var m=document.getElementById("dp-offermsg");var n=document.getElementById("dp-bname").value.trim(),c=document.getElementById("dp-bcontact").value.trim(),plan=document.getElementById("dp-bplan").value,start=document.getElementById("dp-bstart").value;if(!n||!c){m.textContent="Add your name and phone or email first.";return}if(!document.getElementById("dp-bagree").checked){m.textContent="Please check the agreement box first.";return}var P=DP_PLANS[plan];var o={store:DP_STORE,customer:n,phone:c,items:["BUSINESS PURCHASE OFFER — "+P.text],total:P.total,status:"new",notes:"Business purchase offer. Plan: "+P.text+". Start/deposit date: "+(start||"not given")+". Buyer agreed on the offer form: deposit is paid first before anything is shipped or transferred, business is pre-revenue, no income guarantee, business transfers only when paid in full."};dpSales.push({buyer:n,contact:c,plan:plan,paid:0});dpSave();dpDraw();try{var r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});if(!r.ok)throw 0;m.textContent="Offer sent to the owner. Brian will reply to confirm your schedule before any money moves. Do not pay until he confirms."}catch(e){m.textContent="Saved on this device — backend unreachable. Text Brian 765-839-8707 with your offer. Do not pay until he confirms."}}
+dpDraw();
+</script>
+
+</body>
 </html>

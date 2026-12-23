@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Second Chance Farm Supply Clone 1 — For Sale $2,500</title>
+<title>Second Chance Farm Supply Clone 1 — For Sale $1,250</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,9 +78,10 @@ footer .faith{font-family:Bitter,serif;font-size:19px;color:var(--ink)}
 </style>
 </head>
 <body>
+<div style="background:#b3001b;color:#fff;text-align:center;padding:12px 16px;font-family:system-ui,sans-serif;font-size:17px;font-weight:700">&#127876; Christmas half-off — was $2,500, now $1,250 through Dec 25 &#127876;</div>
 <div class="salebar" role="banner">
 <b class="big">🏷️ THIS BUSINESS IS FOR SALE — Clone 1</b>
-<span class="price2">$2,500</span> &nbsp;·&nbsp; Second Chance Farm Supply Clone 1<br>
+<span class="price2">$1,250</span> &nbsp;·&nbsp; Second Chance Farm Supply Clone 1<br>
 <b>Honest, plain:</b> this is a <b>pre-revenue</b> clone — no verified sales yet and <b>no guarantee</b> of income. You get the complete working store below: 50 farm products at 3× pricing, basket &amp; checkout, owner mailbox + order-filling board wired to a live backend, and the AI farm mentor. Brian keeps his original store; this clone becomes yours to rename and run.<br>
 <a href="#makeOffer">💬 Make an offer to Brian J Woods</a>
 </div>
@@ -105,11 +106,11 @@ footer .faith{font-family:Bitter,serif;font-size:19px;color:var(--ink)}
 </section>
 
 <section class="panel" id="makeOffer" aria-label="Make an offer to buy this business">
-<h2 class="sec" style="margin-top:0">💬 Make an offer — $2,500 asking</h2>
+<h2 class="sec" style="margin-top:0">💬 Make an offer — $1,250 asking</h2>
 <p class="sub">Seller: <b>Brian J Woods</b>, Second Chance. This clone is <b>pre-revenue with no guarantee</b> of sales or income — you're buying a ready-to-run farm store, not a promise. Send your offer below; it lands on Brian's owner board and you can also email it. Brian replies to serious offers. Payment and handover terms are agreed with Brian directly before anything changes hands.</p>
 <label for="oname">Your name</label><input id="oname" type="text" autocomplete="name" placeholder="Full name">
 <label for="ophone">Phone or email</label><input id="ophone" type="text" placeholder="Best way for Brian to reach you">
-<label for="oamount">Your offer ($)</label><input id="oamount" type="text" inputmode="numeric" placeholder="2500">
+<label for="oamount">Your offer ($)</label><input id="oamount" type="text" inputmode="numeric" placeholder="1250">
 <label for="omsg">Message to Brian</label><textarea id="omsg" placeholder="Why you want it, how you'd pay, any questions…"></textarea>
 <button class="primary" id="sendOffer">Send offer to Brian J Woods</button>
 <button class="ghost" id="emailOffer">Email my offer instead</button>
@@ -502,14 +503,14 @@ document.getElementById("sendOffer").onclick=function(){
  if(!n||!c||!a){out.innerHTML='<div class="notice" style="margin-top:14px"><b>Please fill in your name, phone or email, and your offer amount.</b></div>';return}
  var amt=Number(String(a).replace(/[^0-9.]/g,""))||0;
  var btn=this;btn.disabled=true;btn.textContent="⏳ Sending offer to Brian… (server may take up to a minute to wake)";
- postToBoard({store:"clone-farm-1",customer:n,phone:c,items:[{name:"BUSINESS OFFER — Second Chance Farm Supply Clone 1 (asking $2,500, pre-revenue, no guarantee)",qty:1,unit:"offer",price:amt}],total:amt,address:"",notes:"OFFER to buy Clone 1. "+m,orderNumber:"OFFER-"+Math.floor(1000+Math.random()*9000)})
+ postToBoard({store:"clone-farm-1",customer:n,phone:c,items:[{name:"BUSINESS OFFER — Second Chance Farm Supply Clone 1 (asking $1,250, pre-revenue, no guarantee)",qty:1,unit:"offer",price:amt}],total:amt,address:"",notes:"OFFER to buy Clone 1. "+m,orderNumber:"OFFER-"+Math.floor(1000+Math.random()*9000)})
  .then(function(){out.innerHTML='<div class="notice" style="margin-top:14px"><b>✓ Offer sent to Brian J Woods!</b> It is on his owner board now. He will reach out at '+esc(c)+' about your '+money(amt)+' offer. Nothing is sold until you and Brian agree terms directly.</div>';loadServerOrders()})
  .catch(function(){out.innerHTML='<div class="notice" style="margin-top:14px"><b>⚠️ Offer did not reach the server yet</b> — it may still be waking up. Tap “Email my offer instead” so Brian still gets it.</div>'})
  .then(function(){btn.disabled=false;btn.textContent="Send offer to Brian J Woods"});
 };
 document.getElementById("emailOffer").onclick=function(){
  var n=document.getElementById("oname").value.trim(),c=document.getElementById("ophone").value.trim(),a=document.getElementById("oamount").value.trim(),m=document.getElementById("omsg").value.trim();
- var body="Hi Brian J Woods,\n\nI want to make an offer on Second Chance Farm Supply Clone 1 (asking $2,500, pre-revenue, no guarantee).\n\nMy offer: $"+a+"\nName: "+n+"\nContact: "+c+"\n\n"+m;
+ var body="Hi Brian J Woods,\n\nI want to make an offer on Second Chance Farm Supply Clone 1 (asking $1,250, pre-revenue, no guarantee).\n\nMy offer: $"+a+"\nName: "+n+"\nContact: "+c+"\n\n"+m;
  var link=document.createElement("a");link.href="mailto:Brianwoods6867@outlook.com?subject="+encodeURIComponent("Offer on Farm Supply Clone 1 — $"+a)+"&body="+encodeURIComponent(body);document.body.appendChild(link);link.click();link.remove();
 };
 var seedRates={9:{bags:0.4,label:"about 0.4 bags (20 lb) per acre for corn"},10:{bags:1.2,label:"about 1.2 bags (60 lb) per acre for soybeans"},11:{bags:0.6,label:"about 0.6 bags (15 lb) per acre for alfalfa"},12:{bags:1.8,label:"about 1.8 bags (90 lb) per acre for wheat"},15:{bags:0.4,label:"about 0.4 bags (10 lb) per acre for clover"}};
@@ -533,7 +534,7 @@ function bubble(text,who){var d=document.createElement("div");d.className="bubbl
 function answer(q){
  q=q.toLowerCase();
  if(/combine|fertilizer truck|tractor|baler|grain cart|skid steer|machine|harvester|self-propelled|12-row|chopper|discbine|manure spreader|grain truck|tender/.test(q))return "Farm machines are here — high-end, good quality, priced cheap at our 3x rule: combine harvester ($149,700), fertilizer spreader truck ($86,700), 200+ HP row-crop tractor ($119,700), 75 HP utility tractor with loader ($44,700), 12-row planter ($56,700), self-propelled sprayer with 90 ft boom ($104,700), round baler ($35,700), square baler ($26,700), 1,000-bushel grain cart ($29,700), forage harvester ($98,700), skid steer ($41,700), plus tillage, hay tools, manure spreader, grain auger, and grain/tender truck. Tap the Farm Machines filter in the Shop to see them all. For any machine, we confirm availability, freight, and deposit/payment with you before filling — don't send full payment until Brian confirms.";
- if(/buy|offer|sale|sell|clone|2500|2,500|business/.test(q))return "This whole store — Second Chance Farm Supply Clone 1 — is FOR SALE for $2,500 from Brian J Woods. Honest: it is pre-revenue, no verified sales yet, and no guarantee of income. You get 50 products at 3x pricing, basket and checkout, owner mailbox and order board on a live backend, and me, Hana. Use the Make an Offer box at the top of the page to send Brian your offer.";
+ if(/buy|offer|sale|sell|clone|1250|1,250|business/.test(q))return "This whole store — Second Chance Farm Supply Clone 1 — is FOR SALE for $1,250 from Brian J Woods. Honest: it is pre-revenue, no verified sales yet, and no guarantee of income. You get 50 products at 3x pricing, basket and checkout, owner mailbox and order board on a live backend, and me, Hana. Use the Make an Offer box at the top of the page to send Brian your offer.";
  if(/bulk|acre|ton|pallet|wholesale/.test(q))return "Yes — we price bulk seed and feed by the bag, pallet, or ton. Leave your acres or head count, what you need, and your delivery town in the owner mailbox (Owner Board tab), and Brian will price it straight. Bigger orders get the best per-bag rate we can do.";
  if(/corn|soy|wheat|alfalfa|clover|sunflower|seed|plant/.test(q))return "Planter seed in the store: hybrid field corn 50 lb ($114), soybeans 50 lb ($96), alfalfa 25 lb ($135), winter wheat 50 lb ($54), clover cover crop 25 lb ($78), sunflower 10 lb ($42), plus a heirloom vegetable collection ($27). Put your acres and maturity zone in the order notes so we send the right seed. Always check the tag for germination and treatment.";
  if(/feed|chicken|hen|horse|cow|cattle|calf|goat|mineral/.test(q))return "Feed on the shelf: all-stock sweet feed 50 lb ($33), layer pellets ($30), calf starter ($48), horse performance ($57), goat pellets ($36), and loose cattle mineral 25 lb ($39). Tell me what animals and how many head, and I'll help you figure bags per month. Check the feed tag for your animals before feeding.";
@@ -557,5 +558,63 @@ document.getElementById("unlockBtn").onclick=function(){
  else done(false);
 };
 </script>
-<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this business clone — $2,500 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $2,500 on Square</a></section><!--/SQUARE-PAY--></body>
+<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this business clone — $1,250 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $1,250 on Square</a></section><!--/SQUARE-PAY-->
+<!-- DEPOSIT-FIRST BUSINESS SALE — added Dec 22, 2026 per Brian's standing rule: deposit first, nothing transfers until paid in full -->
+<style>
+#dp-wrap{max-width:1100px;margin:24px auto;padding:0 16px;font-family:inherit}
+#dp-wrap .dp-card{background:var(--card,#fff);border:2px solid #b8860b;border-radius:16px;padding:20px;color:inherit}
+#dp-wrap h2{margin-top:0}
+#dp-wrap input,#dp-wrap select{width:100%;padding:10px;border:1px solid #bbb;border-radius:10px;margin:4px 0 10px;min-height:44px}
+#dp-wrap label{font-weight:600}
+#dp-wrap .dp-btn{display:inline-block;background:#0b7f86;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px}
+#dp-wrap .dp-sale{border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0}
+#dp-wrap .dp-rule{font-size:1.05em}
+</style>
+<div id="dp-wrap"><section class="dp-card">
+<h2>Buy This Business — Deposit First, Then a Payment Plan</h2>
+<p class="dp-rule"><b>DEPOSIT FIRST — Brian's rule on every sale: your deposit is paid before anything is shipped or transferred to you. Nothing is handed over on a promise. The business, files, and store transfer to you ONLY when the full price is paid. If a payment is missed, the plan pauses and no transfer happens until the balance is $0.</b></p>
+<p><b>Option 1 — Pay in full:</b> $1,250 Christmas price (through Dec 25, 2026) or the regular $2,500 price after Dec 25. Pay by Square or Venmo @Brian-Woods-504 to Brian J Woods. This business is honestly pre-revenue — no income is promised or guaranteed.</p>
+<p><b>Option 2 — Deposit + payment plan (same total, nothing added):</b></p>
+<p>Christmas price plan (through Dec 25, 2026): <b>$250 deposit</b> to start, then <b>$125 a month for 8 months</b> ($250 + 8 × $125 = $1,250 total).<br>
+Regular price plan: <b>$500 deposit</b> to start, then <b>$250 a month for 8 months</b> ($500 + 8 × $250 = $2,500 total).</p>
+<p>Payments are due on the same day of each month as your deposit date. Payments go through the real rails — Square or Venmo to Brian — <b>this page only tracks your schedule, it never holds your money.</b></p>
+<h3>Send a Purchase Offer</h3>
+<label>Your name</label><input id="dp-bname">
+<label>Phone or email</label><input id="dp-bcontact">
+<label>Plan</label><select id="dp-bplan">
+<option value="full1250">Full payment — $1,250 Christmas price up front (through Dec 25, 2026)</option>
+<option value="sched1250">Deposit + plan — $250 deposit, then $125/month for 8 months ($1,250 Christmas total)</option>
+<option value="full2500">Full payment — $2,500 regular price up front</option>
+<option value="sched2500">Deposit + plan — $500 deposit, then $250/month for 8 months ($2,500 regular total)</option>
+</select>
+<label>Start date (deposit date)</label><input id="dp-bstart" type="date">
+<p><label><input type="checkbox" id="dp-bagree" style="width:auto"> I agree to the plan I picked above. I understand the deposit is paid first, before anything is shipped or transferred, the business transfers only when paid in full, and this business is pre-revenue with no income guarantee.</label></p>
+<button class="dp-btn" onclick="dpSendOffer()">Send Offer to Owner</button><div id="dp-offermsg"></div>
+<h3>Owner Board — Payment Schedule Tracker</h3>
+<p>Tracks what each buyer has paid vs still owed. Money itself moves on Square/Venmo — this board only tracks the schedule. <b>Nothing transfers until a buyer is paid in full.</b></p>
+<div id="dp-sales"></div>
+<h4>Add a Buyer Manually</h4>
+<input id="dp-sbuyer" placeholder="Buyer name">
+<select id="dp-splan">
+<option value="full1250">Full payment $1,250 (Christmas)</option>
+<option value="sched1250">Plan: $250 deposit + $125/mo x 8 ($1,250)</option>
+<option value="full2500">Full payment $2,500</option>
+<option value="sched2500">Plan: $500 deposit + $250/mo x 8 ($2,500)</option>
+</select>
+<button class="dp-btn" onclick="dpAddSale()">Add Buyer</button>
+</section></div>
+<script>
+var DP_STORE="clone-farm-1";
+var DP_PLANS={full1250:{total:1250,text:"Full payment: $1,250 Christmas price up front"},sched1250:{total:1250,text:"Deposit + plan: $250 deposit first, then $125/month for 8 months = $1,250 Christmas total"},full2500:{total:2500,text:"Full payment: $2,500 regular price up front"},sched2500:{total:2500,text:"Deposit + plan: $500 deposit first, then $250/month for 8 months = $2,500 regular total"}};
+var dpSales=[];try{dpSales=JSON.parse(localStorage.getItem("dp-sales-"+DP_STORE)||"[]")}catch(e){dpSales=[]}
+function dpEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function dpSave(){try{localStorage.setItem("dp-sales-"+DP_STORE,JSON.stringify(dpSales))}catch(e){}}
+function dpDraw(){var el=document.getElementById("dp-sales");if(!el)return;el.innerHTML=dpSales.map(function(s,i){var t=(DP_PLANS[s.plan]||DP_PLANS.full2500).total;var owed=Math.max(0,t-(+s.paid||0));return '<div class="dp-sale"><b>'+dpEsc(s.buyer||"Buyer")+'</b> — '+dpEsc((DP_PLANS[s.plan]||{}).text||"")+'<br>Total $'+t.toFixed(2)+' · Paid $'+(+s.paid||0).toFixed(2)+' · <b>Still owed $'+owed.toFixed(2)+'</b><br>Status: <b>'+(owed>0?"Deposit/plan in progress — transfers when paid in full":"PAID IN FULL — ready to transfer")+'</b><br><input id="dp-sp'+i+'" placeholder="Payment amount $" inputmode="decimal" style="max-width:200px"> <button class="dp-btn" onclick="dpPay('+i+')">Record Payment</button></div>'}).join("")||"<p>No business-sale buyers tracked yet.</p>"}
+function dpAddSale(){var n=document.getElementById("dp-sbuyer").value.trim();if(!n)return;dpSales.push({buyer:n,plan:document.getElementById("dp-splan").value,paid:0});dpSave();dpDraw()}
+function dpPay(i){var v=parseFloat(document.getElementById("dp-sp"+i).value);if(!(v>0))return;dpSales[i].paid=(+dpSales[i].paid||0)+v;dpSave();dpDraw()}
+async function dpSendOffer(){var m=document.getElementById("dp-offermsg");var n=document.getElementById("dp-bname").value.trim(),c=document.getElementById("dp-bcontact").value.trim(),plan=document.getElementById("dp-bplan").value,start=document.getElementById("dp-bstart").value;if(!n||!c){m.textContent="Add your name and phone or email first.";return}if(!document.getElementById("dp-bagree").checked){m.textContent="Please check the agreement box first.";return}var P=DP_PLANS[plan];var o={store:DP_STORE,customer:n,phone:c,items:["BUSINESS PURCHASE OFFER — "+P.text],total:P.total,status:"new",notes:"Business purchase offer. Plan: "+P.text+". Start/deposit date: "+(start||"not given")+". Buyer agreed on the offer form: deposit is paid first before anything is shipped or transferred, business is pre-revenue, no income guarantee, business transfers only when paid in full."};dpSales.push({buyer:n,contact:c,plan:plan,paid:0});dpSave();dpDraw();try{var r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});if(!r.ok)throw 0;m.textContent="Offer sent to the owner. Brian will reply to confirm your schedule before any money moves. Do not pay until he confirms."}catch(e){m.textContent="Saved on this device — backend unreachable. Text Brian 765-839-8707 with your offer. Do not pay until he confirms."}}
+dpDraw();
+</script>
+
+</body>
 </html>
