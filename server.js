@@ -26,7 +26,7 @@ http.createServer(async(req,res)=>{
  let am=p.match(/^\/assets\/([a-z0-9-]+\.(?:jpg|jpeg|png|webp|gif|svg))$/i); if(am){try{const f=fs.readFileSync(path.join(__dirname,'assets',am[1]));const e=am[1].split('.').pop().toLowerCase();const ct=e==='png'?'image/png':e==='svg'?'image/svg+xml':e==='webp'?'image/webp':e==='gif'?'image/gif':'image/jpeg';res.writeHead(200,{'Content-Type':ct});return res.end(f)}catch{}}
  let pg=p.match(/^\/([a-z0-9-]+)(?:\.html)?$/); if(pg&&!p.startsWith('/api')){try{const h=fs.readFileSync(path.join(__dirname,pg[1]+'.html'));res.writeHead(200,{'Content-Type':'text/html'});return res.end(h)}catch{}}
  if(p==='/health')return send(res,200,{ok:true,service:'second-chance-backend',orders:db.orders.length,drivers:db.drivers.length,time:new Date().toISOString()});
- if(p==='/' )return send(res,200,{ok:true,name:'Second Chance Backend - all businesses',faith:'I give God all the glory and I couldn\'t do it without him - Brian J Woods, Second Chance',routes:['/health','/api/stores','POST /api/orders','GET /api/orders','POST /api/orders/:id/pickup','POST /api/drivers/checkin','GET /api/drivers','POST /api/employees/paperwork','GET /api/employees']});
+ if(p==='/' )return send(res,200,{ok:true,name:'Second Chance Backend - all businesses',faith:'I give God all the glory and I couldn\'t do it without him - Brian J Woods, Second Chance',routes:['/health','/api/stores','GET /api/jobs','POST /api/orders','GET /api/orders','POST /api/orders/:id/pickup','POST /api/drivers/checkin','GET /api/drivers','POST /api/employees/paperwork','GET /api/employees']});
  if(p==='/api/suppliers/terry'){if(!master(req)&&!storeCode(req,'terry'))return send(res,401,{error:'owner code required'});return send(res,200,{suppliers:TERRY_SUPPLIERS})}
  if(p==='/api/stores')return send(res,200,{stores:db.stores});
  if(p==='/api/orders'&&req.method==='POST'){const b=await body(req);const o={id:'SC-'+crypto.randomUUID().slice(0,8),store:b.store||'delivery',customer:b.customer||'',phone:b.phone||'',items:b.items||[],total:b.total||0,status:'new',created:new Date().toISOString()};db.orders.push(o);save();return send(res,201,{ok:true,order:o})}
@@ -40,5 +40,87 @@ http.createServer(async(req,res)=>{
    const e={id:crypto.randomUUID().slice(0,8),name:b.name||'',country:b.country||'US',area:b.area||'',stage:b.stage||'applied',w4:!!b.w4,i9:!!b.i9,licenseVerified:!!b.licenseVerified,insuranceVerified:!!b.insuranceVerified,cleared:!!(b.w4&&b.i9&&b.licenseVerified&&b.insuranceVerified),updated:new Date().toISOString()};
    db.employees.push(e);save();return send(res,201,{ok:true,employee:e,note:'No SSN/license/bank numbers stored. Use secure provider for documents.'})}
  if(p==='/api/employees'){if(!master(req))return send(res,401,{error:'owner code required'});return send(res,200,{employees:db.employees})}
+ // ---- Live job feed for the Workbench board (GET /api/jobs) ----
+ // Primary: Adzuna Job Search API (developer.adzuna.com) — env ADZUNA_APP_ID + ADZUNA_APP_KEY.
+ // Secondary: USAJobs API (developer.usajobs.gov) — env USAJOBS_API_KEY + USAJOBS_USER_AGENT (registered email).
+ // No credentials are ever hardcoded. If a source is not configured or errors, it is skipped;
+ // if neither works, the endpoint says so and the Workbench page falls back to its built-in board.
+ const feedCache=new Map();
+ const fetchJson=async(url,headers)=>{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(url,{headers:headers||{},signal:ctl.signal});const txt=await r.text();let j=null;try{j=JSON.parse(txt)}catch{}if(!r.ok)throw new Error('HTTP '+r.status);return j}finally{clearTimeout(t)}};
+ const stripHtml=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+ const truncW=(s,n)=>{s=String(s||'');if(s.length<=n)return s;const c=s.slice(0,n);const sp=c.lastIndexOf(' ');return c.slice(0,sp>40?sp:n)+'…'};
+ const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const fmtDate=iso=>{const d=new Date(iso);if(isNaN(d))return '';return MONS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
+ const normKey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const catFromText=t=>{t=String(t||'').toLowerCase();
+   if(/warehouse|logistics|distribution/.test(t))return 'Warehouse';
+   if(/manufactur|production|assembly|factory/.test(t))return 'Manufacturing';
+   if(/retail|sales|store|cashier|customer service/.test(t))return 'Retail';
+   if(/food|catering|hospitality|cook|restaurant|kitchen/.test(t))return 'Food service';
+   if(/health|nurs|medical|care/.test(t))return 'Healthcare support';
+   if(/driv|transport|truck|delivery/.test(t))return 'Driving';
+   if(/construct|trade|electric|plumb|mechanic|maintenance/.test(t))return 'Trades';
+   if(/admin|office|clerical|accounting|finance|it jobs|technology|engineer/.test(t))return 'Office & services';
+   if(/federal|government/.test(t))return 'Federal government';
+   return 'General'};
+ const adzunaJobs=async(q)=>{
+   const url='https://api.adzuna.com/v1/api/jobs/us/search/'+q.page
+     +'?app_id='+encodeURIComponent(process.env.ADZUNA_APP_ID)+'&app_key='+encodeURIComponent(process.env.ADZUNA_APP_KEY)
+     +'&results_per_page='+q.pageSize+'&sort_by=date&max_days_old=30&content-type=application/json'
+     +(q.keyword?'&what='+encodeURIComponent(q.keyword):'')
+     +(q.location?'&where='+encodeURIComponent(q.location):'')
+     +(q.location?'&distance='+encodeURIComponent(q.radius):'');
+   const data=await fetchJson(url);
+   return (data.results||[]).map(r=>{
+     let pay='Pay shown on listing'; const predicted=String(r.salary_is_predicted)==='1';
+     if(!predicted&&r.salary_min&&r.salary_max){pay='$'+Math.round(r.salary_min).toLocaleString()+'–$'+Math.round(r.salary_max).toLocaleString()+'/yr'}
+     else if(!predicted&&r.salary_min){pay='From $'+Math.round(r.salary_min).toLocaleString()+'/yr'}
+     const typeBits=[];
+     if(r.contract_time==='full_time')typeBits.push('Full-time'); if(r.contract_time==='part_time')typeBits.push('Part-time');
+     if(r.contract_type==='contract')typeBits.push('Contract'); if(r.contract_type==='permanent')typeBits.push('Permanent');
+     return {title:stripHtml(r.title),company:(r.company&&r.company.display_name)||'',city:(r.location&&r.location.display_name)||q.location,
+       cat:catFromText(((r.category&&r.category.label)||'')+' '+r.title),pay:pay,type:typeBits.join(' · ')||'See listing',
+       desc:truncW(stripHtml(r.description),320),url:r.redirect_url||'',posted:fmtDate(r.created),
+       badge:'● Live feed — posted '+fmtDate(r.created),src:'Adzuna',feed:true,source:'adzuna'};
+   });
+ };
+ const usajobsJobs=async(q)=>{
+   const url='https://data.usajobs.gov/api/search?ResultsPerPage='+q.pageSize+'&Page='+q.page+'&SortField=OpenDate&SortDirection=Desc'
+     +(q.keyword?'&Keyword='+encodeURIComponent(q.keyword):'')
+     +(q.location?'&LocationName='+encodeURIComponent(q.location)+'&Radius='+encodeURIComponent(q.radius):'');
+   const data=await fetchJson(url,{'Host':'data.usajobs.gov','User-Agent':process.env.USAJOBS_USER_AGENT,'Authorization-Key':process.env.USAJOBS_API_KEY});
+   const items=(data.SearchResult&&data.SearchResult.SearchResultItems)||[];
+   return items.map(it=>{const d=it.MatchedObjectDescriptor||{};
+     let pay='Pay shown on listing'; const rem=(d.PositionRemuneration||[])[0];
+     if(rem&&rem.MinimumRange){const per=rem.RateIntervalCode==='PH'?'/hr':rem.RateIntervalCode==='PA'?'/yr':'';
+       pay='$'+Number(rem.MinimumRange).toLocaleString()+(rem.MaximumRange&&rem.MaximumRange!==rem.MinimumRange?'–$'+Number(rem.MaximumRange).toLocaleString():'')+per}
+     const sched=(d.PositionSchedule||[])[0];
+     const det=(d.UserArea&&d.UserArea.Details)||{};
+     return {title:d.PositionTitle||'',company:d.OrganizationName||'',city:d.PositionLocationDisplay||q.location,
+       cat:'Federal government',pay:pay,type:(sched&&sched.Name)||'See listing',
+       desc:truncW(stripHtml(det.JobSummary||d.QualificationSummary||''),320),url:d.PositionURI||'',posted:fmtDate(d.PublicationStartDate),
+       badge:'● Live feed — posted '+fmtDate(d.PublicationStartDate),src:'USAJobs — federal',feed:true,source:'usajobs'};
+   });
+ };
+ if(p==='/api/jobs'&&req.method==='GET'){
+   const hasAdzuna=!!(process.env.ADZUNA_APP_ID&&process.env.ADZUNA_APP_KEY);
+   const hasUsa=!!(process.env.USAJOBS_API_KEY&&process.env.USAJOBS_USER_AGENT);
+   if(!hasAdzuna&&!hasUsa)return send(res,200,{ok:false,configured:false,error:'live job feed not configured — set ADZUNA_APP_ID/ADZUNA_APP_KEY and/or USAJOBS_API_KEY/USAJOBS_USER_AGENT',sources:[],jobs:[]});
+   const q={location:(u.searchParams.get('location')||'Lafayette, IN').slice(0,80),
+     radius:Math.min(100,Math.max(1,parseInt(u.searchParams.get('radius')||'25')||25)),
+     keyword:(u.searchParams.get('keyword')||'').slice(0,80),
+     page:Math.min(10,Math.max(1,parseInt(u.searchParams.get('page')||'1')||1)),
+     pageSize:Math.min(50,Math.max(1,parseInt(u.searchParams.get('pageSize')||'25')||25))};
+   const ck=JSON.stringify(q),hit=feedCache.get(ck);
+   if(hit&&Date.now()-hit.at<5*60*1000)return send(res,200,hit.data);
+   const jobs=[],sources=[],sourceErrors={};
+   if(hasAdzuna){try{const j=await adzunaJobs(q);jobs.push(...j);sources.push('adzuna')}catch(e){sourceErrors.adzuna=String(e.message||e)}}
+   if(hasUsa){try{const j=await usajobsJobs(q);jobs.push(...j);sources.push('usajobs')}catch(e){sourceErrors.usajobs=String(e.message||e)}}
+   const seen=new Set(),clean=[];
+   for(const j of jobs){if(!j.title||!j.company||!/^https?:\/\//.test(j.url||''))continue;const k=normKey(j.title)+'|'+normKey(j.company)+'|'+normKey(j.city);if(seen.has(k))continue;seen.add(k);clean.push(j)}
+   const out={ok:true,configured:true,sources:sources,sourceErrors:Object.keys(sourceErrors).length?sourceErrors:undefined,total:clean.length,jobs:clean,query:q};
+   if(sources.length)feedCache.set(ck,{at:Date.now(),data:out});
+   return send(res,200,out);
+ }
  send(res,404,{error:'not found'});
 }).listen(PORT,()=>console.log('Second Chance backend on',PORT));
