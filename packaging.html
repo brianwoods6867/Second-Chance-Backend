@@ -236,7 +236,7 @@ footer .barcode{margin:16px auto 0}
     <a href="#owner">Owner Board</a>
     <a href="#mailbox">Mailbox</a>
     <a href="#mentor">AI Mentor</a>
-    <a href="#clone">Clone for Sale</a>
+    <a href="#clone">Standalone for Sale</a>
     <button class="basket-btn" type="button" data-goto="#checkout">Basket <b id="navCount">0</b></button>
   </div>
 </nav>
@@ -256,7 +256,7 @@ footer .barcode{margin:16px auto 0}
       <p>Second Chance Packaging and Moving Supplies. Poly mailers, bubble mailers, thermal labels, boxes, tape, protection and full moving material — sold in small 25/50 packs for home sellers and movers who don't want a giant case of 1,000 taking over the house.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#shop">Shop small packs</a>
-        <a class="btn btn-ghost" href="#clone">Premium clone for sale</a>
+        <a class="btn btn-ghost" href="#clone">Premium standalone for sale</a>
       </div>
       <div class="hero-stats">
         <span><b>$7–$10</b> small packs of 25 / 50</span>
@@ -441,7 +441,7 @@ footer .barcode{margin:16px auto 0}
   <section id="mailbox">
     <div class="sec-head">
       <h2>Owner mailbox</h2>
-      <p>Questions, bulk requests, moving quotes, clone inquiries — send it here. Messages appear in the inbox below in this tab; copy the text to send it to the owner so it reaches him even after the tab closes.</p>
+      <p>Questions, bulk requests, moving quotes, standalone inquiries — send it here. Messages appear in the inbox below in this tab; copy the text to send it to the owner so it reaches him even after the tab closes.</p>
     </div>
     <div class="panels">
       <div class="panel">
@@ -455,7 +455,7 @@ footer .barcode{margin:16px auto 0}
           <option>Order question</option>
           <option>Bulk / bigger packs</option>
           <option>Moving supplies quote</option>
-          <option>Premium clone inquiry</option>
+          <option>Premium standalone inquiry</option>
           <option>Something else</option>
         </select>
         <label class="f" for="msgBody">Message</label>
@@ -467,7 +467,7 @@ footer .barcode{margin:16px auto 0}
       </div>
       <div class="panel">
         <h3>Inbox <span class="mono" id="inboxCount">(0)</span></h3>
-        <p>Newest first. Orders and clone inquiries land here too.</p>
+        <p>Newest first. Orders and standalone inquiries land here too.</p>
         <div id="inbox"></div>
         <div class="empty" id="inboxEmpty">No messages yet in this tab.</div>
       </div>
@@ -493,21 +493,21 @@ footer .barcode{margin:16px auto 0}
   <!-- CLONE FOR SALE -->
   <section id="clone">
     <div class="sec-head">
-      <h2>Premium clone — for sale</h2>
-      <p>Want this exact business under your own name? A premium clone of this store is for sale. Brian keeps this store; the buyer gets their own copy to run.</p>
+      <h2>Premium standalone — for sale</h2>
+      <p>Want this exact business under your own name? A premium standalone version of this store is for sale. Brian keeps this store; the buyer gets their own store to run.</p>
     </div>
     <div class="clone">
       <div class="clone-head">
-        <span class="for-sale">For Sale — Premium Clone</span>
+        <span class="for-sale">For Sale — Premium Standalone</span>
         <h3>Your own Packaging &amp; Moving Supplies store, ready to sell</h3>
-        <p>A complete clone of this store — same catalog, same boards, same mentor — rebranded with your name and your Venmo. Built on the bulk-to-small-pack model: buy cases, sell 25/50 packs at $7–$10 to sellers who reorder every week.</p>
+        <p>A complete standalone store — same catalog, same boards, same mentor — rebranded with your name and your Venmo. Built on the bulk-to-small-pack model: buy cases, sell 25/50 packs at $7–$10 to sellers who reorder every week.</p>
         <div class="clone-price">$2,500 <span>one-time — top of the pre-revenue store range</span></div>
       </div>
       <div class="clone-body">
         <div>
           <h4>What the buyer gets</h4>
           <ul>
-            <li>Full store clone: poly mailers, bubble mailers, thermal labels, boxes, tape, protection and moving material</li>
+            <li>Full standalone store: poly mailers, bubble mailers, thermal labels, boxes, tape, protection and moving material</li>
             <li>Gold home-screen setup box with your name and your Venmo</li>
             <li>Owner mailbox and order board with big still-to-fill count</li>
             <li>AI mentor that answers sizing, packing and moving questions</li>
@@ -522,14 +522,14 @@ footer .barcode{margin:16px auto 0}
             <li>This is a brand-new, pre-revenue store — priced on setup value, not past profit. No sales are promised.</li>
             <li>You supply your own stock: bulk cases of mailers, labels and boxes from your own supplier accounts.</li>
             <li>Payments go to your own Venmo. You confirm orders and shipping with your customers.</li>
-            <li>Brian's store, name and customers stay Brian's. The clone is yours to brand and grow.</li>
+            <li>Brian's store, name and customers stay Brian's. The standalone store is yours to brand and grow.</li>
           </ul>
           <label class="f" for="cloneName">Your name</label>
           <input id="cloneName" type="text" placeholder="Full name" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)" />
           <label class="f" for="cloneContact">Phone or email</label>
           <input id="cloneContact" type="text" placeholder="How Brian reaches you" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)" />
           <div class="btn-row">
-            <button class="btn btn-gold" type="button" id="cloneInquiry">Ask about the clone — $2,500</button>
+            <button class="btn btn-gold" type="button" id="cloneInquiry">Ask about the standalone — $2,500</button>
             <button class="btn btn-plain" type="button" id="copyClone">Copy inquiry text</button>
           </div>
           <div class="notice" id="cloneNotice" aria-live="polite"></div>
@@ -1075,19 +1075,19 @@ $("inbox").addEventListener("click", function(e){
 /* ---------- clone inquiry ---------- */
 function cloneText(){
   var name=$("cloneName").value.trim(), contact=$("cloneContact").value.trim();
-  return "Premium Clone Inquiry — Packaging & Moving Supplies Store ($2,500)"
+  return "Premium Standalone Inquiry — Packaging & Moving Supplies Store ($2,500)"
     + "\nName: " + (name || "(add your name)")
     + "\nContact: " + (contact || "(add phone or email)")
-    + "\nI want to talk about buying the premium clone of the Second Chance Packaging and Moving Supplies store, rebranded with my name and my Venmo.";
+    + "\nI want to talk about buying the premium standalone Second Chance Packaging and Moving Supplies store, rebranded with my name and my Venmo.";
 }
 $("cloneInquiry").addEventListener("click", function(){
   var name=$("cloneName").value.trim(), contact=$("cloneContact").value.trim();
   if(!name || !contact){ toast("Add your name and contact so Brian can reach you"); return; }
-  addMessage("Premium clone inquiry — " + name, cloneText());
-  $("cloneNotice").textContent = "Inquiry is in the owner mailbox. Copy the inquiry text and send it to Brian to start the conversation. Price: $2,500 one-time. Brian's store stays Brian's — the clone is rebranded as yours.";
-  toast("Clone inquiry sent to mailbox");
+  addMessage("Premium standalone inquiry — " + name, cloneText());
+  $("cloneNotice").textContent = "Inquiry is in the owner mailbox. Copy the inquiry text and send it to Brian to start the conversation. Price: $2,500 one-time. Brian's store stays Brian's — the standalone store is rebranded as yours.";
+  toast("Standalone inquiry sent to mailbox");
 });
-$("copyClone").addEventListener("click", function(){ copyText(cloneText(), "Clone inquiry text copied"); });
+$("copyClone").addEventListener("click", function(){ copyText(cloneText(), "Standalone inquiry text copied"); });
 
 /* ---------- Hana mentor ---------- */
 var QUICK = [
@@ -1108,7 +1108,7 @@ var ANSWERS = [
  {keys:["reorder","restock","run out","when should"],
   text:"Reorder when a size drops under two small packs on your shelf — sellers who find you stocked become repeat buyers. The fastest movers are 10×13″ poly mailers, #0 and #2 bubble mailers, and 4×6″ thermal labels. If you ship daily, the 100-pack of 10×13″ and the 500-roll of labels give you the best per-piece price without storing a 1,000-count case."},
  {keys:["business","small-pack","small pack","markup","profit","bulk","clone","sell"],
-  text:"Here's the model: a bulk case of 1,000 10×13″ poly mailers often costs about $40–$60 wholesale — roughly 4–6¢ each. Home sellers don't want to store 1,000, so they gladly pay $7–$10 for a pack of 25 or 50. Count them out, band them, ship them. No regulation headaches, no expiration, and sellers reorder every week. Want your own store like this one? The premium clone is for sale at $2,500 — see the Clone for Sale section."},
+  text:"Here's the model: a bulk case of 1,000 10×13″ poly mailers often costs about $40–$60 wholesale — roughly 4–6¢ each. Home sellers don't want to store 1,000, so they gladly pay $7–$10 for a pack of 25 or 50. Count them out, band them, ship them. No regulation headaches, no expiration, and sellers reorder every week. Want your own store like this one? The premium standalone store is for sale at $2,500 — see the Standalone for Sale section."},
  {keys:["label","printer","thermal","rollo","zebra","munbyn"],
   text:"Most shipping label printers — Rollo, Munbyn, Zebra and similar — take 4×6″ thermal labels. Rolls of 250 ($9.99) suit most sellers; the 500-roll ($16.99) is better per label if you ship daily. If your printer feeds from behind, choose the fanfold stack. Thermal means no ink, ever — the printer burns the image into the label."},
  {keys:["venmo","pay","payment","order"],
