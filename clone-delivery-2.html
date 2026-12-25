@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Second Chance Delivery Clone 2 — For Sale $1,250</title>
+<title>Second Chance Delivery Standalone 2 — For Sale $1,250</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ a{color:inherit}
 
 /* hero */
 .hero{color:#fff;padding:44px 0 8px;position:relative;overflow:hidden}
-.hero .clone{display:inline-block;border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;
+.hero .standalone{display:inline-block;border:1.5px solid var(--gold);color:var(--gold2);border-radius:999px;
   padding:6px 14px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:18px 0 14px;font-weight:900}
 .hero h1 .accent{color:var(--gold)}
@@ -124,20 +124,20 @@ footer a{color:var(--gold2)}
 </style>
 </head>
 <body>
-<div style="background:#b3001b;color:#fff;text-align:center;padding:12px 16px;font-family:system-ui,sans-serif;font-size:17px;font-weight:700">&#127876; Christmas half-off — was $2,500, now $1,250 through Dec 25 &#127876;</div>
+<div style="background:#b3001b;color:#fff;text-align:center;padding:12px 16px;font-family:system-ui,sans-serif;font-size:17px;font-weight:700">Family Emergency price — was $2,500, now $1,250 — or make me an offer — every offer gets an answer, and I decide</div>
 
 <div class="salebar" role="region" aria-label="For sale">
-  <div><span class="tag">For Sale · Clone 2</span> &nbsp;<span class="price">$1,250</span></div>
+  <div><span class="tag">For Sale · Standalone 2</span> &nbsp;<span class="price">$1,250</span></div>
   <a href="#offer">Make an offer</a>
 </div>
 
 <div class="wrap">
   <header class="hero">
-    <span class="clone">Second Chance Delivery · Clone 2 of 2</span>
+    <span class="standalone">Second Chance Delivery · Standalone 2 of 2</span>
     <h1>Own a delivery<br>business that's<br><span class="accent">already built.</span></h1>
     <p class="lede">A complete, premium delivery operation — customer ordering, a live order board,
       driver check-in, and owner mailbox — wired to a live backend and ready for its new owner.
-      Built by Brian J Woods. The original Second Chance Delivery stays Brian's; this clone is yours to run.</p>
+      Built by Brian J Woods. The original Second Chance Delivery stays Brian's; this standalone business is yours to run.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#offer">Make an offer — $1,250</a>
       <a class="btn btn-ghost" href="#order">Try the live order form</a>
@@ -163,7 +163,7 @@ footer a{color:var(--gold2)}
   <section class="card" aria-labelledby="honest-h">
     <h2 id="honest-h">Straight talk before you buy</h2>
     <div class="honest">
-      <strong>This clone is pre-revenue.</strong> It has no sales history, no customer list, and
+      <strong>This standalone is pre-revenue.</strong> It has no sales history, no customer list, and
       <strong>no income is guaranteed</strong> — what it earns depends on the owner who runs it.
       You're buying the built business: the ordering page, live order board, driver check-in,
       owner mailbox, and the pricing model below, all working today. Brian's original
@@ -239,7 +239,7 @@ footer a{color:var(--gold2)}
     <div class="board-head">
       <div>
         <h2 id="board-h">Owner board</h2>
-        <p class="sub" style="margin:0">Live from the backend — orders, mailbox, and checked-in drivers for this clone.</p>
+        <p class="sub" style="margin:0">Live from the backend — orders, mailbox, and checked-in drivers for this standalone business.</p>
       </div>
       <div class="bigcount"><b id="stillCount">–</b><span>Still to fill</span></div>
     </div>
@@ -255,9 +255,9 @@ footer a{color:var(--gold2)}
 
   <section class="card" id="offer" aria-labelledby="offer-h">
     <h2 id="offer-h">Make an offer</h2>
-    <p class="sub">Asking price is <strong>$1,250</strong> for Clone 2, sold by <strong>Brian J Woods</strong>.
+    <p class="sub">Asking price is <strong>$1,250</strong> for Standalone 2, sold by <strong>Brian J Woods</strong>.
       Send your offer here — it lands in the owner mailbox above — or text Brian directly at
-      <a href="sms:+17658398707"><strong>765-839-8707</strong></a>. Serious offers only; the clone
+      <a href="sms:+17658398707"><strong>765-839-8707</strong></a>. Serious offers only; the standalone business
       transfers to the buyer once payment is confirmed with Brian.</p>
     <form id="offerForm">
       <div class="row">
@@ -275,7 +275,7 @@ footer a{color:var(--gold2)}
   <footer>
     <p class="faith">"I give God all the glory and I couldn't do it without him"</p>
     <p>— Brian J Woods, Second Chance<br>
-    Second Chance Delivery Clone 2 · For sale $1,250 · Pre-revenue, no income guaranteed<br>
+    Second Chance Delivery Standalone 2 · For sale $1,250 · Pre-revenue, no income guaranteed<br>
     Questions? Text Brian at <a href="sms:+17658398707">765-839-8707</a></p>
   </footer>
 </div>
@@ -343,7 +343,7 @@ footer a{color:var(--gold2)}
       " | TIP: " + money(tip) + " | DRIVER EARNS: " + money(p.driver);
     showNote("orderNote", "wait", "Sending your order to the live board…");
     api("/api/orders", { method:"POST", body:{
-      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Standalone 2",
       customer: f.customer.value.trim(), customerName: f.customer.value.trim(),
       phone: f.phone.value.trim(), storeName: f.store.value.trim(), pickupStore: f.store.value.trim(),
       items: packed, address: f.address.value.trim(), total: p.total, tip: tip, pay: p.driver,
@@ -368,7 +368,7 @@ footer a{color:var(--gold2)}
     var f = ev.target;
     showNote("checkinNote", "wait", "Checking you in…");
     api("/api/drivers/checkin", { method:"POST", body:{
-      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Standalone 2",
       name: f.name.value.trim(), driverName: f.name.value.trim(),
       phone: f.phone.value.trim(), vehicle: f.vehicle.value,
       area: f.area.value.trim(), status: "checked",
@@ -385,12 +385,12 @@ footer a{color:var(--gold2)}
   $("offerForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var f = ev.target, amount = num(f.amount.value);
-    var packed = "MAILBOX: OFFER $" + amount.toLocaleString() + " for Second Chance Delivery Clone 2" +
+    var packed = "MAILBOX: OFFER $" + amount.toLocaleString() + " for Second Chance Delivery Standalone 2" +
       " | FROM: " + f.name.value.trim() + " | CONTACT: " + f.contact.value.trim() +
       " | MESSAGE: " + (f.message.value.trim() || "—");
     showNote("offerNote", "wait", "Sending your offer to Brian…");
     api("/api/orders", { method:"POST", body:{
-      store: STORE, storeId: STORE, business: "Second Chance Delivery Clone 2",
+      store: STORE, storeId: STORE, business: "Second Chance Delivery Standalone 2",
       customer: f.name.value.trim(), customerName: f.name.value.trim(),
       phone: f.contact.value.trim(), storeName: "Owner mailbox — offer",
       items: packed, address: "—", total: amount, status: "Offer",
@@ -398,7 +398,7 @@ footer a{color:var(--gold2)}
         message: f.message.value.trim() }
     }}).then(function(){
       showNote("offerNote", "ok", "✓ <strong>Offer sent to Brian J Woods.</strong> It is in the owner mailbox above. " +
-        "For a faster answer, text Brian at 765-839-8707 and mention Clone 2.");
+        "For a faster answer, text Brian at 765-839-8707 and mention Standalone 2.");
       f.reset(); f.amount.value = 1250; sync();
     }).catch(function(){
       showNote("offerNote", "wait", "⏳ The backend didn't answer yet — it may still be waking up. " +
@@ -437,7 +437,7 @@ footer a{color:var(--gold2)}
     var list = $("boardList"), html = "";
 
     if (view === "orders"){
-      if (!real.length) html = '<div class="empty">No orders yet on this clone. Place one with the form above and it appears here live.</div>';
+      if (!real.length) html = '<div class="empty">No orders yet on this standalone business. Place one with the form above and it appears here live.</div>';
       real.slice().reverse().forEach(function(o){
         var u = unpack(o), st = statusOf(o), d = o.details || {};
         var pill = st === "Delivered" ? "grey" : (st === "Picked up" ? "teal" : "");
@@ -522,7 +522,7 @@ footer a{color:var(--gold2)}
   setInterval(sync, 30000);
 })();
 </script>
-<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this business clone — $1,250 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $1,250 on Square</a></section><!--/SQUARE-PAY-->
+<!--SQUARE-PAY--><section style="max-width:900px;margin:24px auto;padding:20px;text-align:center;font-family:system-ui"><h2>Buy this standalone business — $1,250 with Square</h2><p>Pay securely with Square. Everything Square, no Stripe.</p><a href="https://square.link/u/jfotHoPc" target="_blank" rel="noopener" style="display:inline-block;margin:6px;padding:14px 20px;background:#000;color:#fff;border-radius:10px;font-weight:700;text-decoration:none">Pay $1,250 on Square</a></section><!--/SQUARE-PAY-->
 <!-- DEPOSIT-FIRST BUSINESS SALE — added Dec 22, 2026 per Brian's standing rule: deposit first, nothing transfers until paid in full -->
 <style>
 #dp-wrap{max-width:1100px;margin:24px auto;padding:0 16px;font-family:inherit}
@@ -537,17 +537,17 @@ footer a{color:var(--gold2)}
 <div id="dp-wrap"><section class="dp-card">
 <h2>Buy This Business — Deposit First, Then a Payment Plan</h2>
 <p class="dp-rule"><b>DEPOSIT FIRST — Brian's rule on every sale: your deposit is paid before anything is shipped or transferred to you. Nothing is handed over on a promise. The business, files, and store transfer to you ONLY when the full price is paid. If a payment is missed, the plan pauses and no transfer happens until the balance is $0.</b></p>
-<p><b>Option 1 — Pay in full:</b> $1,250 Christmas price (through Dec 25, 2026) or the regular $2,500 price after Dec 25. Pay by Square or Venmo @Brian-Woods-504 to Brian J Woods. This business is honestly pre-revenue — no income is promised or guaranteed.</p>
+<p><b>Option 1 — Pay in full:</b> $1,250 Family Emergency price (regular price $2,500) — or make me an offer — every offer gets an answer, and I decide. Pay by Square or Venmo @Brian-Woods-504 to Brian J Woods. This business is honestly pre-revenue — no income is promised or guaranteed.</p>
 <p><b>Option 2 — Deposit + payment plan (same total, nothing added):</b></p>
-<p>Christmas price plan (through Dec 25, 2026): <b>$250 deposit</b> to start, then <b>$125 a month for 8 months</b> ($250 + 8 × $125 = $1,250 total).<br>
+<p>Family Emergency price plan: <b>$250 deposit</b> to start, then <b>$125 a month for 8 months</b> ($250 + 8 × $125 = $1,250 total).<br>
 Regular price plan: <b>$500 deposit</b> to start, then <b>$250 a month for 8 months</b> ($500 + 8 × $250 = $2,500 total).</p>
 <p>Payments are due on the same day of each month as your deposit date. Payments go through the real rails — Square or Venmo to Brian — <b>this page only tracks your schedule, it never holds your money.</b></p>
 <h3>Send a Purchase Offer</h3>
 <label>Your name</label><input id="dp-bname">
 <label>Phone or email</label><input id="dp-bcontact">
 <label>Plan</label><select id="dp-bplan">
-<option value="full1250">Full payment — $1,250 Christmas price up front (through Dec 25, 2026)</option>
-<option value="sched1250">Deposit + plan — $250 deposit, then $125/month for 8 months ($1,250 Christmas total)</option>
+<option value="full1250">Full payment — $1,250 Family Emergency price up front</option>
+<option value="sched1250">Deposit + plan — $250 deposit, then $125/month for 8 months ($1,250 Family Emergency total)</option>
 <option value="full2500">Full payment — $2,500 regular price up front</option>
 <option value="sched2500">Deposit + plan — $500 deposit, then $250/month for 8 months ($2,500 regular total)</option>
 </select>
@@ -560,7 +560,7 @@ Regular price plan: <b>$500 deposit</b> to start, then <b>$250 a month for 8 mon
 <h4>Add a Buyer Manually</h4>
 <input id="dp-sbuyer" placeholder="Buyer name">
 <select id="dp-splan">
-<option value="full1250">Full payment $1,250 (Christmas)</option>
+<option value="full1250">Full payment $1,250 (Family Emergency price)</option>
 <option value="sched1250">Plan: $250 deposit + $125/mo x 8 ($1,250)</option>
 <option value="full2500">Full payment $2,500</option>
 <option value="sched2500">Plan: $500 deposit + $250/mo x 8 ($2,500)</option>
@@ -569,7 +569,7 @@ Regular price plan: <b>$500 deposit</b> to start, then <b>$250 a month for 8 mon
 </section></div>
 <script>
 var DP_STORE="clone-delivery-2";
-var DP_PLANS={full1250:{total:1250,text:"Full payment: $1,250 Christmas price up front"},sched1250:{total:1250,text:"Deposit + plan: $250 deposit first, then $125/month for 8 months = $1,250 Christmas total"},full2500:{total:2500,text:"Full payment: $2,500 regular price up front"},sched2500:{total:2500,text:"Deposit + plan: $500 deposit first, then $250/month for 8 months = $2,500 regular total"}};
+var DP_PLANS={full1250:{total:1250,text:"Full payment: $1,250 Family Emergency price up front"},sched1250:{total:1250,text:"Deposit + plan: $250 deposit first, then $125/month for 8 months = $1,250 Family Emergency total"},full2500:{total:2500,text:"Full payment: $2,500 regular price up front"},sched2500:{total:2500,text:"Deposit + plan: $500 deposit first, then $250/month for 8 months = $2,500 regular total"}};
 var dpSales=[];try{dpSales=JSON.parse(localStorage.getItem("dp-sales-"+DP_STORE)||"[]")}catch(e){dpSales=[]}
 function dpEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function dpSave(){try{localStorage.setItem("dp-sales-"+DP_STORE,JSON.stringify(dpSales))}catch(e){}}
