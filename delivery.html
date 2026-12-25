@@ -671,6 +671,7 @@ input,select,textarea{font-size:16px}
   <div class="wrap">
     <h1>Second Chance <span>Delivery</span> — Driver App</h1>
     <p>Now hiring drivers <strong>worldwide — any country, any city</strong> where a cleared local driver is available. <strong>Curbside pickup model:</strong> customers order and pay up front on this page, the store&rsquo;s employees pick and pack every order ready to go — drivers only pull up to the curb, get the packed bags handed out, and deliver. No parking, no going inside, no shopping the aisles. Felony records welcome — a record does not disqualify you. <strong>Honest worldwide promise:</strong> this app works anywhere in the world, but an order can only be delivered where a cleared driver has signed up and set themselves Available for that country / city — it is <strong>not</strong> instant everywhere, and this page never shows fake global driver counts.</p>
+    <p><strong>For customers:</strong> order from a local store on this page and, where a cleared driver covers your area, a safety-checked W-2 Second Chance driver brings it to your door — $4.99 delivery + 10% service, minimums $25 fast food / $35 groceries and retail, and your full price shows before you pay. If no driver covers your area yet, you are warned before paying and offered the waitlist. <strong>For local shops and restaurants:</strong> partner with us and offer your customers delivery without hiring a driver of your own — it costs your business nothing to join and nothing per order. See <a href="#partners">For Local Shops</a> below.</p>
     <div class="top-actions">
       <a class="btn btn-orange" href="#apply">Driver Application ↓</a>
       <a class="btn btn-green" href="#checkin">Driver Check In ↓</a>
@@ -1576,7 +1577,7 @@ input,select,textarea{font-size:16px}
         </div>
         <div class="panel" style="margin-top:16px;background:var(--green);color:#fff;border:none">
           <h3 style="color:#fff">What Your Driver Earns</h3>
-          <p style="margin:0;font-weight:600">Your driver is paid the delivery fee share on your order <strong>plus 100% of your tip</strong> — with a guaranteed <strong>minimum of $8.00 pay per delivery</strong>. Every order pays the $4.99 delivery fee, so your driver earns their share on every run.</p>
+          <p style="margin:0;font-weight:600">Your driver is paid the delivery fee share on your order <strong>plus 100% of your tip</strong> — with a guaranteed <strong>minimum of $8.00 pay per delivery</strong>. Every order pays the $4.99 delivery fee, so your driver earns their share on every run. The math at the guaranteed minimum: 5 deliveries in a shift pay at least $40 in delivery pay, plus 100% of every tip on top of that.</p>
         </div>
       </div>
     </div>
@@ -1697,6 +1698,17 @@ input,select,textarea{font-size:16px}
       <p style="margin:0;font-weight:600;max-width:760px">This is your owner portal inside the Manager Board. Use the <strong>Application Board</strong> below to see every applicant on this device, add applicants by hand, tap a name for full details, and move them through hiring. Use <strong>Employee Paperwork / IRS</strong> further down to prepare each hire's W-4 / W-2 worksheet, work the document checklist, and jump to the official IRS, USCIS, Indiana, and SSA filing sites.</p>
       <button type="button" class="btn btn-gold" style="margin-top:14px" onclick="openGuide()">Summon the AI Guide — I Need Help</button>
       <p style="margin:8px 0 0;font-weight:600;font-size:14px;opacity:.92">Stuck on anything — an order, a payout, paperwork? Summon the guide and it walks you through it step by step, using what's on your board right now. The orange <strong>AI Guide</strong> button stays at the bottom of your screen on every part of this page, too.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;border:2px solid var(--green)">
+      <p style="margin:0 0 4px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--orange)">Live Orders — Owner Unlock</p>
+      <h3 style="font-size:22px;margin:0 0 6px">Load Orders From the Server</h3>
+      <p class="small" style="margin-top:0">Orders placed from other phones live on the Second Chance server, not on this device. Enter your owner code to load them onto this board. The code stays in this page's memory only — it is never saved on the device.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <div style="flex:1 1 200px"><label for="ownerCode" style="margin-top:0">Owner code — Brian only</label><input type="password" id="ownerCode" placeholder="Your owner code" autocomplete="off"></div>
+        <button class="btn btn-gold" type="button" onclick="unlockLiveBoard()">🔓 Load my live orders</button>
+      </div>
+      <p class="small" id="liveBoardStatus" style="margin:8px 0 0" aria-live="polite">Locked. Enter your owner code to load live orders from the server.</p>
     </div>
 
     <div class="stat-row">
@@ -4772,6 +4784,7 @@ document.addEventListener('keydown', function(e){
   var STORE = "delivery";
   var OTHER_STORES = ["finds","farm","packaging","workbench","publishing","travel","schools"];
   var lastOk = 0, syncing = false, pendingCheckin = null, empSig = "", drvSig = {};
+  var ownerCodeValue = ""; /* owner code lives in page memory only — never saved on the device */
 
   function $(id){ return document.getElementById(id); }
   function escHtml(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s); }
@@ -4820,6 +4833,7 @@ document.addEventListener('keydown', function(e){
     var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 70000) : null;
     var init = {method: opts.method || "GET", headers: {"Content-Type": "application/json"}};
+    if(ownerCodeValue) init.headers["X-Owner-Code"] = ownerCodeValue;
     if(opts.body) init.body = JSON.stringify(opts.body);
     if(ctrl) init.signal = ctrl.signal;
     return fetch(API + path, init).then(function(res){
@@ -5177,6 +5191,26 @@ document.addEventListener('keydown', function(e){
     }).catch(function(){
       setStatus("wait", wakingMsg());
       if(typeof toast === "function") toast("Backend did not answer yet — your entries are still in the form. Wait a moment and tap Save again.");
+    });
+  };
+
+  /* ---- owner unlock: load live backend orders onto the board ---- */
+  window.unlockLiveBoard = function(){
+    var el = $("ownerCode"), st = $("liveBoardStatus");
+    ownerCodeValue = (el && el.value || "").trim();
+    if(!ownerCodeValue){ if(st) st.textContent = "Enter your owner code first, then tap Load my live orders."; return; }
+    if(st) st.textContent = "Loading live orders… if the server was asleep this can take up to a minute.";
+    api("/api/orders?store=" + STORE).then(function(d){
+      mergeOrders(listFrom(d, "orders"));
+      if(st) st.textContent = "Live orders loaded — your server orders are merged onto the board below, and the board keeps syncing with your code.";
+      syncAll();
+    }).catch(function(err){
+      if(err && (err.status === 401 || err.status === 403)){
+        ownerCodeValue = "";
+        if(st) st.textContent = "That owner code didn't work — check it and try again.";
+      } else if(st){
+        st.textContent = "Couldn't reach the live order system — the free server may still be waking up. Wait a few seconds and tap Load my live orders again.";
+      }
     });
   };
 
