@@ -134,6 +134,8 @@
       .seg button.sel { background: var(--green-500); border-color: #0d6e33; color: #fff; }
       .seg button .sub { display: block; font-size: .7rem; font-weight: 600; opacity: .85; margin-top: 1px; }
       .note { font-size: .88rem; opacity: .88; margin: 8px 2px 0; line-height: 1.45; min-height: 1.2em; }
+      .note.err { color: #ff9d94; opacity: 1; font-weight: 700; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 
       .card {
         background: var(--paper); color: var(--ink); border-radius: 18px;
@@ -220,6 +222,9 @@
       <section class="block">
         <h2>Choose a picture</h2>
         <div class="pic-grid" id="picGrid"></div>
+        <p class="note">Your photo stays on your phone — it's cut into pieces right here and never uploaded.</p>
+        <p class="note err hidden" id="photoMsg" role="status"></p>
+        <input type="file" id="photoInput" accept="image/*" class="visually-hidden" aria-label="Choose a photo for your puzzle" />
       </section>
 
       <section class="block">
@@ -442,6 +447,40 @@
       if (secs <= par && drags <= dragPar) return 3;
       if (secs <= par * 1.6 && drags <= dragPar * 1.6) return 2;
       return 1;
+    }
+
+    // ---------- custom photo ("Your Photo") ----------
+    // Brian may later put custom photos behind Premium; this one flag is
+    // the only switch. false = free for everyone (today's setting).
+    var CUSTOM_PHOTO_PREMIUM = false;
+    // Photos are shrunk to at most this many pixels on the long edge before
+    // being cut into pieces, so piece rendering stays smooth.
+    var CUSTOM_PHOTO_MAX_EDGE = 1600;
+
+    function customPhotoAllowed(premiumActive) {
+      return !CUSTOM_PHOTO_PREMIUM || !!premiumActive;
+    }
+
+    // The largest centered rectangle of an imgW x imgH image whose aspect
+    // (w / h) equals targetAspect — the source rect to draw from so the
+    // photo fills the board with no stretching.
+    function cropRectFor(imgW, imgH, targetAspect) {
+      var sw, sh;
+      if (imgW / imgH > targetAspect) { sh = imgH; sw = Math.round(imgH * targetAspect); }
+      else { sw = imgW; sh = Math.round(imgW / targetAspect); }
+      if (sw > imgW) sw = imgW;
+      if (sh > imgH) sh = imgH;
+      if (sw < 1) sw = 1;
+      if (sh < 1) sh = 1;
+      return { sx: Math.floor((imgW - sw) / 2), sy: Math.floor((imgH - sh) / 2), sw: sw, sh: sh };
+    }
+
+    // Size an image so its long edge is at most maxEdge; never enlarges.
+    function downscaleSize(imgW, imgH, maxEdge) {
+      var longEdge = Math.max(imgW, imgH);
+      if (longEdge <= maxEdge) return { w: imgW, h: imgH };
+      var scale = maxEdge / longEdge;
+      return { w: Math.max(1, Math.round(imgW * scale)), h: Math.max(1, Math.round(imgH * scale)) };
     }
     /*__PURE_END__*/
     </script>
@@ -797,6 +836,35 @@
         gull(ctx, w * 0.66, h * 0.14, w * 0.024, 'rgba(55,71,79,0.75)');
       }
 
+      // The player's own photo, held in memory for this session only. It is
+      // never saved to localStorage and never leaves the device.
+      var customPhoto = { src: null };
+
+      function drawPhotoPlaceholder(c2, w, h) {
+        rect(c2, 0, 0, w, h, grad(c2, 0, 0, 0, h, [[0, '#14604a'], [1, '#0b3d2e']]));
+        // simple camera glyph
+        var bw = w * 0.52, bh = h * 0.40, bx = (w - bw) / 2, by = (h - bh) / 2 + h * 0.02;
+        c2.strokeStyle = '#f2b134';
+        c2.lineWidth = Math.max(2, w * 0.012);
+        c2.strokeRect(bx, by, bw, bh);
+        c2.beginPath(); c2.arc(w / 2, by + bh / 2, bh * 0.30, 0, Math.PI * 2); c2.stroke();
+        c2.strokeRect(bx + bw * 0.38, by - bh * 0.16, bw * 0.24, bh * 0.16);
+        c2.fillStyle = 'rgba(255,248,236,0.92)';
+        c2.font = '700 ' + Math.round(h * 0.085) + 'px system-ui, sans-serif';
+        c2.textAlign = 'center';
+        c2.fillText('Tap to add yours', w / 2, by + bh + h * 0.17);
+      }
+
+      // Draws the loaded photo center-cropped to the target's aspect, the
+      // same contract the built-in scenes follow. Falls back to the
+      // placeholder when no photo has been picked yet.
+      function drawCustomScene(c2, w, h) {
+        var src = customPhoto.src;
+        if (!src) { drawPhotoPlaceholder(c2, w, h); return; }
+        var r = cropRectFor(src.width, src.height, w / h);
+        c2.drawImage(src, r.sx, r.sy, r.sw, r.sh, 0, 0, w, h);
+      }
+
       var PICS = [
         { name: 'Sunrise Barn', premium: false, draw: drawBarn },
         { name: 'Lighthouse', premium: false, draw: drawLighthouse },
@@ -805,6 +873,12 @@
         { name: 'Ocean Pier', premium: true, draw: drawPier },
         { name: 'Church on the Hill', premium: true, draw: drawChurch }
       ];
+
+      // The Daily Challenge only ever uses the built-in pictures, so it is
+      // the same puzzle for everyone, photo or no photo.
+      var BUILTIN_PIC_COUNT = PICS.length;
+      PICS.push({ name: 'Your Photo', premium: false, custom: true, draw: drawCustomScene });
+      var CUSTOM_PIC_INDEX = PICS.length - 1;
 
       // ---------- game state ----------
       var LOGW = 1000, MARGIN = 28, TRAY_H = 440;
@@ -1070,10 +1144,11 @@
         G.finishedAt = performance.now();
         var secs = elapsed();
         if (navigator.vibrate) { try { navigator.vibrate([40, 60, 40]); } catch (e) {} }
-        // best time per level
-        var prevBest = store.best[G.level];
+        // best time per level — Your Photo keeps its own best, keyed 'custom'
+        var bestKey = G.pic === CUSTOM_PIC_INDEX ? 'custom' : G.level;
+        var prevBest = store.best[bestKey];
         var newBest = false;
-        if (!prevBest || secs < prevBest) { store.best[G.level] = Math.round(secs); lsSet('jg_best', store.best); newBest = true; }
+        if (!prevBest || secs < prevBest) { store.best[bestKey] = Math.round(secs); lsSet('jg_best', store.best); newBest = true; }
         // entries
         var earned = 1;
         store.entries += 1;
@@ -1099,7 +1174,7 @@
         showOverlay(
           G.daily ? 'Daily Challenge complete!' : 'Puzzle complete!',
           stars,
-          'Finished in ' + fmt(secs) + ' with ' + G.drags + ' drags.' + (newBest ? ' That is a new best time for ' + LEVELS[G.level].label + '!' : ''),
+          'Finished in ' + fmt(secs) + ' with ' + G.drags + ' drags.' + (newBest ? ' That is a new best time for ' + (G.pic === CUSTOM_PIC_INDEX ? 'Your Photo' : LEVELS[G.level].label) + '!' : ''),
           sub,
           'Play again'
         );
@@ -1187,7 +1262,7 @@
         }
         document.getElementById('hudPlaced').textContent = G.placed + ' / ' + G.pieces.length;
         document.getElementById('hudDrags').textContent = G.drags;
-        var b = store.best[G.level];
+        var b = store.best[G.pic === CUSTOM_PIC_INDEX ? 'custom' : G.level];
         document.getElementById('hudBest').textContent = b ? fmt(b) : '—';
       }
       function syncPickers() {
@@ -1212,6 +1287,7 @@
 
       // picture picker with live canvas thumbnails
       var picGrid = document.getElementById('picGrid');
+      var customThumbCtx = null;
       PICS.forEach(function (pic, idx) {
         var d = document.createElement('button');
         d.className = 'pic';
@@ -1219,12 +1295,14 @@
         var cv = document.createElement('canvas');
         cv.width = 168; cv.height = 126;
         pic.draw(cv.getContext('2d'), cv.width, cv.height);
+        if (pic.custom) customThumbCtx = cv.getContext('2d');
         d.appendChild(cv);
         var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = pic.name;
         var tg = document.createElement('span'); tg.className = 'ptag'; tg.setAttribute('data-tag', idx);
-        tg.textContent = pic.premium ? 'Premium' : 'Free';
+        tg.textContent = pic.custom ? 'Stays on your phone' : (pic.premium ? 'Premium' : 'Free');
         d.appendChild(nm); d.appendChild(tg);
         d.addEventListener('click', function () {
+          if (pic.custom) { openPhotoPicker(); return; }
           if (pic.premium && !prem().active) {
             document.getElementById('premiumCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
             flashCodeMsg('That picture is in the Premium Pack — start the free 3-day trial or unlock below.', false);
@@ -1279,10 +1357,86 @@
         draw();
       });
 
+      // ---------- your photo (custom picture) ----------
+      // The photo is read and cut into pieces entirely on this device:
+      // createImageBitmap / object URL only — no upload, no network call,
+      // and the image itself is never written to localStorage.
+      var photoInput = document.getElementById('photoInput');
+      var photoMsgTimer = 0;
+      function showPhotoError(msg) {
+        var el = document.getElementById('photoMsg');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (photoMsgTimer) clearTimeout(photoMsgTimer);
+        photoMsgTimer = setTimeout(function () { el.classList.add('hidden'); el.textContent = ''; }, 9000);
+      }
+      function openPhotoPicker() {
+        if (!customPhotoAllowed(prem().active)) {
+          document.getElementById('premiumCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          flashCodeMsg('Your Photo is part of the Premium Pack — start the free 3-day trial or unlock below.', false);
+          return;
+        }
+        photoInput.click();
+      }
+      function loadViaImageEl(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('photo load failed')); };
+          img.src = url;
+        });
+      }
+      function loadPhotoFile(file) {
+        if (window.createImageBitmap) {
+          try {
+            // imageOrientation 'from-image' honours the photo's EXIF rotation.
+            return Promise.resolve(createImageBitmap(file, { imageOrientation: 'from-image' }))
+              .catch(function () { return loadViaImageEl(file); });
+          } catch (e) {
+            try {
+              return Promise.resolve(createImageBitmap(file))
+                .catch(function () { return loadViaImageEl(file); });
+            } catch (e2) { return loadViaImageEl(file); }
+          }
+        }
+        return loadViaImageEl(file);
+      }
+      photoInput.addEventListener('change', function () {
+        var file = photoInput.files && photoInput.files[0];
+        photoInput.value = ''; // let the same photo be picked again later
+        if (!file) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          showPhotoError('That file is not a picture. Pick a photo and try again.');
+          return;
+        }
+        loadPhotoFile(file).then(function (img) {
+          if (!img.width || !img.height) {
+            showPhotoError('That picture could not be read. Try another photo.');
+            return;
+          }
+          // Shrink big photos once, up front, so cutting and dragging the
+          // pieces stays smooth. The full photo is kept (uncropped) — each
+          // level center-crops it to its own board shape.
+          var size = downscaleSize(img.width, img.height, CUSTOM_PHOTO_MAX_EDGE);
+          var cv = document.createElement('canvas');
+          cv.width = size.w; cv.height = size.h;
+          cv.getContext('2d').drawImage(img, 0, 0, size.w, size.h);
+          if (img.close) { try { img.close(); } catch (e) {} }
+          customPhoto.src = cv; // session only — never saved, never uploaded
+          if (customThumbCtx) drawCustomScene(customThumbCtx, 168, 126);
+          // A new photo always starts a fresh puzzle with it.
+          startGame(CUSTOM_PIC_INDEX, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
+          document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }).catch(function () {
+          showPhotoError('That picture could not be loaded. Try another photo.');
+        });
+      });
+
       // ---------- daily challenge ----------
       function updateDailyInfo() {
         var today = dateStr(new Date());
-        var dc = dailyConfigJig(today, PICS.length);
+        var dc = dailyConfigJig(today, BUILTIN_PIC_COUNT);
         var done = store.dailyDone === today;
         document.getElementById('dailyInfo').textContent =
           'Today: ' + PICS[dc.pic].name + ' · ' + LEVELS[dc.level].label +
@@ -1291,7 +1445,7 @@
       }
       document.getElementById('btnDaily').addEventListener('click', function () {
         var today = dateStr(new Date());
-        var dc = dailyConfigJig(today, PICS.length);
+        var dc = dailyConfigJig(today, BUILTIN_PIC_COUNT);
         // The daily puzzle plays free even when it lands on a Premium picture.
         startGame(dc.pic, dc.level, 'free', true, dc.seed);
         document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1317,7 +1471,7 @@
           trialBtn.classList.add('hidden');
           trialInfo.textContent = ps.kind === 'family'
             ? 'Family code active: every picture and mode is free forever on this device.'
-            : 'Premium is unlocked on this device. Enjoy all six pictures and every challenge mode.';
+            : 'Premium is unlocked on this device. Enjoy every picture and every challenge mode.';
         } else if (ps.active && ps.kind === 'trial') {
           pill.textContent = 'Premium — free trial';
           pill.classList.add('on');
@@ -1337,10 +1491,13 @@
         // picture locks
         document.querySelectorAll('#picGrid .pic').forEach(function (el) {
           var idx = Number(el.getAttribute('data-pic'));
-          var locked = PICS[idx].premium && !ps.active;
+          var pic = PICS[idx];
+          var locked = pic.custom ? !customPhotoAllowed(ps.active) : (pic.premium && !ps.active);
           el.classList.toggle('locked', locked);
           var tag = el.querySelector('[data-tag]');
-          if (tag) tag.textContent = PICS[idx].premium ? (locked ? 'Premium · Locked' : 'Premium') : 'Free';
+          if (tag) tag.textContent = pic.custom
+            ? (locked ? 'Premium' : 'Stays on your phone')
+            : (pic.premium ? (locked ? 'Premium · Locked' : 'Premium') : 'Free');
         });
       }
       document.getElementById('btnTrial').addEventListener('click', function () {
