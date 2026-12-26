@@ -211,10 +211,11 @@
       <div class="controls">
         <button id="btnNew" class="btn-gold">New Puzzle</button>
         <button id="btnPeek" class="btn-ghost" aria-pressed="true">Peek: On</button>
+        <button id="btnZoom" class="btn-ghost hidden" aria-pressed="false">Zoom: Off</button>
         <button id="btnDaily" class="btn-green">Daily Challenge</button>
       </div>
       <p class="daily-line" id="dailyInfo"></p>
-      <p class="howto">Drag pieces from the tray up to the board. A piece snaps in with a click when it lands in the right spot — then it stays put.</p>
+      <p class="howto">Drag pieces from the tray up to the board. A piece snaps in with a click when it lands in the right spot — then it stays put. Playing Master? Tap Zoom to make the 200 pieces bigger, then drag empty space to look around.</p>
 
       <section class="block">
         <h2>Choose a picture</h2>
@@ -227,6 +228,7 @@
           <button data-level="easy" class="sel">Easy<span class="sub">12 pieces</span></button>
           <button data-level="medium">Medium<span class="sub">24 pieces</span></button>
           <button data-level="hard">Hard<span class="sub">48 pieces</span></button>
+          <button data-level="master">Master<span class="sub">200 pieces</span></button>
         </div>
       </section>
 
@@ -311,14 +313,16 @@
     var LEVELS = {
       easy:   { cols: 4, rows: 3, label: 'Easy' },
       medium: { cols: 6, rows: 4, label: 'Medium' },
-      hard:   { cols: 8, rows: 6, label: 'Hard' }
+      hard:   { cols: 8, rows: 6, label: 'Hard' },
+      master: { cols: 20, rows: 10, label: 'Master' }
     };
     var LEVEL_KEYS = ['easy', 'medium', 'hard'];
 
     // Beat the Clock budgets, in seconds.
-    var CLOCK_BUDGETS = { easy: 300, medium: 720, hard: 1500 };
-    // Speed Run par times, in seconds.
-    var SPEED_PARS = { easy: 240, medium: 600, hard: 1320 };
+    var CLOCK_BUDGETS = { easy: 300, medium: 720, hard: 1500, master: 5400 };
+    // Speed Run par times, in seconds. Master scales Hard's par by piece
+    // count: 1320s / 48 pieces = 27.5s per piece, x 200 pieces = 5500s.
+    var SPEED_PARS = { easy: 240, medium: 600, hard: 1320, master: 5500 };
 
     var TRIAL_MS = 72 * 3600 * 1000;
 
@@ -812,6 +816,22 @@
       var sel = { pic: 0, level: 'easy', mode: 'free' };
       var peekOn = true;
 
+      // View transform for the Master zoom: rendered point = logical * zoom
+      // + (x, y), all in logical units under the canvas scale. zoom 1 = off.
+      var view = { zoom: 1, x: 0, y: 0 };
+      var panDrag = null;
+      function clampView() {
+        if (!G) { view.x = 0; view.y = 0; return; }
+        view.x = Math.min(0, Math.max(LOGW * (1 - view.zoom), view.x));
+        view.y = Math.min(0, Math.max(G.logH * (1 - view.zoom), view.y));
+      }
+      function resetView() {
+        view.zoom = 1; view.x = 0; view.y = 0; panDrag = null;
+        var zb = document.getElementById('btnZoom');
+        zb.textContent = 'Zoom: Off';
+        zb.setAttribute('aria-pressed', 'false');
+      }
+
       function fmt(secs) {
         secs = Math.max(0, Math.floor(secs));
         var m = Math.floor(secs / 60), s = secs % 60;
@@ -830,8 +850,11 @@
         var cellW = boardW / cols, cellH = cellW;
         var boardH = cellH * rows;
         var knob = cellW * 0.24;
+        // Master scatters 200 pieces, so its tray is much taller than the
+        // standard one; the page (and the Zoom pan) covers the extra room.
+        var trayH = levelKey === 'master' ? 780 : TRAY_H;
         var trayY = MARGIN + boardH + 26;
-        var logH = trayY + TRAY_H + MARGIN;
+        var logH = trayY + trayH + MARGIN;
 
         var rng = mulberry32(seed);
         var edges = makeEdges(cols, rows, rng);
@@ -861,13 +884,13 @@
         }
         pieces.forEach(function (p) {
           p.x = MARGIN + rng() * Math.max(10, boardW - boxW);
-          p.y = trayY + 10 + rng() * Math.max(10, TRAY_H - boxH - 16);
+          p.y = trayY + 10 + rng() * Math.max(10, trayH - boxH - 16);
         });
 
         G = {
           pic: picIdx, level: levelKey, mode: mode, daily: !!isDaily,
           cols: cols, rows: rows, cellW: cellW, cellH: cellH, knob: knob,
-          boardW: boardW, boardH: boardH, trayY: trayY, logH: logH,
+          boardW: boardW, boardH: boardH, trayY: trayY, trayH: trayH, logH: logH,
           scene: scene, pieces: pieces, placed: 0, drags: 0,
           startedAt: performance.now(), finishedAt: 0, over: false, won: false,
           drag: null
@@ -880,6 +903,7 @@
         canvas.style.aspectRatio = LOGW + ' / ' + logH;
 
         hideOverlay();
+        resetView();
         syncPickers();
         updateNowPlaying();
         updateHUD();
@@ -891,6 +915,8 @@
         if (!G) return;
         var s = canvas.width / LOGW;
         ctx.setTransform(s, 0, 0, s, 0, 0);
+        ctx.translate(view.x, view.y);
+        ctx.scale(view.zoom, view.zoom);
         // table
         ctx.fillStyle = '#0a3527';
         ctx.fillRect(0, 0, LOGW, G.logH);
@@ -920,9 +946,9 @@
         ctx.stroke();
         // tray
         ctx.fillStyle = 'rgba(255,248,236,0.05)';
-        ctx.fillRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, TRAY_H + 14);
+        ctx.fillRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, G.trayH + 14);
         ctx.strokeStyle = 'rgba(255,217,122,0.30)';
-        ctx.strokeRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, TRAY_H + 14);
+        ctx.strokeRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, G.trayH + 14);
         ctx.fillStyle = 'rgba(255,217,122,0.65)';
         ctx.font = '700 21px system-ui, sans-serif';
         ctx.fillText('PIECE TRAY', MARGIN + 4, G.trayY + 26);
@@ -957,11 +983,20 @@
       }
 
       // ---------- pointer handling ----------
-      function toLogical(ev) {
+      // Raw position in logical screen units (before the zoom transform).
+      function toScreenLogical(ev) {
         var rect = canvas.getBoundingClientRect();
         return {
           x: (ev.clientX - rect.left) * (LOGW / rect.width),
           y: (ev.clientY - rect.top) * (G.logH / rect.height)
+        };
+      }
+      // World position (what pieces live in): undo the view transform.
+      function toLogical(ev) {
+        var pt = toScreenLogical(ev);
+        return {
+          x: (pt.x - view.x) / view.zoom,
+          y: (pt.y - view.y) / view.zoom
         };
       }
       canvas.addEventListener('pointerdown', function (ev) {
@@ -985,8 +1020,23 @@
             return;
           }
         }
+        // No piece grabbed: when zoomed in, drag empty space to pan around.
+        if (view.zoom > 1) {
+          var sp = toScreenLogical(ev);
+          panDrag = { sx: sp.x, sy: sp.y, vx: view.x, vy: view.y };
+          try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+          ev.preventDefault();
+        }
       });
       canvas.addEventListener('pointermove', function (ev) {
+        if (G && panDrag) {
+          var sp = toScreenLogical(ev);
+          view.x = panDrag.vx + (sp.x - panDrag.sx);
+          view.y = panDrag.vy + (sp.y - panDrag.sy);
+          clampView();
+          draw();
+          return;
+        }
         if (!G || !G.drag) return;
         var pt = toLogical(ev);
         var p = G.drag.piece;
@@ -997,6 +1047,7 @@
         draw();
       });
       function endDrag() {
+        if (panDrag) { panDrag = null; return; }
         if (!G || !G.drag) return;
         var p = G.drag.piece;
         G.drag = null;
@@ -1106,7 +1157,7 @@
       // ---------- HUD / pickers ----------
       var MODE_NOTES = {
         free: 'Free Play: solve at your own pace, with the faint picture guide under the board.',
-        clock: 'Beat the Clock: finish before the countdown ends — Easy 5:00, Medium 12:00, Hard 25:00.',
+        clock: 'Beat the Clock: finish before the countdown ends — Easy 5:00, Medium 12:00, Hard 25:00, Master 90:00.',
         noghost: 'No Ghost: no picture guide under the board and no peeking. Just you and the pieces.',
         speed: 'Speed Run: finish fast with few drags to earn up to 3 stars.'
       };
@@ -1150,6 +1201,8 @@
           b.classList.toggle('sel', b.getAttribute('data-mode') === sel.mode);
         });
         document.getElementById('modeNote').textContent = MODE_NOTES[sel.mode];
+        // The Zoom button only exists for Master, where pieces are small.
+        document.getElementById('btnZoom').classList.toggle('hidden', !(G && G.level === 'master'));
         var peekBtn = document.getElementById('btnPeek');
         var noGhost = sel.mode === 'noghost';
         peekBtn.disabled = noGhost;
@@ -1207,6 +1260,22 @@
         if (sel.mode === 'noghost') return;
         peekOn = !peekOn;
         syncPickers();
+        draw();
+      });
+      document.getElementById('btnZoom').addEventListener('click', function () {
+        if (!G) return;
+        var zb = document.getElementById('btnZoom');
+        if (view.zoom > 1) {
+          resetView();
+        } else {
+          view.zoom = 1.6;
+          // Centre the zoom on the middle of the board.
+          view.x = LOGW / 2 - view.zoom * (LOGW / 2);
+          view.y = G.logH / 2 - view.zoom * (MARGIN + G.boardH / 2);
+          clampView();
+          zb.textContent = 'Zoom: On (1.6×)';
+          zb.setAttribute('aria-pressed', 'true');
+        }
         draw();
       });
 
