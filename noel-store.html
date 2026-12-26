@@ -136,6 +136,24 @@ footer strong{color:#fff;font-size:1.15rem}
 .pick-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .pick-row small{color:var(--muted);display:block}
 .ai-honest{color:var(--muted);font-size:.95rem;margin:12px 0 0}
+
+fieldset.fulfill{grid-column:1/-1;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
+fieldset.fulfill legend{font-weight:700;padding:0 6px}
+fieldset.fulfill label{font-weight:500;display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+fieldset.fulfill input[type=radio]{width:auto;min-height:0;margin-top:4px;flex:0 0 auto}
+fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px}
+.brief h3,.books h3{margin:0 0 8px}
+.brief p{margin:6px 0}
+.books{margin-top:22px}
+.books .pot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.books table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 10px}
+.books th,.books td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.books td.num,.books th.num{text-align:right;white-space:nowrap}
+.books .split{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.books .split div{flex:1 1 150px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.books .split b{display:block;font-size:1.15rem}
+.books .note{color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -231,13 +249,14 @@ footer strong{color:#fff;font-size:1.15rem}
 
   <section id="shop">
     <div class="section-head">
-      <div><h2>All supplies</h2><p>Tap Add on what you need. Your basket and total stay at the bottom of the screen.</p></div>
+      <div><h2>All supplies</h2><p>525 supplies on the shelf — search or pick a shelf to browse them. Tap Add on what you need. Your basket and total stay at the bottom of the screen.</p></div>
     </div>
     <div class="toolbar">
       <input class="search" id="search" type="search" placeholder="Search supplies — try “towel”, “tire”, “leather”…" aria-label="Search supplies">
       <div class="chips" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
+    <p class="msg" id="gridNote" role="status"></p>
     <p class="empty" id="empty" hidden>Nothing matches that search. Clear it or pick another shelf.</p>
   </section>
 
@@ -257,6 +276,12 @@ footer strong{color:#fff;font-size:1.15rem}
         <label>Phone<input name="phone" autocomplete="tel" inputmode="tel" required placeholder="Best number to reach you"></label>
         <label class="full">Pickup or delivery address<input name="address" autocomplete="street-address" placeholder="Where should this order go?"></label>
         <label class="full">Notes for Noel<textarea name="notes" placeholder="Anything he should know — scents, sizes, when you need it…"></textarea></label>
+        <fieldset class="fulfill">
+          <legend>How should this order get to you?</legend>
+          <label><input type="radio" name="fulfill" value="local" checked><span><strong>Local delivery — Second Chance Delivery.</strong> Brian's own delivery service runs these orders out locally.</span></label>
+          <label><input type="radio" name="fulfill" value="ship"><span><strong>Ship it — UPS / FedEx / other carriers.</strong> For orders beyond local delivery.</span></label>
+          <p>Shipping cost is confirmed by Noel before you pay — nothing is charged on this page.</p>
+        </fieldset>
         <p class="msg" id="msg" role="status"></p>
         <div class="form-actions">
           <button class="btn accent" type="submit" id="placeOrderBtn">Place order</button>
@@ -289,6 +314,8 @@ footer strong{color:#fff;font-size:1.15rem}
         </div>
         <p class="msg" id="boardStatus" role="status">Locked — enter the owner code above to load live orders.</p>
         <div id="orders"></div>
+        <div id="assistantBrief"></div>
+        <div id="books"></div>
       </div>
     </div>
   </section>
@@ -337,9 +364,509 @@ var PRODUCTS=[
  {id:'brushes',name:'Detailing Brush Set',cat:'Towels & Tools',size:'5 brushes',price:21,cost:7.00,desc:'Vents, seams, badges, wheels — a brush for every tight spot.'},
  {id:'drying',name:'XL Drying Towel',cat:'Towels & Tools',size:'Extra large',price:18,cost:6.00,desc:'Dries a whole car without wringing it out halfway through.'},
  {id:'pads',name:'Applicator Pads',cat:'Towels & Tools',size:'6-pack',price:12,cost:4.00,desc:'Foam pads for wax, dressing and conditioner.'},
- {id:'bucket',name:'Wash Bucket + Grit Guard',cat:'Towels & Tools',size:'5 gallon',price:28,cost:9.33,desc:'Keeps grit at the bottom of the bucket, off your paint.'}
+ {id:'bucket',name:'Wash Bucket + Grit Guard',cat:'Towels & Tools',size:'5 gallon',price:28,cost:9.33,desc:'Keeps grit at the bottom of the bucket, off your paint.'},
+ {id:'meguiar-s-gold-class-car-wash-shampoo-conditioner-64-oz',name:'Meguiar\'s Gold Class Car Wash Shampoo & Conditioner',cat:'Wash Soaps & Foam',size:'64 oz',price:13.99,cost:4.66,brand:'name',desc:'Rich suds wash that cleans and conditions paint in one step.'},
+ {id:'meguiar-s-gold-class-car-wash-shampoo-conditioner-1-gallon',name:'Meguiar\'s Gold Class Car Wash Shampoo & Conditioner',cat:'Wash Soaps & Foam',size:'1 gallon',price:24.99,cost:8.33,brand:'name',desc:'Rich suds wash that cleans and conditions paint in one step.'},
+ {id:'meguiar-s-ultimate-wash-wax-48-oz',name:'Meguiar\'s Ultimate Wash & Wax',cat:'Wash Soaps & Foam',size:'48 oz',price:14.99,cost:5.0,brand:'name',desc:'Wash and wax combo that leaves a just-waxed shine.'},
+ {id:'meguiar-s-deep-crystal-car-wash-64-oz',name:'Meguiar\'s Deep Crystal Car Wash',cat:'Wash Soaps & Foam',size:'64 oz',price:8.99,cost:3.0,brand:'name',desc:'Gentle high-suds wash for a clean, clear finish.'},
+ {id:'meguiar-s-hyper-wash-d110-1-gallon',name:'Meguiar\'s Hyper Wash D110',cat:'Wash Soaps & Foam',size:'1 gallon',price:32.99,cost:11.0,brand:'name',desc:'Hyper-concentrated professional wash, 400:1 dilution.'},
+ {id:'chemical-guys-mr-pink-super-suds-shampoo-16-oz',name:'Chemical Guys Mr. Pink Super Suds Shampoo',cat:'Wash Soaps & Foam',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'pH-balanced super suds shampoo, safe on wax and sealant.'},
+ {id:'chemical-guys-mr-pink-super-suds-shampoo-1-gallon',name:'Chemical Guys Mr. Pink Super Suds Shampoo',cat:'Wash Soaps & Foam',size:'1 gallon',price:34.99,cost:11.66,brand:'name',desc:'pH-balanced super suds shampoo, safe on wax and sealant.'},
+ {id:'chemical-guys-honeydew-snow-foam-16-oz',name:'Chemical Guys Honeydew Snow Foam',cat:'Wash Soaps & Foam',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Thick foam-cannon cling foam with a honeydew scent.'},
+ {id:'chemical-guys-honeydew-snow-foam-1-gallon',name:'Chemical Guys Honeydew Snow Foam',cat:'Wash Soaps & Foam',size:'1 gallon',price:39.99,cost:13.33,brand:'name',desc:'Thick foam-cannon cling foam with a honeydew scent.'},
+ {id:'chemical-guys-glossworkz-auto-wash-16-oz',name:'Chemical Guys Glossworkz Auto Wash',cat:'Wash Soaps & Foam',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Gloss-boosting wash that deepens shine as it cleans.'},
+ {id:'chemical-guys-citrus-wash-gloss-16-oz',name:'Chemical Guys Citrus Wash & Gloss',cat:'Wash Soaps & Foam',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Citrus-based wash and gloss enhancer concentrate.'},
+ {id:'chemical-guys-citrus-wash-gloss-1-gallon',name:'Chemical Guys Citrus Wash & Gloss',cat:'Wash Soaps & Foam',size:'1 gallon',price:36.99,cost:12.33,brand:'name',desc:'Citrus-based wash and gloss enhancer concentrate.'},
+ {id:'chemical-guys-watermelon-snow-foam-16-oz',name:'Chemical Guys Watermelon Snow Foam',cat:'Wash Soaps & Foam',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Snow foam auto wash with a watermelon scent.'},
+ {id:'adam-s-polishes-car-shampoo-16-oz',name:'Adam\'s Polishes Car Shampoo',cat:'Wash Soaps & Foam',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Thick, pH-neutral shampoo built for foam cannons and buckets.'},
+ {id:'adam-s-polishes-car-shampoo-1-gallon',name:'Adam\'s Polishes Car Shampoo',cat:'Wash Soaps & Foam',size:'1 gallon',price:44.99,cost:15.0,brand:'name',desc:'Thick, pH-neutral shampoo built for foam cannons and buckets.'},
+ {id:'adam-s-polishes-mega-foam-shampoo-16-oz',name:'Adam\'s Polishes Mega Foam Shampoo',cat:'Wash Soaps & Foam',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Maximum-foam shampoo for cannon and foam gun use.'},
+ {id:'adam-s-polishes-ultra-foam-shampoo-16-oz',name:'Adam\'s Polishes Ultra Foam Shampoo',cat:'Wash Soaps & Foam',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'High-cling foam formula for a touchless pre-wash soak.'},
+ {id:'griot-s-garage-brilliant-finish-car-wash-64-oz',name:'Griot\'s Garage Brilliant Finish Car Wash',cat:'Wash Soaps & Foam',size:'64 oz',price:19.99,cost:6.66,brand:'name',desc:'Concentrated wash that rinses clean without stripping wax.'},
+ {id:'griot-s-garage-foaming-surface-wash-35-oz',name:'Griot\'s Garage Foaming Surface Wash',cat:'Wash Soaps & Foam',size:'35 oz',price:24.99,cost:8.33,brand:'name',desc:'Foam wash that loosens road grime before the mitt touches paint.'},
+ {id:'turtle-wax-max-power-car-wash-100-oz',name:'Turtle Wax Max Power Car Wash',cat:'Wash Soaps & Foam',size:'100 oz',price:9.99,cost:3.33,brand:'name',desc:'High-strength wash for heavy dirt and road film.'},
+ {id:'turtle-wax-zip-wax-car-wash-wax-64-oz',name:'Turtle Wax Zip Wax Car Wash & Wax',cat:'Wash Soaps & Foam',size:'64 oz',price:8.49,cost:2.83,brand:'name',desc:'Wash and wax in one bucket, easy rinse formula.'},
+ {id:'p-s-pearl-auto-shampoo-concentrate-32-oz',name:'P&S Pearl Auto Shampoo Concentrate',cat:'Wash Soaps & Foam',size:'32 oz',price:14.95,cost:4.98,brand:'name',desc:'Professional pH-neutral shampoo concentrate, high foam.'},
+ {id:'p-s-pearl-auto-shampoo-concentrate-1-gallon',name:'P&S Pearl Auto Shampoo Concentrate',cat:'Wash Soaps & Foam',size:'1 gallon',price:32.95,cost:10.98,brand:'name',desc:'Professional pH-neutral shampoo concentrate, high foam.'},
+ {id:'koch-chemie-gentle-snow-foam-gsf-1-liter',name:'Koch-Chemie Gentle Snow Foam GSF',cat:'Wash Soaps & Foam',size:'1 liter',price:21.99,cost:7.33,brand:'name',desc:'High-foaming pH-neutral snow foam pre-wash.'},
+ {id:'koch-chemie-nanomagic-shampoo-750-ml',name:'Koch-Chemie NanoMagic Shampoo',cat:'Wash Soaps & Foam',size:'750 ml',price:19.99,cost:6.66,brand:'name',desc:'Gloss shampoo with a built-in nano protection layer.'},
+ {id:'carpro-reset-intensive-car-shampoo-500-ml',name:'CarPro Reset Intensive Car Shampoo',cat:'Wash Soaps & Foam',size:'500 ml',price:17.99,cost:6.0,brand:'name',desc:'pH-neutral shampoo made to maintain ceramic coatings.'},
+ {id:'carpro-reset-intensive-car-shampoo-1-liter',name:'CarPro Reset Intensive Car Shampoo',cat:'Wash Soaps & Foam',size:'1 liter',price:29.99,cost:10.0,brand:'name',desc:'pH-neutral shampoo made to maintain ceramic coatings.'},
+ {id:'carpro-descale-acidic-shampoo-500-ml',name:'CarPro Descale Acidic Shampoo',cat:'Wash Soaps & Foam',size:'500 ml',price:19.99,cost:6.66,brand:'name',desc:'Acidic shampoo that removes mineral spots and revives coatings.'},
+ {id:'sonax-car-wash-shampoo-concentrate-1-liter',name:'Sonax Car Wash Shampoo Concentrate',cat:'Wash Soaps & Foam',size:'1 liter',price:14.99,cost:5.0,brand:'name',desc:'Phosphate-free shampoo concentrate, strong dirt lift.'},
+ {id:'mothers-california-gold-car-wash-64-oz',name:'Mothers California Gold Car Wash',cat:'Wash Soaps & Foam',size:'64 oz',price:12.99,cost:4.33,brand:'name',desc:'Gentle wash that spot-free rinses and protects the finish.'},
+ {id:'3d-pink-car-soap-16-oz',name:'3D Pink Car Soap',cat:'Wash Soaps & Foam',size:'16 oz',price:9.99,cost:3.33,brand:'name',desc:'pH-balanced pink car soap, bucket or foam cannon.'},
+ {id:'3d-pink-car-soap-1-gallon',name:'3D Pink Car Soap',cat:'Wash Soaps & Foam',size:'1 gallon',price:29.99,cost:10.0,brand:'name',desc:'pH-balanced pink car soap, bucket or foam cannon.'},
+ {id:'3d-super-soap-concentrate-1-gallon',name:'3D Super Soap Concentrate',cat:'Wash Soaps & Foam',size:'1 gallon',price:27.99,cost:9.33,brand:'name',desc:'High-concentrate wash soap for shops and heavy use.'},
+ {id:'armor-all-ultra-shine-wash-wax-64-oz',name:'Armor All Ultra Shine Wash & Wax',cat:'Wash Soaps & Foam',size:'64 oz',price:10.99,cost:3.66,brand:'name',desc:'Wash and wax combo for a deep, wet shine.'},
+ {id:'provalue-generic-ph-neutral-car-wash-soap-32-oz',name:'ProValue Generic pH-Neutral Car Wash Soap',cat:'Wash Soaps & Foam',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'Everyday pH-neutral wash soap for bucket or foam cannon.'},
+ {id:'provalue-generic-ph-neutral-car-wash-soap-1-gallon',name:'ProValue Generic pH-Neutral Car Wash Soap',cat:'Wash Soaps & Foam',size:'1 gallon',price:16.99,cost:5.66,brand:'generic',desc:'Everyday pH-neutral wash soap for bucket or foam cannon.'},
+ {id:'provalue-generic-ph-neutral-car-wash-soap-5-gallon',name:'ProValue Generic pH-Neutral Car Wash Soap',cat:'Wash Soaps & Foam',size:'5 gallon',price:54.99,cost:18.33,brand:'generic',desc:'Everyday pH-neutral wash soap for bucket or foam cannon.'},
+ {id:'provalue-generic-foam-cannon-snow-foam-concentrate-32-oz',name:'ProValue Generic Foam Cannon Snow Foam Concentrate',cat:'Wash Soaps & Foam',size:'32 oz',price:11.99,cost:4.0,brand:'generic',desc:'Thick cling foam concentrate for pre-wash soaking.'},
+ {id:'provalue-generic-foam-cannon-snow-foam-concentrate-1-gallon',name:'ProValue Generic Foam Cannon Snow Foam Concentrate',cat:'Wash Soaps & Foam',size:'1 gallon',price:21.99,cost:7.33,brand:'generic',desc:'Thick cling foam concentrate for pre-wash soaking.'},
+ {id:'provalue-generic-wash-wax-car-shampoo-64-oz',name:'ProValue Generic Wash & Wax Car Shampoo',cat:'Wash Soaps & Foam',size:'64 oz',price:13.99,cost:4.66,brand:'generic',desc:'Wash with carnauba wax boost for a quick shine.'},
+ {id:'provalue-generic-wash-wax-car-shampoo-1-gallon',name:'ProValue Generic Wash & Wax Car Shampoo',cat:'Wash Soaps & Foam',size:'1 gallon',price:18.99,cost:6.33,brand:'generic',desc:'Wash with carnauba wax boost for a quick shine.'},
+ {id:'provalue-generic-high-suds-cherry-car-wash-64-oz',name:'ProValue Generic High-Suds Cherry Car Wash',cat:'Wash Soaps & Foam',size:'64 oz',price:11.99,cost:4.0,brand:'generic',desc:'Cherry-scented high-suds wash, easy on wax.'},
+ {id:'provalue-generic-high-suds-cherry-car-wash-1-gallon',name:'ProValue Generic High-Suds Cherry Car Wash',cat:'Wash Soaps & Foam',size:'1 gallon',price:15.99,cost:5.33,brand:'generic',desc:'Cherry-scented high-suds wash, easy on wax.'},
+ {id:'provalue-generic-high-suds-cherry-car-wash-5-gallon',name:'ProValue Generic High-Suds Cherry Car Wash',cat:'Wash Soaps & Foam',size:'5 gallon',price:49.99,cost:16.66,brand:'generic',desc:'Cherry-scented high-suds wash, easy on wax.'},
+ {id:'provalue-generic-waterless-wash-shine-32-oz',name:'ProValue Generic Waterless Wash & Shine',cat:'Wash Soaps & Foam',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'Spray-on waterless wash for light dust and fingerprints.'},
+ {id:'provalue-generic-waterless-wash-shine-1-gallon',name:'ProValue Generic Waterless Wash & Shine',cat:'Wash Soaps & Foam',size:'1 gallon',price:24.99,cost:8.33,brand:'generic',desc:'Spray-on waterless wash for light dust and fingerprints.'},
+ {id:'provalue-generic-rinseless-wash-concentrate-32-oz',name:'ProValue Generic Rinseless Wash Concentrate',cat:'Wash Soaps & Foam',size:'32 oz',price:12.99,cost:4.33,brand:'generic',desc:'Rinseless wash concentrate for garages and water-restricted areas.'},
+ {id:'provalue-generic-rinseless-wash-concentrate-1-gallon',name:'ProValue Generic Rinseless Wash Concentrate',cat:'Wash Soaps & Foam',size:'1 gallon',price:24.99,cost:8.33,brand:'generic',desc:'Rinseless wash concentrate for garages and water-restricted areas.'},
+ {id:'provalue-generic-citrus-pre-wash-foam-1-gallon',name:'ProValue Generic Citrus Pre-Wash Foam',cat:'Wash Soaps & Foam',size:'1 gallon',price:19.99,cost:6.66,brand:'generic',desc:'Citrus pre-wash foam that softens bugs and road film.'},
+ {id:'provalue-generic-strip-wash-soap-32-oz',name:'ProValue Generic Strip Wash Soap',cat:'Wash Soaps & Foam',size:'32 oz',price:11.99,cost:4.0,brand:'generic',desc:'Strip wash that removes old wax before polishing or coating.'},
+ {id:'provalue-generic-strip-wash-soap-1-gallon',name:'ProValue Generic Strip Wash Soap',cat:'Wash Soaps & Foam',size:'1 gallon',price:26.99,cost:9.0,brand:'generic',desc:'Strip wash that removes old wax before polishing or coating.'},
+ {id:'provalue-generic-snow-foam-ph-neutral-bulk-5-gallon',name:'ProValue Generic Snow Foam pH-Neutral Bulk',cat:'Wash Soaps & Foam',size:'5 gallon',price:59.99,cost:20.0,brand:'generic',desc:'Bulk pH-neutral snow foam for high-volume shops.'},
+ {id:'meguiar-s-super-degreaser-d108-32-oz',name:'Meguiar\'s Super Degreaser D108',cat:'Degreasers & APC',size:'32 oz',price:12.99,cost:4.33,brand:'name',desc:'Professional-strength degreaser for engines, tires and floors.'},
+ {id:'meguiar-s-super-degreaser-d108-1-gallon',name:'Meguiar\'s Super Degreaser D108',cat:'Degreasers & APC',size:'1 gallon',price:26.99,cost:9.0,brand:'name',desc:'Professional-strength degreaser for engines, tires and floors.'},
+ {id:'meguiar-s-all-purpose-cleaner-d101-1-gallon',name:'Meguiar\'s All Purpose Cleaner D101',cat:'Degreasers & APC',size:'1 gallon',price:24.99,cost:8.33,brand:'name',desc:'Dilutable APC for interiors, exteriors and engines.'},
+ {id:'meguiar-s-citrus-power-cleaner-plus-d107-1-gallon',name:'Meguiar\'s Citrus Power Cleaner Plus D107',cat:'Degreasers & APC',size:'1 gallon',price:27.99,cost:9.33,brand:'name',desc:'Low-foam citrus cleaner for interiors and exteriors.'},
+ {id:'chemical-guys-all-clean-citrus-all-purpose-cleaner-16-oz',name:'Chemical Guys All Clean+ Citrus All Purpose Cleaner',cat:'Degreasers & APC',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Citrus APC that cuts grease on engines, wheels and interiors.'},
+ {id:'chemical-guys-all-clean-citrus-all-purpose-cleaner-1-gallon',name:'Chemical Guys All Clean+ Citrus All Purpose Cleaner',cat:'Degreasers & APC',size:'1 gallon',price:32.99,cost:11.0,brand:'name',desc:'Citrus APC that cuts grease on engines, wheels and interiors.'},
+ {id:'chemical-guys-grime-reaper-degreaser-16-oz',name:'Chemical Guys Grime Reaper Degreaser',cat:'Degreasers & APC',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Heavy-duty degreaser for undercarriages and engine bays.'},
+ {id:'chemical-guys-nonsense-invisible-all-purpose-cleaner-16-oz',name:'Chemical Guys Nonsense Invisible All Purpose Cleaner',cat:'Degreasers & APC',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Colorless, odorless APC safe on nearly every surface.'},
+ {id:'chemical-guys-signature-series-orange-degreaser-16-oz',name:'Chemical Guys Signature Series Orange Degreaser',cat:'Degreasers & APC',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Citrus degreaser for engines, machinery and shop floors.'},
+ {id:'adam-s-polishes-all-purpose-cleaner-16-oz',name:'Adam\'s Polishes All Purpose Cleaner',cat:'Degreasers & APC',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Foaming APC for engines, tires, wheel wells and more.'},
+ {id:'adam-s-polishes-all-purpose-cleaner-1-gallon',name:'Adam\'s Polishes All Purpose Cleaner',cat:'Degreasers & APC',size:'1 gallon',price:39.99,cost:13.33,brand:'name',desc:'Foaming APC for engines, tires, wheel wells and more.'},
+ {id:'adam-s-polishes-eco-all-purpose-cleaner-16-oz',name:'Adam\'s Polishes Eco All Purpose Cleaner',cat:'Degreasers & APC',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Eco-friendly APC, safe around trim and landscaping.'},
+ {id:'griot-s-garage-engine-cleaner-22-oz',name:'Griot\'s Garage Engine Cleaner',cat:'Degreasers & APC',size:'22 oz',price:14.99,cost:5.0,brand:'name',desc:'Spray-on engine cleaner that melts grease without harsh fumes.'},
+ {id:'griot-s-garage-oil-grease-cleaner-22-oz',name:'Griot\'s Garage Oil & Grease Cleaner',cat:'Degreasers & APC',size:'22 oz',price:13.99,cost:4.66,brand:'name',desc:'Lifts oil and grease spots from concrete and engine parts.'},
+ {id:'koch-chemie-green-star-universal-cleaner-1-liter',name:'Koch-Chemie Green Star Universal Cleaner',cat:'Degreasers & APC',size:'1 liter',price:16.99,cost:5.66,brand:'name',desc:'Alkaline universal cleaner for floors, engines and interiors.'},
+ {id:'koch-chemie-vorreiniger-b-precleaner-1-liter',name:'Koch-Chemie Vorreiniger B Precleaner',cat:'Degreasers & APC',size:'1 liter',price:18.99,cost:6.33,brand:'name',desc:'Strong pre-cleaner for heavy soiling before the wash.'},
+ {id:'carpro-multi-x-all-purpose-cleaner-500-ml',name:'CarPro Multi X All Purpose Cleaner',cat:'Degreasers & APC',size:'500 ml',price:15.99,cost:5.33,brand:'name',desc:'Versatile APC concentrate for interior and exterior use.'},
+ {id:'carpro-multi-x-all-purpose-cleaner-1-liter',name:'CarPro Multi X All Purpose Cleaner',cat:'Degreasers & APC',size:'1 liter',price:24.99,cost:8.33,brand:'name',desc:'Versatile APC concentrate for interior and exterior use.'},
+ {id:'sonax-multistar-all-purpose-cleaner-750-ml',name:'Sonax MultiStar All Purpose Cleaner',cat:'Degreasers & APC',size:'750 ml',price:14.99,cost:5.0,brand:'name',desc:'Powerful APC for workshop, engine and interior cleaning.'},
+ {id:'3d-grand-blast-heavy-duty-degreaser-1-gallon',name:'3D Grand Blast Heavy Duty Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:29.99,cost:10.0,brand:'name',desc:'Fast-acting heavy degreaser for engines and equipment.'},
+ {id:'3d-yellow-degreaser-16-oz',name:'3D Yellow Degreaser',cat:'Degreasers & APC',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Ready-to-use degreaser for wheels, tires and wheel wells.'},
+ {id:'provalue-generic-citrus-degreaser-16-oz',name:'ProValue Generic Citrus Degreaser',cat:'Degreasers & APC',size:'16 oz',price:6.99,cost:2.33,brand:'generic',desc:'D-limonene citrus degreaser for engines and shop use.'},
+ {id:'provalue-generic-citrus-degreaser-32-oz',name:'ProValue Generic Citrus Degreaser',cat:'Degreasers & APC',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'D-limonene citrus degreaser for engines and shop use.'},
+ {id:'provalue-generic-citrus-degreaser-1-gallon',name:'ProValue Generic Citrus Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:19.99,cost:6.66,brand:'generic',desc:'D-limonene citrus degreaser for engines and shop use.'},
+ {id:'provalue-generic-citrus-degreaser-5-gallon',name:'ProValue Generic Citrus Degreaser',cat:'Degreasers & APC',size:'5 gallon',price:64.99,cost:21.66,brand:'generic',desc:'D-limonene citrus degreaser for engines and shop use.'},
+ {id:'provalue-generic-all-purpose-cleaner-concentrate-1-gallon',name:'ProValue Generic All Purpose Cleaner Concentrate',cat:'Degreasers & APC',size:'1 gallon',price:14.99,cost:5.0,brand:'generic',desc:'Dilutable APC concentrate for nearly every detailing job.'},
+ {id:'provalue-generic-all-purpose-cleaner-concentrate-5-gallon',name:'ProValue Generic All Purpose Cleaner Concentrate',cat:'Degreasers & APC',size:'5 gallon',price:44.99,cost:15.0,brand:'generic',desc:'Dilutable APC concentrate for nearly every detailing job.'},
+ {id:'provalue-generic-engine-degreaser-32-oz',name:'ProValue Generic Engine Degreaser',cat:'Degreasers & APC',size:'32 oz',price:10.99,cost:3.66,brand:'generic',desc:'Foaming engine degreaser that rinses clean.'},
+ {id:'provalue-generic-engine-degreaser-1-gallon',name:'ProValue Generic Engine Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:21.99,cost:7.33,brand:'generic',desc:'Foaming engine degreaser that rinses clean.'},
+ {id:'provalue-generic-heavy-duty-shop-degreaser-1-gallon',name:'ProValue Generic Heavy-Duty Shop Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:17.99,cost:6.0,brand:'generic',desc:'Cuts grease on floors, lifts and equipment.'},
+ {id:'provalue-generic-tar-sap-remover-16-oz',name:'ProValue Generic Tar & Sap Remover',cat:'Degreasers & APC',size:'16 oz',price:8.99,cost:3.0,brand:'generic',desc:'Dissolves tar, sap and road pitch without harming paint.'},
+ {id:'provalue-generic-adhesive-sticker-remover-16-oz',name:'ProValue Generic Adhesive & Sticker Remover',cat:'Degreasers & APC',size:'16 oz',price:9.49,cost:3.16,brand:'generic',desc:'Removes sticker glue, tape residue and decal adhesive.'},
+ {id:'provalue-generic-orange-solvent-cleaner-32-oz',name:'ProValue Generic Orange Solvent Cleaner',cat:'Degreasers & APC',size:'32 oz',price:12.99,cost:4.33,brand:'generic',desc:'Orange solvent spotter for grease and gum spots.'},
+ {id:'provalue-generic-interior-exterior-apc-ready-to-use-32-oz',name:'ProValue Generic Interior/Exterior APC Ready-to-Use',cat:'Degreasers & APC',size:'32 oz',price:8.99,cost:3.0,brand:'generic',desc:'Ready-to-use all purpose cleaner, no mixing needed.'},
+ {id:'provalue-generic-interior-exterior-apc-ready-to-use-1-gallon',name:'ProValue Generic Interior/Exterior APC Ready-to-Use',cat:'Degreasers & APC',size:'1 gallon',price:16.99,cost:5.66,brand:'generic',desc:'Ready-to-use all purpose cleaner, no mixing needed.'},
+ {id:'provalue-generic-grease-oil-spot-remover-16-oz',name:'ProValue Generic Grease & Oil Spot Remover',cat:'Degreasers & APC',size:'16 oz',price:7.99,cost:2.66,brand:'generic',desc:'Spot remover for fresh oil and grease drips.'},
+ {id:'provalue-generic-bug-tar-remover-32-oz',name:'ProValue Generic Bug & Tar Remover',cat:'Degreasers & APC',size:'32 oz',price:10.99,cost:3.66,brand:'generic',desc:'Melts bug splatter and tar before the wash.'},
+ {id:'provalue-generic-undercarriage-degreaser-1-gallon',name:'ProValue Generic Undercarriage Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:18.99,cost:6.33,brand:'generic',desc:'Heavy degreaser for frames, axles and underbody grime.'},
+ {id:'provalue-generic-water-based-degreaser-1-gallon',name:'ProValue Generic Water-Based Degreaser',cat:'Degreasers & APC',size:'1 gallon',price:15.99,cost:5.33,brand:'generic',desc:'Low-odor water-based degreaser for sensitive jobs.'},
+ {id:'provalue-generic-super-concentrate-degreaser-5-gallon',name:'ProValue Generic Super Concentrate Degreaser',cat:'Degreasers & APC',size:'5 gallon',price:59.99,cost:20.0,brand:'generic',desc:'Bulk super concentrate, dilutes for light or heavy work.'},
+ {id:'meguiar-s-ultimate-all-wheel-cleaner-24-oz',name:'Meguiar\'s Ultimate All Wheel Cleaner',cat:'Wheels & Tires',size:'24 oz',price:12.99,cost:4.33,brand:'name',desc:'Color-changing wheel cleaner that dissolves brake dust.'},
+ {id:'meguiar-s-hot-rims-wheel-tire-cleaner-24-oz',name:'Meguiar\'s Hot Rims Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'24 oz',price:9.99,cost:3.33,brand:'name',desc:'Foaming cleaner for wheels and tires in one step.'},
+ {id:'meguiar-s-endurance-tire-gel-16-oz',name:'Meguiar\'s Endurance Tire Gel',cat:'Wheels & Tires',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Long-lasting high-shine tire gel, no sling formula.'},
+ {id:'meguiar-s-hot-shine-tire-foam-15-oz',name:'Meguiar\'s Hot Shine Tire Foam',cat:'Wheels & Tires',size:'15 oz',price:8.99,cost:3.0,brand:'name',desc:'Aerosol tire foam that cleans and shines without wiping.'},
+ {id:'chemical-guys-diablo-wheel-gel-16-oz',name:'Chemical Guys Diablo Wheel Gel',cat:'Wheels & Tires',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'pH-neutral wheel gel that clings to brake dust.'},
+ {id:'chemical-guys-diablo-wheel-gel-1-gallon',name:'Chemical Guys Diablo Wheel Gel',cat:'Wheels & Tires',size:'1 gallon',price:39.99,cost:13.33,brand:'name',desc:'pH-neutral wheel gel that clings to brake dust.'},
+ {id:'chemical-guys-sticky-citrus-wheel-cleaner-16-oz',name:'Chemical Guys Sticky Citrus Wheel Cleaner',cat:'Wheels & Tires',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Citrus wheel cleaner gel for painted and polished wheels.'},
+ {id:'chemical-guys-tire-kicker-tire-shine-16-oz',name:'Chemical Guys Tire Kicker Tire Shine',cat:'Wheels & Tires',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Wet-look tire shine that also conditions rubber.'},
+ {id:'chemical-guys-vrp-vinyl-rubber-plastic-dressing-16-oz',name:'Chemical Guys VRP Vinyl Rubber Plastic Dressing',cat:'Wheels & Tires',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Water-based dressing for tires, trim and vinyl.'},
+ {id:'chemical-guys-vrp-vinyl-rubber-plastic-dressing-1-gallon',name:'Chemical Guys VRP Vinyl Rubber Plastic Dressing',cat:'Wheels & Tires',size:'1 gallon',price:42.99,cost:14.33,brand:'name',desc:'Water-based dressing for tires, trim and vinyl.'},
+ {id:'adam-s-polishes-wheel-tire-cleaner-16-oz',name:'Adam\'s Polishes Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'All-in-one cleaner for wheels, tires and wheel wells.'},
+ {id:'adam-s-polishes-wheel-tire-cleaner-1-gallon',name:'Adam\'s Polishes Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:49.99,cost:16.66,brand:'name',desc:'All-in-one cleaner for wheels, tires and wheel wells.'},
+ {id:'adam-s-polishes-wheel-cleaner-16-oz',name:'Adam\'s Polishes Wheel Cleaner',cat:'Wheels & Tires',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Color-changing brake dust cleaner, safe on most finishes.'},
+ {id:'adam-s-polishes-tire-shine-16-oz',name:'Adam\'s Polishes Tire Shine',cat:'Wheels & Tires',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Deep black tire shine with a controllable gloss level.'},
+ {id:'griot-s-garage-heavy-duty-wheel-cleaner-22-oz',name:'Griot\'s Garage Heavy-Duty Wheel Cleaner',cat:'Wheels & Tires',size:'22 oz',price:16.99,cost:5.66,brand:'name',desc:'Gel wheel cleaner that clings and breaks down road grime.'},
+ {id:'griot-s-garage-heavy-duty-wheel-cleaner-1-gallon',name:'Griot\'s Garage Heavy-Duty Wheel Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:59.99,cost:20.0,brand:'name',desc:'Gel wheel cleaner that clings and breaks down road grime.'},
+ {id:'griot-s-garage-black-shine-tire-gel-16-oz',name:'Griot\'s Garage Black Shine Tire Gel',cat:'Wheels & Tires',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'High-gloss tire gel with a rich, dark finish.'},
+ {id:'p-s-brake-buster-wheel-tire-cleaner-32-oz',name:'P&S Brake Buster Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'32 oz',price:13.95,cost:4.65,brand:'name',desc:'Professional non-acid wheel and tire cleaner concentrate.'},
+ {id:'p-s-brake-buster-wheel-tire-cleaner-1-gallon',name:'P&S Brake Buster Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:27.95,cost:9.32,brand:'name',desc:'Professional non-acid wheel and tire cleaner concentrate.'},
+ {id:'p-s-brake-buster-wheel-tire-cleaner-5-gallon',name:'P&S Brake Buster Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'5 gallon',price:89.95,cost:29.98,brand:'name',desc:'Professional non-acid wheel and tire cleaner concentrate.'},
+ {id:'koch-chemie-magic-wheel-cleaner-mwc-500-ml',name:'Koch-Chemie Magic Wheel Cleaner MWC',cat:'Wheels & Tires',size:'500 ml',price:19.99,cost:6.66,brand:'name',desc:'Viscous, acid-free wheel cleaner with a color-change effect.'},
+ {id:'sonax-wheel-cleaner-full-effect-500-ml',name:'Sonax Wheel Cleaner Full Effect',cat:'Wheels & Tires',size:'500 ml',price:16.99,cost:5.66,brand:'name',desc:'Color-changing cleaner for steel and alloy wheels.'},
+ {id:'turtle-wax-hybrid-solutions-pro-wheel-tire-cleaner-23-oz',name:'Turtle Wax Hybrid Solutions Pro Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'23 oz',price:13.99,cost:4.66,brand:'name',desc:'Two-in-one wheel cleaner and tire prep spray.'},
+ {id:'3d-wheel-tire-cleaner-16-oz',name:'3D Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Fast cleaner that strips browning from tire sidewalls.'},
+ {id:'3d-wheel-tire-cleaner-1-gallon',name:'3D Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:29.99,cost:10.0,brand:'name',desc:'Fast cleaner that strips browning from tire sidewalls.'},
+ {id:'mothers-foaming-wheel-tire-cleaner-24-oz',name:'Mothers Foaming Wheel & Tire Cleaner',cat:'Wheels & Tires',size:'24 oz',price:9.99,cost:3.33,brand:'name',desc:'Foaming spray that lifts brake dust and tire grime.'},
+ {id:'carpro-perl-plastic-rubber-protectant-500-ml',name:'CarPro Perl Plastic & Rubber Protectant',cat:'Wheels & Tires',size:'500 ml',price:18.99,cost:6.33,brand:'name',desc:'Water-based dressing for tires, trim and engine plastics.'},
+ {id:'carpro-perl-plastic-rubber-protectant-1-liter',name:'CarPro Perl Plastic & Rubber Protectant',cat:'Wheels & Tires',size:'1 liter',price:31.99,cost:10.66,brand:'name',desc:'Water-based dressing for tires, trim and engine plastics.'},
+ {id:'provalue-generic-non-acid-wheel-cleaner-32-oz',name:'ProValue Generic Non-Acid Wheel Cleaner',cat:'Wheels & Tires',size:'32 oz',price:11.99,cost:4.0,brand:'generic',desc:'Safe non-acid wheel cleaner for coated and polished wheels.'},
+ {id:'provalue-generic-non-acid-wheel-cleaner-1-gallon',name:'ProValue Generic Non-Acid Wheel Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:24.99,cost:8.33,brand:'generic',desc:'Safe non-acid wheel cleaner for coated and polished wheels.'},
+ {id:'provalue-generic-acid-wheel-cleaner-pro-1-gallon',name:'ProValue Generic Acid Wheel Cleaner Pro',cat:'Wheels & Tires',size:'1 gallon',price:22.99,cost:7.66,brand:'generic',desc:'Professional acid wheel cleaner for neglected wheels only.'},
+ {id:'provalue-generic-tire-whitewall-cleaner-32-oz',name:'ProValue Generic Tire & Whitewall Cleaner',cat:'Wheels & Tires',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'Strips browning and old dressing from tire sidewalls.'},
+ {id:'provalue-generic-tire-whitewall-cleaner-1-gallon',name:'ProValue Generic Tire & Whitewall Cleaner',cat:'Wheels & Tires',size:'1 gallon',price:19.99,cost:6.66,brand:'generic',desc:'Strips browning and old dressing from tire sidewalls.'},
+ {id:'provalue-generic-water-based-tire-dressing-32-oz',name:'ProValue Generic Water-Based Tire Dressing',cat:'Wheels & Tires',size:'32 oz',price:12.99,cost:4.33,brand:'generic',desc:'No-sling water-based tire dressing, satin finish.'},
+ {id:'provalue-generic-water-based-tire-dressing-1-gallon',name:'ProValue Generic Water-Based Tire Dressing',cat:'Wheels & Tires',size:'1 gallon',price:29.99,cost:10.0,brand:'generic',desc:'No-sling water-based tire dressing, satin finish.'},
+ {id:'provalue-generic-solvent-tire-shine-1-gallon',name:'ProValue Generic Solvent Tire Shine',cat:'Wheels & Tires',size:'1 gallon',price:34.99,cost:11.66,brand:'generic',desc:'High-gloss solvent tire shine for a wet look.'},
+ {id:'provalue-generic-tire-shine-spray-32-oz',name:'ProValue Generic Tire Shine Spray',cat:'Wheels & Tires',size:'32 oz',price:10.99,cost:3.66,brand:'generic',desc:'Quick aerosol-style tire shine spray, touch-free shine.'},
+ {id:'provalue-generic-wheel-brightener-concentrate-5-gallon',name:'ProValue Generic Wheel Brightener Concentrate',cat:'Wheels & Tires',size:'5 gallon',price:69.99,cost:23.33,brand:'generic',desc:'Concentrated wheel brightener for detail shops.'},
+ {id:'meguiar-s-quik-interior-detailer-cleaner-16-oz',name:'Meguiar\'s Quik Interior Detailer Cleaner',cat:'Interior Cleaners',size:'16 oz',price:8.99,cost:3.0,brand:'name',desc:'Quick interior cleaner that leaves a natural, non-greasy finish.'},
+ {id:'meguiar-s-ultimate-interior-detailer-15-2-oz',name:'Meguiar\'s Ultimate Interior Detailer',cat:'Interior Cleaners',size:'15.2 oz',price:11.99,cost:4.0,brand:'name',desc:'Cleans and protects interior surfaces with UV blockers.'},
+ {id:'meguiar-s-new-car-scent-protectant-16-oz',name:'Meguiar\'s New Car Scent Protectant',cat:'Interior Cleaners',size:'16 oz',price:9.99,cost:3.33,brand:'name',desc:'Interior protectant with a new-car scent and satin shine.'},
+ {id:'chemical-guys-innerclean-interior-quick-detailer-16-oz',name:'Chemical Guys InnerClean Interior Quick Detailer',cat:'Interior Cleaners',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Cleans and protects dashboards, screens and trim.'},
+ {id:'chemical-guys-innerclean-interior-quick-detailer-1-gallon',name:'Chemical Guys InnerClean Interior Quick Detailer',cat:'Interior Cleaners',size:'1 gallon',price:36.99,cost:12.33,brand:'name',desc:'Cleans and protects dashboards, screens and trim.'},
+ {id:'chemical-guys-total-interior-cleaner-protectant-16-oz',name:'Chemical Guys Total Interior Cleaner & Protectant',cat:'Interior Cleaners',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'One-step cleaner and protectant for nearly all interior surfaces.'},
+ {id:'chemical-guys-foaming-citrus-fabric-clean-16-oz',name:'Chemical Guys Foaming Citrus Fabric Clean',cat:'Interior Cleaners',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Foaming fabric and carpet cleaner that lifts stains.'},
+ {id:'chemical-guys-lightning-fast-stain-extractor-16-oz',name:'Chemical Guys Lightning Fast Stain Extractor',cat:'Interior Cleaners',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Spot and stain remover for carpet and upholstery.'},
+ {id:'adam-s-polishes-interior-detailer-16-oz',name:'Adam\'s Polishes Interior Detailer',cat:'Interior Cleaners',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Interior detailer with UV protection and a clean scent.'},
+ {id:'adam-s-polishes-leather-interior-cleaner-16-oz',name:'Adam\'s Polishes Leather & Interior Cleaner',cat:'Interior Cleaners',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Deep cleaner for leather, vinyl and plastic interiors.'},
+ {id:'griot-s-garage-interior-cleaner-22-oz',name:'Griot\'s Garage Interior Cleaner',cat:'Interior Cleaners',size:'22 oz',price:13.99,cost:4.66,brand:'name',desc:'Safe interior cleaner for vinyl, leather, carpet and cloth.'},
+ {id:'griot-s-garage-interior-cleaner-1-gallon',name:'Griot\'s Garage Interior Cleaner',cat:'Interior Cleaners',size:'1 gallon',price:44.99,cost:15.0,brand:'name',desc:'Safe interior cleaner for vinyl, leather, carpet and cloth.'},
+ {id:'p-s-xpress-interior-cleaner-32-oz',name:'P&S Xpress Interior Cleaner',cat:'Interior Cleaners',size:'32 oz',price:12.95,cost:4.32,brand:'name',desc:'Fast interior cleaner for plastic, vinyl and leather.'},
+ {id:'p-s-xpress-interior-cleaner-1-gallon',name:'P&S Xpress Interior Cleaner',cat:'Interior Cleaners',size:'1 gallon',price:24.95,cost:8.32,brand:'name',desc:'Fast interior cleaner for plastic, vinyl and leather.'},
+ {id:'p-s-terminator-enzyme-spot-stain-remover-32-oz',name:'P&S Terminator Enzyme Spot & Stain Remover',cat:'Interior Cleaners',size:'32 oz',price:14.95,cost:4.98,brand:'name',desc:'Enzyme cleaner that breaks down organic stains and odors.'},
+ {id:'p-s-terminator-enzyme-spot-stain-remover-1-gallon',name:'P&S Terminator Enzyme Spot & Stain Remover',cat:'Interior Cleaners',size:'1 gallon',price:29.95,cost:9.98,brand:'name',desc:'Enzyme cleaner that breaks down organic stains and odors.'},
+ {id:'koch-chemie-pol-star-textile-leather-cleaner-1-liter',name:'Koch-Chemie Pol Star Textile & Leather Cleaner',cat:'Interior Cleaners',size:'1 liter',price:17.99,cost:6.0,brand:'name',desc:'Gentle cleaner for textiles, leather and alcantara.'},
+ {id:'carpro-innerqd-interior-quick-detailer-500-ml',name:'CarPro InnerQD Interior Quick Detailer',cat:'Interior Cleaners',size:'500 ml',price:16.99,cost:5.66,brand:'name',desc:'Anti-static interior detailer for screens, gloss and trim.'},
+ {id:'sonax-dashboard-cleaner-matte-finish-500-ml',name:'Sonax Dashboard Cleaner Matte Finish',cat:'Interior Cleaners',size:'500 ml',price:13.99,cost:4.66,brand:'name',desc:'Dashboard cleaner that leaves a factory matte finish.'},
+ {id:'turtle-wax-dash-glass-interior-cleaner-23-oz',name:'Turtle Wax Dash & Glass Interior Cleaner',cat:'Interior Cleaners',size:'23 oz',price:9.99,cost:3.33,brand:'name',desc:'Cleans dashboards and glass streak-free in one product.'},
+ {id:'armor-all-cleaning-wipes-50-count',name:'Armor All Cleaning Wipes',cat:'Interior Cleaners',size:'50 count',price:8.49,cost:2.83,brand:'name',desc:'Ready-to-use interior cleaning wipes for quick wipe-downs.'},
+ {id:'armor-all-original-protectant-16-oz',name:'Armor All Original Protectant',cat:'Interior Cleaners',size:'16 oz',price:9.99,cost:3.33,brand:'name',desc:'Classic interior protectant for vinyl, rubber and plastic.'},
+ {id:'provalue-generic-interior-all-purpose-cleaner-32-oz',name:'ProValue Generic Interior All Purpose Cleaner',cat:'Interior Cleaners',size:'32 oz',price:8.99,cost:3.0,brand:'generic',desc:'Ready-to-use interior APC for dash, doors and consoles.'},
+ {id:'provalue-generic-interior-all-purpose-cleaner-1-gallon',name:'ProValue Generic Interior All Purpose Cleaner',cat:'Interior Cleaners',size:'1 gallon',price:17.99,cost:6.0,brand:'generic',desc:'Ready-to-use interior APC for dash, doors and consoles.'},
+ {id:'provalue-generic-carpet-upholstery-shampoo-1-gallon',name:'ProValue Generic Carpet & Upholstery Shampoo',cat:'Interior Cleaners',size:'1 gallon',price:18.99,cost:6.33,brand:'generic',desc:'Low-foam carpet shampoo for extractor or hand use.'},
+ {id:'provalue-generic-carpet-upholstery-shampoo-5-gallon',name:'ProValue Generic Carpet & Upholstery Shampoo',cat:'Interior Cleaners',size:'5 gallon',price:59.99,cost:20.0,brand:'generic',desc:'Low-foam carpet shampoo for extractor or hand use.'},
+ {id:'provalue-generic-fabric-stain-remover-32-oz',name:'ProValue Generic Fabric Stain Remover',cat:'Interior Cleaners',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'Spot stain remover for seats and carpets.'},
+ {id:'provalue-generic-enzyme-odor-eliminator-32-oz',name:'ProValue Generic Enzyme Odor Eliminator',cat:'Interior Cleaners',size:'32 oz',price:11.99,cost:4.0,brand:'generic',desc:'Enzyme spray that digests odor-causing spills and stains.'},
+ {id:'provalue-generic-enzyme-odor-eliminator-1-gallon',name:'ProValue Generic Enzyme Odor Eliminator',cat:'Interior Cleaners',size:'1 gallon',price:26.99,cost:9.0,brand:'generic',desc:'Enzyme spray that digests odor-causing spills and stains.'},
+ {id:'provalue-generic-interior-dressing-satin-32-oz',name:'ProValue Generic Interior Dressing Satin',cat:'Interior Cleaners',size:'32 oz',price:11.99,cost:4.0,brand:'generic',desc:'Satin-finish interior dressing, no greasy feel.'},
+ {id:'provalue-generic-interior-dressing-satin-1-gallon',name:'ProValue Generic Interior Dressing Satin',cat:'Interior Cleaners',size:'1 gallon',price:27.99,cost:9.33,brand:'generic',desc:'Satin-finish interior dressing, no greasy feel.'},
+ {id:'provalue-generic-vinyl-plastic-protectant-1-gallon',name:'ProValue Generic Vinyl & Plastic Protectant',cat:'Interior Cleaners',size:'1 gallon',price:24.99,cost:8.33,brand:'generic',desc:'UV protectant for dashboards and door panels.'},
+ {id:'provalue-generic-pet-hair-lint-remover-block-1-block',name:'ProValue Generic Pet Hair & Lint Remover Block',cat:'Interior Cleaners',size:'1 block',price:6.99,cost:2.33,brand:'generic',desc:'Reusable rubber block that pulls pet hair from fabric.'},
+ {id:'provalue-generic-odor-bomb-fogger-5-oz-can',name:'ProValue Generic Odor Bomb Fogger',cat:'Interior Cleaners',size:'5 oz can',price:8.99,cost:3.0,brand:'generic',desc:'One-use odor neutralizing fogger for a full interior.'},
+ {id:'provalue-generic-fabric-guard-protectant-spray-32-oz',name:'ProValue Generic Fabric Guard Protectant Spray',cat:'Interior Cleaners',size:'32 oz',price:14.99,cost:5.0,brand:'generic',desc:'Fabric water and stain repellent for seats and carpets.'},
+ {id:'meguiar-s-gold-class-leather-cleaner-conditioner-16-oz',name:'Meguiar\'s Gold Class Leather Cleaner & Conditioner',cat:'Leather Care',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Cleans, conditions and protects leather in one step.'},
+ {id:'meguiar-s-gold-class-rich-leather-spray-15-2-oz',name:'Meguiar\'s Gold Class Rich Leather Spray',cat:'Leather Care',size:'15.2 oz',price:10.99,cost:3.66,brand:'name',desc:'Spray leather cleaner and conditioner with aloe.'},
+ {id:'meguiar-s-ultimate-leather-balm-5-64-oz',name:'Meguiar\'s Ultimate Leather Balm',cat:'Leather Care',size:'5.64 oz',price:14.99,cost:5.0,brand:'name',desc:'Premium balm that nourishes and restores leather.'},
+ {id:'chemical-guys-leather-cleaner-16-oz',name:'Chemical Guys Leather Cleaner',cat:'Leather Care',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'pH-balanced leather cleaner that lifts dirt from pores.'},
+ {id:'chemical-guys-leather-conditioner-16-oz',name:'Chemical Guys Leather Conditioner',cat:'Leather Care',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Vitamin E conditioner that keeps leather soft and supple.'},
+ {id:'chemical-guys-leather-serum-protectant-16-oz',name:'Chemical Guys Leather Serum Protectant',cat:'Leather Care',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Leather serum that protects against UV fading and cracking.'},
+ {id:'chemical-guys-sprayable-leather-cleaner-conditioner-16-oz',name:'Chemical Guys Sprayable Leather Cleaner & Conditioner',cat:'Leather Care',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Sprayable two-in-one leather cleaner and conditioner.'},
+ {id:'griot-s-garage-leather-care-16-oz',name:'Griot\'s Garage Leather Care',cat:'Leather Care',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Leather conditioner that restores softness and scent.'},
+ {id:'griot-s-garage-leather-3-in-1-16-oz',name:'Griot\'s Garage Leather 3-in-1',cat:'Leather Care',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Cleans, conditions and protects leather in one pass.'},
+ {id:'adam-s-polishes-leather-cleaner-16-oz',name:'Adam\'s Polishes Leather Cleaner',cat:'Leather Care',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Deep-cleaning leather cleaner, safe on all leather types.'},
+ {id:'adam-s-polishes-leather-conditioner-16-oz',name:'Adam\'s Polishes Leather Conditioner',cat:'Leather Care',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Leather conditioner with UV blockers and a matte finish.'},
+ {id:'koch-chemie-leather-star-1-liter',name:'Koch-Chemie Leather Star',cat:'Leather Care',size:'1 liter',price:21.99,cost:7.33,brand:'name',desc:'Leather care emulsion that refreshes color and feel.'},
+ {id:'sonax-leather-foam-400-ml',name:'Sonax Leather Foam',cat:'Leather Care',size:'400 ml',price:14.99,cost:5.0,brand:'name',desc:'Foaming leather cleaner for seats and trim.'},
+ {id:'mothers-leather-cleaner-12-oz',name:'Mothers Leather Cleaner',cat:'Leather Care',size:'12 oz',price:9.99,cost:3.33,brand:'name',desc:'Gentle leather cleaner that preps for conditioning.'},
+ {id:'mothers-leather-conditioner-12-oz',name:'Mothers Leather Conditioner',cat:'Leather Care',size:'12 oz',price:10.99,cost:3.66,brand:'name',desc:'Moisturizing conditioner for smooth leather surfaces.'},
+ {id:'turtle-wax-hybrid-solutions-leather-mist-16-oz',name:'Turtle Wax Hybrid Solutions Leather Mist',cat:'Leather Care',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Leather cleaner and conditioner mist with UV protection.'},
+ {id:'provalue-generic-leather-cleaner-16-oz',name:'ProValue Generic Leather Cleaner',cat:'Leather Care',size:'16 oz',price:8.99,cost:3.0,brand:'generic',desc:'Everyday leather cleaner for seats, steering wheels and trim.'},
+ {id:'provalue-generic-leather-cleaner-32-oz',name:'ProValue Generic Leather Cleaner',cat:'Leather Care',size:'32 oz',price:13.99,cost:4.66,brand:'generic',desc:'Everyday leather cleaner for seats, steering wheels and trim.'},
+ {id:'provalue-generic-leather-conditioner-16-oz',name:'ProValue Generic Leather Conditioner',cat:'Leather Care',size:'16 oz',price:9.99,cost:3.33,brand:'generic',desc:'Cream conditioner that softens and protects leather.'},
+ {id:'provalue-generic-leather-conditioner-32-oz',name:'ProValue Generic Leather Conditioner',cat:'Leather Care',size:'32 oz',price:15.99,cost:5.33,brand:'generic',desc:'Cream conditioner that softens and protects leather.'},
+ {id:'provalue-generic-leather-care-kit-2-x-16-oz-kit',name:'ProValue Generic Leather Care Kit',cat:'Leather Care',size:'2 x 16 oz kit',price:19.99,cost:6.66,brand:'generic',desc:'Cleaner and conditioner two-bottle kit with applicator.'},
+ {id:'provalue-generic-leather-cleaning-wipes-40-count',name:'ProValue Generic Leather Cleaning Wipes',cat:'Leather Care',size:'40 count',price:7.99,cost:2.66,brand:'generic',desc:'Pre-moistened leather wipes for quick cleanups.'},
+ {id:'provalue-generic-leather-dye-touch-up-4-oz',name:'ProValue Generic Leather Dye Touch-Up',cat:'Leather Care',size:'4 oz',price:9.99,cost:3.33,brand:'generic',desc:'Black leather color touch-up for scuffs and wear spots.'},
+ {id:'provalue-generic-suede-nubuck-cleaner-8-oz',name:'ProValue Generic Suede & Nubuck Cleaner',cat:'Leather Care',size:'8 oz',price:8.49,cost:2.83,brand:'generic',desc:'Gentle foaming cleaner for suede and nubuck trim.'},
+ {id:'invisible-glass-premium-glass-cleaner-22-oz',name:'Invisible Glass Premium Glass Cleaner',cat:'Glass',size:'22 oz',price:7.99,cost:2.66,brand:'name',desc:'Streak-free glass cleaner, safe on tinted windows.'},
+ {id:'invisible-glass-premium-glass-cleaner-32-oz',name:'Invisible Glass Premium Glass Cleaner',cat:'Glass',size:'32 oz',price:9.99,cost:3.33,brand:'name',desc:'Streak-free glass cleaner, safe on tinted windows.'},
+ {id:'invisible-glass-cleaner-with-rain-repellent-22-oz',name:'Invisible Glass Cleaner with Rain Repellent',cat:'Glass',size:'22 oz',price:9.99,cost:3.33,brand:'name',desc:'Glass cleaner that adds water-beading rain repellency.'},
+ {id:'rain-x-original-glass-water-repellent-7-oz',name:'Rain-X Original Glass Water Repellent',cat:'Glass',size:'7 oz',price:8.99,cost:3.0,brand:'name',desc:'Windshield treatment that sheds rain for clearer driving.'},
+ {id:'rain-x-original-glass-water-repellent-16-oz',name:'Rain-X Original Glass Water Repellent',cat:'Glass',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Windshield treatment that sheds rain for clearer driving.'},
+ {id:'rain-x-2-in-1-glass-cleaner-rain-repellent-23-oz',name:'Rain-X 2-in-1 Glass Cleaner & Rain Repellent',cat:'Glass',size:'23 oz',price:9.99,cost:3.33,brand:'name',desc:'Cleans glass and reapplies rain repellent in one spray.'},
+ {id:'meguiar-s-perfect-clarity-glass-cleaner-24-oz',name:'Meguiar\'s Perfect Clarity Glass Cleaner',cat:'Glass',size:'24 oz',price:8.99,cost:3.0,brand:'name',desc:'Anti-hazing glass cleaner for a crystal-clear finish.'},
+ {id:'chemical-guys-streak-free-window-clean-16-oz',name:'Chemical Guys Streak Free Window Clean',cat:'Glass',size:'16 oz',price:9.99,cost:3.33,brand:'name',desc:'Tint-safe streak-free glass cleaner for inside and out.'},
+ {id:'chemical-guys-streak-free-window-clean-1-gallon',name:'Chemical Guys Streak Free Window Clean',cat:'Glass',size:'1 gallon',price:29.99,cost:10.0,brand:'name',desc:'Tint-safe streak-free glass cleaner for inside and out.'},
+ {id:'griot-s-garage-window-cleaner-22-oz',name:'Griot\'s Garage Window Cleaner',cat:'Glass',size:'22 oz',price:10.99,cost:3.66,brand:'name',desc:'Foaming glass cleaner that cuts film without streaks.'},
+ {id:'adam-s-polishes-glass-cleaner-16-oz',name:'Adam\'s Polishes Glass Cleaner',cat:'Glass',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Streak-free glass cleaner with a fresh scent.'},
+ {id:'carpro-clarify-glass-cleaner-500-ml',name:'CarPro Clarify Glass Cleaner',cat:'Glass',size:'500 ml',price:13.99,cost:4.66,brand:'name',desc:'Coating-safe glass cleaner that removes traffic film.'},
+ {id:'sonax-glass-cleaner-500-ml',name:'Sonax Glass Cleaner',cat:'Glass',size:'500 ml',price:11.99,cost:4.0,brand:'name',desc:'Glass cleaner that dissolves nicotine film and grease.'},
+ {id:'3d-glass-cleaner-16-oz',name:'3D Glass Cleaner',cat:'Glass',size:'16 oz',price:8.99,cost:3.0,brand:'name',desc:'Ready-to-use glass cleaner for windows and mirrors.'},
+ {id:'3d-glass-cleaner-1-gallon',name:'3D Glass Cleaner',cat:'Glass',size:'1 gallon',price:24.99,cost:8.33,brand:'name',desc:'Ready-to-use glass cleaner for windows and mirrors.'},
+ {id:'provalue-generic-streak-free-glass-cleaner-32-oz',name:'ProValue Generic Streak-Free Glass Cleaner',cat:'Glass',size:'32 oz',price:7.99,cost:2.66,brand:'generic',desc:'Ammonia-free glass cleaner for windows, mirrors and screens.'},
+ {id:'provalue-generic-streak-free-glass-cleaner-1-gallon',name:'ProValue Generic Streak-Free Glass Cleaner',cat:'Glass',size:'1 gallon',price:16.99,cost:5.66,brand:'generic',desc:'Ammonia-free glass cleaner for windows, mirrors and screens.'},
+ {id:'provalue-generic-glass-cleaner-concentrate-1-gallon',name:'ProValue Generic Glass Cleaner Concentrate',cat:'Glass',size:'1 gallon',price:18.99,cost:6.33,brand:'generic',desc:'Dilutable glass cleaner concentrate for shops.'},
+ {id:'provalue-generic-glass-water-spot-remover-16-oz',name:'ProValue Generic Glass Water Spot Remover',cat:'Glass',size:'16 oz',price:10.99,cost:3.66,brand:'generic',desc:'Removes hard water spots and mineral film from glass.'},
+ {id:'provalue-generic-windshield-rain-repellent-16-oz',name:'ProValue Generic Windshield Rain Repellent',cat:'Glass',size:'16 oz',price:9.99,cost:3.33,brand:'generic',desc:'Rain repellent treatment for windshields and side glass.'},
+ {id:'provalue-generic-glass-polish-compound-8-oz',name:'ProValue Generic Glass Polish Compound',cat:'Glass',size:'8 oz',price:11.99,cost:4.0,brand:'generic',desc:'Fine glass polish that removes light haze and wiper marks.'},
+ {id:'provalue-generic-anti-fog-interior-glass-treatment-8-oz',name:'ProValue Generic Anti-Fog Interior Glass Treatment',cat:'Glass',size:'8 oz',price:7.49,cost:2.5,brand:'generic',desc:'Anti-fog treatment that keeps interior glass clear.'},
+ {id:'meguiar-s-ultimate-liquid-wax-16-oz',name:'Meguiar\'s Ultimate Liquid Wax',cat:'Waxes & Sealants',size:'16 oz',price:21.99,cost:7.33,brand:'name',desc:'Synthetic polymer wax with long-lasting protection and shine.'},
+ {id:'meguiar-s-gold-class-carnauba-plus-premium-liquid-wax-16-oz',name:'Meguiar\'s Gold Class Carnauba Plus Premium Liquid Wax',cat:'Waxes & Sealants',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Carnauba blend wax for a deep, reflective shine.'},
+ {id:'meguiar-s-ultimate-paste-wax-11-oz',name:'Meguiar\'s Ultimate Paste Wax',cat:'Waxes & Sealants',size:'11 oz',price:24.99,cost:8.33,brand:'name',desc:'Synthetic paste wax with extended durability.'},
+ {id:'meguiar-s-cleaner-wax-16-oz',name:'Meguiar\'s Cleaner Wax',cat:'Waxes & Sealants',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'One-step cleaner wax that polishes and protects.'},
+ {id:'turtle-wax-ice-seal-n-shine-16-oz',name:'Turtle Wax Ice Seal N Shine',cat:'Waxes & Sealants',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Spray sealant with slick shine and months of protection.'},
+ {id:'turtle-wax-super-hard-shell-paste-wax-14-oz',name:'Turtle Wax Super Hard Shell Paste Wax',cat:'Waxes & Sealants',size:'14 oz',price:9.99,cost:3.33,brand:'name',desc:'Classic hard shell paste wax for durable protection.'},
+ {id:'chemical-guys-butter-wet-wax-16-oz',name:'Chemical Guys Butter Wet Wax',cat:'Waxes & Sealants',size:'16 oz',price:17.99,cost:6.0,brand:'name',desc:'Warm carnauba cream wax for a wet, deep shine.'},
+ {id:'chemical-guys-jetseal-paint-sealant-16-oz',name:'Chemical Guys JetSeal Paint Sealant',cat:'Waxes & Sealants',size:'16 oz',price:38.99,cost:13.0,brand:'name',desc:'Nano-tech paint sealant with up to 12 months protection.'},
+ {id:'chemical-guys-pete-s-53-black-pearl-carnauba-wax-8-oz',name:'Chemical Guys Pete\'s \'53 Black Pearl Carnauba Wax',cat:'Waxes & Sealants',size:'8 oz',price:34.99,cost:11.66,brand:'name',desc:'Premium carnauba paste wax for dark finishes.'},
+ {id:'chemical-guys-blazin-banana-spray-wax-16-oz',name:'Chemical Guys Blazin\' Banana Spray Wax',cat:'Waxes & Sealants',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Quick spray wax with carnauba and a banana scent.'},
+ {id:'griot-s-garage-best-of-show-wax-16-oz',name:'Griot\'s Garage Best of Show Wax',cat:'Waxes & Sealants',size:'16 oz',price:21.99,cost:7.33,brand:'name',desc:'Carnauba/polymer wax built for show-car depth.'},
+ {id:'griot-s-garage-liquid-gloss-poly-wax-16-oz',name:'Griot\'s Garage Liquid Gloss Poly Wax',cat:'Waxes & Sealants',size:'16 oz',price:22.99,cost:7.66,brand:'name',desc:'Synthetic poly wax for long-lasting gloss protection.'},
+ {id:'adam-s-polishes-liquid-paint-sealant-16-oz',name:'Adam\'s Polishes Liquid Paint Sealant',cat:'Waxes & Sealants',size:'16 oz',price:24.99,cost:8.33,brand:'name',desc:'Machine or hand-applied sealant with months of protection.'},
+ {id:'adam-s-polishes-brilliant-glaze-16-oz',name:'Adam\'s Polishes Brilliant Glaze',cat:'Waxes & Sealants',size:'16 oz',price:19.99,cost:6.66,brand:'name',desc:'Glaze that deepens color and hides light swirls before wax.'},
+ {id:'mothers-california-gold-pure-carnauba-wax-12-oz',name:'Mothers California Gold Pure Carnauba Wax',cat:'Waxes & Sealants',size:'12 oz',price:17.99,cost:6.0,brand:'name',desc:'Pure carnauba paste wax for a warm show shine.'},
+ {id:'mothers-reflections-car-wax-16-oz',name:'Mothers Reflections Car Wax',cat:'Waxes & Sealants',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Liquid wax with a deep, clear-coat-safe shine.'},
+ {id:'p-s-bead-maker-paint-protectant-32-oz',name:'P&S Bead Maker Paint Protectant',cat:'Waxes & Sealants',size:'32 oz',price:16.95,cost:5.65,brand:'name',desc:'Spray sealant famous for slickness and bead action.'},
+ {id:'p-s-bead-maker-paint-protectant-1-gallon',name:'P&S Bead Maker Paint Protectant',cat:'Waxes & Sealants',size:'1 gallon',price:42.95,cost:14.32,brand:'name',desc:'Spray sealant famous for slickness and bead action.'},
+ {id:'p-s-bead-maker-paint-protectant-5-gallon',name:'P&S Bead Maker Paint Protectant',cat:'Waxes & Sealants',size:'5 gallon',price:149.95,cost:49.98,brand:'name',desc:'Spray sealant famous for slickness and bead action.'},
+ {id:'3d-poxy-montan-wax-sealant-16-oz',name:'3D Poxy Montan Wax Sealant',cat:'Waxes & Sealants',size:'16 oz',price:19.99,cost:6.66,brand:'name',desc:'Hybrid montan wax and sealant for long protection.'},
+ {id:'koch-chemie-protector-wax-pw-1-liter',name:'Koch-Chemie Protector Wax PW',cat:'Waxes & Sealants',size:'1 liter',price:24.99,cost:8.33,brand:'name',desc:'Spray-on nano protector wax for foam-cannon application.'},
+ {id:'sonax-polymer-net-shield-340-ml',name:'Sonax Polymer Net Shield',cat:'Waxes & Sealants',size:'340 ml',price:21.99,cost:7.33,brand:'name',desc:'Polymer spray sealant with strong water beading.'},
+ {id:'carpro-elixir-quick-detailer-sealant-500-ml',name:'CarPro Elixir Quick Detailer & Sealant',cat:'Waxes & Sealants',size:'500 ml',price:19.99,cost:6.66,brand:'name',desc:'High-gloss quick detailer with silica sealant boost.'},
+ {id:'provalue-generic-carnauba-liquid-wax-16-oz',name:'ProValue Generic Carnauba Liquid Wax',cat:'Waxes & Sealants',size:'16 oz',price:11.99,cost:4.0,brand:'generic',desc:'Liquid carnauba wax for a warm, easy-on shine.'},
+ {id:'provalue-generic-carnauba-liquid-wax-32-oz',name:'ProValue Generic Carnauba Liquid Wax',cat:'Waxes & Sealants',size:'32 oz',price:17.99,cost:6.0,brand:'generic',desc:'Liquid carnauba wax for a warm, easy-on shine.'},
+ {id:'provalue-generic-carnauba-paste-wax-12-oz',name:'ProValue Generic Carnauba Paste Wax',cat:'Waxes & Sealants',size:'12 oz',price:12.99,cost:4.33,brand:'generic',desc:'Traditional paste wax with a deep gloss finish.'},
+ {id:'provalue-generic-spray-wax-quick-shine-32-oz',name:'ProValue Generic Spray Wax Quick Shine',cat:'Waxes & Sealants',size:'32 oz',price:10.99,cost:3.66,brand:'generic',desc:'Spray wax for fast touch-ups between full waxes.'},
+ {id:'provalue-generic-spray-wax-quick-shine-1-gallon',name:'ProValue Generic Spray Wax Quick Shine',cat:'Waxes & Sealants',size:'1 gallon',price:24.99,cost:8.33,brand:'generic',desc:'Spray wax for fast touch-ups between full waxes.'},
+ {id:'provalue-generic-polymer-paint-sealant-16-oz',name:'ProValue Generic Polymer Paint Sealant',cat:'Waxes & Sealants',size:'16 oz',price:14.99,cost:5.0,brand:'generic',desc:'Synthetic sealant for months of paint protection.'},
+ {id:'provalue-generic-polymer-paint-sealant-32-oz',name:'ProValue Generic Polymer Paint Sealant',cat:'Waxes & Sealants',size:'32 oz',price:22.99,cost:7.66,brand:'generic',desc:'Synthetic sealant for months of paint protection.'},
+ {id:'provalue-generic-cleaner-wax-one-step-16-oz',name:'ProValue Generic Cleaner Wax One-Step',cat:'Waxes & Sealants',size:'16 oz',price:9.99,cost:3.33,brand:'generic',desc:'Cleaner wax that removes light oxidation and protects.'},
+ {id:'provalue-generic-express-wax-gallon-1-gallon',name:'ProValue Generic Express Wax Gallon',cat:'Waxes & Sealants',size:'1 gallon',price:26.99,cost:9.0,brand:'generic',desc:'Bulk express wax for volume detail work.'},
+ {id:'provalue-generic-express-wax-gallon-5-gallon',name:'ProValue Generic Express Wax Gallon',cat:'Waxes & Sealants',size:'5 gallon',price:89.99,cost:30.0,brand:'generic',desc:'Bulk express wax for volume detail work.'},
+ {id:'provalue-generic-show-glaze-16-oz',name:'ProValue Generic Show Glaze',cat:'Waxes & Sealants',size:'16 oz',price:11.99,cost:4.0,brand:'generic',desc:'Filler glaze that hides light swirls before events.'},
+ {id:'turtle-wax-hybrid-solutions-ceramic-spray-coating-16-oz',name:'Turtle Wax Hybrid Solutions Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Spray-on ceramic coating with months of SiO2 protection.'},
+ {id:'turtle-wax-hybrid-solutions-ceramic-wet-wax-26-oz',name:'Turtle Wax Hybrid Solutions Ceramic Wet Wax',cat:'Ceramic & Spray Coatings',size:'26 oz',price:14.99,cost:5.0,brand:'name',desc:'Ceramic wet wax applied right after the rinse.'},
+ {id:'turtle-wax-hybrid-solutions-ceramic-wash-wax-48-oz',name:'Turtle Wax Hybrid Solutions Ceramic Wash & Wax',cat:'Ceramic & Spray Coatings',size:'48 oz',price:16.99,cost:5.66,brand:'name',desc:'Ceramic-infused wash that adds protection as it cleans.'},
+ {id:'meguiar-s-hybrid-ceramic-wax-26-oz',name:'Meguiar\'s Hybrid Ceramic Wax',cat:'Ceramic & Spray Coatings',size:'26 oz',price:17.99,cost:6.0,brand:'name',desc:'Spray-rinse ceramic wax, protection with no rubbing.'},
+ {id:'meguiar-s-hybrid-ceramic-liquid-wax-16-oz',name:'Meguiar\'s Hybrid Ceramic Liquid Wax',cat:'Ceramic & Spray Coatings',size:'16 oz',price:21.99,cost:7.33,brand:'name',desc:'Liquid ceramic wax for hand or machine application.'},
+ {id:'meguiar-s-hybrid-ceramic-detailer-26-oz',name:'Meguiar\'s Hybrid Ceramic Detailer',cat:'Ceramic & Spray Coatings',size:'26 oz',price:16.99,cost:5.66,brand:'name',desc:'Ceramic detailer that boosts gloss between washes.'},
+ {id:'chemical-guys-hydrospin-wheel-rim-ceramic-coating-16-oz',name:'Chemical Guys HydroSpin Wheel & Rim Ceramic Coating',cat:'Ceramic & Spray Coatings',size:'16 oz',price:24.99,cost:8.33,brand:'name',desc:'Ceramic spray coating made for wheels and calipers.'},
+ {id:'chemical-guys-hydrocharge-ceramic-spray-coating-16-oz',name:'Chemical Guys HydroCharge Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'16 oz',price:26.99,cost:9.0,brand:'name',desc:'SiO2 spray coating for paint, glass and wheels.'},
+ {id:'chemical-guys-hydrospeed-ceramic-quick-detailer-16-oz',name:'Chemical Guys HydroSpeed Ceramic Quick Detailer',cat:'Ceramic & Spray Coatings',size:'16 oz',price:19.99,cost:6.66,brand:'name',desc:'Ceramic quick detailer for gloss and water beading.'},
+ {id:'griot-s-garage-ceramic-3-in-1-wax-22-oz',name:'Griot\'s Garage Ceramic 3-in-1 Wax',cat:'Ceramic & Spray Coatings',size:'22 oz',price:21.99,cost:7.33,brand:'name',desc:'Ceramic wax that cleans, shines and protects in one spray.'},
+ {id:'adam-s-polishes-graphene-ceramic-spray-coating-12-oz',name:'Adam\'s Polishes Graphene Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'12 oz',price:39.99,cost:13.33,brand:'name',desc:'Graphene ceramic spray with up to a year of protection.'},
+ {id:'adam-s-polishes-graphene-ceramic-coating-kit-60-ml-kit',name:'Adam\'s Polishes Graphene Ceramic Coating Kit',cat:'Ceramic & Spray Coatings',size:'60 ml kit',price:79.99,cost:26.66,brand:'name',desc:'Bottled graphene ceramic coating kit with applicator.'},
+ {id:'shine-armor-fortify-quick-coat-ceramic-coating-8-oz',name:'Shine Armor Fortify Quick Coat Ceramic Coating',cat:'Ceramic & Spray Coatings',size:'8 oz',price:19.95,cost:6.65,brand:'name',desc:'Ceramic spray coating, detailer and sealant in one.'},
+ {id:'mothers-cmx-ceramic-spray-coating-24-oz',name:'Mothers CMX Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'24 oz',price:21.99,cost:7.33,brand:'name',desc:'SiO2/TiO2 ceramic spray coating for a deep gloss.'},
+ {id:'carpro-cquartz-uk-3-0-ceramic-coating-kit-30-ml-kit',name:'CarPro CQuartz UK 3.0 Ceramic Coating Kit',cat:'Ceramic & Spray Coatings',size:'30 ml kit',price:64.99,cost:21.66,brand:'name',desc:'Professional bottled ceramic coating, high hardness and gloss.'},
+ {id:'carpro-cquartz-uk-3-0-ceramic-coating-kit-50-ml-kit',name:'CarPro CQuartz UK 3.0 Ceramic Coating Kit',cat:'Ceramic & Spray Coatings',size:'50 ml kit',price:84.99,cost:28.33,brand:'name',desc:'Professional bottled ceramic coating, high hardness and gloss.'},
+ {id:'carpro-reload-silica-spray-sealant-500-ml',name:'CarPro Reload Silica Spray Sealant',cat:'Ceramic & Spray Coatings',size:'500 ml',price:34.99,cost:11.66,brand:'name',desc:'Silica spray sealant that tops up ceramic coatings.'},
+ {id:'carpro-hydro2-lite-touchless-silica-sealant-1-liter',name:'CarPro Hydro2 Lite Touchless Silica Sealant',cat:'Ceramic & Spray Coatings',size:'1 liter',price:29.99,cost:10.0,brand:'name',desc:'Spray-and-rinse silica sealant, ready to use.'},
+ {id:'p-s-defender-sio2-protectant-32-oz',name:'P&S Defender SiO2 Protectant',cat:'Ceramic & Spray Coatings',size:'32 oz',price:21.95,cost:7.32,brand:'name',desc:'SiO2 spray protectant for paint, wheels and trim.'},
+ {id:'p-s-defender-sio2-protectant-1-gallon',name:'P&S Defender SiO2 Protectant',cat:'Ceramic & Spray Coatings',size:'1 gallon',price:59.95,cost:19.98,brand:'name',desc:'SiO2 spray protectant for paint, wheels and trim.'},
+ {id:'3d-ceramic-coating-spray-16-oz',name:'3D Ceramic Coating Spray',cat:'Ceramic & Spray Coatings',size:'16 oz',price:24.99,cost:8.33,brand:'name',desc:'Spray ceramic coating with strong hydrophobic behavior.'},
+ {id:'sonax-ceramic-spray-coating-750-ml',name:'Sonax Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'750 ml',price:24.99,cost:8.33,brand:'name',desc:'Fast ceramic spray coating, deep shine and beading.'},
+ {id:'armor-all-ceramic-car-wash-50-oz',name:'Armor All Ceramic Car Wash',cat:'Ceramic & Spray Coatings',size:'50 oz',price:13.99,cost:4.66,brand:'name',desc:'Ceramic wash that leaves a protective, shiny layer.'},
+ {id:'provalue-generic-ceramic-spray-coating-16-oz',name:'ProValue Generic Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'16 oz',price:15.99,cost:5.33,brand:'generic',desc:'SiO2 spray coating for months of gloss and beading.'},
+ {id:'provalue-generic-ceramic-spray-coating-32-oz',name:'ProValue Generic Ceramic Spray Coating',cat:'Ceramic & Spray Coatings',size:'32 oz',price:24.99,cost:8.33,brand:'generic',desc:'SiO2 spray coating for months of gloss and beading.'},
+ {id:'provalue-generic-graphene-spray-sealant-16-oz',name:'ProValue Generic Graphene Spray Sealant',cat:'Ceramic & Spray Coatings',size:'16 oz',price:18.99,cost:6.33,brand:'generic',desc:'Graphene-infused spray sealant for slick protection.'},
+ {id:'provalue-generic-ceramic-quick-detailer-32-oz',name:'ProValue Generic Ceramic Quick Detailer',cat:'Ceramic & Spray Coatings',size:'32 oz',price:13.99,cost:4.66,brand:'generic',desc:'Ceramic detailer spray for maintenance washes.'},
+ {id:'provalue-generic-ceramic-quick-detailer-1-gallon',name:'ProValue Generic Ceramic Quick Detailer',cat:'Ceramic & Spray Coatings',size:'1 gallon',price:32.99,cost:11.0,brand:'generic',desc:'Ceramic detailer spray for maintenance washes.'},
+ {id:'provalue-generic-ceramic-wet-wax-32-oz',name:'ProValue Generic Ceramic Wet Wax',cat:'Ceramic & Spray Coatings',size:'32 oz',price:12.99,cost:4.33,brand:'generic',desc:'Rinse-applied ceramic wax for fast protection.'},
+ {id:'provalue-generic-ceramic-coating-kit-9h-30-ml-kit',name:'ProValue Generic Ceramic Coating Kit 9H',cat:'Ceramic & Spray Coatings',size:'30 ml kit',price:29.99,cost:10.0,brand:'generic',desc:'Bottled 9H ceramic coating kit with applicator block.'},
+ {id:'provalue-generic-ceramic-wheel-coating-spray-16-oz',name:'ProValue Generic Ceramic Wheel Coating Spray',cat:'Ceramic & Spray Coatings',size:'16 oz',price:17.99,cost:6.0,brand:'generic',desc:'High-temp ceramic spray for wheels and exhaust tips.'},
+ {id:'provalue-generic-ceramic-boost-gallon-1-gallon',name:'ProValue Generic Ceramic Boost Gallon',cat:'Ceramic & Spray Coatings',size:'1 gallon',price:39.99,cost:13.33,brand:'generic',desc:'Bulk ceramic boost spray for coated vehicles.'},
+ {id:'meguiar-s-smooth-surface-clay-kit-kit',name:'Meguiar\'s Smooth Surface Clay Kit',cat:'Clay & Decontamination',size:'kit',price:24.99,cost:8.33,brand:'name',desc:'Clay bar kit with lubricant and microfiber for glass-smooth paint.'},
+ {id:'meguiar-s-iron-removing-spray-clay-32-oz',name:'Meguiar\'s Iron Removing Spray Clay',cat:'Clay & Decontamination',size:'32 oz',price:19.99,cost:6.66,brand:'name',desc:'Iron remover that doubles as a spray clay treatment.'},
+ {id:'chemical-guys-clay-bar-luber-kit-kit',name:'Chemical Guys Clay Bar & Luber Kit',cat:'Clay & Decontamination',size:'kit',price:19.99,cost:6.66,brand:'name',desc:'Medium clay bar with synthetic lubricant spray.'},
+ {id:'chemical-guys-decon-pro-iron-remover-16-oz',name:'Chemical Guys DeCon Pro Iron Remover',cat:'Clay & Decontamination',size:'16 oz',price:17.99,cost:6.0,brand:'name',desc:'Color-changing iron remover for paint and wheels.'},
+ {id:'adam-s-polishes-iron-remover-16-oz',name:'Adam\'s Polishes Iron Remover',cat:'Clay & Decontamination',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Iron fallout remover that turns purple as it works.'},
+ {id:'adam-s-polishes-visco-clay-bar-1-bar',name:'Adam\'s Polishes Visco Clay Bar',cat:'Clay & Decontamination',size:'1 bar',price:19.99,cost:6.66,brand:'name',desc:'Large visco clay bar for fast panel coverage.'},
+ {id:'griot-s-garage-paint-cleaning-clay-8-oz-bar',name:'Griot\'s Garage Paint Cleaning Clay',cat:'Clay & Decontamination',size:'8 oz bar',price:24.99,cost:8.33,brand:'name',desc:'Fine-grade clay that removes bonded contaminants.'},
+ {id:'griot-s-garage-iron-fallout-remover-22-oz',name:'Griot\'s Garage Iron & Fallout Remover',cat:'Clay & Decontamination',size:'22 oz',price:19.99,cost:6.66,brand:'name',desc:'Iron and fallout remover for paint and wheels.'},
+ {id:'carpro-iron-x-iron-remover-500-ml',name:'CarPro Iron X Iron Remover',cat:'Clay & Decontamination',size:'500 ml',price:24.99,cost:8.33,brand:'name',desc:'The original color-changing iron fallout remover.'},
+ {id:'carpro-iron-x-iron-remover-1-liter',name:'CarPro Iron X Iron Remover',cat:'Clay & Decontamination',size:'1 liter',price:39.99,cost:13.33,brand:'name',desc:'The original color-changing iron fallout remover.'},
+ {id:'carpro-tar-x-tar-adhesive-remover-500-ml',name:'CarPro Tar X Tar & Adhesive Remover',cat:'Clay & Decontamination',size:'500 ml',price:21.99,cost:7.33,brand:'name',desc:'Tar and adhesive remover safe for coated paint.'},
+ {id:'koch-chemie-reactive-rust-remover-rrr-500-ml',name:'Koch-Chemie Reactive Rust Remover RRR',cat:'Clay & Decontamination',size:'500 ml',price:19.99,cost:6.66,brand:'name',desc:'Acid-free rust and iron remover with indicator.'},
+ {id:'p-s-iron-buster-wheel-paint-decon-remover-32-oz',name:'P&S Iron Buster Wheel & Paint Decon Remover',cat:'Clay & Decontamination',size:'32 oz',price:19.95,cost:6.65,brand:'name',desc:'Iron remover for wheels and painted surfaces.'},
+ {id:'p-s-iron-buster-wheel-paint-decon-remover-1-gallon',name:'P&S Iron Buster Wheel & Paint Decon Remover',cat:'Clay & Decontamination',size:'1 gallon',price:54.95,cost:18.32,brand:'name',desc:'Iron remover for wheels and painted surfaces.'},
+ {id:'sonax-fallout-cleaner-500-ml',name:'Sonax Fallout Cleaner',cat:'Clay & Decontamination',size:'500 ml',price:17.99,cost:6.0,brand:'name',desc:'Fallout cleaner that dissolves iron and industrial dust.'},
+ {id:'mothers-california-gold-clay-bar-kit-kit',name:'Mothers California Gold Clay Bar Kit',cat:'Clay & Decontamination',size:'kit',price:21.99,cost:7.33,brand:'name',desc:'Two clay bars with instant detailer lubricant.'},
+ {id:'3d-bdx-brake-dust-remover-16-oz',name:'3D BDX Brake Dust Remover',cat:'Clay & Decontamination',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Iron remover that strips brake dust from wheels and paint.'},
+ {id:'provalue-generic-clay-bar-fine-grade-100-g-bar',name:'ProValue Generic Clay Bar Fine Grade',cat:'Clay & Decontamination',size:'100 g bar',price:9.99,cost:3.33,brand:'generic',desc:'Fine-grade clay bar for light contamination.'},
+ {id:'provalue-generic-clay-bar-medium-grade-100-g-bar',name:'ProValue Generic Clay Bar Medium Grade',cat:'Clay & Decontamination',size:'100 g bar',price:10.99,cost:3.66,brand:'generic',desc:'Medium-grade clay bar for heavy contamination.'},
+ {id:'provalue-generic-clay-lubricant-spray-32-oz',name:'ProValue Generic Clay Lubricant Spray',cat:'Clay & Decontamination',size:'32 oz',price:9.99,cost:3.33,brand:'generic',desc:'Slick clay lubricant that prevents marring.'},
+ {id:'provalue-generic-clay-lubricant-spray-1-gallon',name:'ProValue Generic Clay Lubricant Spray',cat:'Clay & Decontamination',size:'1 gallon',price:19.99,cost:6.66,brand:'generic',desc:'Slick clay lubricant that prevents marring.'},
+ {id:'provalue-generic-iron-fallout-remover-32-oz',name:'ProValue Generic Iron Fallout Remover',cat:'Clay & Decontamination',size:'32 oz',price:14.99,cost:5.0,brand:'generic',desc:'Color-changing iron remover for paint and wheels.'},
+ {id:'provalue-generic-iron-fallout-remover-1-gallon',name:'ProValue Generic Iron Fallout Remover',cat:'Clay & Decontamination',size:'1 gallon',price:34.99,cost:11.66,brand:'generic',desc:'Color-changing iron remover for paint and wheels.'},
+ {id:'provalue-generic-synthetic-clay-mitt-1-mitt',name:'ProValue Generic Synthetic Clay Mitt',cat:'Clay & Decontamination',size:'1 mitt',price:16.99,cost:5.66,brand:'generic',desc:'Wash-mitt style synthetic clay for fast decon.'},
+ {id:'provalue-generic-clay-towel-1-towel',name:'ProValue Generic Clay Towel',cat:'Clay & Decontamination',size:'1 towel',price:18.99,cost:6.33,brand:'generic',desc:'Perforated synthetic clay towel, reusable many times.'},
+ {id:'provalue-generic-water-spot-remover-16-oz',name:'ProValue Generic Water Spot Remover',cat:'Clay & Decontamination',size:'16 oz',price:11.99,cost:4.0,brand:'generic',desc:'Removes mineral water spots from paint and glass.'},
+ {id:'meguiar-s-ultimate-compound-16-oz',name:'Meguiar\'s Ultimate Compound',cat:'Polishes & Compounds',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'Color and clarity restorer that removes swirls and oxidation.'},
+ {id:'meguiar-s-ultimate-polish-16-oz',name:'Meguiar\'s Ultimate Polish',cat:'Polishes & Compounds',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Pre-waxing glaze polish for maximum gloss.'},
+ {id:'meguiar-s-mirror-glaze-m105-ultra-cut-compound-32-oz',name:'Meguiar\'s Mirror Glaze M105 Ultra-Cut Compound',cat:'Polishes & Compounds',size:'32 oz',price:29.99,cost:10.0,brand:'name',desc:'Professional ultra-cut compound for heavy defects.'},
+ {id:'meguiar-s-mirror-glaze-m205-ultra-finishing-polish-32-oz',name:'Meguiar\'s Mirror Glaze M205 Ultra Finishing Polish',cat:'Polishes & Compounds',size:'32 oz',price:27.99,cost:9.33,brand:'name',desc:'Ultra finishing polish for a swirl-free show finish.'},
+ {id:'meguiar-s-scratchx-7-oz',name:'Meguiar\'s ScratchX',cat:'Polishes & Compounds',size:'7 oz',price:11.99,cost:4.0,brand:'name',desc:'Hand-applied scratch and blemish remover.'},
+ {id:'chemical-guys-v32-optical-grade-extreme-compound-16-oz',name:'Chemical Guys V32 Optical Grade Extreme Compound',cat:'Polishes & Compounds',size:'16 oz',price:17.99,cost:6.0,brand:'name',desc:'Extreme compound for heavy scratches and oxidation.'},
+ {id:'chemical-guys-v34-optical-grade-hybrid-compound-16-oz',name:'Chemical Guys V34 Optical Grade Hybrid Compound',cat:'Polishes & Compounds',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Hybrid compound that cuts and finishes in fewer steps.'},
+ {id:'chemical-guys-v36-optical-grade-cutting-polish-16-oz',name:'Chemical Guys V36 Optical Grade Cutting Polish',cat:'Polishes & Compounds',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Cutting polish for light to moderate swirls.'},
+ {id:'chemical-guys-v38-optical-grade-final-polish-16-oz',name:'Chemical Guys V38 Optical Grade Final Polish',cat:'Polishes & Compounds',size:'16 oz',price:15.99,cost:5.33,brand:'name',desc:'Final polish for a deep, mirror finish.'},
+ {id:'chemical-guys-scratch-swirl-remover-16-oz',name:'Chemical Guys Scratch & Swirl Remover',cat:'Polishes & Compounds',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'All-in-one hand polish for scratches and swirls.'},
+ {id:'3d-one-hybrid-compound-polish-16-oz',name:'3D One Hybrid Compound & Polish',cat:'Polishes & Compounds',size:'16 oz',price:21.99,cost:7.33,brand:'name',desc:'One-step hybrid that compounds and polishes in a single bottle.'},
+ {id:'3d-one-hybrid-compound-polish-32-oz',name:'3D One Hybrid Compound & Polish',cat:'Polishes & Compounds',size:'32 oz',price:34.99,cost:11.66,brand:'name',desc:'One-step hybrid that compounds and polishes in a single bottle.'},
+ {id:'3d-aca-500-x-tra-cut-compound-32-oz',name:'3D ACA 500 X-Tra Cut Compound',cat:'Polishes & Compounds',size:'32 oz',price:32.99,cost:11.0,brand:'name',desc:'Extra-cut compound for severe paint defects.'},
+ {id:'koch-chemie-heavy-cut-compound-h9-02-250-ml',name:'Koch-Chemie Heavy Cut Compound H9.02',cat:'Polishes & Compounds',size:'250 ml',price:19.99,cost:6.66,brand:'name',desc:'Heavy cut compound for deep scratches, low dust.'},
+ {id:'koch-chemie-heavy-cut-compound-h9-02-1-liter',name:'Koch-Chemie Heavy Cut Compound H9.02',cat:'Polishes & Compounds',size:'1 liter',price:54.99,cost:18.33,brand:'name',desc:'Heavy cut compound for deep scratches, low dust.'},
+ {id:'koch-chemie-fine-cut-compound-f6-01-250-ml',name:'Koch-Chemie Fine Cut Compound F6.01',cat:'Polishes & Compounds',size:'250 ml',price:18.99,cost:6.33,brand:'name',desc:'Fine cut compound that removes haze and holograms.'},
+ {id:'koch-chemie-micro-cut-polish-m3-02-250-ml',name:'Koch-Chemie Micro Cut Polish M3.02',cat:'Polishes & Compounds',size:'250 ml',price:18.99,cost:6.33,brand:'name',desc:'Micro finishing polish for a hologram-free finish.'},
+ {id:'sonax-cutmax-high-performance-compound-250-ml',name:'Sonax Cutmax High Performance Compound',cat:'Polishes & Compounds',size:'250 ml',price:19.99,cost:6.66,brand:'name',desc:'High-cut compound with minimal dusting.'},
+ {id:'sonax-perfect-finish-polish-250-ml',name:'Sonax Perfect Finish Polish',cat:'Polishes & Compounds',size:'250 ml',price:21.99,cost:7.33,brand:'name',desc:'One-step polish that cuts and finishes down clean.'},
+ {id:'griot-s-garage-complete-compound-16-oz',name:'Griot\'s Garage Complete Compound',cat:'Polishes & Compounds',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'Hand or machine compound for swirls and oxidation.'},
+ {id:'griot-s-garage-fast-correcting-cream-16-oz',name:'Griot\'s Garage Fast Correcting Cream',cat:'Polishes & Compounds',size:'16 oz',price:24.99,cost:8.33,brand:'name',desc:'Fast-cutting cream for moderate to heavy defects.'},
+ {id:'griot-s-garage-perfecting-cream-16-oz',name:'Griot\'s Garage Perfecting Cream',cat:'Polishes & Compounds',size:'16 oz',price:22.99,cost:7.66,brand:'name',desc:'Finishing cream for a flawless final gloss.'},
+ {id:'adam-s-polishes-heavy-correcting-compound-12-oz',name:'Adam\'s Polishes Heavy Correcting Compound',cat:'Polishes & Compounds',size:'12 oz',price:19.99,cost:6.66,brand:'name',desc:'Heavy compound for severe swirls and scratches.'},
+ {id:'adam-s-polishes-finishing-polish-12-oz',name:'Adam\'s Polishes Finishing Polish',cat:'Polishes & Compounds',size:'12 oz',price:18.99,cost:6.33,brand:'name',desc:'Fine finishing polish for maximum clarity.'},
+ {id:'carpro-essence-plus-jeweling-polish-250-ml',name:'CarPro Essence Plus Jeweling Polish',cat:'Polishes & Compounds',size:'250 ml',price:24.99,cost:8.33,brand:'name',desc:'Silica jeweling polish that adds gloss and protection.'},
+ {id:'carpro-reflect-high-gloss-finishing-polish-250-ml',name:'CarPro Reflect High Gloss Finishing Polish',cat:'Polishes & Compounds',size:'250 ml',price:21.99,cost:7.33,brand:'name',desc:'Super-fine finishing polish for mirror results.'},
+ {id:'turtle-wax-hybrid-solutions-pro-1-step-compound-16-oz',name:'Turtle Wax Hybrid Solutions Pro 1-Step Compound',cat:'Polishes & Compounds',size:'16 oz',price:16.99,cost:5.66,brand:'name',desc:'One-step compound and polish for all paint types.'},
+ {id:'mothers-professional-rubbing-compound-32-oz',name:'Mothers Professional Rubbing Compound',cat:'Polishes & Compounds',size:'32 oz',price:19.99,cost:6.66,brand:'name',desc:'Machine rubbing compound for heavy oxidation.'},
+ {id:'provalue-generic-heavy-cut-compound-32-oz',name:'ProValue Generic Heavy Cut Compound',cat:'Polishes & Compounds',size:'32 oz',price:16.99,cost:5.66,brand:'generic',desc:'Heavy cut compound for oxidized and scratched paint.'},
+ {id:'provalue-generic-heavy-cut-compound-1-gallon',name:'ProValue Generic Heavy Cut Compound',cat:'Polishes & Compounds',size:'1 gallon',price:44.99,cost:15.0,brand:'generic',desc:'Heavy cut compound for oxidized and scratched paint.'},
+ {id:'provalue-generic-medium-cutting-polish-32-oz',name:'ProValue Generic Medium Cutting Polish',cat:'Polishes & Compounds',size:'32 oz',price:15.99,cost:5.33,brand:'generic',desc:'Medium polish for swirls and light defects.'},
+ {id:'provalue-generic-finishing-polish-32-oz',name:'ProValue Generic Finishing Polish',cat:'Polishes & Compounds',size:'32 oz',price:15.99,cost:5.33,brand:'generic',desc:'Fine finishing polish for gloss and clarity.'},
+ {id:'provalue-generic-one-step-polish-sealant-32-oz',name:'ProValue Generic One-Step Polish & Sealant',cat:'Polishes & Compounds',size:'32 oz',price:17.99,cost:6.0,brand:'generic',desc:'One-step polish with sealant for production detailing.'},
+ {id:'provalue-generic-one-step-polish-sealant-1-gallon',name:'ProValue Generic One-Step Polish & Sealant',cat:'Polishes & Compounds',size:'1 gallon',price:49.99,cost:16.66,brand:'generic',desc:'One-step polish with sealant for production detailing.'},
+ {id:'provalue-generic-scratch-remover-tube-6-oz',name:'ProValue Generic Scratch Remover Tube',cat:'Polishes & Compounds',size:'6 oz',price:7.99,cost:2.66,brand:'generic',desc:'Hand scratch remover for isolated marks.'},
+ {id:'provalue-generic-headlight-restoration-polish-8-oz',name:'ProValue Generic Headlight Restoration Polish',cat:'Polishes & Compounds',size:'8 oz',price:9.99,cost:3.33,brand:'generic',desc:'Polish that restores cloudy headlight lenses.'},
+ {id:'provalue-generic-chrome-metal-polish-8-oz',name:'ProValue Generic Chrome & Metal Polish',cat:'Polishes & Compounds',size:'8 oz',price:8.99,cost:3.0,brand:'generic',desc:'Brightens chrome, aluminum and stainless trim.'},
+ {id:'chemical-guys-professional-microfiber-towels-16x16-12-pack',name:'Chemical Guys Professional Microfiber Towels 16x16',cat:'Towels & Microfiber',size:'12-pack',price:19.99,cost:6.66,brand:'name',desc:'Plush 16x16 microfiber towels for all detailing tasks.'},
+ {id:'chemical-guys-workhorse-professional-microfiber-towels-3-pack',name:'Chemical Guys Workhorse Professional Microfiber Towels',cat:'Towels & Microfiber',size:'3-pack',price:12.99,cost:4.33,brand:'name',desc:'Color-coded workhorse towels for wheels, interiors and paint.'},
+ {id:'chemical-guys-woolly-mammoth-drying-towel-1-towel-36x25',name:'Chemical Guys Woolly Mammoth Drying Towel',cat:'Towels & Microfiber',size:'1 towel 36x25',price:24.99,cost:8.33,brand:'name',desc:'Extra-thick drying towel that holds a gallon of water.'},
+ {id:'griot-s-garage-pfm-terry-weave-drying-towel-1-towel-28x20',name:'Griot\'s Garage PFM Terry Weave Drying Towel',cat:'Towels & Microfiber',size:'1 towel 28x20',price:26.99,cost:9.0,brand:'name',desc:'Premium looped-terry drying towel, fast and lint-free.'},
+ {id:'griot-s-garage-microfiber-wash-mitt-1-mitt',name:'Griot\'s Garage Microfiber Wash Mitt',cat:'Towels & Microfiber',size:'1 mitt',price:12.99,cost:4.33,brand:'name',desc:'Plush microfiber wash mitt for safe hand washing.'},
+ {id:'adam-s-polishes-single-soft-microfiber-towel-1-towel',name:'Adam\'s Polishes Single Soft Microfiber Towel',cat:'Towels & Microfiber',size:'1 towel',price:14.99,cost:5.0,brand:'name',desc:'Ultra-soft single towel for final wipe-downs.'},
+ {id:'adam-s-polishes-great-white-drying-towel-1-towel',name:'Adam\'s Polishes Great White Drying Towel',cat:'Towels & Microfiber',size:'1 towel',price:24.99,cost:8.33,brand:'name',desc:'Large waffle-weave drying towel.'},
+ {id:'meguiar-s-supreme-shine-microfiber-towels-3-pack',name:'Meguiar\'s Supreme Shine Microfiber Towels',cat:'Towels & Microfiber',size:'3-pack',price:9.99,cost:3.33,brand:'name',desc:'Dual-sided shine towels for wax and detailer removal.'},
+ {id:'meguiar-s-water-magnet-drying-towel-1-towel',name:'Meguiar\'s Water Magnet Drying Towel',cat:'Towels & Microfiber',size:'1 towel',price:11.99,cost:4.0,brand:'name',desc:'Waffle-weave drying towel that reduces drying time.'},
+ {id:'meguiar-s-microfiber-wash-mitt-1-mitt',name:'Meguiar\'s Microfiber Wash Mitt',cat:'Towels & Microfiber',size:'1 mitt',price:8.99,cost:3.0,brand:'name',desc:'Chenille-style microfiber mitt for gentle washing.'},
+ {id:'koch-chemie-polish-sealing-towel-1-towel',name:'Koch-Chemie Polish & Sealing Towel',cat:'Towels & Microfiber',size:'1 towel',price:12.99,cost:4.33,brand:'name',desc:'Short-pile towel made for polish and sealant removal.'},
+ {id:'carpro-boa-microfiber-towel-1-towel-16x24',name:'CarPro BOA Microfiber Towel',cat:'Towels & Microfiber',size:'1 towel 16x24',price:9.99,cost:3.33,brand:'name',desc:'Plush 350gsm Korean microfiber towel for coatings.'},
+ {id:'provalue-generic-microfiber-towels-16x16-all-purpose-12-pack',name:'ProValue Generic Microfiber Towels 16x16 All-Purpose',cat:'Towels & Microfiber',size:'12-pack',price:12.99,cost:4.33,brand:'generic',desc:'Everyday all-purpose microfiber towels for any task.'},
+ {id:'provalue-generic-microfiber-towels-16x16-all-purpose-24-pack',name:'ProValue Generic Microfiber Towels 16x16 All-Purpose',cat:'Towels & Microfiber',size:'24-pack',price:21.99,cost:7.33,brand:'generic',desc:'Everyday all-purpose microfiber towels for any task.'},
+ {id:'provalue-generic-microfiber-towels-16x16-all-purpose-36-pack',name:'ProValue Generic Microfiber Towels 16x16 All-Purpose',cat:'Towels & Microfiber',size:'36-pack',price:29.99,cost:10.0,brand:'generic',desc:'Everyday all-purpose microfiber towels for any task.'},
+ {id:'provalue-generic-plush-microfiber-towels-380-gsm-6-pack',name:'ProValue Generic Plush Microfiber Towels 380 GSM',cat:'Towels & Microfiber',size:'6-pack',price:13.99,cost:4.66,brand:'generic',desc:'Plush 380gsm towels for wax and spray detailer removal.'},
+ {id:'provalue-generic-plush-microfiber-towels-380-gsm-12-pack',name:'ProValue Generic Plush Microfiber Towels 380 GSM',cat:'Towels & Microfiber',size:'12-pack',price:23.99,cost:8.0,brand:'generic',desc:'Plush 380gsm towels for wax and spray detailer removal.'},
+ {id:'provalue-generic-edgeless-microfiber-towels-16x16-10-pack',name:'ProValue Generic Edgeless Microfiber Towels 16x16',cat:'Towels & Microfiber',size:'10-pack',price:16.99,cost:5.66,brand:'generic',desc:'Edgeless laser-cut towels for scratch-sensitive paint.'},
+ {id:'provalue-generic-xl-drying-towel-twist-loop-1-towel-36x24',name:'ProValue Generic XL Drying Towel Twist Loop',cat:'Towels & Microfiber',size:'1 towel 36x24',price:16.99,cost:5.66,brand:'generic',desc:'Large twist-loop drying towel, dries a full SUV.'},
+ {id:'provalue-generic-xl-drying-towel-twist-loop-2-pack',name:'ProValue Generic XL Drying Towel Twist Loop',cat:'Towels & Microfiber',size:'2-pack',price:27.99,cost:9.33,brand:'generic',desc:'Large twist-loop drying towel, dries a full SUV.'},
+ {id:'provalue-generic-waffle-weave-glass-towels-6-pack',name:'ProValue Generic Waffle Weave Glass Towels',cat:'Towels & Microfiber',size:'6-pack',price:11.99,cost:4.0,brand:'generic',desc:'Waffle weave towels for streak-free glass.'},
+ {id:'provalue-generic-glass-mirror-microfiber-towels-8-pack',name:'ProValue Generic Glass & Mirror Microfiber Towels',cat:'Towels & Microfiber',size:'8-pack',price:10.99,cost:3.66,brand:'generic',desc:'Low-pile towels that leave glass lint-free.'},
+ {id:'provalue-generic-chenille-wash-mitt-1-mitt',name:'ProValue Generic Chenille Wash Mitt',cat:'Towels & Microfiber',size:'1 mitt',price:7.99,cost:2.66,brand:'generic',desc:'Chenille noodle wash mitt, gentle on paint.'},
+ {id:'provalue-generic-chenille-wash-mitt-2-pack',name:'ProValue Generic Chenille Wash Mitt',cat:'Towels & Microfiber',size:'2-pack',price:13.99,cost:4.66,brand:'generic',desc:'Chenille noodle wash mitt, gentle on paint.'},
+ {id:'provalue-generic-microfiber-wash-pad-1-pad',name:'ProValue Generic Microfiber Wash Pad',cat:'Towels & Microfiber',size:'1 pad',price:8.99,cost:3.0,brand:'generic',desc:'Thick microfiber wash pad for bucket washes.'},
+ {id:'provalue-generic-wheel-tire-microfiber-towels-12-pack',name:'ProValue Generic Wheel & Tire Microfiber Towels',cat:'Towels & Microfiber',size:'12-pack',price:13.99,cost:4.66,brand:'generic',desc:'Dark work towels reserved for wheels and tires.'},
+ {id:'provalue-generic-interior-microfiber-towels-12-pack',name:'ProValue Generic Interior Microfiber Towels',cat:'Towels & Microfiber',size:'12-pack',price:10.99,cost:3.66,brand:'generic',desc:'Smaller 12x12 towels for dashes and door panels.'},
+ {id:'provalue-generic-microfiber-applicator-cover-towels-10-pack',name:'ProValue Generic Microfiber Applicator Cover Towels',cat:'Towels & Microfiber',size:'10-pack',price:12.99,cost:4.33,brand:'generic',desc:'Thin towels for coating leveling and final checks.'},
+ {id:'chemical-guys-wheel-woolies-wheel-brushes-3-piece-set',name:'Chemical Guys Wheel Woolies Wheel Brushes',cat:'Brushes & Applicators',size:'3-piece set',price:44.99,cost:15.0,brand:'name',desc:'Soft wool wheel brushes that reach deep barrels safely.'},
+ {id:'chemical-guys-all-in-one-detailing-brush-set-5-piece-set',name:'Chemical Guys All-in-One Detailing Brush Set',cat:'Brushes & Applicators',size:'5-piece set',price:16.99,cost:5.66,brand:'name',desc:'Assorted brushes for vents, seams and badges.'},
+ {id:'chemical-guys-boar-s-hair-detailing-brush-1-brush',name:'Chemical Guys Boar\'s Hair Detailing Brush',cat:'Brushes & Applicators',size:'1 brush',price:12.99,cost:4.33,brand:'name',desc:'Natural boar\'s hair brush for delicate interior work.'},
+ {id:'griot-s-garage-wheel-cleaning-brush-1-brush',name:'Griot\'s Garage Wheel Cleaning Brush',cat:'Brushes & Applicators',size:'1 brush',price:14.99,cost:5.0,brand:'name',desc:'Flagged-tip brush safe for finished wheels.'},
+ {id:'adam-s-polishes-wheel-brush-1-brush',name:'Adam\'s Polishes Wheel Brush',cat:'Brushes & Applicators',size:'1 brush',price:16.99,cost:5.66,brand:'name',desc:'Flagged bristle wheel face brush, safe on finishes.'},
+ {id:'adam-s-polishes-tire-brush-1-brush',name:'Adam\'s Polishes Tire Brush',cat:'Brushes & Applicators',size:'1 brush',price:12.99,cost:4.33,brand:'name',desc:'Stiff tire brush for scrubbing sidewalls clean.'},
+ {id:'meguiar-s-wheel-face-brush-1-brush',name:'Meguiar\'s Wheel Face Brush',cat:'Brushes & Applicators',size:'1 brush',price:11.99,cost:4.0,brand:'name',desc:'Soft brush for painted and polished wheel faces.'},
+ {id:'mothers-wheel-brush-1-brush',name:'Mothers Wheel Brush',cat:'Brushes & Applicators',size:'1 brush',price:9.99,cost:3.33,brand:'name',desc:'Contoured wheel brush for spokes and rims.'},
+ {id:'mothers-tire-brush-1-brush',name:'Mothers Tire Brush',cat:'Brushes & Applicators',size:'1 brush',price:8.99,cost:3.0,brand:'name',desc:'Stiff-bristle tire brush for deep sidewall cleaning.'},
+ {id:'carpro-detailing-brush-set-2-piece-set',name:'CarPro Detailing Brush Set',cat:'Brushes & Applicators',size:'2-piece set',price:17.99,cost:6.0,brand:'name',desc:'Two-brush set for interior and exterior detail work.'},
+ {id:'provalue-generic-detailing-brush-set-mixed-sizes-5-piece-set',name:'ProValue Generic Detailing Brush Set Mixed Sizes',cat:'Brushes & Applicators',size:'5-piece set',price:9.99,cost:3.33,brand:'generic',desc:'Five soft brushes for vents, seams and emblems.'},
+ {id:'provalue-generic-detailing-brush-set-mixed-sizes-10-piece-set',name:'ProValue Generic Detailing Brush Set Mixed Sizes',cat:'Brushes & Applicators',size:'10-piece set',price:16.99,cost:5.66,brand:'generic',desc:'Five soft brushes for vents, seams and emblems.'},
+ {id:'provalue-generic-boar-hair-brush-set-3-piece-set',name:'ProValue Generic Boar Hair Brush Set',cat:'Brushes & Applicators',size:'3-piece set',price:13.99,cost:4.66,brand:'generic',desc:'Natural bristle brushes for leather and interior dusting.'},
+ {id:'provalue-generic-wheel-barrel-brush-bendable-1-brush',name:'ProValue Generic Wheel Barrel Brush Bendable',cat:'Brushes & Applicators',size:'1 brush',price:12.99,cost:4.33,brand:'generic',desc:'Bendable barrel brush that reaches behind spokes.'},
+ {id:'provalue-generic-wheel-wool-brush-set-3-piece-set',name:'ProValue Generic Wheel Wool Brush Set',cat:'Brushes & Applicators',size:'3-piece set',price:19.99,cost:6.66,brand:'generic',desc:'Wool-style barrel brushes in three sizes.'},
+ {id:'provalue-generic-tire-scrub-brush-stiff-1-brush',name:'ProValue Generic Tire Scrub Brush Stiff',cat:'Brushes & Applicators',size:'1 brush',price:6.99,cost:2.33,brand:'generic',desc:'Stiff nylon tire brush for browning removal.'},
+ {id:'provalue-generic-tire-scrub-brush-stiff-2-pack',name:'ProValue Generic Tire Scrub Brush Stiff',cat:'Brushes & Applicators',size:'2-pack',price:11.99,cost:4.0,brand:'generic',desc:'Stiff nylon tire brush for browning removal.'},
+ {id:'provalue-generic-fender-wheel-well-brush-1-brush',name:'ProValue Generic Fender & Wheel Well Brush',cat:'Brushes & Applicators',size:'1 brush',price:9.99,cost:3.33,brand:'generic',desc:'Long-handle brush for fender wells and underbody.'},
+ {id:'provalue-generic-foam-applicator-pads-6-pack',name:'ProValue Generic Foam Applicator Pads',cat:'Brushes & Applicators',size:'6-pack',price:7.99,cost:2.66,brand:'generic',desc:'Foam pads for wax, dressing and conditioner.'},
+ {id:'provalue-generic-foam-applicator-pads-12-pack',name:'ProValue Generic Foam Applicator Pads',cat:'Brushes & Applicators',size:'12-pack',price:12.99,cost:4.33,brand:'generic',desc:'Foam pads for wax, dressing and conditioner.'},
+ {id:'provalue-generic-tire-shine-applicator-pads-4-pack',name:'ProValue Generic Tire Shine Applicator Pads',cat:'Brushes & Applicators',size:'4-pack',price:8.99,cost:3.0,brand:'generic',desc:'Contoured foam applicators for even tire dressing.'},
+ {id:'provalue-generic-microfiber-applicator-pads-6-pack',name:'ProValue Generic Microfiber Applicator Pads',cat:'Brushes & Applicators',size:'6-pack',price:9.99,cost:3.33,brand:'generic',desc:'Microfiber-covered applicators for wax and sealant.'},
+ {id:'provalue-generic-coating-applicator-blocks-suede-cloths-4-blocks-10-cloths',name:'ProValue Generic Coating Applicator Blocks & Suede Cloths',cat:'Brushes & Applicators',size:'4 blocks + 10 cloths',price:11.99,cost:4.0,brand:'generic',desc:'Applicator blocks with suede cloths for ceramic coatings.'},
+ {id:'provalue-generic-leather-scrub-brush-soft-1-brush',name:'ProValue Generic Leather Scrub Brush Soft',cat:'Brushes & Applicators',size:'1 brush',price:7.49,cost:2.5,brand:'generic',desc:'Soft brush for agitating leather cleaner safely.'},
+ {id:'provalue-generic-carpet-upholstery-brush-1-brush',name:'ProValue Generic Carpet & Upholstery Brush',cat:'Brushes & Applicators',size:'1 brush',price:7.99,cost:2.66,brand:'generic',desc:'Medium-stiff brush for carpet and fabric agitation.'},
+ {id:'provalue-generic-drill-brush-attachment-set-4-piece-set',name:'ProValue Generic Drill Brush Attachment Set',cat:'Brushes & Applicators',size:'4-piece set',price:14.99,cost:5.0,brand:'generic',desc:'Drill-powered scrub brushes for carpet, tile and wheels.'},
+ {id:'provalue-generic-pet-hair-detail-brush-1-brush',name:'ProValue Generic Pet Hair Detail Brush',cat:'Brushes & Applicators',size:'1 brush',price:6.49,cost:2.16,brand:'generic',desc:'Rubber pet hair brush for seats and cargo areas.'},
+ {id:'chemical-guys-heavy-duty-detailing-bucket-4-5-gal-1-bucket',name:'Chemical Guys Heavy Duty Detailing Bucket 4.5 Gal',cat:'Buckets & Gear',size:'1 bucket',price:14.99,cost:5.0,brand:'name',desc:'Heavy-duty 4.5 gallon wash bucket with gamma lid option.'},
+ {id:'chemical-guys-big-mouth-max-release-foam-cannon-1-cannon',name:'Chemical Guys Big Mouth Max Release Foam Cannon',cat:'Buckets & Gear',size:'1 cannon',price:89.99,cost:30.0,brand:'name',desc:'Wide-mouth foam cannon for thick foam with pressure washers.'},
+ {id:'adam-s-polishes-foam-cannon-1-cannon',name:'Adam\'s Polishes Foam Cannon',cat:'Buckets & Gear',size:'1 cannon',price:59.99,cost:20.0,brand:'name',desc:'Pressure washer foam cannon with adjustable fan and mix.'},
+ {id:'adam-s-polishes-foam-gun-1-gun',name:'Adam\'s Polishes Foam Gun',cat:'Buckets & Gear',size:'1 gun',price:49.99,cost:16.66,brand:'name',desc:'Garden-hose foam gun, no pressure washer needed.'},
+ {id:'griot-s-garage-6-5-gallon-detailing-bucket-1-bucket',name:'Griot\'s Garage 6.5 Gallon Detailing Bucket',cat:'Buckets & Gear',size:'1 bucket',price:19.99,cost:6.66,brand:'name',desc:'Large bucket with casters-ready base and measurement marks.'},
+ {id:'meguiar-s-professional-detailing-bucket-5-gal-1-bucket',name:'Meguiar\'s Professional Detailing Bucket 5 Gal',cat:'Buckets & Gear',size:'1 bucket',price:12.99,cost:4.33,brand:'name',desc:'Sturdy 5 gallon bucket for wash and rinse duty.'},
+ {id:'provalue-generic-5-gallon-wash-bucket-1-bucket',name:'ProValue Generic 5 Gallon Wash Bucket',cat:'Buckets & Gear',size:'1 bucket',price:9.99,cost:3.33,brand:'generic',desc:'Standard 5 gallon detailing bucket with handle.'},
+ {id:'provalue-generic-5-gallon-wash-bucket-2-pack',name:'ProValue Generic 5 Gallon Wash Bucket',cat:'Buckets & Gear',size:'2-pack',price:17.99,cost:6.0,brand:'generic',desc:'Standard 5 gallon detailing bucket with handle.'},
+ {id:'provalue-generic-grit-guard-insert-1-guard',name:'ProValue Generic Grit Guard Insert',cat:'Buckets & Gear',size:'1 guard',price:8.99,cost:3.0,brand:'generic',desc:'Grit trap insert that keeps wash water cleaner.'},
+ {id:'provalue-generic-grit-guard-insert-2-pack',name:'ProValue Generic Grit Guard Insert',cat:'Buckets & Gear',size:'2-pack',price:15.99,cost:5.33,brand:'generic',desc:'Grit trap insert that keeps wash water cleaner.'},
+ {id:'provalue-generic-bucket-dolly-5-wheel-1-dolly',name:'ProValue Generic Bucket Dolly 5-Wheel',cat:'Buckets & Gear',size:'1 dolly',price:24.99,cost:8.33,brand:'generic',desc:'Rolling bucket dolly with smooth casters.'},
+ {id:'provalue-generic-foam-cannon-pressure-washer-1-cannon',name:'ProValue Generic Foam Cannon Pressure Washer',cat:'Buckets & Gear',size:'1 cannon',price:24.99,cost:8.33,brand:'generic',desc:'Adjustable foam cannon with 1/4 inch quick connect.'},
+ {id:'provalue-generic-foam-cannon-pressure-washer-1-cannon-bottle-kit',name:'ProValue Generic Foam Cannon Pressure Washer',cat:'Buckets & Gear',size:'1 cannon + bottle kit',price:32.99,cost:11.0,brand:'generic',desc:'Adjustable foam cannon with 1/4 inch quick connect.'},
+ {id:'provalue-generic-garden-hose-foam-gun-1-gun',name:'ProValue Generic Garden Hose Foam Gun',cat:'Buckets & Gear',size:'1 gun',price:19.99,cost:6.66,brand:'generic',desc:'Hose-end foam gun with quick disconnects.'},
+ {id:'provalue-generic-pump-sprayer-2-gallon-1-sprayer',name:'ProValue Generic Pump Sprayer 2 Gallon',cat:'Buckets & Gear',size:'1 sprayer',price:21.99,cost:7.33,brand:'generic',desc:'Hand-pump sprayer for APC, degreaser and pre-soak.'},
+ {id:'provalue-generic-trigger-spray-bottles-32-oz-3-pack',name:'ProValue Generic Trigger Spray Bottles 32 oz',cat:'Buckets & Gear',size:'3-pack',price:9.99,cost:3.33,brand:'generic',desc:'Chemical-resistant labeled spray bottles.'},
+ {id:'provalue-generic-trigger-spray-bottles-32-oz-6-pack',name:'ProValue Generic Trigger Spray Bottles 32 oz',cat:'Buckets & Gear',size:'6-pack',price:16.99,cost:5.66,brand:'generic',desc:'Chemical-resistant labeled spray bottles.'},
+ {id:'provalue-generic-detailing-cart-3-tier-1-cart',name:'ProValue Generic Detailing Cart 3-Tier',cat:'Buckets & Gear',size:'1 cart',price:59.99,cost:20.0,brand:'generic',desc:'Rolling 3-tier cart for bottles, pads and tools.'},
+ {id:'provalue-generic-detailer-s-rolling-stool-1-stool',name:'ProValue Generic Detailer\'s Rolling Stool',cat:'Buckets & Gear',size:'1 stool',price:44.99,cost:15.0,brand:'generic',desc:'Padded rolling stool with storage tray for low work.'},
+ {id:'provalue-generic-knee-pad-mat-1-mat',name:'ProValue Generic Knee Pad Mat',cat:'Buckets & Gear',size:'1 mat',price:14.99,cost:5.0,brand:'generic',desc:'Thick foam kneeling mat for wheel and rocker work.'},
+ {id:'provalue-generic-measuring-cups-funnels-set-1-set',name:'ProValue Generic Measuring Cups & Funnels Set',cat:'Buckets & Gear',size:'1 set',price:8.99,cost:3.0,brand:'generic',desc:'Dilution measuring cups with chemical funnels.'},
+ {id:'provalue-generic-hose-nozzle-high-pressure-1-nozzle',name:'ProValue Generic Hose Nozzle High Pressure',cat:'Buckets & Gear',size:'1 nozzle',price:11.99,cost:4.0,brand:'generic',desc:'Adjustable metal hose nozzle for rinsing.'},
+ {id:'provalue-generic-wash-board-bucket-insert-1-board',name:'ProValue Generic Wash Board Bucket Insert',cat:'Buckets & Gear',size:'1 board',price:10.99,cost:3.66,brand:'generic',desc:'Scrub board insert for cleaning mitts and pads in the bucket.'},
+ {id:'bissell-little-green-portable-carpet-cleaner-1-machine',name:'Bissell Little Green Portable Carpet Cleaner',cat:'Machines & Extractors',size:'1 machine',price:119.99,cost:40.0,brand:'name',desc:'Portable spot cleaner for seats, carpets and mats.'},
+ {id:'bissell-spotclean-proheat-portable-cleaner-1-machine',name:'Bissell SpotClean ProHeat Portable Cleaner',cat:'Machines & Extractors',size:'1 machine',price:164.99,cost:55.0,brand:'name',desc:'Heated portable extractor for deep interior stains.'},
+ {id:'griot-s-garage-g9-random-orbital-polisher-1-polisher',name:'Griot\'s Garage G9 Random Orbital Polisher',cat:'Machines & Extractors',size:'1 polisher',price:169.99,cost:56.66,brand:'name',desc:'9mm dual-action polisher for swirl removal and waxing.'},
+ {id:'meguiar-s-mt300-dual-action-polisher-1-polisher',name:'Meguiar\'s MT300 Dual Action Polisher',cat:'Machines & Extractors',size:'1 polisher',price:219.99,cost:73.33,brand:'name',desc:'Digital torque DA polisher for pro-level correction.'},
+ {id:'chemical-guys-torq-10fx-random-orbital-polisher-1-polisher',name:'Chemical Guys TORQ 10FX Random Orbital Polisher',cat:'Machines & Extractors',size:'1 polisher',price:199.99,cost:66.66,brand:'name',desc:'10FX DA polisher with digital speed control.'},
+ {id:'adam-s-polishes-swirl-killer-15mm-long-throw-polisher-1-polisher',name:'Adam\'s Polishes Swirl Killer 15mm Long Throw Polisher',cat:'Machines & Extractors',size:'1 polisher',price:249.99,cost:83.33,brand:'name',desc:'15mm long-throw DA polisher for faster correction.'},
+ {id:'mcculloch-mc1275-heavy-duty-steam-cleaner-1-steamer',name:'McCulloch MC1275 Heavy-Duty Steam Cleaner',cat:'Machines & Extractors',size:'1 steamer',price:149.99,cost:50.0,brand:'name',desc:'Canister steam cleaner with 18 attachments for interiors.'},
+ {id:'wagner-spraytech-auto-steam-cleaner-1-steamer',name:'Wagner Spraytech Auto Steam Cleaner',cat:'Machines & Extractors',size:'1 steamer',price:139.99,cost:46.66,brand:'name',desc:'On-demand steam cleaner made for auto interiors.'},
+ {id:'armor-all-wet-dry-shop-vacuum-2-5-gal-1-vacuum',name:'Armor All Wet/Dry Shop Vacuum 2.5 Gal',cat:'Machines & Extractors',size:'1 vacuum',price:49.99,cost:16.66,brand:'name',desc:'Compact wet/dry vac for car interiors and garage messes.'},
+ {id:'metrovac-air-force-blaster-car-dryer-1-dryer',name:'MetroVac Air Force Blaster Car Dryer',cat:'Machines & Extractors',size:'1 dryer',price:239.99,cost:80.0,brand:'name',desc:'Warm filtered air dryer that blasts water off paint.'},
+ {id:'provalue-generic-hot-water-carpet-extractor-3-gal-1-machine',name:'ProValue Generic Hot Water Carpet Extractor 3 Gal',cat:'Machines & Extractors',size:'1 machine',price:289.99,cost:96.66,brand:'generic',desc:'Heated 3 gallon extractor for seats and carpet.'},
+ {id:'provalue-generic-cold-water-spot-extractor-2-gal-1-machine',name:'ProValue Generic Cold Water Spot Extractor 2 Gal',cat:'Machines & Extractors',size:'1 machine',price:189.99,cost:63.33,brand:'generic',desc:'Compact cold-water spot extractor for interiors.'},
+ {id:'provalue-generic-dual-action-polisher-6-inch-1-polisher',name:'ProValue Generic Dual Action Polisher 6 Inch',cat:'Machines & Extractors',size:'1 polisher',price:89.99,cost:30.0,brand:'generic',desc:'6 inch dual-action polisher with variable speed.'},
+ {id:'provalue-generic-mini-da-polisher-3-inch-1-polisher',name:'ProValue Generic Mini DA Polisher 3 Inch',cat:'Machines & Extractors',size:'1 polisher',price:79.99,cost:26.66,brand:'generic',desc:'3 inch mini polisher for bumpers, pillars and tight areas.'},
+ {id:'provalue-generic-rotary-buffer-polisher-7-inch-1-polisher',name:'ProValue Generic Rotary Buffer Polisher 7 Inch',cat:'Machines & Extractors',size:'1 polisher',price:99.99,cost:33.33,brand:'generic',desc:'7 inch rotary polisher for heavy cutting work.'},
+ {id:'provalue-generic-handheld-steam-cleaner-1-steamer',name:'ProValue Generic Handheld Steam Cleaner',cat:'Machines & Extractors',size:'1 steamer',price:59.99,cost:20.0,brand:'generic',desc:'Handheld steamer for vents, seams and cup holders.'},
+ {id:'provalue-generic-shop-vacuum-wet-dry-5-gal-1-vacuum',name:'ProValue Generic Shop Vacuum Wet/Dry 5 Gal',cat:'Machines & Extractors',size:'1 vacuum',price:79.99,cost:26.66,brand:'generic',desc:'5 gallon wet/dry shop vac with car nozzle kit.'},
+ {id:'provalue-generic-cordless-handheld-car-vacuum-1-vacuum',name:'ProValue Generic Cordless Handheld Car Vacuum',cat:'Machines & Extractors',size:'1 vacuum',price:39.99,cost:13.33,brand:'generic',desc:'Cordless handheld vac for quick interior cleanups.'},
+ {id:'provalue-generic-electric-air-blower-dryer-1-blower',name:'ProValue Generic Electric Air Blower Dryer',cat:'Machines & Extractors',size:'1 blower',price:69.99,cost:23.33,brand:'generic',desc:'Electric leaf-style blower for touchless drying.'},
+ {id:'provalue-generic-ozone-generator-odor-remover-1-machine',name:'ProValue Generic Ozone Generator Odor Remover',cat:'Machines & Extractors',size:'1 machine',price:89.99,cost:30.0,brand:'generic',desc:'Ozone machine for stubborn smoke and mildew odors.'},
+ {id:'provalue-generic-electric-pressure-washer-2000-psi-1-washer',name:'ProValue Generic Electric Pressure Washer 2000 PSI',cat:'Machines & Extractors',size:'1 washer',price:149.99,cost:50.0,brand:'generic',desc:'2000 PSI electric pressure washer for foam cannon use.'},
+ {id:'provalue-generic-polisher-pad-kit-machine-bundle-1-bundle',name:'ProValue Generic Polisher Pad Kit Machine Bundle',cat:'Machines & Extractors',size:'1 bundle',price:129.99,cost:43.33,brand:'generic',desc:'DA polisher bundled with cutting, polishing and finishing pads.'},
+ {id:'chemical-guys-extreme-body-wash-wax-16-oz',name:'Chemical Guys Extreme Body Wash & Wax',cat:'Wash Soaps & Foam',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Wash and wax shampoo with a high-gloss finish.'},
+ {id:'adam-s-polishes-strip-wash-16-oz',name:'Adam\'s Polishes Strip Wash',cat:'Wash Soaps & Foam',size:'16 oz',price:13.99,cost:4.66,brand:'name',desc:'High-pH strip shampoo that removes old wax and sealant.'},
+ {id:'sonax-actifoam-energy-pre-wash-1-liter',name:'Sonax ActiFoam Energy Pre-Wash',cat:'Wash Soaps & Foam',size:'1 liter',price:24.99,cost:8.33,brand:'name',desc:'Strong alkaline foam pre-wash for heavy road film.'},
+ {id:'3d-citrus-degreaser-16-oz',name:'3D Citrus Degreaser',cat:'Degreasers & APC',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Citrus degreaser for engines, door jambs and floors.'},
+ {id:'sonax-engine-cold-cleaner-500-ml',name:'Sonax Engine Cold Cleaner',cat:'Degreasers & APC',size:'500 ml',price:13.99,cost:4.66,brand:'name',desc:'Cold engine cleaner that emulsifies oil and grease.'},
+ {id:'griot-s-garage-rubber-cleaner-35-oz',name:'Griot\'s Garage Rubber Cleaner',cat:'Degreasers & APC',size:'35 oz',price:16.99,cost:5.66,brand:'name',desc:'Deep cleaner for tires, rubber trim and floor mats.'},
+ {id:'meguiar-s-hot-shine-tire-spray-24-oz',name:'Meguiar\'s Hot Shine Tire Spray',cat:'Wheels & Tires',size:'24 oz',price:10.99,cost:3.66,brand:'name',desc:'Aerosol tire spray with an adjustable shine nozzle.'},
+ {id:'chemical-guys-galactic-black-wet-look-tire-shine-16-oz',name:'Chemical Guys Galactic Black Wet Look Tire Shine',cat:'Wheels & Tires',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Deep black wet-look tire shine spray.'},
+ {id:'adam-s-polishes-tire-armor-16-oz',name:'Adam\'s Polishes Tire Armor',cat:'Wheels & Tires',size:'16 oz',price:24.99,cost:8.33,brand:'name',desc:'Durable tire coating that lasts through multiple washes.'},
+ {id:'griot-s-garage-long-lasting-tire-dressing-16-oz',name:'Griot\'s Garage Long-Lasting Tire Dressing',cat:'Wheels & Tires',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Tire dressing that holds its shine for weeks.'},
+ {id:'sonax-tire-shine-gel-500-ml',name:'Sonax Tire Shine Gel',cat:'Wheels & Tires',size:'500 ml',price:15.99,cost:5.33,brand:'name',desc:'Gel tire dressing for a rich, even gloss.'},
+ {id:'3d-ultra-protectant-tire-dressing-16-oz',name:'3D Ultra Protectant Tire Dressing',cat:'Wheels & Tires',size:'16 oz',price:11.99,cost:4.0,brand:'name',desc:'Water-based tire and trim protectant, dry to the touch.'},
+ {id:'provalue-generic-tire-shine-gel-16-oz',name:'ProValue Generic Tire Shine Gel',cat:'Wheels & Tires',size:'16 oz',price:9.99,cost:3.33,brand:'generic',desc:'Gel tire dressing applied by pad for zero overspray.'},
+ {id:'provalue-generic-wheel-cleaner-gel-cling-32-oz',name:'ProValue Generic Wheel Cleaner Gel Cling',cat:'Wheels & Tires',size:'32 oz',price:12.99,cost:4.33,brand:'generic',desc:'Clinging wheel gel for vertical surfaces and barrels.'},
+ {id:'provalue-generic-matte-tire-coating-16-oz',name:'ProValue Generic Matte Tire Coating',cat:'Wheels & Tires',size:'16 oz',price:11.99,cost:4.0,brand:'generic',desc:'Low-sheen tire coating for a factory-new look.'},
+ {id:'turtle-wax-hybrid-solutions-pro-graphene-liquid-wax-14-oz',name:'Turtle Wax Hybrid Solutions Pro Graphene Liquid Wax',cat:'Waxes & Sealants',size:'14 oz',price:19.99,cost:6.66,brand:'name',desc:'Graphene-infused liquid wax for slickness and durability.'},
+ {id:'chemical-guys-lava-luminous-glow-infusion-wax-8-oz',name:'Chemical Guys Lava Luminous Glow Infusion Wax',cat:'Waxes & Sealants',size:'8 oz',price:39.99,cost:13.33,brand:'name',desc:'Warm-glow carnauba wax blend for show finishes.'},
+ {id:'griot-s-garage-spray-on-wax-22-oz',name:'Griot\'s Garage Spray-On Wax',cat:'Waxes & Sealants',size:'22 oz',price:14.99,cost:5.0,brand:'name',desc:'Quick spray wax for boosting gloss after a wash.'},
+ {id:'adam-s-polishes-spray-wax-16-oz',name:'Adam\'s Polishes Spray Wax',cat:'Waxes & Sealants',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Fast carnauba spray wax for maintenance shine.'},
+ {id:'mothers-speed-spray-wax-24-oz',name:'Mothers Speed Spray Wax',cat:'Waxes & Sealants',size:'24 oz',price:12.99,cost:4.33,brand:'name',desc:'Spray wax that works on wet or dry paint.'},
+ {id:'meguiar-s-hybrid-ceramic-pre-wax-prep-16-oz',name:'Meguiar\'s Hybrid Ceramic Pre-Wax Prep',cat:'Ceramic & Spray Coatings',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Surface prep that maximizes ceramic wax bonding.'},
+ {id:'chemical-guys-carbon-force-ceramic-coating-kit-30-ml-kit',name:'Chemical Guys Carbon Force Ceramic Coating Kit',cat:'Ceramic & Spray Coatings',size:'30 ml kit',price:89.99,cost:30.0,brand:'name',desc:'Bottled ceramic coating system with applicators.'},
+ {id:'griot-s-garage-ceramic-wash-coat-48-oz',name:'Griot\'s Garage Ceramic Wash & Coat',cat:'Ceramic & Spray Coatings',size:'48 oz',price:19.99,cost:6.66,brand:'name',desc:'Ceramic wash that leaves SiO2 protection behind.'},
+ {id:'adam-s-polishes-ceramic-boost-12-oz',name:'Adam\'s Polishes Ceramic Boost',cat:'Ceramic & Spray Coatings',size:'12 oz',price:19.99,cost:6.66,brand:'name',desc:'Silica boost spray that refreshes ceramic coatings.'},
+ {id:'turtle-wax-hybrid-solutions-ceramic-graphene-paste-wax-5-5-oz',name:'Turtle Wax Hybrid Solutions Ceramic Graphene Paste Wax',cat:'Ceramic & Spray Coatings',size:'5.5 oz',price:24.99,cost:8.33,brand:'name',desc:'Ceramic graphene paste wax for extreme durability.'},
+ {id:'meguiar-s-carpet-upholstery-cleaner-19-oz',name:'Meguiar\'s Carpet & Upholstery Cleaner',cat:'Interior Cleaners',size:'19 oz',price:9.99,cost:3.33,brand:'name',desc:'Aerosol foaming cleaner for carpet and fabric stains.'},
+ {id:'chemical-guys-fabric-guard-protectant-16-oz',name:'Chemical Guys Fabric Guard Protectant',cat:'Interior Cleaners',size:'16 oz',price:19.99,cost:6.66,brand:'name',desc:'Fabric protectant that repels water and stains.'},
+ {id:'adam-s-polishes-odor-neutralizer-16-oz',name:'Adam\'s Polishes Odor Neutralizer',cat:'Interior Cleaners',size:'16 oz',price:12.99,cost:4.33,brand:'name',desc:'Odor neutralizing spray with a clean, light scent.'},
+ {id:'griot-s-garage-carpet-cleaner-22-oz',name:'Griot\'s Garage Carpet Cleaner',cat:'Interior Cleaners',size:'22 oz',price:12.99,cost:4.33,brand:'name',desc:'Carpet cleaner that lifts ground-in dirt and stains.'},
+ {id:'sonax-car-interior-cleaner-500-ml',name:'Sonax Car Interior Cleaner',cat:'Interior Cleaners',size:'500 ml',price:12.99,cost:4.33,brand:'name',desc:'Gentle all-surface interior cleaner, fresh scent.'},
+ {id:'provalue-generic-interior-cleaning-wipes-50-count',name:'ProValue Generic Interior Cleaning Wipes',cat:'Interior Cleaners',size:'50 count',price:7.49,cost:2.5,brand:'generic',desc:'Quick interior wipes for spills and dust.'},
+ {id:'provalue-generic-low-foam-extractor-solution-1-gallon',name:'ProValue Generic Low-Foam Extractor Solution',cat:'Interior Cleaners',size:'1 gallon',price:21.99,cost:7.33,brand:'generic',desc:'Low-foam extractor shampoo that won\'t clog machines.'},
+ {id:'provalue-generic-headliner-cleaner-16-oz',name:'ProValue Generic Headliner Cleaner',cat:'Interior Cleaners',size:'16 oz',price:8.99,cost:3.0,brand:'generic',desc:'Dry-foam headliner cleaner that won\'t sag fabric.'},
+ {id:'provalue-generic-interior-cleaning-gel-putty-1-jar',name:'ProValue Generic Interior Cleaning Gel Putty',cat:'Interior Cleaners',size:'1 jar',price:6.99,cost:2.33,brand:'generic',desc:'Reusable gel putty that pulls dust from vents and seams.'},
+ {id:'meguiar-s-m110-ultra-pro-speed-compound-32-oz',name:'Meguiar\'s M110 Ultra Pro Speed Compound',cat:'Polishes & Compounds',size:'32 oz',price:34.99,cost:11.66,brand:'name',desc:'Pro speed compound with fast cut and easy wipe-off.'},
+ {id:'chemical-guys-headlight-lens-restorer-16-oz',name:'Chemical Guys Headlight Lens Restorer',cat:'Polishes & Compounds',size:'16 oz',price:14.99,cost:5.0,brand:'name',desc:'Polish and protectant that restores headlight clarity.'},
+ {id:'3d-speed-all-in-one-polish-wax-16-oz',name:'3D Speed All-in-One Polish & Wax',cat:'Polishes & Compounds',size:'16 oz',price:18.99,cost:6.33,brand:'name',desc:'One-step polish and wax for fast production work.'},
+ {id:'sonax-profiline-cut-finish-250-ml',name:'Sonax Profiline Cut & Finish',cat:'Polishes & Compounds',size:'250 ml',price:22.99,cost:7.66,brand:'name',desc:'Cut and finish polish for single-stage correction.'},
+ {id:'chemical-guys-happy-ending-edgeless-microfiber-towels-3-pack',name:'Chemical Guys Happy Ending Edgeless Microfiber Towels',cat:'Towels & Microfiber',size:'3-pack',price:14.99,cost:5.0,brand:'name',desc:'Plush edgeless towels for final paint wipe-downs.'},
+ {id:'griot-s-garage-microfiber-plush-edgeless-towel-1-towel',name:'Griot\'s Garage Microfiber Plush Edgeless Towel',cat:'Towels & Microfiber',size:'1 towel',price:9.99,cost:3.33,brand:'name',desc:'Thick plush edgeless towel for delicate finishes.'},
+ {id:'adam-s-polishes-borderless-grey-plush-towel-1-towel',name:'Adam\'s Polishes Borderless Grey Plush Towel',cat:'Towels & Microfiber',size:'1 towel',price:12.99,cost:4.33,brand:'name',desc:'Borderless plush towel for polish and coating removal.'},
+ {id:'meguiar-s-ultimate-wipe-detailing-towel-1-towel',name:'Meguiar\'s Ultimate Wipe Detailing Towel',cat:'Towels & Microfiber',size:'1 towel',price:8.99,cost:3.0,brand:'name',desc:'Premium wipe towel for a swirl-free final buff.'},
+ {id:'provalue-generic-suede-microfiber-cloths-10-pack',name:'ProValue Generic Suede Microfiber Cloths',cat:'Towels & Microfiber',size:'10-pack',price:9.99,cost:3.33,brand:'generic',desc:'Short-nap suede cloths for coating leveling.'},
+ {id:'provalue-generic-bulk-shop-towels-50-pack',name:'ProValue Generic Bulk Shop Towels',cat:'Towels & Microfiber',size:'50-pack',price:24.99,cost:8.33,brand:'generic',desc:'Bulk microfiber shop towels for heavy-duty rotation.'},
+ {id:'provalue-generic-two-sided-scrub-towels-4-pack',name:'ProValue Generic Two-Sided Scrub Towels',cat:'Towels & Microfiber',size:'4-pack',price:11.99,cost:4.0,brand:'generic',desc:'Dual-sided towels, scrub mesh on one side, plush on the other.'},
+ {id:'provalue-generic-engine-bay-brush-1-brush',name:'ProValue Generic Engine Bay Brush',cat:'Brushes & Applicators',size:'1 brush',price:8.49,cost:2.83,brand:'generic',desc:'Angled brush for engine bays and door jambs.'},
+ {id:'provalue-generic-spoke-back-wheel-brush-1-brush',name:'ProValue Generic Spoke-Back Wheel Brush',cat:'Brushes & Applicators',size:'1 brush',price:9.49,cost:3.16,brand:'generic',desc:'Slim brush that cleans behind wheel spokes.'},
+ {id:'provalue-generic-air-vent-dust-brush-1-brush',name:'ProValue Generic Air Vent Dust Brush',cat:'Brushes & Applicators',size:'1 brush',price:5.99,cost:2.0,brand:'generic',desc:'Small soft brush for vents, buttons and screens.'},
+ {id:'provalue-generic-bucket-lid-seat-combo-1-lid',name:'ProValue Generic Bucket Lid Seat Combo',cat:'Buckets & Gear',size:'1 lid',price:12.99,cost:4.33,brand:'generic',desc:'Bucket lid that doubles as a padded work seat.'},
+ {id:'provalue-generic-spray-bottle-holster-belt-1-holster',name:'ProValue Generic Spray Bottle Holster Belt',cat:'Buckets & Gear',size:'1 holster',price:13.99,cost:4.66,brand:'generic',desc:'Belt holster that keeps a spray bottle at your side.'},
+ {id:'provalue-generic-two-bucket-wash-system-kit-1-kit',name:'ProValue Generic Two-Bucket Wash System Kit',cat:'Buckets & Gear',size:'1 kit',price:34.99,cost:11.66,brand:'generic',desc:'Two buckets with grit guards and lids, wash and rinse.'},
+ {id:'provalue-generic-leather-uv-protectant-spray-16-oz',name:'ProValue Generic Leather UV Protectant Spray',cat:'Leather Care',size:'16 oz',price:10.49,cost:3.5,brand:'generic',desc:'UV-blocking leather spray that fights fading.'},
+ {id:'provalue-generic-leather-repair-filler-2-oz',name:'ProValue Generic Leather Repair Filler',cat:'Leather Care',size:'2 oz',price:8.99,cost:3.0,brand:'generic',desc:'Flexible filler for cracks and small tears in leather.'},
+ {id:'provalue-generic-horsehair-leather-brush-1-brush',name:'ProValue Generic Horsehair Leather Brush',cat:'Leather Care',size:'1 brush',price:7.99,cost:2.66,brand:'generic',desc:'Soft horsehair brush for cleaning leather grain.'},
+ {id:'provalue-generic-glass-cleaning-wand-kit-1-kit',name:'ProValue Generic Glass Cleaning Wand Kit',cat:'Glass',size:'1 kit',price:9.99,cost:3.33,brand:'generic',desc:'Pivoting wand kit that reaches deep windshields.'},
+ {id:'provalue-generic-hydrophobic-glass-coating-wipes-10-count',name:'ProValue Generic Hydrophobic Glass Coating Wipes',cat:'Glass',size:'10 count',price:11.49,cost:3.83,brand:'generic',desc:'Pre-soaked wipes that apply a rain-repellent glass coating.'},
+ {id:'meguiar-s-slide-lock-detail-brush-1-brush',name:'Meguiar\'s Slide Lock Detail Brush',cat:'Brushes & Applicators',size:'1 brush',price:9.99,cost:3.33,brand:'name',desc:'Adjustable-length brush for vents, seams and trim.'},
+ {id:'mothers-speed-clay-2-0-1-mitt',name:'Mothers Speed Clay 2.0',cat:'Clay & Decontamination',size:'1 mitt',price:22.99,cost:7.66,brand:'name',desc:'Synthetic clay surface that removes contaminants as you wash.'},
+ {id:'adam-s-polishes-detailing-bag-1-bag',name:'Adam\'s Polishes Detailing Bag',cat:'Buckets & Gear',size:'1 bag',price:39.99,cost:13.33,brand:'name',desc:'Gear bag with pockets for bottles, towels and polishers.'},
+ {id:'meguiar-s-gold-class-leather-vinyl-cleaner-16-oz',name:'Meguiar\'s Gold Class Leather & Vinyl Cleaner',cat:'Leather Care',size:'16 oz',price:10.99,cost:3.66,brand:'name',desc:'Deep cleaner for leather and vinyl before conditioning.'},
 ];
-var CATS=['All','Kits','Wash','Interior','Wheels & Tires','Polish & Protect','Towels & Tools'];
+var CATS=['All','Kits','Wash','Interior','Wheels & Tires','Polish & Protect','Towels & Tools','Wash Soaps & Foam','Degreasers & APC','Interior Cleaners','Leather Care','Glass','Waxes & Sealants','Ceramic & Spray Coatings','Clay & Decontamination','Polishes & Compounds','Towels & Microfiber','Brushes & Applicators','Buckets & Gear','Machines & Extractors'];
 var cart={}, activeCat='All';
 var driverMode=false;
 function unitPrice(p){return driverMode?p.cost:p.price}
@@ -368,11 +895,15 @@ function renderChips(){
 }
 function renderGrid(){
   var q=$('search').value.trim().toLowerCase();
+  var words=q.split(/\s+/).filter(function(w){return w.length>0;});
   var list=PRODUCTS.filter(function(p){
-    return (activeCat==='All'||p.cat===activeCat)
-      && (!q || (p.name+' '+p.cat+' '+p.desc).toLowerCase().indexOf(q)>-1);
+    if(!(activeCat==='All'||p.cat===activeCat))return false;
+    if(!words.length)return true;
+    var hay=(p.name+' '+p.cat+' '+p.desc+' '+p.size+' '+(p.brand||'')).toLowerCase();
+    return words.every(function(w){return hay.indexOf(w)>-1;});
   });
-  $('grid').innerHTML=list.map(function(p){
+  var CAP=60, shown=list.slice(0,CAP);
+  $('grid').innerHTML=shown.map(function(p){
     return '<article class="card"><span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3>'
       +'<p>'+esc(p.desc)+'</p><span class="size">'+esc(p.size)+'</span>'
       +(driverMode?'<span class="driver-price">Driver price '+money(p.cost)+' — at cost, no markup</span>':'')
@@ -380,6 +911,8 @@ function renderGrid(){
       +'<button class="add" data-add="'+p.id+'">Add</button></div></article>';
   }).join('');
   $('empty').hidden=list.length>0;
+  var note=$('gridNote');
+  if(note)note.textContent=list.length?('Showing '+shown.length+' of '+list.length+' matching supplies'+(list.length>shown.length?' — search or pick a shelf to narrow it down.':'.')):'';
 }
 function cartItems(){return Object.keys(cart).filter(function(id){return cart[id]>0}).map(function(id){return{p:byId(id),qty:cart[id]}})}
 function cartTotal(){return cartItems().reduce(function(s,i){return s+unitPrice(i.p)*i.qty},0)}
@@ -426,6 +959,7 @@ function itemsText(items){
 function renderOrders(){
   var open=liveOrders.filter(function(o){return !isFilled(o)}).length;
   $('toFill').textContent=liveUnlocked?open:'🔒';
+  renderAssistant();
   if(!liveUnlocked){$('orders').innerHTML='';return;}
   var note='<div class="private-note"><strong>Private:</strong> Brian runs Noel\u2019s Store until Noel turns 18 — then the store is Noel\u2019s to run. This note only shows behind the owner code; the public page is Noel\u2019s name only.</div>';
   if(!liveOrders.length){$('orders').innerHTML=note+'<p class="empty">No live orders yet. When someone orders from this page, it shows up here by itself.</p>';return;}
@@ -487,15 +1021,25 @@ function copyBoard(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$('boardStatus').textContent=text;});}
   else $('boardStatus').textContent=text;
 }
-function orderText(name,phone,address,notes){
+function fulfillLine(v){return v==='ship'?'FULFILL: ship via carrier':'FULFILL: local delivery (Second Chance Delivery)';}
+function buildNotes(d){
+  var parts=[];
+  if(d.notes)parts.push(d.notes);
+  if(driverMode)parts.push('DRIVER ORDER — at cost, verify driver before filling');
+  parts.push(fulfillLine(d.fulfill));
+  return parts.join('\n');
+}
+function orderText(name,phone,address,notes,fulfill){
   var lines=cartItems().map(function(i){return i.qty+' × '+i.p.name+' ('+i.p.size+') — '+money(unitPrice(i.p)*i.qty)});
   return "Noel's Store order\n"+lines.join('\n')+'\nTotal: '+money(cartTotal())
     +'\nName: '+name+'\nPhone: '+phone+(address?'\nAddress: '+address:'')+(notes?'\nNotes: '+notes:'')
-    +(driverMode?'\nDRIVER ORDER — at cost, verify driver before filling':'');
+    +(driverMode?'\nDRIVER ORDER — at cost, verify driver before filling':'')
+    +'\n'+fulfillLine(fulfill);
 }
 function readForm(){
   var f=$('orderForm');
-  return{name:f.name.value.trim(),phone:f.phone.value.trim(),address:f.address.value.trim(),notes:f.notes.value.trim()};
+  var ff=document.querySelector('input[name="fulfill"]:checked');
+  return{name:f.name.value.trim(),phone:f.phone.value.trim(),address:f.address.value.trim(),notes:f.notes.value.trim(),fulfill:ff?ff.value:'local'};
 }
 function validate(d){
   if(!cartItems().length)return 'Add at least one supply to your basket first.';
@@ -522,7 +1066,7 @@ $('orderForm').addEventListener('submit',function(e){
   var payload={store:STORE,customer:d.name,phone:d.phone,
     items:cartItems().map(function(i){return{name:i.p.name+' ('+i.p.size+')',qty:i.qty,price:unitPrice(i.p)}}),
     total:Math.round(cartTotal()*100)/100,address:d.address,
-    notes:driverMode?((d.notes?d.notes+'\n':'')+'DRIVER ORDER — at cost, verify driver before filling'):d.notes};
+    notes:buildNotes(d)};
   var btn=$('placeOrderBtn');
   sending=true;btn.disabled=true;btn.textContent='Sending…';
   $('msg').textContent="Sending to Noel's live order board…";$('msg').className='msg';
@@ -546,7 +1090,7 @@ $('orderForm').addEventListener('submit',function(e){
 $('copyOrder').addEventListener('click',function(){
   var d=readForm(), err=validate(d);
   if(err){$('msg').textContent=err;$('msg').className='msg';return;}
-  var text=orderText(d.name,d.phone,d.address,d.notes);
+  var text=orderText(d.name,d.phone,d.address,d.notes,d.fulfill);
   function done(){$('msg').textContent='Order copied. Paste it in a message to Noel to send it.';$('msg').className='msg ok';}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()});}
   else fallback();
@@ -561,6 +1105,122 @@ $('unlockBtn').addEventListener('click',unlockBoard);
 $('refreshBtn').addEventListener('click',function(){if(!ownerCodeValue)unlockBoard();else loadLiveOrders(true);});
 $('copyBoardBtn').addEventListener('click',copyBoard);
 $('ownerCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();unlockBoard();}});
+/* ---------- AI assistant brief + accountant ledger (owner board only) ----------
+   Two pots, never mixed: Noel's store money (public orders) and driver money
+   (at-cost pass-through orders). Books are computed from the orders on this
+   board; the money itself moves on Venmo/Square into the bank. */
+function round2(n){return Math.round(n*100)/100;}
+function normName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+var CAT_BY_KEY={}, CAT_BY_NAME={};
+PRODUCTS.forEach(function(p){
+  CAT_BY_KEY[normName(p.name)+'|'+normName(p.size)]=p;
+  var k=normName(p.name);
+  if(CAT_BY_NAME[k]===undefined)CAT_BY_NAME[k]=p;
+  else if(CAT_BY_NAME[k]&&CAT_BY_NAME[k].id!==p.id)CAT_BY_NAME[k]=null;
+});
+function matchProduct(it){
+  var raw=String((it&&(it.name||it.title))||'');
+  var mm=raw.match(/^(.*)\(([^()]*)\)\s*$/);
+  var nm=mm?mm[1].trim():raw, sz=mm?mm[2].trim():'';
+  if(sz){var byKey=CAT_BY_KEY[normName(nm)+'|'+normName(sz)];if(byKey)return byKey;}
+  return CAT_BY_NAME[normName(nm)]||null;
+}
+function orderItemsList(o){
+  var items=o?o.items:null;
+  if(typeof items==='string'){try{items=JSON.parse(items)}catch(e){items=null}}
+  if(!items||items.length===undefined||typeof items==='string')return null;
+  return items;
+}
+function orderInfo(o){
+  var items=orderItemsList(o), notes=String((o&&o.notes)||'');
+  var inf={customer:(o&&(o.customer||o.name))||'Customer',total:round2(Number(o&&o.total)||0),
+    driver:/DRIVER ORDER/i.test(notes),cost:null,margin:null,matched:false,
+    when:(o&&(o.createdAt||o.created_at||o.date||o.time))||''};
+  if(items){
+    var costSum=0, allMatched=true, allAtCost=items.length>0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(typeof it==='string'||!it){allMatched=false;allAtCost=false;break;}
+      var p=matchProduct(it);
+      if(!p){allMatched=false;allAtCost=false;break;}
+      costSum+=p.cost*(it.qty||1);
+      if(Math.abs((Number(it.price)||0)-p.cost)>0.011)allAtCost=false;
+    }
+    if(allMatched){inf.matched=true;inf.cost=round2(costSum);inf.margin=round2(inf.total-inf.cost);}
+    if(!inf.driver&&allMatched&&allAtCost)inf.driver=true;
+  }
+  return inf;
+}
+function computeBooks(orders){
+  var store={orders:0,total:0,cost:0,margin:0,matched:0}, drv={orders:0,total:0,cost:0,margin:0,matched:0};
+  var rows=[], unmatched=0;
+  orders.forEach(function(o){
+    var inf=orderInfo(o); rows.push(inf);
+    var pot=inf.driver?drv:store;
+    pot.orders++; pot.total=round2(pot.total+inf.total);
+    if(inf.matched){pot.matched++; pot.cost=round2(pot.cost+inf.cost); pot.margin=round2(pot.margin+inf.margin);}
+    else unmatched++;
+  });
+  var tax=round2(store.margin*0.30), save=round2(store.margin*0.50), spend=round2(store.margin-tax-save);
+  return {rows:rows,store:store,driver:drv,unmatched:unmatched,split:{tax:tax,savings:save,spending:spend}};
+}
+function ageText(when){
+  if(!when)return '';
+  var t=new Date(when).getTime(); if(isNaN(t))return '';
+  var mins=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(mins<60)return mins+' min';
+  var hrs=Math.round(mins/60); if(hrs<48)return hrs+(hrs===1?' hour':' hours');
+  var days=Math.round(hrs/24); return days+(days===1?' day':' days');
+}
+function renderAssistant(){
+  var briefEl=$('assistantBrief'), booksEl=$('books');
+  if(!briefEl||!booksEl)return;
+  if(!liveUnlocked){briefEl.innerHTML='';booksEl.innerHTML='';return;}
+  var books=computeBooks(liveOrders);
+  var waiting=[];
+  for(var i=0;i<liveOrders.length;i++){if(!isFilled(liveOrders[i]))waiting.push(books.rows[i]);}
+  var drvWaiting=waiting.filter(function(r){return r.driver;});
+  var storeWaitTotal=0, drvWaitTotal=0;
+  waiting.forEach(function(r){if(r.driver)drvWaitTotal=round2(drvWaitTotal+r.total);else storeWaitTotal=round2(storeWaitTotal+r.total);});
+  var oldestTxt='No orders are waiting right now.';
+  if(waiting.length){
+    var lastWaiting=null;
+    for(var j=liveOrders.length-1;j>=0;j--){if(!isFilled(liveOrders[j])){lastWaiting=liveOrders[j];break;}}
+    var ow=lastWaiting?(lastWaiting.createdAt||lastWaiting.created_at||lastWaiting.date||lastWaiting.time||''):'';
+    var age=ageText(ow), whenTxt=ow?new Date(ow).toLocaleString():'';
+    if(whenTxt==='Invalid Date')whenTxt='';
+    oldestTxt='The oldest waiting order'+(whenTxt?' came in '+whenTxt:'')+(age?' — it has been waiting about '+age+'.':'.');
+  }
+  briefEl.innerHTML='<div class="brief"><h3>Assistant brief</h3>'
+    +'<p>'+waiting.length+(waiting.length===1?' order is':' orders are')+' waiting to fill. '
+    +drvWaiting.length+' of those '+(drvWaiting.length===1?'is a driver order':'are driver orders')+' waiting on verification. '+oldestTxt+'</p>'
+    +'<p>Store money waiting: '+money(storeWaitTotal)+' in public orders still to fill.</p>'
+    +'<p>Driver orders (at cost, pass-through): '+money(drvWaitTotal)+' still to fill across '+drvWaiting.length+(drvWaiting.length===1?' order':' orders')+'.</p></div>';
+  function potRows(driver){
+    return books.rows.filter(function(r){return r.driver===driver;}).map(function(r){
+      return '<tr><td>'+esc(r.customer)+'</td><td>'+(r.driver?'Driver — at cost':'Public')+'</td>'
+        +'<td class="num">'+money(r.total)+'</td><td class="num">'+(r.matched?money(r.cost):'—')+'</td>'
+        +'<td class="num">'+(r.matched?money(r.margin):'—')+'</td></tr>';
+    }).join('');
+  }
+  var tableHead='<table><tr><th>Customer</th><th>Tier</th><th class="num">Total</th><th class="num">Item cost</th><th class="num">Margin</th></tr>';
+  var s=books.store, d=books.driver, sp=books.split;
+  booksEl.innerHTML='<div class="books"><h3>Accountant ledger</h3>'
+    +'<p class="note">Books from orders on this board — money itself moves on Venmo/Square into the bank.</p>'
+    +'<div class="pot"><h3>Noel\u2019s store money — public orders (regular price)</h3>'
+    +(s.orders?tableHead+potRows(false)+'</table>':'<p class="note">No public orders on the board yet.</p>')
+    +'<p>Sales '+money(s.total)+' · Product cost '+(s.matched?money(s.cost):'—')+' · <strong>Margin '+money(s.margin)+'</strong></p>'
+    +'<p class="note">Brian\u2019s split, worked out on this pot\u2019s margin only:</p>'
+    +'<div class="split"><div>Tax reserve (30%)<b>'+money(sp.tax)+'</b>Set this aside first.</div>'
+    +'<div>Savings (50%)<b>'+money(sp.savings)+'</b></div>'
+    +'<div>Spending (20%)<b>'+money(sp.spending)+'</b></div></div></div>'
+    +'<div class="pot"><h3>Driver money — at-cost orders (pass-through)</h3>'
+    +(d.orders?tableHead+potRows(true)+'</table>':'<p class="note">No driver orders on the board yet.</p>')
+    +'<p>Drivers paid '+money(d.total)+' at cost · '+(d.matched?money(d.cost):'—')+' goes back out for the products · <strong>Margin '+money(d.margin)+'</strong> — pass-through, so this stays $0.00: drivers pay exactly cost.</p></div>'
+    +'<p><strong>Driver money and store money are kept separate — always.</strong></p>'
+    +(books.unmatched?'<p class="note">'+books.unmatched+(books.unmatched===1?' order':' orders')+' had items that could not be matched to the catalog — cost shows — and '+(books.unmatched===1?'it is':'they are')+' left out of the cost and margin totals.</p>':'')
+    +'</div>';
+}
 function renderDriverState(){
   var b=$('driverToggle');if(!b)return;
   b.setAttribute('aria-pressed',driverMode?'true':'false');
@@ -607,7 +1267,7 @@ function aiShowPicks(ids,intro){
 function aiSearch(q){
   var words=q.split(/[^a-z0-9]+/).filter(function(w){return w.length>2;});
   var hits=PRODUCTS.filter(function(p){
-    var hay=(p.name+' '+p.cat+' '+p.desc+' '+p.size).toLowerCase();
+    var hay=(p.name+' '+p.cat+' '+p.desc+' '+p.size+' '+(p.brand||'')).toLowerCase();
     return words.some(function(w){return hay.indexOf(w)>-1;});
   });
   return hits;
