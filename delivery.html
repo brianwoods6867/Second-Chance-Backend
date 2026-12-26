@@ -1709,6 +1709,8 @@ input,select,textarea{font-size:16px}
         <button class="btn btn-gold" type="button" onclick="unlockLiveBoard()">🔓 Load my live orders</button>
       </div>
       <p class="small" id="liveBoardStatus" style="margin:8px 0 0" aria-live="polite">Locked. Enter your owner code to load live orders from the server.</p>
+      <div id="ownerBrief" aria-live="polite"></div>
+      <div id="ownerBooks"></div>
     </div>
 
     <div class="stat-row">
@@ -4785,6 +4787,7 @@ document.addEventListener('keydown', function(e){
   var OTHER_STORES = ["finds","farm","packaging","workbench","publishing","travel","schools"];
   var lastOk = 0, syncing = false, pendingCheckin = null, empSig = "", drvSig = {};
   var ownerCodeValue = ""; /* owner code lives in page memory only — never saved on the device */
+  var ownerUnlocked = false; /* true only after the owner code loads live orders — gates the brief + ledger below */
 
   function $(id){ return document.getElementById(id); }
   function escHtml(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s); }
@@ -4794,7 +4797,20 @@ document.addEventListener('keydown', function(e){
   style.textContent = ".sc-live-status{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px;font-weight:750;font-size:15px;line-height:1.45;margin:14px 0}" +
     ".sc-live-status.ok{border-color:#0E7A3E;background:#DFF2E4;color:#0B331D}" +
     ".sc-live-status.wait{border-color:#E6C200;background:#FFF3CD;color:#3D3200}" +
-    "@media (prefers-color-scheme: dark){.sc-live-status.ok{background:#173626;color:#D8F5E2}.sc-live-status.wait{background:#2E2A12;color:#FFE98A}}";
+    "@media (prefers-color-scheme: dark){.sc-live-status.ok{background:#173626;color:#D8F5E2}.sc-live-status.wait{background:#2E2A12;color:#FFE98A}}" +
+    ".sc-brief{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}" +
+    ".sc-brief h3,.sc-books h3{margin:0 0 8px;font-size:20px}" +
+    ".sc-brief p{margin:6px 0}" +
+    ".sc-brief .alert{color:var(--red);font-weight:700}" +
+    ".sc-books{margin-top:18px}" +
+    ".sc-books .pot{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}" +
+    ".sc-books table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 10px}" +
+    ".sc-books th,.sc-books td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}" +
+    ".sc-books td.num,.sc-books th.num{text-align:right;white-space:nowrap}" +
+    ".sc-books .split{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}" +
+    ".sc-books .split div{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}" +
+    ".sc-books .split b{display:block;font-size:1.15rem}" +
+    ".sc-books .note{color:var(--muted);font-size:.92rem}";
   document.head.appendChild(style);
   function addStatus(anchor, before){
     if(!anchor) return;
@@ -5202,17 +5218,194 @@ document.addEventListener('keydown', function(e){
     if(st) st.textContent = "Loading live orders… if the server was asleep this can take up to a minute.";
     api("/api/orders?store=" + STORE).then(function(d){
       mergeOrders(listFrom(d, "orders"));
+      ownerUnlocked = true; renderOwnerBooks();
       if(st) st.textContent = "Live orders loaded — your server orders are merged onto the board below, and the board keeps syncing with your code.";
       syncAll();
     }).catch(function(err){
       if(err && (err.status === 401 || err.status === 403)){
         ownerCodeValue = "";
+        ownerUnlocked = false; renderOwnerBooks();
         if(st) st.textContent = "That owner code didn't work — check it and try again.";
       } else if(st){
         st.textContent = "Couldn't reach the live order system — the free server may still be waking up. Wait a few seconds and tap Load my live orders again.";
       }
     });
   };
+
+  /* ================= Assistant brief + accountant ledger (owner board only) =================
+     Brian's standing rule: driver money and business money never mix.
+     Driver pay uses this page's own rule — driverPay(): the delivery fee
+     share + 100% of the tip, with a guaranteed $8.00 minimum per delivery
+     (Second Chance tops it up). Every order already carries that figure
+     in o.pay. Business earnings per order = the $4.99 delivery fee + the
+     10% service fee (+ the domain fee when one is recorded — it is $0,
+     waived, on first orders). Business keeps (margin) per order = order
+     total − item money − driver pay owed, the same "Second Chance keeps"
+     figure the Dispatch Center shows: the customer's tip rides inside
+     driver pay, so it is never counted as business revenue. */
+  /* ACCT-BEGIN */
+  /* ACCT-MATH-BEGIN */
+  function acctRound2(n){ return Math.round(n * 100) / 100; }
+  function acctNum(v){ if(v === null || v === undefined || v === "") return null; var n = Number(v); return isNaN(n) ? null : n; }
+  function acctAgeMins(when){
+    if(!when) return null;
+    var t = new Date(when).getTime(); if(isNaN(t)) return null;
+    return Math.max(0, Math.round((Date.now() - t) / 60000));
+  }
+  function acctAgeText(when){
+    var mins = acctAgeMins(when); if(mins === null) return "";
+    if(mins < 60) return mins + " min";
+    var hrs = Math.round(mins / 60); if(hrs < 48) return hrs + (hrs === 1 ? " hour" : " hours");
+    var days = Math.round(hrs / 24); return days + (days === 1 ? " day" : " days");
+  }
+  function acctOrderInfo(o){
+    o = o || {};
+    var tip = acctNum(o.tip);
+    var fee = acctNum(o.fee), svc = acctNum(o.svc), dom = acctNum(o.domain);
+    var est = acctNum(o.est), total = acctNum(o.total);
+    var pay = acctNum(o.pay);
+    if(pay === null || pay <= 0){
+      if(fee !== null && tip !== null) pay = Math.max(8, fee + tip);   /* this page's driverPay() rule */
+      else if(tip !== null) pay = Math.max(8, 4.99 + tip);             /* the same fallback normalizeOrder() uses */
+    }
+    var earnings = (fee !== null && svc !== null) ? acctRound2(fee + svc + (dom || 0)) : null;
+    var margin = null;
+    if(total !== null && est !== null && pay !== null) margin = acctRound2(total - est - pay);
+    else if(earnings !== null && pay !== null && tip !== null) margin = acctRound2(earnings - (pay - tip));
+    return {
+      customer: String(o.customer || "Customer"),
+      store: String(o.store || "Store"),
+      driver: String(o.driver || ""),
+      step: (typeof o.step === "number") ? o.step : 0,
+      paid: !!o.paid, custPaid: !!o.custPaid,
+      total: total, est: est, tip: tip, fee: fee, svc: svc, domain: dom,
+      pay: pay, earnings: earnings, margin: margin,
+      when: o.createdAt || o.created || o.placedAt || o.time || o.date || o.timestamp || ""
+    };
+  }
+  function acctComputeBooks(orders){
+    var biz = {orders:0, earnings:0, earningsKnown:0, margin:0, marginKnown:0, deliveredMargin:0, delivered:0};
+    var drv = {orders:0, pay:0, payKnown:0, owedNow:0, paidOut:0, expected:0, tips:0, tipsKnown:0};
+    var rows = [], incomplete = 0;
+    (orders || []).forEach(function(o){
+      var inf = acctOrderInfo(o); rows.push(inf);
+      biz.orders++; drv.orders++;
+      if(inf.earnings !== null){ biz.earnings = acctRound2(biz.earnings + inf.earnings); biz.earningsKnown++; }
+      if(inf.margin !== null){
+        biz.margin = acctRound2(biz.margin + inf.margin); biz.marginKnown++;
+        if(inf.step === 3) biz.deliveredMargin = acctRound2(biz.deliveredMargin + inf.margin);
+      } else incomplete++;
+      if(inf.step === 3) biz.delivered++;
+      if(inf.pay !== null){
+        drv.pay = acctRound2(drv.pay + inf.pay); drv.payKnown++;
+        if(inf.step === 3 && !inf.paid) drv.owedNow = acctRound2(drv.owedNow + inf.pay);
+        else if(inf.step === 3 && inf.paid) drv.paidOut = acctRound2(drv.paidOut + inf.pay);
+        else if(inf.step < 3) drv.expected = acctRound2(drv.expected + inf.pay);
+      }
+      if(inf.tip !== null){ drv.tips = acctRound2(drv.tips + inf.tip); drv.tipsKnown++; }
+    });
+    var tax = acctRound2(biz.margin * 0.30), save = acctRound2(biz.margin * 0.50);
+    var spend = acctRound2(biz.margin - tax - save);
+    return {rows: rows, biz: biz, driver: drv, incomplete: incomplete, split: {tax: tax, savings: save, spending: spend}};
+  }
+  /* ACCT-MATH-END */
+  function acctMoney(n){ return (typeof money === "function") ? money(n) : "$" + Number(n || 0).toFixed(2); }
+  function renderOwnerBooks(){
+    var briefEl = $("ownerBrief"), booksEl = $("ownerBooks");
+    if(!briefEl || !booksEl) return;
+    if(!ownerUnlocked || typeof boardOrders === "undefined"){ briefEl.innerHTML = ""; booksEl.innerHTML = ""; return; }
+    var books = acctComputeBooks(boardOrders || []);
+    var steps = (typeof ORDER_STEPS !== "undefined" && ORDER_STEPS) ? ORDER_STEPS : ["Received","Driver Assigned","Ready at Curb","Delivered"];
+    function stepName(s){ return steps[s] || ("Step " + s); }
+    function dash(v){ return v === null ? "—" : acctMoney(v); }
+    /* ----- assistant brief ----- */
+    var waiting = [], outRuns = [], curb = [];
+    books.rows.forEach(function(r){
+      if(r.step === 0) waiting.push(r);
+      else if(r.step === 1) outRuns.push(r);
+      else if(r.step === 2){ outRuns.push(r); curb.push(r); }
+    });
+    var drvList = (typeof drivers !== "undefined" && drivers) ? drivers : [];
+    var checkedIn = drvList.filter(function(d){ return d.status === "checked"; });
+    var driving = drvList.filter(function(d){ return d.status === "driving"; });
+    var b = '<div class="sc-brief"><h3>Assistant brief</h3>';
+    if(waiting.length){
+      var oldestWhen = "", oldestMins = -1;
+      waiting.forEach(function(r){ var m = acctAgeMins(r.when); if(m !== null && m > oldestMins){ oldestMins = m; oldestWhen = r.when; } });
+      var ageTxt = oldestMins >= 0 ? " The oldest has been waiting about " + acctAgeText(oldestWhen) + "." : "";
+      b += '<p><strong>' + waiting.length + (waiting.length === 1 ? " order is" : " orders are") + ' waiting for a driver:</strong> ' +
+        waiting.map(function(r){ return escHtml(r.customer) + " — " + escHtml(r.store); }).join("; ") + "." + ageTxt + '</p>';
+    } else {
+      b += '<p>No orders are waiting for a driver — every order on the board has been picked up or delivered.</p>';
+    }
+    if(outRuns.length){
+      b += '<p>' + outRuns.length + (outRuns.length === 1 ? " order is" : " orders are") + ' out for delivery: ' +
+        outRuns.map(function(r){ return escHtml(r.customer) + " (" + escHtml(stepName(r.step)) + (r.driver ? ", " + escHtml(r.driver) : "") + ")"; }).join("; ") + '.</p>';
+    } else {
+      b += '<p>No orders are out on a run right now.</p>';
+    }
+    if(curb.length){
+      b += '<p class="alert">⚠ ' + curb.length + (curb.length === 1 ? " order is" : " orders are") + ' ready at the curb — the bags are packed and sitting: ' +
+        curb.map(function(r){ return escHtml(r.customer) + " — " + escHtml(r.store); }).join("; ") + '. These are the ones sitting too long — get them moving first.</p>';
+    }
+    if(books.driver.owedNow > 0){
+      b += '<p><strong>' + acctMoney(books.driver.owedNow) + ' in driver pay is still owed</strong> on delivered orders — it sits in the driver pot below until you pay it out and mark it paid.</p>';
+    }
+    var unlogged = books.rows.filter(function(r){ return r.step === 3 && !r.custPaid; });
+    if(unlogged.length){
+      b += '<p class="alert">⚠ ' + unlogged.length + ' delivered ' + (unlogged.length === 1 ? "order still needs" : "orders still need") + ' the customer payment logged — use “Log Customer Payment” on the order card so the money is counted.</p>';
+    }
+    if(checkedIn.length || driving.length){
+      var onDuty = checkedIn.length + driving.length;
+      b += '<p>' + onDuty + (onDuty === 1 ? " driver is" : " drivers are") + ' checked in now' +
+        (checkedIn.length ? ' — checked in and available: ' + checkedIn.map(function(d){ return escHtml(d.name); }).join(", ") : '') +
+        (driving.length ? '; out on runs: ' + driving.map(function(d){ return escHtml(d.name); }).join(", ") : '') + '.</p>';
+    } else {
+      b += '<p class="alert">⚠ No driver is checked in right now' + (waiting.length ? ' — and orders are waiting.' : '.') + '</p>';
+    }
+    b += '</div>';
+    briefEl.innerHTML = b;
+    /* ----- accountant ledger: two pots, never mixed ----- */
+    var s = books.biz, d = books.driver, sp = books.split;
+    function bizRows(){
+      return books.rows.map(function(r){
+        return '<tr><td>' + escHtml(r.customer) + '<br><span class="note">' + escHtml(r.store) + '</span></td>' +
+          '<td>' + escHtml(stepName(r.step)) + (r.step === 3 ? (r.custPaid ? '<br><span class="note">Customer paid ✓</span>' : '<br><span class="note">Customer payment not logged</span>') : '') + '</td>' +
+          '<td class="num">' + dash(r.total) + '</td><td class="num">' + dash(r.est) + '</td>' +
+          '<td class="num">' + dash(r.earnings) + '</td><td class="num">' + dash(r.pay) + '</td>' +
+          '<td class="num">' + dash(r.margin) + '</td></tr>';
+      }).join('');
+    }
+    function drvRows(){
+      return books.rows.map(function(r){
+        return '<tr><td>' + escHtml(r.customer) + '<br><span class="note">' + escHtml(r.store) + '</span></td>' +
+          '<td>' + escHtml(r.driver || "Unassigned") + '</td>' +
+          '<td>' + escHtml(stepName(r.step)) + '</td>' +
+          '<td class="num">' + dash(r.tip) + '</td><td class="num">' + dash(r.pay) + '</td>' +
+          '<td>' + (r.step === 3 ? (r.paid ? "Paid ✓" : "<strong>Still owed</strong>") : (r.step === 0 ? "Not delivered yet" : "On the run")) + '</td></tr>';
+      }).join('');
+    }
+    var bizHead = '<table><tr><th>Customer</th><th>Status</th><th class="num">Order total</th><th class="num">Items (store\u2019s)</th><th class="num">Delivery earnings (fee + 10%)</th><th class="num">Driver pay owed</th><th class="num">Business keeps</th></tr>';
+    var drvHead = '<table><tr><th>Customer</th><th>Driver</th><th>Status</th><th class="num">Tip (100% to driver)</th><th class="num">Driver pay owed</th><th>Paid?</th></tr>';
+    booksEl.innerHTML = '<div class="sc-books"><h3>Accountant ledger</h3>'
+      + '<p class="note">Books from orders on this board — money itself moves on Venmo/Square into the bank. Driver money and business money are kept separate — always.</p>'
+      + '<div class="pot"><h3>Business money — Second Chance Delivery</h3>'
+      + (s.orders ? bizHead + bizRows() + '</table>' : '<p class="note">No orders on the board yet.</p>')
+      + '<p>Delivery earnings (the $4.99 fee + 10% service' + (s.earningsKnown && s.earningsKnown !== s.orders ? ', on the ' + s.earningsKnown + ' of ' + s.orders + ' orders that record them' : '') + '): <strong>' + acctMoney(s.earnings) + '</strong> · Business keeps after driver pay: <strong>' + acctMoney(s.margin) + '</strong>' + (s.delivered ? ' — of that, ' + acctMoney(s.deliveredMargin) + ' is on the ' + s.delivered + ' delivered ' + (s.delivered === 1 ? 'order' : 'orders') + '.' : '.') + '</p>'
+      + '<p class="note">How “business keeps” is worked out: order total − the item money (that belongs to the store) − driver pay owed. The customer\u2019s tip sits inside driver pay in the driver pot below — it passes straight through to the driver and is never business revenue, so it is never in this split.</p>'
+      + '<p class="note">Brian\u2019s split, worked out on this pot\u2019s margin only:</p>'
+      + '<div class="split"><div>Tax reserve (30%)<b>' + acctMoney(sp.tax) + '</b>Set this aside first.</div>'
+      + '<div>Savings (50%)<b>' + acctMoney(sp.savings) + '</b></div>'
+      + '<div>Spending (20%)<b>' + acctMoney(sp.spending) + '</b></div></div></div>'
+      + '<div class="pot"><h3>Driver money — owed to drivers, never the business\u2019s</h3>'
+      + (d.orders ? drvHead + drvRows() + '</table>' : '<p class="note">No orders on the board yet.</p>')
+      + '<p>Driver pay on the board: <strong>' + acctMoney(d.pay) + '</strong> — still owed on delivered orders: <strong>' + acctMoney(d.owedNow) + '</strong> · already paid out: ' + acctMoney(d.paidOut) + ' · on orders still out: ' + acctMoney(d.expected) + '.</p>'
+      + '<p class="note">Driver pay follows this page\u2019s rule: the delivery fee share + 100% of the tip, with a guaranteed $8.00 minimum per delivery — Second Chance tops it up when the fee share + tip comes in under $8. Tips inside that pay: ' + acctMoney(d.tips) + ' — every cent of every tip goes to the driver.</p></div>'
+      + '<p><strong>Driver money and business money are kept separate — always.</strong></p>'
+      + (books.incomplete ? '<p class="note">' + books.incomplete + (books.incomplete === 1 ? ' order is' : ' orders are') + ' missing a figure the books need (item total, delivery fee, or service fee) — those show — and are left out of the totals they feed.</p>' : '')
+      + '</div>';
+  }
+  /* ACCT-END */
 
   /* ---- sync loop ---- */
   function syncAll(){
@@ -5255,6 +5448,9 @@ document.addEventListener('keydown', function(e){
       return result;
     };
   }
+  wrap("renderOrders", function(){ renderOwnerBooks(); });
+  wrap("renderBank", function(){ renderOwnerBooks(); });
+  wrap("renderDriverBoard", function(){ renderOwnerBooks(); });
   wrap("addOrderToBoard", function(o){
     if(o && !o.backendId){ o.backendPending = true; o._announce = true; postOrder(o); }
   });

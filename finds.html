@@ -416,6 +416,48 @@ input[type=date]{width:100%;padding:12px 13px;border:1.5px solid var(--line);bor
 .panel-ai-help .btn{flex:0 0 auto}
 body{padding-bottom:76px}
 @media(prefers-reduced-motion:reduce){.ai-fab{transition:none}}
+/* ===== AI STORE MANAGER + QC PIPELINE + BOARD BOOKS (integrated operating model) ===== */
+.fflow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+@media(max-width:820px){.fflow{grid-template-columns:1fr 1fr}}
+.fflow .fstep{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fflow .fstep .n{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.fflow .fstep h3{margin:7px 0 3px;font-size:14.5px}.fflow .fstep p{margin:0;font-size:13px;color:var(--muted)}
+.fmgr-log{display:grid;gap:10px;max-height:360px;overflow:auto;margin:12px 0}
+.fmgr-msg{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.fmgr-msg p{margin:0 0 6px}.fmgr-msg p:last-child{margin-bottom:0}
+.fmgr-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.fmgr-chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:38px}
+.fmgr-chips button:hover{border-color:var(--teal)}
+.fmgr-ask{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fmgr-ask input{flex:1 1 260px}
+.fpick-row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.fpick-row small{display:block;color:var(--muted)}
+.qc-tracker{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.qc-tracker h4{margin:4px 0;font-size:14.5px}
+.qc-steps{list-style:none;margin:6px 0;padding:0}
+.qc-steps li{border-left:3px solid var(--green);padding:2px 0 8px 10px;color:var(--muted);font-size:13.5px}
+.qc-steps li.problem{border-left-color:#b91c1c;color:#b91c1c}
+.qc-none{color:var(--muted);margin:6px 0;font-size:13.5px}
+.qc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.qc-actions .btn{min-height:40px;padding:9px 14px;font-size:13.5px}
+.qc-done{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--green);background:var(--lime);font-size:13.5px}
+.fbrief{background:var(--surface2);border:1.5px solid var(--teal);border-radius:14px;padding:14px 16px;margin-top:14px}
+.fbrief h3,.fbooks h3{margin:0 0 8px;font-size:17px}
+.fbrief p{margin:6px 0;font-size:14.5px}
+.fbrief .alert{color:#b91c1c;font-weight:700}
+.fbrief .btn{min-height:40px;padding:9px 14px;font-size:13.5px;margin:2px 4px 2px 0}
+.fprep{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.fprep h3{margin:0 0 8px;font-size:16px}
+.fprep p{white-space:pre-line;margin:6px 0;font-size:14px}
+.fbooks{margin-top:16px}
+.fbooks .fpot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fbooks table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+.fbooks th,.fbooks td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.fbooks td.num,.fbooks th.num{text-align:right;white-space:nowrap}
+.fbooks .fsplit{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fbooks .fsplit div{flex:1 1 150px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.fbooks .fsplit b{display:block;font-size:17px}
+.fbooks .fnote{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -530,6 +572,34 @@ body{padding-bottom:76px}
         <span class="note" id="liveOrderMsg" aria-live="polite"></span>
       </div>
     </form>
+  </section>
+
+  <!-- AI STORE MANAGER — runs the storefront: answers, recommends, builds your order -->
+  <section class="card pad" id="storeManager" aria-label="AI Store Manager" style="margin:16px 0;border:2px solid var(--teal)">
+    <span class="eyebrow">🤖 AI-run storefront · Second Chance Finds</span>
+    <h2 style="font-family:'Fraunces',serif;font-weight:900;font-size:24px;margin:8px 0 4px">Meet your AI Store Manager</h2>
+    <p class="sub" style="margin-bottom:6px">Ask about any product, tell the manager what you're shopping for, and it will recommend from the real product list and build your order. The manager runs this storefront right here on the page — <strong>Brian confirms your total and your payment before anything is ordered, and nothing is charged on this page.</strong></p>
+    <div class="fflow" aria-label="How ordering works at Second Chance Finds">
+      <div class="fstep"><div class="n">1</div><h3>Shop online &amp; see the full price</h3><p>Every price is shown up front — the product price plus the $2.99 domain fee, in the open. No premium to pay for premium service.</p></div>
+      <div class="fstep"><div class="n">2</div><h3>Accept &amp; send payment</h3><p>Send the order form, then pay by <strong>Venmo @Brian-Woods-504</strong> or Square. Brian confirms your payment landed.</p></div>
+      <div class="fstep"><div class="n">3</div><h3>Ordered the same day &amp; delivered</h3><p>Once your money lands, your items are ordered the same day and delivered to your door by <strong>Second Chance Delivery</strong> — delivery only, no pickup. Filled from <strong>Lafayette, Indiana</strong>.</p></div>
+      <div class="fstep"><div class="n">4</div><h3>Recorded start to finish</h3><p>Every order is tracked step by step — payment confirmed, supplier order placed, shipped, delivered — for quality control.</p></div>
+    </div>
+    <div class="fmgr-log" id="mgrLog" aria-live="polite"></div>
+    <div class="fmgr-chips" id="mgrChips" role="group" aria-label="Quick questions for the manager">
+      <button type="button" data-mgrq="How do I order and pay?">How do I order &amp; pay?</button>
+      <button type="button" data-mgrq="I need a gift">🎁 I need a gift</button>
+      <button type="button" data-mgrq="Show me the Carhartt jacket">🧥 The Carhartt jacket</button>
+      <button type="button" data-mgrq="Christmas picks">🎄 Christmas picks</button>
+      <button type="button" data-mgrq="yarn and crafts">🧶 Yarn &amp; crafts</button>
+      <button type="button" data-mgrq="kits for a work crew">🧰 Kits for a work crew</button>
+      <button type="button" data-mgrq="Can I pick up my order?">Can I pick up?</button>
+    </div>
+    <div class="fmgr-ask">
+      <input type="text" id="mgrInput" placeholder="Ask about a product — try “something warm for winter work”" aria-label="Ask the AI Store Manager">
+      <button class="btn btn-primary" type="button" id="mgrAsk">Ask the manager</button>
+    </div>
+    <div id="mgrPicks"></div>
   </section>
 
   <section class="intro">
@@ -2347,6 +2417,9 @@ body{padding-bottom:76px}
         </div>
         <p class="note" id="liveBoardStatus" style="margin:6px 0 0" aria-live="polite">Locked. Enter your owner code to load live orders — customer names and phone numbers are never shown to visitors.</p>
         <div id="liveBoardList" style="display:grid;gap:10px;margin-top:12px"></div>
+        <div id="findsBrief"></div>
+        <div id="findsPrep"></div>
+        <div id="findsBooks"></div>
       </div>
       <p class="honest-note"><strong>Plain truth:</strong> orders sent from the “Place your order” form land on the live board above by themselves. The app still cannot see Venmo payments on its own — confirm payment landed before you place the supplier order. Paid some other way? Add it with the form below and it posts to the live board too.</p>
       <div class="fill-count" role="status" aria-live="polite">
@@ -2823,7 +2896,7 @@ var PACKS={9:{n:12,unit:"pieces",one:"piece"}};
 var THEMES={forest:"#14532d",ocean:"#075985",sunset:"#9a3412",charcoal:"#262626"};
 var theme="forest"; var published=true;
 var myStore={}; // id -> selling price — Brian's owner store, pre-loaded
-myStore[1]=34.99; myStore[4]=19.99; myStore[3]=22.99; myStore[2]=27.99; myStore[7]=24.99; myStore[10]=25.00; myStore[101]=33.50;
+myStore[1]=34.99; myStore[4]=19.99; myStore[3]=22.99; myStore[2]=27.99; myStore[7]=24.99; myStore[10]=35.00; myStore[101]=33.50;
 myStore[102]=15.00; myStore[103]=15.00; myStore[104]=15.00; myStore[105]=15.00; myStore[106]=6.00; myStore[107]=15.00; myStore[108]=15.00; myStore[109]=9.00; myStore[110]=18.00; myStore[111]=18.00; myStore[112]=18.00; myStore[113]=18.00; myStore[114]=15.00; myStore[115]=12.00; myStore[116]=15.00; myStore[117]=16.65; myStore[118]=15.00; myStore[119]=12.00; myStore[120]=9.00; myStore[121]=12.00; myStore[122]=12.00; myStore[123]=12.00; myStore[124]=10.50;
 myStore[125]=24.00; myStore[126]=24.00; myStore[127]=30.00; myStore[128]=24.00; myStore[129]=21.00; myStore[130]=21.00; myStore[131]=21.00; myStore[132]=12.00; myStore[133]=15.00; myStore[134]=6.00; myStore[135]=11.97; myStore[136]=15.00; myStore[137]=15.00; myStore[138]=7.50; myStore[139]=9.00; myStore[140]=15.00; myStore[141]=6.00; myStore[142]=6.00; myStore[143]=6.00; myStore[144]=6.00; myStore[145]=6.00; myStore[146]=6.00; myStore[147]=9.00; myStore[148]=21.00; myStore[149]=15.00; myStore[150]=15.00; myStore[151]=6.00; myStore[152]=6.00; myStore[153]=99.99; myStore[154]=74.25; myStore[155]=16.50; myStore[156]=16.65; myStore[162]=6.60; myStore[163]=6.00; myStore[165]=6.00; myStore[166]=48.15; myStore[167]=42.15; myStore[168]=50.55; myStore[169]=56.10; myStore[171]=67.65; myStore[172]=21.75; myStore[173]=39.00; myStore[174]=22.50;
 myStore[175]=30.00; myStore[176]=15.00; myStore[177]=21.00; myStore[178]=21.00; myStore[179]=18.00; myStore[180]=15.00; myStore[181]=21.00; myStore[182]=15.00; myStore[183]=15.00; myStore[184]=15.00; myStore[185]=15.00; myStore[186]=15.00; myStore[187]=18.75; myStore[188]=21.00;
@@ -4395,7 +4468,7 @@ function renderLiveBoard(){
   if(!liveOrdersCache){ return; }
   if(st) st.textContent=liveOrdersCache.length? (liveOrdersCache.length+" live order"+(liveOrdersCache.length===1?"":"s")+" — newest first. Confirm payment landed, then place the supplier order in the customer's name and address.")
     : "No live orders yet — when a customer sends the “Place your order” form, it shows up here by itself.";
-  list.innerHTML=liveOrdersCache.map(function(o){
+  list.innerHTML=liveOrdersCache.map(function(o,idx){
     var when=o.createdAt||o.created_at||o.date||o.time||"";
     var whenTxt=when? new Date(when).toLocaleString() : "";
     if(whenTxt==="Invalid Date") whenTxt=String(when);
@@ -4403,8 +4476,9 @@ function renderLiveBoard(){
     return '<div style="border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:14px">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><strong style="font-size:15.5px">'+escHtml(liveItemsText(o.items)||"Order")+'</strong>'+
       (total!=null? '<strong style="font-size:17px">'+money(total)+'</strong>' : "")+'</div>'+
-      '<div class="meta">'+escHtml(o.customer||o.name||o.buyer||"Customer")+(o.phone? " · 📞 "+escHtml(o.phone) : "")+(whenTxt? "<br>"+escHtml(whenTxt) : "")+(o.status? "<br>Status: "+escHtml(o.status) : "")+(o.id!=null? "<br>Live order #"+escHtml(o.id) : "")+'</div></div>';
+      '<div class="meta">'+escHtml(o.customer||o.name||o.buyer||"Customer")+(o.phone? " · 📞 "+escHtml(o.phone) : "")+(whenTxt? "<br>"+escHtml(whenTxt) : "")+(o.status? "<br>Status: "+escHtml(o.status) : "")+(o.id!=null? "<br>Live order #"+escHtml(o.id) : "")+'</div>'+qcStepsHtml(o)+qcStepButtons(o,idx)+'</div>';
   }).join("");
+  renderFindsAssistant();
 }
 function pingLiveBackend(){
   setLiveBanner("waking");
@@ -4427,7 +4501,7 @@ function loadLiveOrders(manual){
   liveLoading=true;
   if(st&&manual) st.textContent="Loading live orders… if the server was asleep this can take up to a minute.";
   liveFetch("/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}}).then(function(res){
-    if(res.status===401||res.status===403){ ownerCodeValue=""; if(st) st.textContent="That owner code didn't work — check it and try again."; throw new Error("unauthorized"); }
+    if(res.status===401||res.status===403){ ownerCodeValue=""; clearFindsBoardExtras(); if(st) st.textContent="That owner code didn't work — check it and try again."; throw new Error("unauthorized"); }
     if(!res.ok) throw new Error("bad status");
     return res.json();
   }).then(function(data){
@@ -4486,6 +4560,349 @@ function placeLiveOrder(e){
     }
   });
 }
+
+
+/* ===== INTEGRATED OPERATING MODEL — QC STEP PIPELINE, BOARD BOOKS, AI MANAGER =====
+   Mirrors noel-store.html: orders on the live board carry a start-to-finish
+   quality-control step log on the server (POST /api/orders/:id/step), the board
+   keeps its own accountant ledger from those orders, and an AI store manager
+   runs the storefront. Finds is delivery only — no pickup, no driver tier. */
+
+/* ---------- order step log — the start-to-finish quality-control record ---------- */
+var QC_STEP_FLOW=[["payment_confirmed","Payment confirmed"],["supplier_order_placed","Supplier order placed"],["shipped","Shipped"],["delivered","Delivered"]];
+var QC_STEP_LABELS={payment_confirmed:"Payment confirmed",supplier_order_placed:"Supplier order placed",shipped:"Shipped",delivered:"Delivered",problem:"Problem"};
+function qcStepLabel(s){return QC_STEP_LABELS[s]||String(s||"");}
+function qcOrderSteps(o){return (o&&Array.isArray(o.steps))?o.steps:[];}
+function qcHasStep(o,step){var st=qcOrderSteps(o);for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)return true;return false;}
+function qcLastStep(o,step){var st=qcOrderSteps(o),r=null;for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)r=st[i];return r;}
+function qcFmtWhen(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return String(t);return d.toLocaleString();}
+function qcIsFilled(o){if(!o)return false;if(/filled|done|complete|delivered/i.test(String(o.status||"")))return true;return qcHasStep(o,"delivered");}
+function qcIsCancelled(o){return !!o&&/cancel/i.test(String(o.status||""));}
+function qcStepsHtml(o){
+  var st=qcOrderSteps(o);
+  var hist=st.length?'<ul class="qc-steps">'+st.map(function(s){
+    return '<li'+(s.step==="problem"?' class="problem"':"")+'><strong>'+escHtml(qcStepLabel(s.step))+'</strong>'+(s.note?" — "+escHtml(s.note):"")+(s.at?'<br><small>'+escHtml(qcFmtWhen(s.at))+'</small>':"")+'</li>';
+  }).join("")+'</ul>':'<p class="qc-none">No steps recorded yet — this order has no quality-control record yet.</p>';
+  return '<div class="qc-tracker"><h4>Order steps — quality-control record</h4>'+hist+'</div>';
+}
+function qcStepButtons(o,i){
+  var prob='<button class="btn btn-ghost" type="button" onclick="markQcStep('+i+',\'problem\',this)">⚠ Flag a problem</button>';
+  if(qcIsCancelled(o))return "";
+  if(qcIsFilled(o))return '<div class="qc-actions">'+prob+'</div>';
+  var btns=QC_STEP_FLOW.map(function(pair){
+    var rec=qcLastStep(o,pair[0]);
+    if(rec)return '<span class="qc-done">✓ '+pair[1]+(rec.at?" · "+escHtml(qcFmtWhen(rec.at)):"")+'</span>';
+    return '<button class="btn btn-primary" type="button" onclick="markQcStep('+i+',\''+pair[0]+'\',this)">'+pair[1]+'</button>';
+  }).join("");
+  return '<div class="qc-actions">'+btns+prob+'</div>';
+}
+function markQcStep(i,step,btn){
+  var st=document.getElementById("liveBoardStatus");
+  var o=liveOrdersCache&&liveOrdersCache[i], id=o&&(o.id||o._id||o.orderId);
+  if(!id){if(st)st.textContent="No server id on that one — tap Refresh live orders.";return;}
+  var note="";
+  if(step==="supplier_order_placed"){
+    var sup=window.prompt("Supplier name — who did you order from? (the source on the product, e.g. Tractor Supply, Five Below, Walmart…)");
+    if(sup===null)return;
+    var ref=window.prompt("Supplier order number / confirmation ref:");
+    if(ref===null)return;
+    note=(sup||"").trim()+(ref&&ref.trim()?" — order #"+ref.trim():"");
+    if(!note)note="Supplier order placed";
+  }else if(step==="problem"){
+    var prob=window.prompt("What went wrong with this order?");
+    if(prob===null)return;
+    note=(prob||"").trim()||"Problem flagged";
+  }
+  if(btn){btn.disabled=true;btn.textContent="Saving…";}
+  liveFetch("/api/orders/"+encodeURIComponent(id)+"/step",
+    {method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:JSON.stringify({step:step,note:note})})
+  .then(function(res){if(!res.ok)throw new Error("bad");return res.json();})
+  .then(function(data){
+    if(data&&data.order)liveOrdersCache[i]=data.order;
+    renderLiveBoard();
+    if(st){st.textContent="Recorded: "+qcStepLabel(step)+" — "+(o.customer||o.name||o.buyer||"that order")+".";}
+  })
+  .catch(function(){
+    if(btn){btn.disabled=false;btn.textContent=qcStepLabel(step);}
+    if(st)st.textContent="Couldn't record that step — the server may be waking up. Tap Refresh live orders and try again.";
+  });
+}
+
+/* ---------- accountant ledger + assistant brief — from the live board's orders ----------
+   Item cost is the catalog's supplier cost + supplier shipping (the same basis
+   as orderMoney on this page). Margin = order total − item cost. Brian's split
+   is figured on the margin: 30% tax reserve / 50% savings / 20% spending.
+   Books are computed from the orders on this board; the money itself moves on
+   Venmo/Square into the bank. Cancelled orders are left out of the books. */
+function fRound2(n){return Math.round(n*100)/100;}
+function fNormName(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+var FINDS_BY_NAME={};
+PRODUCTS.forEach(function(p){
+  var k=fNormName(p.name);
+  if(FINDS_BY_NAME[k]===undefined)FINDS_BY_NAME[k]=p;
+  else if(FINDS_BY_NAME[k]&&FINDS_BY_NAME[k].id!==p.id)FINDS_BY_NAME[k]=null;
+});
+function findsMatchProduct(name){return FINDS_BY_NAME[fNormName(name)]||null;}
+function parseFindsItems(o){
+  var items=o?o.items:null;
+  if(typeof items==="string"){
+    var s=items.trim();
+    if(!s)return null;
+    if(s.charAt(0)==="["||s.charAt(0)==="{"){ try{ items=JSON.parse(s); }catch(e){ return null; } }
+    else{
+      var m=s.match(/^(.*?)\s*[×x]\s*(\d+)\s*$/i);
+      if(m)return [{name:m[1].trim(),qty:parseInt(m[2],10)||1}];
+      return [{name:s,qty:1}];
+    }
+  }
+  if(!items||typeof items!=="object"||items.length===undefined)return null;
+  var out=[];
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    if(typeof it==="string"){
+      var mm=it.match(/^(.*?)\s*[×x]\s*(\d+)\s*$/i);
+      if(mm)out.push({name:mm[1].trim(),qty:parseInt(mm[2],10)||1});
+      else out.push({name:it,qty:1});
+    }else if(it&&typeof it==="object"){
+      out.push({name:String(it.name||it.product||it.title||""),qty:it.qty||1,price:(it.price!=null?Number(it.price):null)});
+    }
+  }
+  return out.length?out:null;
+}
+function findsOrderInfo(o){
+  var items=parseFindsItems(o);
+  var total=fRound2(Number(o&&(o.total!=null?o.total:o.amount))||0);
+  var inf={customer:(o&&(o.customer||o.name||o.buyer))||"Customer",total:total,cost:null,margin:null,matched:false,supplierRef:"",
+    when:(o&&(o.createdAt||o.created_at||o.date||o.time))||"",cancelled:qcIsCancelled(o),
+    itemsText:items?items.map(function(it){return (it.qty&&it.qty>1?it.qty+" × ":"")+(it.name||"Item");}).join(", "):"—"};
+  var st=qcOrderSteps(o);
+  for(var j=0;j<st.length;j++){if(st[j]&&st[j].step==="supplier_order_placed"&&st[j].note)inf.supplierRef=st[j].note;}
+  if(items&&items.length){
+    var costSum=0, all=true;
+    for(var i=0;i<items.length;i++){
+      var p=findsMatchProduct(items[i].name);
+      if(!p){all=false;break;}
+      costSum+=((Number(p.cost)||0)+(Number(p.ship)||0))*(items[i].qty||1);
+    }
+    if(all){inf.matched=true;inf.cost=fRound2(costSum);inf.margin=fRound2(total-inf.cost);}
+  }
+  return inf;
+}
+function computeFindsBooks(orders){
+  var agg={orders:0,total:0,cost:0,margin:0,matched:0}, rows=[], unmatched=0, cancelled=0;
+  (orders||[]).forEach(function(o){
+    var inf=findsOrderInfo(o); rows.push(inf);
+    if(inf.cancelled){cancelled++;return;}
+    agg.orders++; agg.total=fRound2(agg.total+inf.total);
+    if(inf.matched){agg.matched++; agg.cost=fRound2(agg.cost+inf.cost); agg.margin=fRound2(agg.margin+inf.margin);}
+    else unmatched++;
+  });
+  var tax=fRound2(agg.margin*0.30), save=fRound2(agg.margin*0.50), spend=fRound2(agg.margin-tax-save);
+  return {rows:rows,agg:agg,unmatched:unmatched,cancelled:cancelled,split:{tax:tax,savings:save,spending:spend}};
+}
+function fAgeText(when){
+  if(!when)return "";
+  var t=new Date(when).getTime(); if(isNaN(t))return "";
+  var mins=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(mins<60)return mins+" min";
+  var hrs=Math.round(mins/60); if(hrs<48)return hrs+(hrs===1?" hour":" hours");
+  var days=Math.round(hrs/24); return days+(days===1?" day":" days");
+}
+function clearFindsBoardExtras(){
+  ["findsBrief","findsPrep","findsBooks"].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML="";});
+}
+function renderFindsAssistant(){
+  var briefEl=document.getElementById("findsBrief"), booksEl=document.getElementById("findsBooks");
+  if(!briefEl||!booksEl)return;
+  if(!ownerCodeValue||!liveOrdersCache){briefEl.innerHTML="";booksEl.innerHTML="";return;}
+  var books=computeFindsBooks(liveOrdersCache);
+  var waitingIdx=[];
+  for(var i=0;i<liveOrdersCache.length;i++){var oo=liveOrdersCache[i];if(!qcIsFilled(oo)&&!qcIsCancelled(oo))waitingIdx.push(i);}
+  var waitTotal=0; waitingIdx.forEach(function(ix){waitTotal=fRound2(waitTotal+books.rows[ix].total);});
+  var oldestTxt="No orders are waiting right now.";
+  if(waitingIdx.length){
+    var lastIx=waitingIdx[waitingIdx.length-1];
+    var ow=books.rows[lastIx].when, age=fAgeText(ow), whenTxt=ow?new Date(ow).toLocaleString():"";
+    if(whenTxt==="Invalid Date")whenTxt="";
+    oldestTxt="The oldest waiting order"+(whenTxt?" came in "+whenTxt:"")+(age?" — it has been waiting about "+age+".":".");
+  }
+  var problems=[], paidNotOrdered=[], prepList=[];
+  waitingIdx.forEach(function(ix){
+    var o2=liveOrdersCache[ix], prob=qcLastStep(o2,"problem");
+    if(prob)problems.push({customer:books.rows[ix].customer,note:prob.note||""});
+    if(qcHasStep(o2,"payment_confirmed")&&!qcHasStep(o2,"supplier_order_placed"))paidNotOrdered.push({customer:books.rows[ix].customer});
+    if(!qcHasStep(o2,"supplier_order_placed"))prepList.push({i:ix,customer:books.rows[ix].customer});
+  });
+  var probHtml=problems.length?'<p class="alert">⚠ '+problems.length+(problems.length===1?" order is":" orders are")+' flagged with a problem — look at '+(problems.length===1?"it":"these")+' first: '+problems.map(function(p){return escHtml(p.customer)+(p.note?" ("+escHtml(p.note)+")":"");}).join("; ")+'</p>':"";
+  var paidHtml=paidNotOrdered.length?'<p><strong>Paid but not yet ordered from a supplier:</strong> '+paidNotOrdered.length+(paidNotOrdered.length===1?" order":" orders")+' — '+paidNotOrdered.map(function(p){return escHtml(p.customer);}).join(", ")+'. The money has landed; the supplier order still needs placing.</p>':"";
+  var prepHtml=prepList.length?'<p><strong>Prepare a supplier order</strong> — the AI builds the ready-to-place summary below. You place the order with it, then record the supplier and their order number on the order card.</p><p>'+prepList.map(function(p){return '<button class="btn btn-primary" type="button" onclick="prepareFindsSupplierOrder('+p.i+')">Prepare supplier order — '+escHtml(p.customer)+'</button>';}).join("")+'</p>':"";
+  briefEl.innerHTML='<div class="fbrief"><h3>🧭 Assistant brief</h3>'
+    +probHtml+paidHtml
+    +'<p>'+waitingIdx.length+(waitingIdx.length===1?" order is":" orders are")+' waiting to handle. '+oldestTxt+'</p>'
+    +'<p>Money waiting: '+money(waitTotal)+' in orders still to handle.</p>'
+    +prepHtml+'</div>';
+  var rowsHtml=books.rows.filter(function(r){return !r.cancelled;}).map(function(r){
+    return '<tr><td>'+escHtml(r.customer)+(r.supplierRef?'<br><small>Supplier order: '+escHtml(r.supplierRef)+'</small>':"")+'</td><td>'+escHtml(r.itemsText)+'</td>'
+      +'<td class="num">'+money(r.total)+'</td><td class="num">'+(r.matched?money(r.cost):"—")+'</td>'
+      +'<td class="num">'+(r.matched?money(r.margin):"—")+'</td></tr>';
+  }).join("");
+  var a=books.agg, sp=books.split;
+  booksEl.innerHTML='<div class="fbooks"><h3>📒 Accountant ledger — live orders</h3>'
+    +'<p class="fnote">Books from orders on this board — money itself moves on Venmo/Square into the bank.</p>'
+    +'<div class="fpot">'
+    +(a.orders?'<table><tr><th>Customer</th><th>Items</th><th class="num">Total</th><th class="num">Item cost</th><th class="num">Margin</th></tr>'+rowsHtml+'</table>':'<p class="fnote">No live orders on the board yet.</p>')
+    +'<p>Sales '+money(a.total)+' · Product cost '+(a.matched?money(a.cost):"—")+' · <strong>Margin '+money(a.margin)+'</strong></p>'
+    +'<p class="fnote">Brian\u2019s split, worked out on the margin:</p>'
+    +'<div class="fsplit"><div>Tax reserve (30%)<b>'+money(sp.tax)+'</b>Set this aside first.</div>'
+    +'<div>Savings (50%)<b>'+money(sp.savings)+'</b></div>'
+    +'<div>Spending (20%)<b>'+money(sp.spending)+'</b></div></div>'
+    +'<p class="fnote">Item cost = the catalog\u2019s supplier cost + supplier shipping for each item. Order totals include the $2.99 domain fee.</p>'
+    +(books.unmatched?'<p class="fnote">'+books.unmatched+(books.unmatched===1?" order":" orders")+' had items that could not be matched to the catalog — cost shows — and '+(books.unmatched===1?"it is":"they are")+' left out of the cost and margin totals.</p>':"")
+    +(books.cancelled?'<p class="fnote">'+books.cancelled+(books.cancelled===1?" cancelled order is":" cancelled orders are")+' left out of these books.</p>':"")
+    +'</div></div>';
+}
+
+/* ---------- Prepare supplier order (AI prepares; Brian places it) ----------
+   Builds a ready-to-place summary from the order + catalog: items, quantities,
+   catalog cost each (supplier cost + shipping), the product's known source
+   where the catalog names one, the total to charge, and the customer's
+   address as the ship-to. The page does NOT place supplier orders or charge
+   any account — Brian places the order with this summary and records the
+   supplier + order number on the board. */
+var lastFindsPrepText="";
+function prepareFindsSupplierOrder(i){
+  var o=liveOrdersCache&&liveOrdersCache[i]; if(!o)return;
+  var box=document.getElementById("findsPrep"); if(!box)return;
+  var items=parseFindsItems(o), lines=[], total=0, unmatched=0;
+  if(items&&items.length){
+    items.forEach(function(it){
+      var p=findsMatchProduct(it.name), qty=it.qty||1;
+      if(!p){unmatched++;lines.push("• "+qty+" × "+it.name+" — cost not in catalog (check before ordering) — source: owner\u2019s pick");return;}
+      var c=fRound2(((Number(p.cost)||0)+(Number(p.ship)||0))*qty); total=fRound2(total+c);
+      var src=p.supplier?("known source: "+p.supplier):"source: owner\u2019s pick";
+      lines.push("• "+qty+" × "+p.name+" — cost "+money(c)+" ("+money(Number(p.cost)||0)+" + "+money(Number(p.ship)||0)+" shipping) — "+src);
+    });
+  }else{
+    lines.push("• (Item list not readable on this order — check the order card above.)");
+  }
+  var addr=String(o.address||"").trim();
+  lastFindsPrepText="SUPPLIER ORDER — READY TO PLACE\n"
+    +"Customer: "+((o.customer||o.name||o.buyer)||"Customer")+(o.phone?" · "+o.phone:"")+"\n"
+    +"Ship to: "+(addr||"No address on this order — use the shipping name & address the customer gave with their payment (check the Venmo note or message the customer); never your own address")+"\n"
+    +lines.join("\n")+"\n"
+    +"Total to charge: "+money(total)+" (at catalog cost)"
+    +(unmatched?"\nNote: "+unmatched+" item(s) could not be matched to the catalog — price those before ordering.":"")
+    +"\nThe AI prepared this summary. Brian places the supplier order with it, in the customer\u2019s name and at the customer\u2019s address, and records the supplier and order number on the board. This page does not place supplier orders or charge any account by itself.";
+  box.innerHTML='<div class="fprep"><h3>Supplier order — ready to place</h3><p>'+escHtml(lastFindsPrepText)+'</p><p><button class="btn btn-ghost btn-sm" type="button" onclick="copyFindsPrep()">Copy this summary</button></p></div>';
+  if(box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copyFindsPrep(){
+  if(!lastFindsPrepText)return;
+  var st=document.getElementById("liveBoardStatus");
+  function done(){if(st)st.textContent="Supplier order summary copied.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastFindsPrepText).then(done,function(){if(st)st.textContent=lastFindsPrepText;});}
+  else if(st)st.textContent=lastFindsPrepText;
+}
+
+/* ---------- AI Store Manager — runs the storefront: greets, answers, recommends, builds orders.
+   Honest scope: it works right here on this page from the real product list. Orders go to Brian's
+   live owner board through the Place your order form; the customer sees the full total, accepts
+   it and sends the payment by Venmo or Square, and the items are ordered the same day the money
+   lands. It sends no emails and takes no payments, and it never shows supplier costs. */
+function mgrPrice(p){return (typeof myStore!=="undefined"&&typeof myStore[p.id]!=="undefined")?myStore[p.id]:p.price;}
+function mgrSay(html){
+  var log=document.getElementById("mgrLog");if(!log)return;
+  var div=document.createElement("div");div.className="fmgr-msg";div.innerHTML=html;
+  log.appendChild(div);log.scrollTop=log.scrollHeight;
+}
+function mgrShowPicks(list,intro){
+  var box=document.getElementById("mgrPicks");if(!box)return;
+  var rows=list.map(function(p){
+    return '<div class="fpick-row"><div><strong>'+escHtml(p.emoji||"")+" "+escHtml(p.name)+'</strong><small>'+escHtml(p.blurb||"")+'</small></div>'
+      +'<span style="text-align:right;white-space:nowrap"><strong>'+money(mgrPrice(p))+'</strong><br><button type="button" class="btn btn-primary btn-sm" onclick="mgrOrderThis('+p.id+')">Order this →</button></span></div>';
+  }).join("");
+  var total=list.reduce(function(s,p){return s+mgrPrice(p);},0);
+  box.innerHTML='<div class="fmgr-msg"><p>'+intro+'</p>'+rows
+    +'<p><strong>One of each comes to '+money(total)+'</strong>, plus the $2.99 domain fee on the order. Tap <strong>Order this</strong> and I\u2019ll load it into the order form at the top — send the form, then pay by Venmo or Square. Brian confirms your total and payment before anything is ordered — nothing is charged on this page.</p></div>';
+  if(box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function mgrOrderThis(id){
+  var p=PRODUCTS.find(function(x){return x.id===id;});if(!p)return;
+  var sel=document.getElementById("liveProduct"), qty=document.getElementById("liveQty");
+  if(sel)sel.value=p.name;
+  if(qty)qty.value=1;
+  if(typeof liveOrderTotal==="function")liveOrderTotal();
+  mgrSay("<p>Loaded <strong>"+escHtml(p.name)+"</strong> into the order form at the top of the page — add your name and phone, tap <strong>Send my order</strong>, then pay "+money(mgrPrice(p)+2.99)+" by Venmo @Brian-Woods-504 or Square. Brian confirms, orders it the same day your money lands, and Second Chance Delivery brings it to your door.</p>");
+  var first=document.getElementById("liveName");if(first&&first.scrollIntoView)first.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function mgrSearch(q){
+  var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2;});
+  var hits=PRODUCTS.filter(function(p){
+    var hay=(p.name+" "+p.cat+" "+(p.blurb||"")).toLowerCase();
+    return words.some(function(w){return hay.indexOf(w)>-1;});
+  });
+  hits.sort(function(a,b){return (b.score||0)-(a.score||0);});
+  return hits;
+}
+function mgrByCat(cat){
+  return PRODUCTS.filter(function(p){return p.cat===cat;}).sort(function(a,b){return (b.score||0)-(a.score||0);});
+}
+function mgrAnswer(raw){
+  var q=" "+String(raw||"").toLowerCase()+" ";
+  function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
+  if(has("pick up","pickup","pick-up","collect","come get")){
+    mgrSay("<p><strong>Delivery only — there\u2019s no pickup at Second Chance Finds.</strong> Order here, pay by Venmo or Square, and once your payment lands your items are ordered the same day and delivered to your door by Second Chance Delivery — filled from Lafayette, Indiana. Put your delivery address and phone in your payment note so Brian can confirm everything with you.</p>");
+    return;
+  }
+  if(has("pay","payment","order","deliver","ship","checkout","buy","how do")){
+    mgrSay("<p><strong>How ordering works:</strong> (1) Shop online and see the full price up front — product price plus the $2.99 domain fee, nothing hidden, and no premium to pay for premium service. (2) Send the <strong>Place your order</strong> form, then pay by Venmo <strong>@Brian-Woods-504</strong> or Square. (3) Once your money lands, your items are ordered the same day and delivered to your door by Second Chance Delivery — delivery only, filled from Lafayette, Indiana. (4) Every order is recorded start to finish for quality control. <strong>Nothing is charged on this page</strong> — you send the payment yourself, and Brian confirms your total and payment before anything is ordered.</p>");
+    return;
+  }
+  if(has("carhartt","jacket","coat","warm","winter")){
+    var j=PRODUCTS.filter(function(p){return /carhartt/i.test(p.name);});
+    if(j.length){mgrShowPicks(j.slice(0,2),"<p>The jacket everybody asks about — a real Carhartt, flannel-lined and hooded, right at the list price:</p>");return;}
+  }
+  if(has("gift")){
+    var g=mgrSearch("gift");
+    if(g.length){mgrShowPicks(g.slice(0,4),"<p>Giftable picks from the shelf, best-rated first:</p>");return;}
+  }
+  if(has("yarn","craft","knit","crochet")){
+    var c=mgrByCat("Crafts");
+    if(c.length){mgrShowPicks(c.slice(0,4),"<p>From the crafts shelf — yarn and making supplies:</p>");return;}
+  }
+  if(has("christmas","tree","lights","decor")){
+    var x=mgrByCat("Christmas");
+    if(x.length){mgrShowPicks(x.slice(0,4),"<p>Top Christmas picks — trees, lights and décor, delivered in Lafayette / West Lafayette:</p>");return;}
+  }
+  if(has("kit","crew","student","work")){
+    var k=PRODUCTS.filter(function(p){return p.cat==="Crew & Student Kits"||p.cat==="Care Packages";}).sort(function(a,b){return (b.score||0)-(a.score||0);});
+    if(k.length){mgrShowPicks(k.slice(0,4),"<p>Kits built only from items already in this catalog — for work crews, students and care packages:</p>");return;}
+  }
+  if(has("price","much","cheap","deal")){
+    mgrSay("<p>Every product shows its full price right on its card, and the order form shows your total — product plus the $2.99 domain fee — before you send anything. Tell me what you\u2019re shopping for (try \u201cjacket\u201d, \u201cgift\u201d, or \u201cchristmas\u201d) and I\u2019ll line up the best-rated picks with prices.</p>");
+    return;
+  }
+  if(has("hello","hi ","hey")){
+    mgrSay("<p>Hello! I\u2019m the AI manager of Second Chance Finds. Tell me what you\u2019re shopping for — a gift, something warm, Christmas, craft supplies — and I\u2019ll pick from the real shelf and build your order.</p>");
+    return;
+  }
+  var hits=mgrSearch(q);
+  if(hits.length){mgrShowPicks(hits.slice(0,4),"<p>Here is what matches that on the shelf:</p>");return;}
+  mgrSay("<p>I want to get that right — tell me in a few words what you\u2019re after (for example \u201cjacket\u201d, \u201cgift for a kid\u201d, \u201cchristmas lights\u201d, \u201cyarn\u201d) and I\u2019ll pick from the real product list and build your order. The quick buttons above cover the most common questions.</p>");
+}
+(function(){
+  var ask=document.getElementById("mgrAsk"), inp=document.getElementById("mgrInput"), chips=document.getElementById("mgrChips");
+  if(ask&&inp){
+    ask.addEventListener("click",function(){
+      var v=inp.value.trim();
+      if(!v){mgrSay("<p>Type your question above — what you\u2019re shopping for — and I\u2019ll take it from there.</p>");return;}
+      mgrAnswer(v); inp.value="";
+    });
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask.click();}});
+  }
+  if(chips)chips.addEventListener("click",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.mgrq)mgrAnswer(t.dataset.mgrq);});
+  mgrSay("<p>👋 <strong>Welcome to Second Chance Finds — I\u2019m the AI store manager.</strong> I run this storefront: ask me about any product, tell me what you\u2019re shopping for, and I\u2019ll recommend from the real shelf and build your order. When you place an order it lands on Brian\u2019s live board — you see the full price, send the payment, and your items are ordered the same day your money lands and delivered to your door.</p>");
+})();
 
 populateLiveProducts(); pingLiveBackend(); setInterval(function(){ if(ownerCodeValue) loadLiveOrders(false); },60000);
 populateFillProducts(); renderMailbox(); renderFillBoard(); renderStats(); renderBooks(); payPreview();

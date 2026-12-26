@@ -66,6 +66,46 @@ footer{text-align:center;padding:34px 18px 10px;line-height:1.6;color:var(--mute
 footer .faith{font-family:Bitter,serif;font-size:19px;color:var(--ink)}
 .cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;background:var(--green);color:#fff;border:0;border-radius:16px;padding:15px;font-weight:800;font-size:17px;box-shadow:0 10px 28px rgba(0,0,0,.3);display:none}
 @media(prefers-color-scheme:dark){.cartbar{color:#0d1a10}}
+.flowsteps{display:grid;gap:10px;margin:0 0 18px}
+.flowsteps .fstep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.flowsteps .fstep h3{margin:0 0 4px;font-size:19px;font-family:Bitter,serif}
+.flowsteps .fstep p{margin:0;color:var(--muted);line-height:1.5}
+.owner-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.owner-controls label{flex:1 1 220px;margin:0}
+.owner-controls .ghost{width:auto;margin-top:0}
+.boardstatus{font-weight:700;margin:10px 0 0;min-height:1.4em}
+.boardstatus.ok{color:var(--green2)}
+.sbtn{background:var(--green);color:#fff;border:0;border-radius:11px;padding:9px 14px;font-weight:800;min-height:40px;font-size:.92rem}
+@media(prefers-color-scheme:dark){.sbtn{color:#0d1a10}}
+.sbtn.ghostb{background:var(--card);color:var(--ink);border:2px solid var(--green)}
+.sbtn:disabled{opacity:.55}
+.tracker{white-space:normal;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.tracker h4{margin:4px 0;font-size:16px}
+.steps{list-style:none;margin:6px 0;padding:0}
+.steps li{border-left:3px solid var(--green2);padding:2px 0 8px 10px;color:var(--muted)}
+.steps li.problem{border-left-color:var(--red);color:var(--red)}
+.step-none{color:var(--muted);margin:6px 0}
+.step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.step-done{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--green2);background:var(--soft)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.brief h3,.books h3{margin:0 0 8px;font-family:Bitter,serif}
+.brief p{margin:6px 0;line-height:1.5}
+.brief .alert{color:var(--red);font-weight:700}
+.prep{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.prep h3{margin:0 0 8px;font-family:Bitter,serif}
+.prep p{white-space:pre-line;margin:6px 0;line-height:1.5}
+.books{margin:16px 0}
+.books .pot{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.books table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 10px}
+.books th,.books td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.books td.num,.books th.num{text-align:right;white-space:nowrap}
+.books .split{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.books .split div{flex:1 1 150px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.books .split b{display:block;font-size:1.15rem}
+.books .note{color:var(--muted);font-size:.92rem;line-height:1.5}
+.pick-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pick-row small{color:var(--muted);display:block}
+.pick-row .add{width:auto;padding:9px 14px}
 .hidden{display:none!important}
 @media(max-width:640px){.gold .cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:12px}.card h3{font-size:15.5px}.price{font-size:21px}.hero img{height:330px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
@@ -103,6 +143,12 @@ footer .faith{font-family:Bitter,serif;font-size:19px;color:var(--ink)}
 <main id="view-shop">
 <h2 class="sec">Shop the farm store</h2>
 <p class="sub">Dealer prices put good machines and fair-priced seed and feed out of reach for a lot of working farms — that is the problem this store exists to solve. Every price is set at 3× our supplier cost — that margin keeps the store running and puts people to work. Farm machines, heavy equipment, and bulk seed/feed: we confirm availability, shipping/freight, and deposit/payment terms with you before your order is filled, so there are no surprise charges — do not send full machine payment until the owner confirms. Always check seed labels for germination, treatment, and your state's rules, and feed labels for your animals.</p>
+<div class="flowsteps" aria-label="How this store works">
+<div class="fstep"><h3>How this store works</h3><p><b>1. Shop online and see your full price.</b> Every price is in the open — the goods total is the number you see, nothing hidden, and there is no premium to pay for premium service.</p></div>
+<div class="fstep"><p><b>2. Tell us what you want, accept the total, and send the payment.</b> Put your items in the basket, place the order, and pay the goods total on Venmo. For farm machines and freight items, we confirm availability and the shipping/freight cost with you <b>before</b> you pay, so the number you accept is the number you pay — no surprise charges.</p></div>
+<div class="fstep"><p><b>3. We order your items the same day your payment lands.</b> Every order is filled from Lafayette, Indiana. Local orders are delivered by Second Chance Delivery. Shipped orders go by UPS, FedEx, or another carrier — machines and heavy freight move on the carrier's timing, so we don't promise a delivery day on those.</p></div>
+<div class="fstep"><p><b>4. Every order is recorded start to finish</b> — order in, payment confirmed, supplier order placed, shipped, delivered — for quality control.</p></div>
+</div>
 <div class="notice" style="margin-bottom:14px"><b>🚜 New: Farm Machines are here!</b> Combines, fertilizer trucks, tractors, planters, sprayers, balers, grain carts, skid steers, and more — high-end, good quality, priced cheap at our 3× rule. <button id="machineJump" type="button" style="margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:11px;padding:11px 16px;font-weight:800;width:100%">See all farm machines</button></div>
 <input class="search" id="search" type="text" placeholder="Search combine, tractor, fertilizer truck, baler, corn seed, feed…" aria-label="Search products">
 <div class="filters" id="filters">
@@ -135,16 +181,22 @@ Send payment to <b id="venmoHandle">@Brian-Woods-504</b> and put your order numb
 <button class="ghost" id="copyVenmo" type="button">Copy Venmo handle</button>
 <p style="margin:10px 0 0">Farm machines &amp; heavy/bulk orders: wait for owner confirmation on availability, freight, and deposit/payment before sending full payment. Small goods total can be paid right away.</p>
 </div>
+<p class="sub" style="margin-top:12px">Filled from Lafayette, Indiana — local orders are delivered by Second Chance Delivery; shipped orders go by UPS, FedEx, or another carrier, with shipping confirmed before payment. Every order is recorded start to finish for quality control.</p>
 <div id="orderDone"></div>
 </div>
 </section>
 
 <!-- MENTOR -->
 <section id="view-mentor" class="hidden">
-<h2 class="sec">Hana — your AI farm mentor</h2>
-<p class="sub">Ask about farm machines, seed, feed, equipment, ordering, or paying. For a big or custom order, leave your details in the owner mailbox too.</p>
+<h2 class="sec">Hana — your AI store manager &amp; farm mentor</h2>
+<p class="sub">Hana runs this storefront day to day: she answers questions from the real product list, recommends the right machines, seed, and feed for your farm, and builds your basket for you. Ask about farm machines, seed, feed, equipment, ordering, or paying. For a big or custom order, leave your details in the owner mailbox too.</p>
+<p class="sub">Straight talk: Hana works right here on this page. When you place an order it goes to Brian's private owner board. <b>You see your full total up front, accept it, and send the payment by Venmo yourself — nothing is charged on this page.</b> Once your payment lands, your items are ordered the same day, and every step is recorded for quality control. Hana does not send emails or take payments.</p>
 <div class="panel">
 <div class="quick">
+<button data-q="Build my planting basket">🌽 Build my planting basket</button>
+<button data-q="What do I feed my cattle?">🐄 Feed my cattle</button>
+<button data-q="Set me up for hay season">🌾 Hay season setup</button>
+<button data-q="I need fencing">🚧 Fencing</button>
 <button data-q="What planter seed do you have?">🌽 Planter seed</button>
 <button data-q="What feed should I buy?">🐄 Feed help</button>
 <button data-q="How do I order and pay?">💵 Order &amp; pay</button>
@@ -153,6 +205,7 @@ Send payment to <b id="venmoHandle">@Brian-Woods-504</b> and put your order numb
 <button data-q="What equipment do you carry?">🧰 Equipment</button>
 </div>
 <div class="chatlog" id="chatlog"></div>
+<div id="aiPicks"></div>
 <label for="chatIn">Ask Hana</label>
 <input id="chatIn" type="text" placeholder="Type your question…">
 <button class="primary" id="chatSend">Ask</button>
@@ -174,11 +227,19 @@ Send payment to <b id="venmoHandle">@Brian-Woods-504</b> and put your order numb
 </div>
 <button class="ghost" id="refreshOrders">🔄 Refresh orders from server</button>
 <button class="ghost" id="ownerToggle">Show supplier cost &amp; margin on products</button>
+<div class="owner-controls">
+<label for="ownerCode">Owner code — Brian only<input id="ownerCode" type="password" placeholder="Owner code" autocomplete="off"></label>
+<button class="ghost" id="unlockBtn" type="button">🔓 Load my live orders</button>
+</div>
+<p class="boardstatus" id="boardStatus" role="status">Locked — enter the owner code above to load live orders, order steps, and the books.</p>
 </div>
 <div class="panel">
 <h3 style="margin-top:0">📦 Order-filling board</h3>
 <div id="orderBoard"><p class="sub">Loading orders from server…</p></div>
 </div>
+<div id="assistantBrief"></div>
+<div id="supplierPrep"></div>
+<div id="books"></div>
 <div class="panel">
 <h3 style="margin-top:0">📬 Owner mailbox</h3>
 <p class="sub">Farmers: leave a message for the owner here, or email <a href="mailto:Brianwoods6867@outlook.com">Brianwoods6867@outlook.com</a>.</p>
@@ -305,7 +366,76 @@ function copyText(t,btn,label){
  else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();if(btn)btn.textContent=label}
 }
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+/* ---------- AI assistant + accountant helpers (owner board only) ----------
+   Books are computed from the orders on this board, matched back to the
+   product list (price = 3x supplier cost). Freight is never in an order
+   total and is never invented here — the owner confirms it. */
+function round2(n){return Math.round(n*100)/100}
+function normName(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+var PROD_BY_NAME={};
+PRODUCTS.forEach(function(p){PROD_BY_NAME[normName(p.name)]=p});
+function matchProduct(it){
+ if(!it||typeof it==="string")return null;
+ return PROD_BY_NAME[normName(it.name||it.title||"")]||null;
+}
+function orderItemsList(o){
+ var items=o?o.rawItems:null;
+ if(typeof items==="string"){try{items=JSON.parse(items)}catch(e){items=null}}
+ if(!items||items.length===undefined||typeof items==="string")return null;
+ return items;
+}
+function orderInfo(o){
+ var items=orderItemsList(o);
+ var inf={customer:o.custName||"Customer",total:round2(Number(o.total)||0),cost:null,margin:null,matched:false,supplierRef:"",freight:false,when:o.createdRaw||""};
+ var st=orderSteps(o);
+ for(var sj=0;sj<st.length;sj++){if(st[sj]&&st[sj].step==="supplier_order_placed"&&st[sj].note)inf.supplierRef=st[sj].note;}
+ if(items){
+  var costSum=0,allMatched=true;
+  for(var i=0;i<items.length;i++){
+   var it=items[i];
+   if(typeof it==="string"||!it){allMatched=false;break}
+   var p=matchProduct(it);
+   if(!p){allMatched=false;break}
+   costSum+=p.cost*(it.qty||it.quantity||1);
+   if(p.cat==="Farm Machines")inf.freight=true;
+  }
+  if(allMatched){inf.matched=true;inf.cost=round2(costSum);inf.margin=round2(inf.total-inf.cost);}
+ }
+ return inf;
+}
+function computeBooks(list){
+ var pot={orders:0,total:0,cost:0,margin:0,matched:0},rows=[],unmatched=0;
+ list.forEach(function(o){
+  var inf=orderInfo(o);rows.push(inf);pot.orders++;pot.total=round2(pot.total+inf.total);
+  if(inf.matched){pot.matched++;pot.cost=round2(pot.cost+inf.cost);pot.margin=round2(pot.margin+inf.margin);}
+  else unmatched++;
+ });
+ var tax=round2(pot.margin*0.30),save=round2(pot.margin*0.50),spend=round2(pot.margin-tax-save);
+ return {rows:rows,pot:pot,unmatched:unmatched,split:{tax:tax,savings:save,spending:spend}};
+}
+function ageText(when){
+ if(!when)return "";
+ var t=new Date(when).getTime();if(isNaN(t))return "";
+ var mins=Math.max(0,Math.round((Date.now()-t)/60000));
+ if(mins<60)return mins+" min";
+ var hrs=Math.round(mins/60);if(hrs<48)return hrs+(hrs===1?" hour":" hours");
+ var days=Math.round(hrs/24);return days+(days===1?" day":" days");
+}
+/* ---------- order step log — the start-to-finish quality-control record ----------
+   Steps are recorded on the server (POST /api/orders/:id/step) with timestamps:
+   payment_confirmed → supplier_order_placed → shipped → delivered, plus problem. */
+var STEP_FLOW=[["payment_confirmed","Payment confirmed"],["supplier_order_placed","Supplier order placed"],["shipped","Shipped"],["delivered","Delivered"]];
+var STEP_LABELS={payment_confirmed:"Payment confirmed",supplier_order_placed:"Supplier order placed",shipped:"Shipped",delivered:"Delivered",problem:"Problem"};
+function stepLabel(s){return STEP_LABELS[s]||String(s||"")}
+function orderSteps(o){return (o&&Array.isArray(o.stepsArr))?o.stepsArr:[]}
+function hasStep(o,step){var st=orderSteps(o);for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)return true;return false}
+function lastStep(o,step){var st=orderSteps(o),r=null;for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)r=st[i];return r}
+function fmtWhen(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return String(t);return d.toLocaleString()}
+function isServerOrder(o){return !!(o&&o.serverId&&o.serverId!=="sent"&&!o.unsynced)}
+function isFilledOrder(o){return !!(o&&(o.filled||hasStep(o,"delivered")))}
+function isCancelledOrder(o){return !!(o&&/cancel/.test(String(o.statusRaw||"")))}
 var boardLoadError=false;
+var ownerCodeValue="",liveUnlocked=false,liveLoading=false;
 var BACKEND="https://second-chance-backend-sjqc.onrender.com";
 function setBanner(html){var b=document.getElementById("backendBanner");if(b)b.innerHTML=html}
 function fetchTimeout(url,opts,ms){
@@ -334,12 +464,26 @@ function normalizeOrder(o){
  var num=o.orderNumber||o.order_number||o.num||(o.id?"SCFS-"+o.id:(o._id?"SCFS-"+String(o._id).slice(-6):"SCFS-order"));
  var text=lines+"\nGoods total: "+money(Number(o.total||0))+" (shipping/freight confirmed before filling)\nName: "+(o.customer||o.name||"")+"\nPhone: "+(o.phone||"")+(o.address?"\nDelivery: "+o.address:"")+(o.notes?"\nNotes: "+o.notes:"")+(o.createdAt||o.created_at?"\nPlaced: "+new Date(o.createdAt||o.created_at).toLocaleString():"");
  var st=String(o.status||"").toLowerCase();
- return {num:num,text:text,total:Number(o.total||0),filled:/fill|done|pick|deliver|complete/.test(st),serverId:o.id||o._id||null,store:o.store};
+ return {num:num,text:text,total:Number(o.total||0),filled:/fill|done|pick|deliver|complete/.test(st),serverId:o.id||o._id||null,store:o.store,
+  rawItems:Array.isArray(items)?items:null,stepsArr:Array.isArray(o.steps)?o.steps:[],addr:o.address||"",custName:o.customer||o.name||"",custPhone:o.phone||"",custNotes:o.notes||"",createdRaw:o.createdAt||o.created_at||o.created||"",statusRaw:o.status||""};
+}
+function setBoardStatus(txt,ok){
+ var s=document.getElementById("boardStatus");
+ if(s){s.textContent=txt;s.className="boardstatus"+(ok?" ok":"")}
 }
 function loadServerOrders(){
  var b=document.getElementById("orderBoard");
+ if(!ownerCodeValue){
+   /* The live board is locked behind the owner code (same rule as the other
+      Second Chance stores). Local, unsynced orders still show. */
+   renderBoard();
+   return Promise.resolve(null);
+ }
+ if(liveLoading)return Promise.resolve(null);
+ liveLoading=true;
  if(b&&!orders.length)b.innerHTML='<p class="sub">Loading orders from server… (server may take up to a minute to wake)</p>';
- return fetchTimeout(BACKEND+"/api/orders",{},90000).then(function(r){
+ return fetchTimeout(BACKEND+"/api/orders",{headers:{"X-Owner-Code":ownerCodeValue}},90000).then(function(r){
+   if(r.status===401||r.status===403){var e=new Error("unauthorized");e.unauthorized=true;throw e}
    if(!r.ok)throw new Error("orders "+r.status);
    return r.json();
  }).then(function(data){
@@ -347,15 +491,31 @@ function loadServerOrders(){
    var farm=list.filter(function(o){return String(o.store||"").toLowerCase()==="farm"}).map(normalizeOrder);
    var localOnly=orders.filter(function(o){return !o.serverId&&o.unsynced});
    boardLoadError=false;orders=farm.concat(localOnly);
+   liveUnlocked=true;
    setBanner("<b>✅ Store server is awake.</b> Orders placed here go straight to Brian's owner board.");
+   var open=orders.filter(function(o){return isServerOrder(o)&&!isFilledOrder(o)&&!isCancelledOrder(o)}).length;
+   setBoardStatus(farm.length?farm.length+" farm order"+(farm.length===1?"":"s")+" on the board, "+open+" still to fill. Confirm payment landed before you fill an order.":"No live orders yet — the board is connected and ready.",true);
    renderBoard();
    return farm;
- }).catch(function(){
+ }).catch(function(err){
+   if(err&&err.unauthorized){
+     ownerCodeValue="";liveUnlocked=false;
+     setBoardStatus("That owner code didn't work — check it and try again.");
+     renderBoard();
+     return null;
+   }
    setBanner("<b>⚠️ Couldn't reach the store server yet.</b> It may still be waking up (free server, up to a minute). Tap Refresh on the Owner Board, or email your order so Brian still gets it.");
    boardLoadError=true;
    renderBoard();
    return null;
- });
+ }).then(function(v){liveLoading=false;return v});
+}
+function unlockBoard(){
+ var inp=document.getElementById("ownerCode");
+ ownerCodeValue=inp?inp.value.trim():"";
+ if(!ownerCodeValue){setBoardStatus("Enter the owner code first, then tap Load my live orders.");return}
+ setBoardStatus("Loading live orders… if the server was asleep this can take up to a minute.");
+ loadServerOrders();
 }
 document.getElementById("placeOrder").onclick=function(){
  var items=cartItems();
@@ -394,6 +554,71 @@ function showOrderDone(num,total,text,synced){
  done.scrollIntoView({behavior:"smooth"});
 }
 function alertBox(msg){var d=document.getElementById("orderDone");d.innerHTML='<div class="notice" style="margin-top:16px"><b>'+esc(msg)+'</b></div>';d.scrollIntoView({behavior:"smooth"})}
+function buildTracker(o){
+ var wrap=document.createElement("div");wrap.className="tracker";
+ var h=document.createElement("h4");h.textContent="Order steps — quality-control record";wrap.appendChild(h);
+ var st=orderSteps(o);
+ if(st.length){
+  var ul=document.createElement("ul");ul.className="steps";
+  st.forEach(function(s){
+   var li=document.createElement("li");
+   if(s.step==="problem")li.className="problem";
+   li.innerHTML="<strong>"+esc(stepLabel(s.step))+"</strong>"+(s.note?" — "+esc(s.note):"")+(s.at?"<br><small>"+esc(fmtWhen(s.at))+"</small>":"");
+   ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+ }else{
+  var none=document.createElement("p");none.className="step-none";none.textContent="No steps recorded yet — this order has no quality-control record yet.";wrap.appendChild(none);
+ }
+ var actions=document.createElement("div");actions.className="step-actions";
+ if(!isFilledOrder(o)){
+  STEP_FLOW.forEach(function(pair){
+   var rec=lastStep(o,pair[0]);
+   if(rec){
+    var done=document.createElement("span");done.className="step-done";done.textContent="✓ "+pair[1]+(rec.at?" · "+fmtWhen(rec.at):"");actions.appendChild(done);
+   }else{
+    var btn=document.createElement("button");btn.className="sbtn";btn.type="button";btn.textContent=pair[1];
+    (function(step,button){button.onclick=function(){markStep(o,step,button)}})(pair[0],btn);
+    actions.appendChild(btn);
+   }
+  });
+ }
+ var prob=document.createElement("button");prob.className="sbtn ghostb";prob.type="button";prob.textContent="⚠ Flag a problem";
+ prob.onclick=function(){markStep(o,"problem",prob)};
+ actions.appendChild(prob);
+ wrap.appendChild(actions);
+ return wrap;
+}
+function markStep(o,step,btn){
+ var id=o.serverId;
+ if(!id){setBoardStatus("No server id on that one — tap Refresh.");return}
+ if(!ownerCodeValue){setBoardStatus("Enter the owner code above first — steps are recorded with it.");return}
+ var note="";
+ if(step==="supplier_order_placed"){
+  var sup=window.prompt("Supplier name — who did you order from?");
+  if(sup===null)return;
+  var ref=window.prompt("Supplier order number / confirmation ref:");
+  if(ref===null)return;
+  note=(sup||"").trim()+(ref&&ref.trim()?" — order #"+ref.trim():"");
+  if(!note)note="Supplier order placed";
+ }else if(step==="problem"){
+  var prob=window.prompt("What went wrong with this order?");
+  if(prob===null)return;
+  note=(prob||"").trim()||"Problem flagged";
+ }
+ if(btn){btn.disabled=true;btn.textContent="Saving…"}
+ fetchTimeout(BACKEND+"/api/orders/"+encodeURIComponent(id)+"/step",{method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:JSON.stringify({step:step,note:note})},90000)
+ .then(function(r){if(!r.ok)throw new Error("step "+r.status);return r.json()})
+ .then(function(data){
+   if(data&&data.order&&Array.isArray(data.order.steps))o.stepsArr=data.order.steps;
+   setBoardStatus("Recorded: "+stepLabel(step)+" — "+(o.custName||"that order")+".",true);
+   renderBoard();
+ })
+ .catch(function(){
+   if(btn){btn.disabled=false;btn.textContent=stepLabel(step)}
+   setBoardStatus("Couldn't record that step — the server may be waking up. Tap Refresh and try again.");
+ });
+}
 function renderBoard(){
  var open=orders.filter(function(o){return !o.filled}).length;
  document.getElementById("stillToFill").textContent=open;
@@ -414,13 +639,126 @@ function renderBoard(){
        .catch(function(){o.filled=true;renderBoard()});
      }else{o.filled=!o.filled;renderBoard()}
    };
-   d.appendChild(btn);b.appendChild(d);
+   d.appendChild(btn);
+   if(isServerOrder(o)&&liveUnlocked)d.appendChild(buildTracker(o));
+   b.appendChild(d);
  })}
  var m=document.getElementById("mailbox");
  m.innerHTML=msgs.length?"":"";
  msgs.forEach(function(x){var d=document.createElement("div");d.className="msg";d.textContent=x;m.appendChild(d)});
+ renderAssistant();
 }
+/* ---------- AI assistant brief + accountant ledger (owner board only) ----------
+   One pot: the farm store's money. Books are computed from the orders on this
+   board; the money itself moves on Venmo/Square into the bank. Freight is
+   never in an order total — it stays "owner confirms", never a made-up number. */
+function renderAssistant(){
+ var briefEl=document.getElementById("assistantBrief"),booksEl=document.getElementById("books");
+ if(!briefEl||!booksEl)return;
+ if(!liveUnlocked){briefEl.innerHTML="";booksEl.innerHTML="";return}
+ var serverOrders=orders.filter(function(o){return isServerOrder(o)&&!isCancelledOrder(o)});
+ var books=computeBooks(serverOrders);
+ var waitingIdx=[];
+ serverOrders.forEach(function(o,i){if(!isFilledOrder(o))waitingIdx.push(i)});
+ var waitTotal=0;
+ waitingIdx.forEach(function(i){waitTotal=round2(waitTotal+books.rows[i].total)});
+ var oldestTxt="No orders are waiting right now.";
+ if(waitingIdx.length){
+  var oldest=null;
+  waitingIdx.forEach(function(i){
+   var w=serverOrders[i].createdRaw,t=w?new Date(w).getTime():NaN;
+   if(!isNaN(t)&&(!oldest||t<oldest.t))oldest={t:t,when:w};
+  });
+  if(oldest){
+   var age=ageText(oldest.when);
+   oldestTxt="The oldest waiting order came in "+new Date(oldest.when).toLocaleString()+(age?" — it has been waiting about "+age+".":".");
+  }else oldestTxt="Orders are waiting to fill.";
+ }
+ var problems=[],paidNotOrdered=[],prepList=[];
+ serverOrders.forEach(function(o,i){
+  if(isFilledOrder(o))return;
+  var prob=lastStep(o,"problem");
+  if(prob)problems.push({customer:books.rows[i].customer,note:prob.note||""});
+  if(hasStep(o,"payment_confirmed")&&!hasStep(o,"supplier_order_placed"))paidNotOrdered.push({customer:books.rows[i].customer});
+  if(!hasStep(o,"supplier_order_placed"))prepList.push({id:o.serverId,customer:books.rows[i].customer});
+ });
+ var probHtml=problems.length?'<p class="alert">⚠ '+problems.length+(problems.length===1?" order is":" orders are")+' flagged with a problem — look at '+(problems.length===1?"it":"these")+' first: '+problems.map(function(p){return esc(p.customer)+(p.note?" ("+esc(p.note)+")":"")}).join("; ")+"</p>":"";
+ var paidHtml=paidNotOrdered.length?'<p><strong>Paid but not yet ordered from a supplier:</strong> '+paidNotOrdered.length+(paidNotOrdered.length===1?" order":" orders")+" — "+paidNotOrdered.map(function(p){return esc(p.customer)}).join(", ")+". The money has landed; the supplier order still needs placing.</p>":"";
+ var prepHtml=prepList.length?'<p><strong>Prepare a supplier order</strong> — the AI builds the ready-to-place summary below. You place the order with it, then record the supplier and their order number on the order card.</p><p>'+prepList.map(function(p){return '<button class="sbtn" type="button" data-prep="'+esc(p.id)+'">Prepare supplier order — '+esc(p.customer)+"</button>"}).join(" ")+"</p>":"";
+ briefEl.innerHTML='<div class="brief"><h3>Assistant brief</h3>'
+  +probHtml+paidHtml
+  +"<p>"+waitingIdx.length+(waitingIdx.length===1?" order is":" orders are")+" waiting to fill. "+oldestTxt+"</p>"
+  +"<p>Goods money waiting: "+money(waitTotal)+" in orders still to fill.</p>"
+  +prepHtml+"</div>";
+ var s=books.pot,sp=books.split;
+ var rowsHtml=books.rows.map(function(r){
+  return "<tr><td>"+esc(r.customer)+(r.supplierRef?"<br><small>Supplier order: "+esc(r.supplierRef)+"</small>":"")+(r.freight?"<br><small>🚛 Machine/freight order — freight not included, owner confirms</small>":"")+'</td><td class="num">'+money(r.total)+'</td><td class="num">'+(r.matched?money(r.cost):"—")+'</td><td class="num">'+(r.matched?money(r.margin):"—")+"</td></tr>";
+ }).join("");
+ booksEl.innerHTML='<div class="books"><div class="pot"><h3>Accountant ledger</h3>'
+  +'<p class="note">Books from orders on this board — money itself moves on Venmo/Square into the bank.</p>'
+  +'<p class="note">Totals are goods only. <strong>Freight is not included — the owner confirms freight with the customer before filling.</strong> No freight figure is ever guessed here.</p>'
+  +(s.orders?'<table><tr><th>Customer</th><th class="num">Total</th><th class="num">Item cost</th><th class="num">Margin</th></tr>'+rowsHtml+"</table>":'<p class="note">No farm orders on the board yet.</p>')
+  +"<p>Sales "+money(s.total)+" · Product cost "+(s.matched?money(s.cost):"—")+" · <strong>Margin "+money(s.margin)+"</strong></p>"
+  +'<p class="note">Brian\'s split, worked out on the margin:</p>'
+  +'<div class="split"><div>Tax reserve (30%)<b>'+money(sp.tax)+"</b>Set this aside first.</div>"
+  +"<div>Savings (50%)<b>"+money(sp.savings)+"</b></div>"
+  +"<div>Spending (20%)<b>"+money(sp.spending)+"</b></div></div>"
+  +(books.unmatched?'<p class="note">'+books.unmatched+(books.unmatched===1?" order":" orders")+' had items that could not be matched to the product list — cost shows — and '+(books.unmatched===1?"it is":"they are")+" left out of the cost and margin totals.</p>":"")
+  +"</div></div>";
+}
+/* ---------- Prepare supplier order (AI prepares; the owner places it) ----------
+   Builds a ready-to-place summary from the order + product list: items,
+   quantities, supplier cost each, the total to charge, and the customer's
+   address as the ship-to. Farm supplier sources are the owner's pick — no
+   source is invented. The page does NOT place supplier orders or charge
+   any account. */
+var lastPrepText="";
+function prepareSupplierOrder(serverId){
+ var o=null;
+ for(var i=0;i<orders.length;i++){if(orders[i].serverId===serverId){o=orders[i];break}}
+ var box=document.getElementById("supplierPrep");
+ if(!o||!box)return;
+ var items=orderItemsList(o),lines=[],total=0,unmatched=0,freight=false;
+ if(items&&items.length){
+  items.forEach(function(it){
+   if(typeof it==="string"||!it){unmatched++;return}
+   var p=matchProduct(it),qty=it.qty||it.quantity||1,nm=String(it.name||it.title||"Item");
+   if(!p){unmatched++;lines.push("• "+qty+" × "+nm+" — cost not in product list (check before ordering) — source: owner's pick");return}
+   total=round2(total+p.cost*qty);
+   if(p.cat==="Farm Machines")freight=true;
+   lines.push("• "+qty+" × "+p.name+" ("+p.unit+") — cost "+money(p.cost)+" each — source: owner's pick");
+  });
+ }else{
+  lines.push("• (Item list not readable on this order — check the order card above.)");
+ }
+ var addr=String(o.addr||"").trim();
+ lastPrepText="SUPPLIER ORDER — READY TO PLACE\n"
+  +"Customer: "+(o.custName||"Customer")+(o.custPhone?" · "+o.custPhone:"")+"\n"
+  +"Ship to: "+(addr||"No address on this order — get it from the customer before ordering")+"\n"
+  +lines.join("\n")+"\n"
+  +"Total to charge: "+money(total)+" (at supplier cost)"
+  +(freight?"\nThis order includes farm machines / freight items — freight is NOT included in that total. Confirm freight with the customer before ordering.":"")
+  +(unmatched?"\nNote: "+unmatched+" item(s) could not be matched to the product list — price those before ordering.":"")
+  +"\nThe AI prepared this summary. The owner places the supplier order with it and records the supplier and order number on the board. This page does not place supplier orders or charge any account by itself.";
+ box.innerHTML='<div class="prep"><h3>Supplier order — ready to place</h3><p>'+esc(lastPrepText)+'</p><p><button class="sbtn ghostb" type="button" data-copyprep="1">Copy this summary</button></p></div>';
+ if(box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copyPrep(){
+ if(!lastPrepText)return;
+ copyText(lastPrepText,null,"");
+ setBoardStatus("Supplier order summary copied.",true);
+}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t&&t.dataset){
+  if(t.dataset.prep)prepareSupplierOrder(t.dataset.prep);
+  if(t.dataset.copyprep)copyPrep();
+ }
+});
 document.getElementById("refreshOrders").onclick=function(){this.textContent="⏳ Refreshing… server may take up to a minute to wake";var btn=this;loadServerOrders().then(function(){btn.textContent="🔄 Refresh orders from server"})};
+document.getElementById("unlockBtn").onclick=unlockBoard;
+document.getElementById("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();unlockBoard()}});
+setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadServerOrders()},60000);
 document.getElementById("ownerToggle").onclick=function(){document.body.classList.toggle("owner");this.textContent=document.body.classList.contains("owner")?"Hide supplier cost & margin":"Show supplier cost & margin on products";show("shop")};
 document.getElementById("sendMsg").onclick=function(){
  var n=document.getElementById("mname").value.trim(),p=document.getElementById("mphone").value.trim(),b=document.getElementById("mbody").value.trim();
@@ -442,16 +780,94 @@ function answer(q){
  if(/corn|soy|wheat|alfalfa|clover|sunflower|seed|plant/.test(q))return "Planter seed in the store: hybrid field corn 50 lb ($114), soybeans 50 lb ($96), alfalfa 25 lb ($135), winter wheat 50 lb ($54), clover cover crop 25 lb ($78), sunflower 10 lb ($42), plus a heirloom vegetable collection ($27). Put your acres and maturity zone in the order notes so we send the right seed. Always check the tag for germination and treatment.";
  if(/feed|chicken|hen|horse|cow|cattle|calf|goat|mineral/.test(q))return "Feed on the shelf: all-stock sweet feed 50 lb ($33), layer pellets ($30), calf starter ($48), horse performance ($57), goat pellets ($36), and loose cattle mineral 25 lb ($39). Tell me what animals and how many head, and I'll help you figure bags per month. Check the feed tag for your animals before feeding.";
  if(/tiller|sprayer|fence|tank|spreader|equipment|tractor|auger|wheelbarrow|irrigation/.test(q))return "Equipment highlights: 212cc rear-tine tiller ($567), 3-point post hole digger with 9\" auger ($720), solar fence energizer ($144), 100-gallon galvanized stock tank ($195), tow-behind spreader ($165), pro backpack sprayer ($84), and a 1,000 ft drip irrigation kit ($108). And check the Farm Machines filter for combines, fertilizer trucks, tractors, planters, sprayers, and balers. Heavy items: we confirm freight with you before filling, no surprises.";
- if(/pay|venmo|order|checkout|buy|ship|deliver/.test(q))return "Ordering is simple: add items to your basket, fill in name, phone, and delivery address, tap Place order (it sends straight to Brian's owner board — first load may take up to a minute while the free server wakes), then pay on Venmo to the business handle @Brian-Woods-504 with your order number in the note. Email the order to the owner with the button provided, and we confirm shipping/freight on heavy or bulk items before filling.";
+ if(/pay|venmo|order|checkout|buy|ship|deliver/.test(q))return "Ordering is simple: add items to your basket — you see the full goods price up front, nothing hidden, no premium to pay for premium service — fill in name, phone, and delivery address, and tap Place order (it sends straight to Brian's owner board; first load may take up to a minute while the free server wakes). Then pay on Venmo to the business handle @Brian-Woods-504 with your order number in the note. Every order is filled from Lafayette, Indiana: local orders are delivered by Second Chance Delivery, shipped orders go by UPS, FedEx, or another carrier — and for machines and heavy or bulk items we confirm availability and shipping/freight with you before you send full payment. Every order is recorded start to finish for quality control.";
  if(/price|cheap|cost|discount/.test(q))return "Every price is 3× our supplier cost — that margin keeps the store running and puts people to work through Second Chance. For bulk seed/feed, ask for a pallet price in the owner mailbox and we'll do our best per bag.";
  if(/hello|hi|hey/.test(q))return "Hey there, farmer! Ask me about planter seed, feed, equipment, bulk pricing, or how to order and pay.";
  return "Good question. I can help with planter seed, feed, equipment, bulk pricing, and ordering/paying. For anything custom — a specific hybrid, a ton of feed, a piece of equipment not listed — leave it in the owner mailbox on the Owner Board tab with your phone number and Brian will get back to you.";
 }
-function ask(q){if(!q.trim())return;bubble(q,"me");setTimeout(function(){bubble(answer(q),"ai")},250)}
+/* ---------- AI store manager: recommends from the real product list and builds baskets ---------- */
+var aiPicks=[];
+function aiShowPicks(ids,intro){
+ aiPicks=ids.slice();
+ var box=document.getElementById("aiPicks");
+ var rows=aiPicks.map(function(id){
+  var p=PRODUCTS.filter(function(x){return x.id===id})[0];if(!p)return "";
+  return '<div class="pick-row"><div><b>'+p.icon+" "+esc(p.name)+'</b><small>per '+esc(p.unit)+'</small></div><span><b>'+money(price(p))+'</b> <button type="button" class="add" data-addpick="'+p.id+'">Add</button></span></div>';
+ }).join("");
+ var total=aiPicks.reduce(function(s,id){var p=PRODUCTS.filter(function(x){return x.id===id})[0];return p?s+price(p):s},0);
+ box.innerHTML='<div class="panel" style="margin:12px 0 0"><p style="margin-top:0">'+intro+"</p>"+rows
+  +"<p><b>Basket total for these picks: "+money(total)+"</b> (goods only — freight on machines/heavy items is confirmed before you pay)</p>"
+  +'<p><button type="button" class="primary" id="aiAddAll" style="width:auto">Add all of these to my basket</button></p></div>';
+ box.querySelectorAll("[data-addpick]").forEach(function(b){b.onclick=function(){var id=+b.dataset.addpick;cart[id]=(cart[id]||0)+1;renderCart();flashBar()}});
+ var all=box.querySelector("#aiAddAll");
+ if(all)all.onclick=function(){
+  aiPicks.forEach(function(id){cart[id]=(cart[id]||0)+1});
+  renderCart();
+  bubble("Done — those are in your basket now. When you're ready, go to the Basket tab, fill in your name, phone, and delivery address, and tap Place order. It lands on Brian's owner board. You send the payment for your total by Venmo, and once it lands we order your items the same day — nothing is charged on this page. For machines, Brian confirms availability and freight with you before you send full payment.","ai");
+ };
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function aiSearch(q){
+ var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
+ return PRODUCTS.filter(function(p){
+  var hay=(p.name+" "+p.desc+" "+p.cat+" "+p.unit).toLowerCase();
+  return words.some(function(w){return hay.indexOf(w)>-1});
+ });
+}
+function managerRespond(q){
+ var s=" "+q.toLowerCase()+" ";
+ function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>-1)return true;return false}
+ if(has("planting basket","build my planting","planting season","seed basket")){
+  aiShowPicks([9,10,11,15],"For planting, here's the basket I'd start with — <b>hybrid field corn</b> and <b>soybean seed</b> for the planter, <b>alfalfa</b> for hay ground, and <b>clover cover crop</b> to build the soil. Put your acres and maturity zone in the order notes and we'll match the seed to your farm:");
+  return true;
+ }
+ if(has("feed my cattle","cattle feed","feed for my cows","feed the herd","my herd")){
+  aiShowPicks([16,18,20,26],"For the herd: <b>all-stock sweet feed</b> as the everyday ration, <b>calf starter</b> for the young ones, <b>loose cattle mineral</b> free-choice for health and breeding, and a <b>rubber feed tub</b> that survives all of it:");
+  return true;
+ }
+ if(has("hay season","hay setup","baling","make hay","cut hay")){
+  aiShowPicks([33,39,40,24],"Hay season setup: the <b>round baler</b> with net wrap, the <b>mower-conditioner</b> to cut and crimp, the <b>wheel rake</b> for clean windrows, and <b>baler twine</b> to keep it all tied. Machines are freight items — Brian confirms freight with you before you pay:");
+  return true;
+ }
+ if(has("fencing","build a fence","new fence","fix my fence")){
+  aiShowPicks([3,23,22,25],"Fencing basket: the <b>solar energizer</b> (10 miles of fence), <b>steel T-posts</b>, the <b>fencing tool kit with gloves</b>, and <b>hardware cloth</b> for the coop and runs:");
+  return true;
+ }
+ if(has("chicken","hens","layers","poultry","eggs")){
+  aiShowPicks([17,25],"For layers: <b>16% layer pellets</b> with calcium for strong shells, and <b>hardware cloth</b> to keep the coop predator-proof:");
+  return true;
+ }
+ if(has("horse")){
+  aiShowPicks([19,16,26],"For horses: <b>horse performance feed</b> for working horses, <b>all-stock sweet feed</b> as the barn staple, and a <b>feed tub</b> that won't crack:");
+  return true;
+ }
+ if(has("harvest basket","harvest setup","for harvest")){
+  aiShowPicks([27,35,43,44],"Harvest lineup: the <b>combine harvester</b>, a <b>1,000-bushel grain cart</b> to keep it rolling, the <b>swing-hopper grain auger</b> for the bins, and the <b>grain/tender truck</b> for hauling. All freight items — availability and freight confirmed before filling:");
+  return true;
+ }
+ if(has("garden","getting started","starter basket","small farm")){
+  aiShowPicks([1,13,8,5],"A solid small-farm start: the <b>rear-tine tiller</b>, the <b>heirloom vegetable seed collection</b>, a <b>1,000 ft drip irrigation kit</b>, and the <b>dual-wheel wheelbarrow</b>:");
+  return true;
+ }
+ return false;
+}
+function ask(q){
+ if(!q.trim())return;
+ bubble(q,"me");
+ setTimeout(function(){
+  if(managerRespond(q))return;
+  var a=answer(q);
+  if(a.indexOf("Good question.")===0){
+   var hits=aiSearch(q);
+   if(hits.length){aiShowPicks(hits.slice(0,4).map(function(p){return p.id}),"Here's what matches that on the shelf:");return}
+  }
+  bubble(a,"ai");
+ },250);
+}
 document.getElementById("chatSend").onclick=function(){var i=document.getElementById("chatIn");ask(i.value);i.value=""};
 document.getElementById("chatIn").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("chatSend").click()});
 document.querySelectorAll(".quick button").forEach(function(b){b.onclick=function(){ask(b.dataset.q)}});
-bubble("Hey, I'm Hana, your farm mentor. Ask me about farm machines, planter seed, feed, equipment, bulk orders, or paying — or tap a button above.","ai");
+bubble("Hey, I'm Hana — I run this storefront. Ask me about farm machines, planter seed, feed, and equipment, or tell me the job — planting, feeding cattle, hay season, fencing — and I'll recommend the right products and build your basket. Or tap a button above.","ai");
 renderProducts();renderCart();renderBoard();wakeBackend().then(function(ok){if(ok)loadServerOrders()});
 </script>
 </body>

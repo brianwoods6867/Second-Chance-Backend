@@ -182,6 +182,45 @@ label.f{display:block;font-weight:800;margin:12px 0 6px;font-size:.94rem}
 .split div{display:flex;justify-content:space-between;align-items:center;background:var(--chip);border-radius:12px;padding:13px 15px;font-weight:800}
 .split .amt{font-size:1.2rem;font-weight:900}
 
+/* how it works + AI manager + QC pipeline + books */
+.flow-steps{display:grid;gap:10px;margin-bottom:6px}
+@media(min-width:760px){.flow-steps{grid-template-columns:repeat(2,1fr)}}
+.flow-steps .fstep{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.flow-steps .fstep h3{font-size:1.15rem;margin:0 0 4px}
+.flow-steps .fstep p{color:var(--muted);margin:0;line-height:1.5}
+.ai-log{display:grid;gap:10px;margin-top:12px;max-height:440px;overflow-y:auto;padding-right:2px}
+.ai-msg{background:var(--chip);border-radius:16px;padding:13px 15px;line-height:1.55;font-weight:600;max-width:96%}
+.ai-msg p{margin:0 0 8px;color:var(--ink)}
+.ai-msg p:last-child{margin-bottom:0}
+.ai-ask{display:flex;gap:8px;margin-top:12px}
+.ai-ask input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.pick-row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.pick-row small{display:block;color:var(--muted);font-weight:600}
+.pick-row .add{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800}
+.ai-honest{margin-top:14px;font-size:.93rem}
+.tracker{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:10px}
+.tracker h4{margin:0 0 6px;font-size:.98rem}
+.qc-steps{list-style:none;margin:6px 0;padding:0}
+.qc-steps li{border-left:3px solid var(--navy2);padding:2px 0 8px 10px;color:var(--muted);font-weight:600}
+.qc-steps li.problem{border-left-color:#b91c1c;color:#b91c1c}
+.qc-step-none{color:var(--muted);margin:6px 0;font-weight:600}
+.qc-step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.qc-step-actions .btn{padding:9px 14px;min-height:40px;font-size:.92rem}
+.qc-done{display:inline-flex;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:800;color:var(--good);background:var(--chip)}
+.brief,.books{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:0 4px 14px rgba(11,42,91,.06)}
+.brief h3,.books h3{margin:0 0 8px;font-size:1.2rem;font-weight:900}
+.brief p{line-height:1.55;color:var(--ink);font-weight:600}
+.brief .alert{color:#b91c1c;font-weight:800}
+.books .note{color:var(--muted);font-weight:600;line-height:1.5}
+.books table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.94rem}
+.books th,.books td{text-align:left;padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+.books td.num,.books th.num{text-align:right;white-space:nowrap}
+.books small{color:var(--muted);font-weight:600}
+.prep{background:var(--chip);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.prep h3{margin:0 0 8px}
+.prep p{white-space:pre-wrap;word-break:break-word;line-height:1.55;font-weight:600;margin:0 0 8px}
+
+
 /* mailbox + mentor */
 .msg{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
 .msg h4{margin:0 0 4px}
@@ -231,6 +270,8 @@ footer .barcode{margin:16px auto 0}
 <nav class="nav" aria-label="Store sections">
   <div class="wrap nav-in">
     <a href="#shop">Shop</a>
+    <a href="#how">How It Works</a>
+    <a href="#manager">AI Manager</a>
     <a href="#checkout">Basket &amp; Pay</a>
     <a href="#why">Why It Works</a>
     <a href="#owner">Owner Board</a>
@@ -294,6 +335,45 @@ footer .barcode{margin:16px auto 0}
     </div>
   </div>
 
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="sec-head">
+      <h2>How this store works</h2>
+      <p>No contract, no surprises. You shop online, see the price, accept the total, and send the payment — then we order your items the same day. Every order is filled from Lafayette, Indiana and recorded start to finish for quality control.</p>
+    </div>
+    <div class="flow-steps">
+      <div class="fstep"><h3>1. Look online and see your price</h3><p>Every pack shows its price, and your basket shows your full total — the $2.99 domain fee included, nothing hidden. There is no premium to pay to get premium service: premium service is the standard here, for everyone, at the standard fees in the total you see.</p></div>
+      <div class="fstep"><h3>2. Tell us what you want, accept the total, send the payment</h3><p>Place your order with your name, contact and ship-to address. The owner confirms stock and shipping first — then you send the payment by Venmo with your order number in the note. Nothing is charged on this page; you send the money yourself, and we move the moment it lands.</p></div>
+      <div class="fstep"><h3>3. Filled from Lafayette, Indiana — the same day</h3><p>Once your money lands, your items are ordered and packed that same day, filled from Lafayette, Indiana. Local orders are delivered the same day by Second Chance Delivery. Shipped orders go out by UPS, FedEx or another carrier — the shipping cost is confirmed with you before you pay, and the carrier sets the delivery timing on those, so we do not promise a delivery date for shipped items.</p></div>
+      <div class="fstep"><h3>4. Recorded start to finish</h3><p>Every order is written down at each step — order placed, payment confirmed, supplier order placed, shipped, delivered — for quality control, so any order can be checked end to end.</p></div>
+    </div>
+  </section>
+
+  <!-- AI STORE MANAGER -->
+  <section id="manager">
+    <div class="sec-head">
+      <h2>AI Store Manager</h2>
+      <p>Second Chance Packaging and Moving Supplies is run day to day by its AI manager. It greets you, answers product questions, recommends the right packs for the job you describe, and builds your basket for you.</p>
+    </div>
+    <div class="panel">
+      <div class="ai-log" id="aiLog" aria-live="polite"></div>
+      <div class="quick" id="aiChips">
+        <button type="button" data-aiq="Build me a starter seller basket">Starter seller basket</button>
+        <button type="button" data-aiq="What do I need for a move?">Moving house</button>
+        <button type="button" data-aiq="Help me pack something fragile">Packing fragile items</button>
+        <button type="button" data-aiq="I ship clothing on eBay and Poshmark">Shipping clothing</button>
+        <button type="button" data-aiq="I sell books and media">Books &amp; media</button>
+        <button type="button" data-aiq="How do I order and pay?">How ordering &amp; paying works</button>
+      </div>
+      <div class="ai-ask">
+        <input id="aiInput" type="text" placeholder="Ask about a product or a job — try “what do I need for an apartment move?”" aria-label="Ask the AI store manager" />
+        <button class="btn btn-navy" id="aiAsk" type="button">Ask the manager</button>
+      </div>
+      <div id="aiPicks"></div>
+      <p class="ai-honest">Straight talk: the AI manager runs this storefront — questions, recommendations and baskets. When you place an order it goes to Brian's private owner board. <strong>You see your full total up front, accept it, and send the payment by Venmo yourself — nothing is charged on this page.</strong> The owner confirms stock and shipping before you pay. Once your payment lands, your items are ordered the same day, and every step is recorded for quality control. The manager does not send emails or take payments.</p>
+    </div>
+  </section>
+
   <!-- SHOP -->
   <section id="shop">
     <div class="sec-head">
@@ -328,6 +408,7 @@ footer .barcode{margin:16px auto 0}
         <div id="basketLines"></div>
         <div class="totals" id="totals"></div>
         <p style="font-size:.9rem">A $2.99 domain fee is added per order. Shipping or pickup is confirmed by the owner before you pay — no surprise charges.</p>
+        <p style="font-size:.9rem">Filled from Lafayette, Indiana — same-day local delivery by Second Chance Delivery, or shipped to your door by UPS, FedEx or another carrier.</p>
       </div>
       <div class="panel">
         <h3>Place your order</h3>
@@ -435,6 +516,9 @@ footer .barcode{margin:16px auto 0}
         <p>Reorder when a size drops under two small packs on the shelf. Sellers who find you stocked become repeat buyers.</p>
       </div>
     </div>
+    <div id="assistantBrief"></div>
+    <div id="supplierPrep"></div>
+    <div id="books"></div>
   </section>
 
   <!-- MAILBOX -->
@@ -776,7 +860,7 @@ function basketText(){
 
 /* ---------- orders / board / stats ---------- */
 function renderBoard(){
-  var still = orders.filter(function(o){ return o.status !== "done"; }).length;
+  var still = orders.filter(function(o){ return effStatus(o) !== "done"; }).length;
   $("stillToFill").textContent = liveUnlocked ? still : "—";
   $("statProducts").textContent = PRODUCTS.length;
   $("statOrders").textContent = liveUnlocked ? orders.length : "—";
@@ -788,15 +872,18 @@ function renderBoard(){
     ? "No live packaging orders yet. When a customer places an order above, it shows here with a big still-to-fill count until you mark it packed and done."
     : "Locked — enter the owner code above to see live packaging orders.";
   $("orderBoard").innerHTML = orders.slice().reverse().map(function(o){
-    var label = o.status==="tofill" ? "To fill" : (o.status==="packed" ? "Packed" : "Done");
-    var next = o.status==="tofill" ? '<button class="btn btn-plain" type="button" data-advance="'+o.num+'">Mark packed</button>'
-      : (o.status==="packed" ? '<button class="btn btn-gold" type="button" data-advance="'+o.num+'">Mark done / shipped</button>' : '');
-    return '<div class="order-card"><h4>Order '+esc(o.num)+' — '+esc(o.name)+' <span class="status '+o.status+'">'+label+'</span></h4>'
+    var es = effStatus(o);
+    var label = es==="tofill" ? "To fill" : (es==="packed" ? "Packed" : "Done");
+    var next = es==="tofill" ? '<button class="btn btn-plain" type="button" data-advance="'+o.num+'">Mark packed</button>'
+      : (es==="packed" ? '<button class="btn btn-gold" type="button" data-advance="'+o.num+'">Mark done / shipped</button>' : '');
+    return '<div class="order-card"><h4>Order '+esc(o.num)+' — '+esc(o.name)+' <span class="status '+es+'">'+label+'</span></h4>'
       + '<div class="meta">'+esc(o.lines)+'\nTotal before shipping: '+money(o.total)+' · Contact: '+esc(o.contact)
       + (o.notes ? '\nNotes: '+esc(o.notes) : '')+'</div>'
-      + '<div class="btn-row">'+next+'<button class="btn btn-plain" type="button" data-copyorder="'+o.num+'">Copy order text</button></div></div>';
+      + '<div class="btn-row">'+next+'<button class="btn btn-plain" type="button" data-copyorder="'+o.num+'">Copy order text</button></div>'
+      + stepsHtml(o) + stepButtons(o, orders.indexOf(o)) + '</div>';
   }).join("");
   renderSplit();
+  renderAssistant();
 }
 function renderSplit(){
   var typed = parseFloat($("splitAmount").value);
@@ -805,6 +892,218 @@ function renderSplit(){
   $("splitSave").textContent = money(base*0.50);
   $("splitSpend").textContent = money(base*0.20);
 }
+
+/* ---------- order step log — the start-to-finish quality-control record ----------
+   Steps are recorded on the server (POST /api/orders/:id/step) with timestamps:
+   payment_confirmed → supplier_order_placed → shipped → delivered, plus problem. */
+var STEP_FLOW=[["payment_confirmed","Payment confirmed"],["supplier_order_placed","Supplier order placed"],["shipped","Shipped"],["delivered","Delivered"]];
+var STEP_LABELS={payment_confirmed:"Payment confirmed",supplier_order_placed:"Supplier order placed",shipped:"Shipped",delivered:"Delivered",problem:"Problem"};
+function stepLabel(s){ return STEP_LABELS[s]||String(s||""); }
+function orderSteps(o){ return (o&&Array.isArray(o.steps))?o.steps:[]; }
+function hasStep(o,step){ var st=orderSteps(o); for(var i=0;i<st.length;i++) if(st[i]&&st[i].step===step) return true; return false; }
+function lastStep(o,step){ var st=orderSteps(o),r=null; for(var i=0;i<st.length;i++) if(st[i]&&st[i].step===step) r=st[i]; return r; }
+function fmtWhen(t){ if(!t) return ""; var d=new Date(t); if(isNaN(d)) return String(t); return d.toLocaleString(); }
+function effStatus(o){ if(o && o.status!=="done" && hasStep(o,"delivered")) return "done"; return o ? o.status : "tofill"; }
+function round2(n){ return Math.round(n*100)/100; }
+function normName(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+/* Brian's 3x model: the shelf price is 3 x cost, so cost = price / 3 (same math as the other Second Chance stores). */
+function productCost(p){ return round2(p.price/3); }
+var CAT_BY_KEY={}, CAT_BY_NAME={};
+PRODUCTS.forEach(function(p){
+  CAT_BY_KEY[normName(p.name)+"|"+normName(p.pack)]=p;
+  var k=normName(p.name);
+  if(CAT_BY_NAME[k]===undefined) CAT_BY_NAME[k]=p;
+  else if(CAT_BY_NAME[k]&&CAT_BY_NAME[k].id!==p.id) CAT_BY_NAME[k]=null;
+});
+function matchProduct(it){
+  var nm=String((it&&(it.name||it.title))||""), pk=String((it&&it.pack)||"");
+  if(pk){ var byKey=CAT_BY_KEY[normName(nm)+"|"+normName(pk)]; if(byKey) return byKey; }
+  return CAT_BY_NAME[normName(nm)]||null;
+}
+function orderItemsList(o){
+  var items=o?o.itemsRaw:null;
+  if(typeof items==="string"){ try{ items=JSON.parse(items); }catch(e){ items=null; } }
+  if(!items||items.length===undefined||typeof items==="string") return null;
+  return items;
+}
+function orderInfo(o){
+  var items=orderItemsList(o);
+  var inf={customer:(o&&o.name)||"Customer", total:round2(Number(o&&o.total)||0), cost:null, margin:null, matched:false, supplierRef:""};
+  var st=orderSteps(o);
+  for(var j=0;j<st.length;j++){ if(st[j]&&st[j].step==="supplier_order_placed"&&st[j].note) inf.supplierRef=st[j].note; }
+  if(items){
+    var costSum=0, allMatched=items.length>0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(typeof it==="string"||!it){ allMatched=false; break; }
+      var p=matchProduct(it);
+      if(!p){ allMatched=false; break; }
+      costSum+=productCost(p)*(it.qty||it.quantity||1);
+    }
+    if(allMatched){ inf.matched=true; inf.cost=round2(costSum); inf.margin=round2(inf.total-inf.cost); }
+  }
+  return inf;
+}
+function computeBooks(){
+  var rows=[], tot={orders:0,total:0,cost:0,margin:0,matched:0}, unmatched=0;
+  orders.forEach(function(o){
+    var inf=orderInfo(o); rows.push(inf);
+    tot.orders++; tot.total=round2(tot.total+inf.total);
+    if(inf.matched){ tot.matched++; tot.cost=round2(tot.cost+inf.cost); tot.margin=round2(tot.margin+inf.margin); }
+    else unmatched++;
+  });
+  var tax=round2(tot.margin*0.30), save=round2(tot.margin*0.50), spend=round2(tot.margin-tax-save);
+  return {rows:rows, tot:tot, unmatched:unmatched, split:{tax:tax, savings:save, spending:spend}};
+}
+function ageText(when){
+  if(!when) return "";
+  var t=new Date(when).getTime(); if(isNaN(t)) return "";
+  var mins=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(mins<60) return mins+" min";
+  var hrs=Math.round(mins/60); if(hrs<48) return hrs+(hrs===1?" hour":" hours");
+  var days=Math.round(hrs/24); return days+(days===1?" day":" days");
+}
+function stepsHtml(o){
+  var st=orderSteps(o);
+  var hist=st.length?'<ul class="qc-steps">'+st.map(function(s){
+    return '<li'+(s.step==="problem"?' class="problem"':'')+'><strong>'+esc(stepLabel(s.step))+'</strong>'+(s.note?' — '+esc(s.note):'')+(s.at?'<br><small>'+esc(fmtWhen(s.at))+'</small>':'')+'</li>';
+  }).join('')+'</ul>':'<p class="qc-step-none">No steps recorded yet — this order has no quality-control record yet.</p>';
+  return '<div class="tracker"><h4>Order steps — quality-control record</h4>'+hist+'</div>';
+}
+function stepButtons(o, idx){
+  if(!o || o.serverId==null) return '<p class="qc-step-none">Step recording starts once this order is loaded from the live board.</p>';
+  var prob='<button class="btn btn-plain" type="button" data-stepbtn="'+idx+':problem">⚠ Flag a problem</button>';
+  if(effStatus(o)==="done") return '<div class="qc-step-actions">'+prob+'</div>';
+  var btns=STEP_FLOW.map(function(pair){
+    var rec=lastStep(o,pair[0]);
+    if(rec) return '<span class="qc-done">✓ '+pair[1]+(rec.at?' · '+esc(fmtWhen(rec.at)):'')+'</span>';
+    return '<button class="btn btn-plain" type="button" data-stepbtn="'+idx+':'+pair[0]+'">'+pair[1]+'</button>';
+  }).join('');
+  return '<div class="qc-step-actions">'+btns+prob+'</div>';
+}
+function markStep(idx, step, btn){
+  var o=orders[idx]; if(!o||o.serverId==null) return;
+  var note="";
+  if(step==="supplier_order_placed"){
+    var sup=window.prompt("Supplier name — who did you order from? (e.g. ULINE, Amazon, Walmart, Sam's/Costco…)");
+    if(sup===null) return;
+    var ref=window.prompt("Supplier order number / confirmation ref:");
+    if(ref===null) return;
+    note=(sup||"").trim()+((ref&&ref.trim())?" — order #"+ref.trim():"");
+    if(!note) note="Supplier order placed";
+  } else if(step==="problem"){
+    var prob=window.prompt("What went wrong with this order?");
+    if(prob===null) return;
+    note=(prob||"").trim()||"Problem flagged";
+  }
+  if(btn){ btn.disabled=true; btn.textContent="Saving…"; }
+  liveFetch("/api/orders/"+encodeURIComponent(o.serverId)+"/step",
+    {method:"POST",headers:{"Content-Type":"application/json","X-Owner-Code":ownerCodeValue},body:JSON.stringify({step:step,note:note})})
+  .then(function(res){ if(!res.ok) throw new Error("bad"); return res.json(); })
+  .then(function(data){
+    if(data&&data.order&&Array.isArray(data.order.steps)) o.steps=data.order.steps;
+    renderBoard();
+    toast("Recorded: "+stepLabel(step)+" — order "+o.num);
+  })
+  .catch(function(){
+    if(btn){ btn.disabled=false; btn.textContent=stepLabel(step); }
+    toast("Couldn't record that step — the server may be waking up. Tap Refresh and try again.");
+  });
+}
+
+/* ---------- AI assistant brief + accountant ledger (owner board only) ----------
+   Books are computed from the orders on this board; the money itself moves on
+   Venmo/Square into the bank. The split is worked out on the margin. */
+var lastPrepText="";
+function renderAssistant(){
+  var briefEl=$("assistantBrief"), booksEl=$("books"), prepEl=$("supplierPrep");
+  if(!briefEl||!booksEl) return;
+  if(!liveUnlocked){ briefEl.innerHTML=""; booksEl.innerHTML=""; if(prepEl) prepEl.innerHTML=""; return; }
+  var books=computeBooks();
+  var waitingIdx=[];
+  orders.forEach(function(o,i){ if(effStatus(o)!=="done") waitingIdx.push(i); });
+  var waitTotal=0; waitingIdx.forEach(function(i){ waitTotal=round2(waitTotal+books.rows[i].total); });
+  var oldestTxt="No orders are waiting right now.";
+  if(waitingIdx.length){
+    var oldest=null;
+    waitingIdx.forEach(function(i){ var w=orders[i].createdRaw; if(w && (!oldest || new Date(w)<new Date(oldest))) oldest=w; });
+    var age=ageText(oldest), whenTxt=oldest?new Date(oldest).toLocaleString():"";
+    if(whenTxt==="Invalid Date") whenTxt="";
+    oldestTxt="The oldest waiting order"+(whenTxt?" came in "+whenTxt:"")+(age?" — it has been waiting about "+age+".":".");
+  }
+  var problems=[], paidNotOrdered=[], prepList=[];
+  orders.forEach(function(o,i){
+    if(effStatus(o)==="done") return;
+    var prob=lastStep(o,"problem");
+    if(prob) problems.push({customer:books.rows[i].customer, note:prob.note||""});
+    if(hasStep(o,"payment_confirmed")&&!hasStep(o,"supplier_order_placed")) paidNotOrdered.push({customer:books.rows[i].customer});
+    if(o.serverId!=null&&!hasStep(o,"supplier_order_placed")) prepList.push({i:i, customer:books.rows[i].customer});
+  });
+  var probHtml=problems.length?'<p class="alert">⚠ '+problems.length+(problems.length===1?" order is":" orders are")+' flagged with a problem — look at '+(problems.length===1?"it":"these")+' first: '+problems.map(function(p){ return esc(p.customer)+(p.note?" ("+esc(p.note)+")":""); }).join(", ")+'.</p>':"";
+  var paidHtml=paidNotOrdered.length?'<p><strong>Paid but not yet ordered from a supplier:</strong> '+paidNotOrdered.length+(paidNotOrdered.length===1?" order":" orders")+' — '+paidNotOrdered.map(function(p){ return esc(p.customer); }).join(", ")+'. The money has landed; the supplier order still needs placing.</p>':"";
+  var prepHtml=prepList.length?'<p><strong>Prepare a supplier order</strong> — the AI builds the ready-to-place summary below. You place the order with it, then record the supplier and their order number on the order card.</p><p>'+prepList.map(function(p){ return '<button class="btn btn-navy" type="button" data-prep="'+p.i+'">Prepare supplier order — '+esc(p.customer)+'</button>'; }).join(" ")+'</p>':"";
+  briefEl.innerHTML='<div class="brief"><h3>Assistant brief</h3>'
+    +probHtml+paidHtml
+    +'<p>'+waitingIdx.length+(waitingIdx.length===1?" order is":" orders are")+' waiting to fill. '+oldestTxt+'</p>'
+    +'<p>Money waiting: '+money(waitTotal)+' in orders still to fill.</p>'
+    +prepHtml+'</div>';
+  var t=books.tot, sp=books.split;
+  var rowsHtml=books.rows.map(function(r){
+    return '<tr><td>'+esc(r.customer)+(r.supplierRef?'<br><small>Supplier order: '+esc(r.supplierRef)+'</small>':'')+'</td>'
+      +'<td class="num">'+money(r.total)+'</td><td class="num">'+(r.matched?money(r.cost):"—")+'</td>'
+      +'<td class="num">'+(r.matched?money(r.margin):"—")+'</td></tr>';
+  }).join("");
+  booksEl.innerHTML='<div class="books"><h3>Accountant ledger</h3>'
+    +'<p class="note">Books from orders on this board — money itself moves on Venmo/Square into the bank.</p>'
+    +(t.orders?'<table><tr><th>Customer</th><th class="num">Total</th><th class="num">Item cost</th><th class="num">Margin</th></tr>'+rowsHtml+'</table>':'<p class="note">No orders on the board yet.</p>')
+    +'<p>Sales '+money(t.total)+' · Product cost '+(t.matched?money(t.cost):"—")+' · <strong>Margin '+money(t.margin)+'</strong></p>'
+    +'<p class="note">Product cost uses the store\u2019s 3× model — cost is the shelf price ÷ 3. Order totals include the $2.99 domain fee. Brian\u2019s split is worked out on the margin:</p>'
+    +'<div class="split"><div><span>30% — Tax reserve</span><span class="amt">'+money(sp.tax)+'</span></div>'
+    +'<div><span>50% — Savings</span><span class="amt">'+money(sp.savings)+'</span></div>'
+    +'<div><span>20% — Spending</span><span class="amt">'+money(sp.spending)+'</span></div></div>'
+    +(books.unmatched?'<p class="note">'+books.unmatched+(books.unmatched===1?" order":" orders")+' had items that could not be matched to the catalog — cost shows — and '+(books.unmatched===1?"it is":"they are")+' left out of the cost and margin totals.</p>':"")
+    +'</div>';
+}
+/* ---------- Prepare supplier order (AI prepares; the owner places it) ---------- */
+function prepareSupplierOrder(idx){
+  var o=orders[idx]; if(!o) return;
+  var box=$("supplierPrep"); if(!box) return;
+  var items=orderItemsList(o), lines=[], total=0, unmatched=0;
+  if(items&&items.length){
+    items.forEach(function(it){
+      if(typeof it==="string"||!it){ unmatched++; return; }
+      var p=matchProduct(it), qty=it.qty||it.quantity||1, nm=String(it.name||it.title||"Item");
+      if(!p){ unmatched++; lines.push("• "+qty+" × "+nm+" — cost not in catalog (check before ordering) — source: owner's pick"); return; }
+      var c=productCost(p);
+      total=round2(total+c*qty);
+      lines.push("• "+qty+" × "+p.name+" ("+p.pack+") — cost "+money(c)+" each — source: owner's pick");
+    });
+  } else {
+    lines.push("• (Item list not readable on this order — check the order card above.)");
+  }
+  var shipTo=String(o.addressRaw||"").trim()||String(o.notesRaw||"").trim();
+  lastPrepText="SUPPLIER ORDER — READY TO PLACE\n"
+    +"Customer: "+(o.name||"Customer")+(o.contact?" · "+o.contact:"")+"\n"
+    +"Ship to: "+(shipTo||"No address on this order — get it from the customer before ordering")+"\n"
+    +lines.join("\n")+"\n"
+    +"Total to charge: "+money(total)+" (at catalog cost)"
+    +(unmatched?"\nNote: "+unmatched+" item(s) could not be matched to the catalog — price those before ordering.":"")
+    +"\nThe AI prepared this summary. The owner places the supplier order with it and records the supplier and order number on the board. This page does not place supplier orders or charge any account by itself.";
+  box.innerHTML='<div class="prep"><h3>Supplier order — ready to place</h3><p>'+esc(lastPrepText)+'</p><p><button class="btn btn-plain" type="button" data-copyprep="1">Copy this summary</button></p></div>';
+  if(box.scrollIntoView) box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copyPrep(){
+  if(!lastPrepText) return;
+  copyText(lastPrepText, "Supplier order summary copied");
+}
+$("assistantBrief").addEventListener("click", function(e){
+  var b=e.target.closest("[data-prep]"); if(!b) return;
+  prepareSupplierOrder(+b.getAttribute("data-prep"));
+});
+$("supplierPrep").addEventListener("click", function(e){
+  if(e.target.closest("[data-copyprep]")) copyPrep();
+});
+
 
 /* ---------- mailbox ---------- */
 function addMessage(title, body){
@@ -912,7 +1211,7 @@ function liveItemsLines(items){
 function normalizeLiveOrder(o){
   var st=String(o.status||"").toLowerCase();
   var status=/deliver|done|complete|filled/.test(st) ? "done" : (/pick|packed|ship/.test(st) ? "packed" : "tofill");
-  var when=o.createdAt||o.created_at||o.date||o.time||"";
+  var when=o.created||o.createdAt||o.created_at||o.date||o.time||"";
   var whenTxt=when ? new Date(when).toLocaleString() : "";
   if(whenTxt==="Invalid Date") whenTxt=String(when);
   var notes=[o.notes||"", o.address||""].filter(Boolean).join(" · ");
@@ -925,7 +1224,12 @@ function normalizeLiveOrder(o){
     notes:notes,
     lines:liveItemsLines(o.items),
     total:Number(o.total!=null?o.total:(o.amount||0))||0,
-    status:status
+    status:status,
+    itemsRaw:(o.items!=null?o.items:null),
+    steps:Array.isArray(o.steps)?o.steps:[],
+    addressRaw:o.address||"",
+    notesRaw:o.notes||"",
+    createdRaw:when
   };
 }
 function loadLiveOrders(manual){
@@ -1034,6 +1338,8 @@ $("copyOrder").addEventListener("click", function(){
 
 /* ---------- board actions ---------- */
 $("orderBoard").addEventListener("click", function(e){
+  var sb = e.target.closest("[data-stepbtn]");
+  if(sb){ var sp=sb.getAttribute("data-stepbtn").split(":"); markStep(+sp[0], sp[1], sb); return; }
   var adv = e.target.closest("[data-advance]"), cp = e.target.closest("[data-copyorder]");
   if(adv){
     var num = adv.getAttribute("data-advance");
@@ -1147,12 +1453,136 @@ $("chatForm").addEventListener("submit", function(e){
   $("chatInput").value = "";
 });
 
+/* ---------- AI store manager — runs the storefront: greets, answers, recommends, builds baskets.
+   Honest scope: it works right here on this page from the real product list. Orders go to Brian's
+   owner board; the customer sees the total, accepts it and sends the payment, and the items are
+   ordered the same day the money lands. It sends no emails and takes no payments. ---------- */
+var aiPicks=[];
+function aiSay(html){
+  var log=$("aiLog"); if(!log) return;
+  var div=document.createElement("div"); div.className="ai-msg"; div.innerHTML=html;
+  log.appendChild(div); log.scrollTop=log.scrollHeight;
+}
+function aiShowPicks(ids, intro){
+  aiPicks=ids.slice();
+  var rows=aiPicks.map(function(id){
+    var p=byId(id); if(!p) return "";
+    return '<div class="pick-row"><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.pack)+' · '+esc(p.cat)+'</small><small>'+esc(p.desc)+'</small></div>'
+      +'<span><strong>'+money(p.price)+'</strong> <button type="button" class="add" data-aiadd="'+p.id+'">Add</button></span></div>';
+  }).join("");
+  var total=aiPicks.reduce(function(s,id){ var p=byId(id); return p?s+p.price:s; },0);
+  $("aiPicks").innerHTML='<div class="ai-msg"><p>'+intro+'</p>'+rows
+    +'<p><strong>Basket total for these picks: '+money(total)+' + $2.99 domain fee</strong> (shipping is confirmed by the owner before you pay)</p>'
+    +'<p><button type="button" class="btn btn-gold" id="aiAddPicks">Add all of these to my basket</button> '
+    +'<a class="btn btn-plain" href="#checkout">Go to Basket &amp; Pay</a></p></div>';
+  var b=$("aiAddPicks");
+  if(b) b.addEventListener("click", function(){
+    aiPicks.forEach(function(id){ basket[id]=(basket[id]||0)+1; });
+    renderBasket(); renderGrid();
+    aiSay('<p>Done — those are in your basket now. When you are ready, go to <strong>Basket &amp; Pay</strong>, fill in your name, contact and ship-to address, and tap <strong>Place order</strong>. It lands on Brian\u2019s owner board by itself. The owner confirms stock and shipping, then you send the payment by Venmo with your order number in the note — nothing is charged on this page.</p>');
+  });
+  var pk=$("aiPicks");
+  if(pk&&pk.scrollIntoView) pk.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function aiSearch(q){
+  var words=q.split(/[^a-z0-9]+/).filter(function(w){ return w.length>2; });
+  return PRODUCTS.filter(function(p){
+    var hay=(p.name+" "+p.pack+" "+p.cat+" "+p.desc).toLowerCase();
+    return words.some(function(w){ return hay.indexOf(w)>-1; });
+  });
+}
+function aiAnswer(raw){
+  var q=" "+String(raw||"").toLowerCase()+" ";
+  function has(){ for(var i=0;i<arguments.length;i++) if(q.indexOf(arguments[i])>-1) return true; return false; }
+  if(has("pay","payment","venmo","order","checkout","how do i buy","deliver","ship")){
+    aiSay('<p><strong>How ordering works:</strong> add what you need to the basket, put your name, contact and ship-to address on the order in Basket &amp; Pay, and tap Place order. It lands on Brian\u2019s private owner board by itself, and you see your full total up front — the $2.99 domain fee included, nothing hidden, and no premium to pay for premium service. The owner confirms stock and shipping first, then you send the payment by Venmo to <strong>@Brian-Woods-504</strong> with your order number in the note — nothing is charged on this page. Once your money lands, your items are ordered the same day: filled from Lafayette, Indiana, delivered the same day locally by Second Chance Delivery, or shipped to your address by UPS, FedEx or another carrier. Every step of your order is recorded, start to finish, for quality control.</p>');
+    return;
+  }
+  if(has("apartment")){
+    aiShowPicks([47,26,40,41],'<p>For a full apartment move, the <strong>Apartment Move Kit</strong> is the one-order answer — boxes, blankets, wrap, tape and labels. Add wardrobe boxes so clothes travel on hangers, a mattress bag, and ratchet straps to lock the load down:</p>');
+    return;
+  }
+  if(has("move","moving","relocat")){
+    aiShowPicks([46,24,38,31,34],'<p>Moving day, covered: the <strong>Moving Day Kit</strong> packs a studio or one-bedroom start to finish. Add medium boxes, moving blankets, stretch wrap and packing paper and you are set:</p>');
+    return;
+  }
+  if(has("fragile","glass","dish","mug","break")){
+    aiShowPicks([33,35,19,21],'<p>Fragile rule: pad it, box it, mark it. <strong>Bubble Wrap</strong> and <strong>Foam Sheets</strong> cushion it, a <strong>Small Shipping Box</strong> gives it walls, and <strong>Fragile stickers</strong> get it treated right:</p>');
+    return;
+  }
+  if(has("starter","start selling","new seller","begin","restock kit","seller kit")){
+    aiShowPicks([44,3,15],'<p>Start here: the <strong>Starter Seller Kit</strong> ships your first 25 orders — poly mailers, bubble mailers, labels and tape in one box. Add the 10×13″ poly mailers in the 50-pack and a roll of 4×6″ thermal labels and you are stocked:</p>');
+    return;
+  }
+  if(has("restock","weekly","reorder")){
+    aiShowPicks([45,7,16],'<p>The weekly rhythm: the <strong>Weekly Restock Kit</strong>, the 100-pack of 10×13″ poly mailers, and the 500-roll of thermal labels — the three things steady sellers burn through fastest:</p>');
+    return;
+  }
+  if(has("cloth","ebay","poshmark","mercari","etsy","shirt","hoodie","apparel")){
+    aiShowPicks([2,3,8,20,15],'<p>For clothing sellers: the <strong>10×13″ poly mailer</strong> is the workhorse — t-shirts and leggings in the 25-pack, steady sellers take the 50-pack. Clear resealable bags keep items clean inside, thank-you stickers bring buyers back, and 4×6″ labels finish the order:</p>');
+    return;
+  }
+  if(has("book","media","dvd","game","vinyl")){
+    aiShowPicks([10,11,23],'<p>Books and media want padding, not just a bag: <strong>#0 bubble mailers</strong> for paperbacks and DVDs, <strong>#2</strong> for hardcovers and tablets, and <strong>Book Boxes</strong> when you are shipping or moving a stack:</p>');
+    return;
+  }
+  if(has("label","printer","rollo","zebra","munbyn","thermal")){
+    aiShowPicks([15,16,17],'<p>Most shipping label printers — Rollo, Munbyn, Zebra and similar — take <strong>4×6″ thermal labels</strong>. The 250-roll suits most sellers, the 500-roll is better per label if you ship daily, and the fanfold stack is for printers that feed from behind:</p>');
+    return;
+  }
+  if(has("blanket","furniture","mattress","wardrobe")){
+    aiShowPicks([38,39,31,40],'<p>Furniture and big soft goods: <strong>Moving Blankets</strong> stop scratches and dings, <strong>Stretch Wrap</strong> keeps drawers shut and bundles tight, and a <strong>Mattress Bag</strong> keeps the mattress clean door to door:</p>');
+    return;
+  }
+  if(has("tape","seal")){
+    aiShowPicks([28,29,30],'<p>Sealing up: the <strong>Clear Packing Tape 6-pack</strong> is the everyday answer, the <strong>dispenser gun</strong> speeds up a big packing day, and <strong>Fragile printed tape</strong> seals and warns at the same time:</p>');
+    return;
+  }
+  if(has("box","boxes")){
+    aiShowPicks([21,22,24],'<p>Boxes by job: <strong>8×6×4″</strong> for mugs and small electronics, <strong>12×9×6″</strong> for shoes and books, and <strong>medium moving boxes</strong> for kitchen and everyday gear:</p>');
+    return;
+  }
+  if(has("price","cost","much","cheap")){
+    aiSay('<p>Every pack shows its price right on its card, and your basket shows the full total — the $2.99 domain fee included, nothing hidden, and no premium to pay for premium service. Small packs run $7–$10 for 25 or 50 because you are paying for the handy size, not a giant case of 1,000 in your house. Tell me the job — shipping clothing, packing fragile glass, moving house — and I\u2019ll pick the right packs and build your basket.</p>');
+    return;
+  }
+  if(has("hello","hi ","hey","yo ")){
+    aiSay('<p>Hello! I\u2019m the AI manager of Second Chance Packaging and Moving Supplies. Tell me the job — shipping for eBay or Poshmark, packing something fragile, moving house — and I\u2019ll pick the right packs and build your basket. Or ask me about any product on the shelf.</p>');
+    return;
+  }
+  var hits=aiSearch(q);
+  if(hits.length){
+    aiShowPicks(hits.slice(0,4).map(function(p){ return p.id; }),'<p>Here is what matches that on the shelf:</p>');
+    return;
+  }
+  aiSay('<p>I want to get that right — tell me the job in a few words (for example “starter seller”, “moving house”, “fragile glass”, “clothing on eBay”) or name a product, and I\u2019ll pick the packs and build your basket. The quick questions above are a good place to start.</p>');
+}
+$("aiAsk").addEventListener("click", function(){
+  var v=$("aiInput").value.trim();
+  if(!v){ aiSay('<p>Type your question above — a job you\u2019re doing or a product you\u2019re after — and I\u2019ll take it from there.</p>'); return; }
+  aiAnswer(v); $("aiInput").value="";
+});
+$("aiInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); $("aiAsk").click(); } });
+$("aiChips").addEventListener("click", function(e){
+  var t=e.target; if(t&&t.dataset&&t.dataset.aiq) aiAnswer(t.dataset.aiq);
+});
+$("aiPicks").addEventListener("click", function(e){
+  var add=e.target.closest("[data-aiadd]"); if(!add) return;
+  var id=+add.getAttribute("data-aiadd");
+  if(!byId(id)) return;
+  basket[id]=(basket[id]||0)+1;
+  toast(byId(id).name+" added to basket");
+  renderBasket(); renderGrid();
+});
+
+
 /* ---------- init ---------- */
 renderChips();
 renderGrid();
 renderBasket();
 renderBoard();
 renderInbox();
+aiSay("<p>👋 <strong>Welcome to Second Chance Packaging and Moving Supplies — I\u2019m the AI store manager.</strong> I run this storefront: ask me about any pack, tell me the job you\u2019re doing — shipping for eBay, packing fragile glass, moving house — and I\u2019ll recommend the right supplies and build your basket.</p>");
 addBubble("Hana", "Hey, I'm Hana — your mentor in this store. Selling online or moving house, I'll help you pick the right mailer, label, box or blanket, and I'll explain the small-pack business plain. Tap a question below to start.");
 })();
 </script>
