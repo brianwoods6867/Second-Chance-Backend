@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Second Chance Puzzle Quest</title>
+<style>
+  :root{
+    --green-900:#0b3d2e; --green-700:#0e7a3e; --green-500:#17a34a;
+    --gold:#f2b134; --gold-soft:#ffd97a; --cream:#fff8ec; --ink:#17352a;
+    --card:#ffffff; --muted:#5c7268;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:Georgia,'Times New Roman',serif; background:linear-gradient(180deg,#0b3d2e 0%,#0e5c36 55%,#0b3d2e 100%); color:var(--ink); min-height:100vh;}
+  .wrap{max-width:560px; margin:0 auto; padding:14px 14px 30px;}
+  header{text-align:center; color:var(--cream); padding:10px 6px 4px;}
+  header h1{margin:0; font-size:30px; letter-spacing:.5px; color:var(--gold-soft); text-shadow:0 2px 8px rgba(0,0,0,.35);}
+  header .sub{margin-top:4px; font-size:14px; opacity:.92;}
+  header .founder{margin-top:2px; font-size:12.5px; opacity:.75; font-style:italic;}
+  .card{background:var(--card); border-radius:16px; padding:14px; margin-top:12px; box-shadow:0 6px 18px rgba(0,0,0,.25);}
+  .stats{display:flex; gap:8px; text-align:center;}
+  .stat{flex:1; background:var(--cream); border:1.5px solid #eadfc6; border-radius:12px; padding:8px 4px;}
+  .stat .v{font-size:20px; font-weight:bold; color:var(--green-900);}
+  .stat .k{font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted);}
+  h3.sec{margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--green-900);}
+  .row{display:flex; flex-wrap:wrap; gap:8px;}
+  button{font-family:inherit; cursor:pointer;}
+  .chip{border:2px solid var(--green-700); background:#fff; color:var(--green-900); border-radius:999px; padding:8px 14px; font-size:14.5px; font-weight:bold;}
+  .chip.on{background:var(--green-700); color:#fff;}
+  .chip.locked{opacity:.55;}
+  .chip:disabled{opacity:.45; cursor:not-allowed;}
+  .pics{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .pic{border:3px solid transparent; border-radius:12px; overflow:hidden; padding:0; background:#eee; position:relative; line-height:0;}
+  .pic img{width:100%; height:auto; display:block;}
+  .pic.on{border-color:var(--gold);}
+  .pic .lock{position:absolute; inset:auto 0 0 0; background:rgba(11,61,46,.82); color:var(--gold-soft); font-size:11.5px; font-weight:bold; padding:3px 0; line-height:1.2; text-align:center;}
+  .pic .nm{position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,.45); color:#fff; font-size:11px; padding:2px 0; line-height:1.25; text-align:center;}
+  .pic.premium .nm{bottom:17px;}
+  .boardwrap{position:relative; margin-top:6px;}
+  #board{display:grid; gap:3px; background:var(--green-900); padding:3px; border-radius:12px; aspect-ratio:1/1; width:100%; touch-action:manipulation; user-select:none;}
+  .tile{border-radius:7px; background-repeat:no-repeat; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
+  .tile.blank{background:rgba(255,255,255,.08); cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
+  .tile:active{filter:brightness(1.12);}
+  #peekImg{position:absolute; inset:0; border-radius:12px; display:none; z-index:5; box-shadow:0 0 0 3px var(--gold);}
+  #peekImg img{width:100%; height:100%; object-fit:cover; border-radius:12px; display:block;}
+  .bigbtn{display:block; width:100%; border:none; border-radius:12px; padding:13px; font-size:16.5px; font-weight:bold; margin-top:10px;}
+  .btn-green{background:var(--green-700); color:#fff;}
+  .btn-gold{background:var(--gold); color:#4a3200;}
+  .btn-ghost{background:#fff; border:2px solid var(--green-700); color:var(--green-900);}
+  .btn-row{display:flex; gap:8px;}
+  .btn-row .bigbtn{flex:1;}
+  .dailybox{background:linear-gradient(135deg,#0e7a3e,#0b3d2e); color:#fff; border-radius:16px; padding:14px; margin-top:12px; box-shadow:0 6px 18px rgba(0,0,0,.25);}
+  .dailybox h3{margin:0 0 4px; color:var(--gold-soft); font-size:16px;}
+  .dailybox p{margin:4px 0; font-size:14px;}
+  .streak{font-size:15px; font-weight:bold; color:var(--gold-soft);}
+  .premium{border:2.5px solid var(--gold); background:#fffdf4;}
+  .premium h3{margin:0 0 6px; color:#8a6100; font-size:17px;}
+  .premium p{margin:5px 0; font-size:14.5px; line-height:1.45;}
+  .price{font-size:20px; font-weight:bold; color:var(--green-900);}
+  .famnote{display:inline-block; background:#ffeef6; border:1.5px solid #e58bb6; color:#8a1c56; border-radius:999px; padding:3px 10px; font-size:13px; font-weight:bold;}
+  .oknote{display:inline-block; background:#e5f6ec; border:1.5px solid var(--green-500); color:var(--green-900); border-radius:999px; padding:3px 10px; font-size:13px; font-weight:bold;}
+  input.code{width:100%; padding:11px; font-size:16px; border:2px solid #cdbf9f; border-radius:10px; margin-top:8px; font-family:inherit; text-transform:uppercase;}
+  .msg{font-size:14px; margin-top:8px; min-height:18px;}
+  .msg.good{color:var(--green-700); font-weight:bold;}
+  .msg.bad{color:#b3261e; font-weight:bold;}
+  #winOverlay{position:fixed; inset:0; background:rgba(7,40,29,.78); display:none; z-index:50; align-items:center; justify-content:center; padding:18px;}
+  #winOverlay .box{background:#fff; border-radius:20px; padding:24px 20px; max-width:420px; width:100%; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.4);}
+  #winOverlay h2{margin:0 0 6px; color:var(--green-900); font-size:26px;}
+  #winOverlay .stars{font-size:34px; color:var(--gold); letter-spacing:4px; margin:4px 0;}
+  #winOverlay p{margin:5px 0; font-size:15.5px;}
+  .confetti{font-size:22px;}
+  footer{text-align:center; color:var(--cream); margin-top:20px; padding:0 10px;}
+  footer .glory{font-size:15.5px; font-style:italic; color:var(--gold-soft);}
+  footer .sig{font-size:13px; opacity:.85; margin-top:3px;}
+  .small{font-size:12.5px; color:var(--muted);}
+  .mode-note{font-size:12.5px; color:var(--muted); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧩 Second Chance Puzzle Quest</h1>
+    <div class="sub">Slide the tiles. Bring the picture home.</div>
+    <div class="founder">Founded and owned by Brian J Woods</div>
+  </header>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><div class="v" id="stMoves">0</div><div class="k">Moves</div></div>
+      <div class="stat"><div class="v" id="stTime">0:00</div><div class="k" id="stTimeK">Time</div></div>
+      <div class="stat"><div class="v" id="stBest">—</div><div class="k">Best (level)</div></div>
+    </div>
+
+    <h3 class="sec">Level</h3>
+    <div class="row" id="levelRow">
+      <button class="chip lvl on" data-n="3">Easy · 3×3</button>
+      <button class="chip lvl" data-n="4">Medium · 4×4</button>
+      <button class="chip lvl" data-n="5">Hard · 5×5</button>
+    </div>
+
+    <h3 class="sec">Picture</h3>
+    <div class="pics" id="picRow"></div>
+
+    <h3 class="sec">Challenge modes <span style="text-transform:none; letter-spacing:0; color:var(--muted); font-weight:normal;">(Premium)</span></h3>
+    <div class="row" id="modeRow">
+      <button class="chip mode" data-mode="clock">⏱ Beat the Clock</button>
+      <button class="chip mode" data-mode="nopeek">🙈 No Peek</button>
+      <button class="chip mode" data-mode="moves">🎯 Fewest Moves</button>
+    </div>
+    <div class="mode-note" id="modeNote">Par — Easy 50 · Medium 120 · Hard 250 moves. Clock — Easy 3:00 · Medium 6:00 · Hard 12:00.</div>
+
+    <div class="boardwrap">
+      <div id="board"></div>
+      <div id="peekImg"><img alt="Full picture preview"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="bigbtn btn-green" id="btnNew">🔀 New Game</button>
+      <button class="bigbtn btn-ghost" id="btnPeek">👀 Peek</button>
+    </div>
+    <div class="small" style="margin-top:6px;">Tap a tile next to the empty space to slide it. Hold Peek to see the whole picture.</div>
+  </div>
+
+  <div class="dailybox">
+    <h3>📅 Daily Challenge</h3>
+    <p>One puzzle a day — the same picture and shuffle for everybody, picked by today's date.</p>
+    <p class="streak" id="streakLine">Streak: 0 days 🔥</p>
+    <button class="bigbtn btn-gold" id="btnDaily">Play Today's Puzzle</button>
+  </div>
+
+  <div class="card premium" id="premiumCard">
+    <h3>⭐ Puzzle Quest Premium Pack</h3>
+    <div id="premiumStatus"></div>
+    <div id="premiumBody">
+      <p><b>Free game:</b> 3 pictures, all 3 levels, and the Daily Challenge — free forever.</p>
+      <p><b>Premium Pack</b> adds the other 3 pictures (Garden Path, Ocean Pier, Church on the Hill) plus all 3 Challenge Modes.</p>
+      <p class="price">Premium Pack — $4.99 <span style="font-size:13px; font-weight:normal; color:var(--muted);">(one time)</span></p>
+      <button class="bigbtn btn-green" id="btnTrial">🎁 Start free 3-day trial</button>
+      <p class="small">Trial gives you all of Premium free for 3 full days (72 hours). No card needed. When it ends, Premium locks again — nothing is ever charged.</p>
+      <a href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener" style="text-decoration:none;"><button class="bigbtn btn-gold" type="button">💵 Unlock Premium — $4.99 on Venmo</button></a>
+      <p class="small">On Venmo, set the note to: <b>Puzzle Quest Premium + your phone number</b>. After you pay, Brian sends you your unlock code personally. Nothing unlocks until you enter that code below — paying alone doesn't unlock the app.</p>
+      <input class="code" id="codeInput" placeholder="Enter unlock code" autocomplete="off">
+      <button class="bigbtn btn-ghost" id="btnCode">🔓 I paid — enter unlock code</button>
+      <div class="msg" id="codeMsg"></div>
+      <h3 class="sec" style="margin-top:16px;">Family unlock</h3>
+      <p class="small">Family plays free. If Brian gave you the family code, enter it here — Premium unlocks on this device, free forever.</p>
+      <input class="code" id="famInput" placeholder="Enter family code" autocomplete="off">
+      <button class="bigbtn btn-ghost" id="btnFam">❤️ Unlock for family</button>
+      <div class="msg" id="famMsg"></div>
+    </div>
+  </div>
+
+  <div class="card" id="rewardsCard">
+    <h3 style="margin:0 0 6px; color:var(--green-900); font-size:17px;">🎁 Rewards &amp; Gifts</h3>
+    <p style="margin:5px 0; font-size:16px;"><b>My Entries: <span id="entryCount">0</span></b></p>
+    <p style="margin:5px 0; font-size:14.5px; line-height:1.45;">Earn entries just by playing: <b>win any puzzle = 1 entry</b> · <b>finish the Daily Challenge = 1 bonus entry</b> · <b>unlock Premium = 5 entries</b>. <b>No purchase necessary — playing earns entries too.</b></p>
+    <p style="margin:5px 0; font-size:14.5px; line-height:1.45;">From time to time, Brian draws names at random from the entries, and winners get <b>free Premium access</b> — Brian sends each winner their code personally. Your entries are counted and kept on this device.</p>
+    <h3 class="sec">Gift Premium</h3>
+    <p class="small">Premium members can gift a Premium pass to a friend — ask Brian for a gift code. Got a gift code? Enter it here:</p>
+    <input class="code" id="giftInput" placeholder="Enter gift code" autocomplete="off">
+    <button class="bigbtn btn-ghost" id="btnGift">🎁 Redeem gift code</button>
+    <div class="msg" id="giftMsg"></div>
+  </div>
+
+  <footer>
+    <div class="glory">"I give God all the glory and I couldn't do it without him"</div>
+    <div class="sig">— Brian J Woods, Second Chance</div>
+  </footer>
+</div>
+
+<div id="winOverlay">
+  <div class="box">
+    <div class="confetti">🎉 🎊 🎉</div>
+    <h2 id="winTitle">You did it!</h2>
+    <div class="stars" id="winStars"></div>
+    <p id="winStats"></p>
+    <p id="winExtra"></p>
+    <button class="bigbtn btn-green" id="btnAgain">Play Again</button>
+    <button class="bigbtn btn-ghost" id="btnCloseWin">Keep Looking at It</button>
+  </div>
+</div>
+
+<script>
+/* ============ Second Chance Puzzle Quest — game logic + UI ============ */
+'use strict';
+
+/* ---------- Pure helpers (also exercised by the headless test) ---------- */
+function hashStr(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+function solvedState(n){ const a=[]; for(let i=0;i<n*n;i++) a.push(i); return a; }
+function blankNeighbors(pos,n){ const r=Math.floor(pos/n), c=pos%n, out=[]; if(r>0)out.push(pos-n); if(r<n-1)out.push(pos+n); if(c>0)out.push(pos-1); if(c<n-1)out.push(pos+1); return out; }
+/* Shuffle by random LEGAL moves from solved — always solvable. Returns state + blank path so a test can replay the inverse to prove the solve. */
+function shuffleBoard(n, steps, rng){
+  const state=solvedState(n), blankId=n*n-1; let blank=blankId, prev=-1; const path=[blank];
+  for(let s=0;s<steps;s++){
+    const opts=blankNeighbors(blank,n).filter(p=>p!==prev);
+    const pick=opts[Math.floor(rng()*opts.length)];
+    state[blank]=state[pick]; state[pick]=blankId; prev=blank; blank=pick; path.push(blank);
+  }
+  return { state:state, path:path };
+}
+function solveByPath(state, path){ const s=state.slice(); for(let k=path.length-1;k>0;k--){ const a=path[k], b=path[k-1], t=s[a]; s[a]=s[b]; s[b]=t; } return s; }
+function isSolved(state){ for(let i=0;i<state.length;i++) if(state[i]!==i) return false; return true; }
+function isSolvable(state,n){
+  const blankId=n*n-1; let inv=0; const arr=[];
+  for(let i=0;i<state.length;i++) if(state[i]!==blankId) arr.push(state[i]);
+  for(let i=0;i<arr.length;i++) for(let j=i+1;j<arr.length;j++) if(arr[i]>arr[j]) inv++;
+  if(n%2===1) return inv%2===0;
+  const rowFromBottom=n-Math.floor(state.indexOf(blankId)/n);
+  return (inv+rowFromBottom)%2===1;
+}
+function dateStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dailyConfig(ds, picCount){
+  const seed=hashStr('PQ-DAILY-'+ds); const rng=mulberry32(seed);
+  return { pic: Math.floor(rng()*picCount), n: 4, seed: seed };
+}
+const TRIAL_MS = 72*3600*1000;
+function premiumState(stored, now){
+  if(!stored || !stored.kind) return { active:false };
+  if(stored.kind==='paid' || stored.kind==='family') return { active:true, kind:stored.kind };
+  if(stored.kind==='trial'){ const left=(stored.start+TRIAL_MS)-now; if(left>0) return { active:true, kind:'trial', left:left }; return { active:false, expired:true }; }
+  return { active:false };
+}
+const PARS  = { 3:50, 4:120, 5:250 };          /* Fewest Moves par, by grid size */
+const CLOCKS= { 3:180, 4:360, 5:720 };         /* Beat the Clock budgets, seconds */
+const BUYER_CODE='SC-QUEST-UNLOCK', FAMILY_CODE='FAMILY-LOVE', GIFT_CODE='SC-QUEST-GIFT';
+
+/* ---------- Scenes: embedded SVG artwork (self-contained, no external images) ---------- */
+const SCENES=[
+{ name:'Sunrise Barn', premium:false, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd97a"/><stop offset=".6" stop-color="#ff9d5c"/><stop offset="1" stop-color="#ff7e5f"/></linearGradient></defs><rect width="600" height="600" fill="url(#sk)"/><circle cx="300" cy="335" r="95" fill="#fff3b0"/><circle cx="300" cy="335" r="66" fill="#ffe066"/><path d="M0 385 Q150 332 300 378 T600 368 V600 H0 Z" fill="#5aa469"/><path d="M0 445 Q200 398 600 432 V600 H0 Z" fill="#3e7d44"/><rect x="215" y="330" width="170" height="132" fill="#b23a2e"/><path d="M198 332 L300 260 L402 332 Z" fill="#7c241a"/><rect x="283" y="394" width="34" height="68" fill="#5d1a12"/><path d="M283 394 L317 428 M317 394 L283 428" stroke="#ffffff" stroke-width="5"/><rect x="233" y="352" width="26" height="26" fill="#fff8ec"/><rect x="341" y="352" width="26" height="26" fill="#fff8ec"/><g stroke="#8a5a2b" stroke-width="7"><path d="M15 472 H205 M395 472 H585"/><path d="M15 502 H205 M395 502 H585"/></g><g fill="#8a5a2b"><rect x="42" y="456" width="10" height="62"/><rect x="118" y="456" width="10" height="62"/><rect x="448" y="456" width="10" height="62"/><rect x="524" y="456" width="10" height="62"/></g><circle cx="92" cy="322" r="54" fill="#2f6b33"/><circle cx="134" cy="350" r="38" fill="#3e8e4a"/><rect x="86" y="366" width="12" height="56" fill="#6b4423"/></svg>` },
+{ name:'Lighthouse', premium:false, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed4ff"/><stop offset="1" stop-color="#e8f9ff"/></linearGradient></defs><rect width="600" height="600" fill="url(#sk)"/><circle cx="92" cy="86" r="42" fill="#fff3b0"/><g fill="#ffffff"><ellipse cx="430" cy="90" rx="62" ry="24"/><ellipse cx="478" cy="76" rx="40" ry="19"/><ellipse cx="150" cy="170" rx="48" ry="17"/><ellipse cx="186" cy="160" rx="30" ry="13"/></g><path d="M330 128 L560 84 L560 190 Z" fill="#fff6b8" opacity=".55"/><rect y="392" width="600" height="208" fill="#2b7bbb"/><path d="M0 420 Q80 404 160 420 T320 420 T480 420 T640 420 V448 Q560 432 480 448 T320 448 T160 448 T0 448 Z" fill="#5db2e8"/><path d="M60 520 q14 -12 28 0 q14 12 28 0 M250 552 q14 -12 28 0 q14 12 28 0 M430 512 q14 -12 28 0 q14 12 28 0" stroke="#bfe6ff" stroke-width="5" fill="none"/><path d="M170 430 L430 430 L470 600 L120 600 Z" fill="#5c6670"/><path d="M210 470 L400 470 L420 600 L180 600 Z" fill="#49525b"/><g><path d="M272 150 L328 150 L340 400 L260 400 Z" fill="#ffffff"/><path d="M268 205 L332 205 L336 258 L264 258 Z" fill="#d43a2e"/><path d="M262 300 L338 300 L340 352 L260 352 Z" fill="#d43a2e"/><rect x="258" y="128" width="84" height="24" fill="#37404a"/><rect x="284" y="94" width="32" height="36" fill="#ffd93b"/><rect x="278" y="84" width="44" height="10" fill="#37404a"/></g><g><path d="M96 470 L168 470 L152 496 L112 496 Z" fill="#8a5a2b"/><rect x="128" y="428" width="6" height="42" fill="#5d3a17"/><path d="M134 428 L134 462 L164 462 Z" fill="#ffffff"/></g></svg>` },
+{ name:'Mountain Lake', premium:false, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#eafaff"/></linearGradient></defs><rect width="600" height="600" fill="url(#sk)"/><circle cx="505" cy="80" r="38" fill="#fff3b0"/><path d="M-20 380 L150 130 L320 380 Z" fill="#6b7f95"/><path d="M150 130 L205 215 L172 238 L150 205 L128 240 L100 214 Z" fill="#ffffff"/><path d="M190 380 L380 105 L570 380 Z" fill="#54687f"/><path d="M380 105 L428 182 L398 205 L378 172 L356 208 L332 180 Z" fill="#ffffff"/><path d="M330 380 L470 220 L600 380 Z" fill="#7d92a8"/><path d="M470 220 L502 262 L484 276 L468 254 L452 278 L438 260 Z" fill="#ffffff"/><rect y="380" width="600" height="220" fill="#3f8fbf"/><path d="M120 380 L180 470 L60 470 Z" fill="#7fa6c4" opacity=".6"/><path d="M360 380 L430 480 L290 480 Z" fill="#6d97b5" opacity=".6"/><path d="M40 420 h90 M200 452 h110 M420 428 h120 M120 520 h140 M360 540 h130" stroke="#bfe6ff" stroke-width="6" stroke-linecap="round"/><g fill="#1f5c38"><path d="M52 380 l16 -52 16 52 Z"/><path d="M84 380 l13 -40 13 40 Z"/><path d="M492 380 l16 -54 16 54 Z"/><path d="M528 380 l12 -38 12 38 Z"/></g><rect y="372" width="600" height="10" fill="#2f6b33"/></svg>` },
+{ name:'Garden Path', premium:true, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#79c25f"/><circle cx="520" cy="72" r="40" fill="#fff3b0"/><circle cx="520" cy="72" r="28" fill="#ffe066"/><path d="M255 600 C 265 480, 210 430, 262 340 C 305 268, 250 210, 292 130 C 315 88, 300 40, 306 0 L 372 0 C 362 60, 388 100, 356 160 C 316 234, 380 286, 336 372 C 292 458, 356 520, 348 600 Z" fill="#e8cf9a"/><g><ellipse cx="130" cy="180" rx="95" ry="58" fill="#4d9240"/><ellipse cx="470" cy="230" rx="100" ry="62" fill="#4d9240"/><ellipse cx="120" cy="430" rx="100" ry="64" fill="#57a047"/><ellipse cx="478" cy="452" rx="98" ry="60" fill="#57a047"/></g><g><circle cx="90" cy="160" r="11" fill="#ff5d8f"/><circle cx="140" cy="196" r="11" fill="#ffd93b"/><circle cx="180" cy="158" r="11" fill="#ff8c42"/><circle cx="118" cy="222" r="10" fill="#ffffff"/><circle cx="440" cy="212" r="11" fill="#ff5d8f"/><circle cx="492" cy="248" r="11" fill="#ffd93b"/><circle cx="516" cy="206" r="10" fill="#b388ff"/><circle cx="86" cy="420" r="11" fill="#ffd93b"/><circle cx="140" cy="452" r="11" fill="#ff5d8f"/><circle cx="180" cy="412" r="10" fill="#ffffff"/><circle cx="452" cy="440" r="11" fill="#ff8c42"/><circle cx="505" cy="470" r="11" fill="#ff5d8f"/><circle cx="520" cy="428" r="10" fill="#ffd93b"/></g><circle cx="82" cy="66" r="46" fill="#2f6b33"/><circle cx="118" cy="88" r="32" fill="#3e8e4a"/><rect x="76" y="100" width="11" height="42" fill="#6b4423"/><path d="M205 92 q10 -12 20 0 q-10 6 -20 0 M392 120 q10 -12 20 0 q-10 6 -20 0" stroke="#37474f" stroke-width="4" fill="none"/></svg>` },
+{ name:'Ocean Pier', premium:true, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4b9e"/><stop offset=".55" stop-color="#c65d7b"/><stop offset="1" stop-color="#ff9d5c"/></linearGradient></defs><rect width="600" height="600" fill="url(#sk)"/><circle cx="300" cy="318" r="56" fill="#ffd93b"/><circle cx="300" cy="318" r="80" fill="#ffd93b" opacity=".3"/><rect y="330" width="600" height="270" fill="#274b73"/><path d="M0 356 Q100 344 200 356 T400 356 T600 356 V380 Q500 368 400 380 T200 380 T0 380 Z" fill="#3f6ea3"/><path d="M286 348 a14 10 0 0 0 28 0 a14 10 0 0 0 28 0" fill="#ffd93b" opacity=".5"/><g><path d="M238 600 L292 336 L308 336 L362 600 Z" fill="#8a5a2b"/><path d="M252 520 L348 520 M262 452 L338 452 M272 396 L328 396" stroke="#5d3a17" stroke-width="8"/><path d="M292 336 L300 600 M308 336 L300 600" stroke="#5d3a17" stroke-width="3" opacity=".5"/><rect x="238" y="330" width="12" height="120" fill="#6b4423"/><rect x="350" y="330" width="12" height="120" fill="#6b4423"/><rect x="206" y="392" width="10" height="90" fill="#6b4423"/><rect x="384" y="392" width="10" height="90" fill="#6b4423"/><path d="M244 330 h112 M211 392 h178" stroke="#5d3a17" stroke-width="7"/></g><path d="M120 120 q12 -14 24 0 q-12 7 -24 0 M168 96 q12 -14 24 0 q-12 7 -24 0 M420 140 q12 -14 24 0 q-12 7 -24 0" stroke="#2c2340" stroke-width="5" fill="none"/></svg>` },
+{ name:'Church on the Hill', premium:true, svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee3ff"/><stop offset="1" stop-color="#fff6d8"/></linearGradient></defs><rect width="600" height="600" fill="url(#sk)"/><circle cx="84" cy="78" r="40" fill="#fff3b0"/><circle cx="84" cy="78" r="27" fill="#ffe066"/><g fill="#ffffff"><ellipse cx="452" cy="96" rx="58" ry="21"/><ellipse cx="492" cy="84" rx="36" ry="16"/></g><path d="M0 400 Q300 300 600 400 V600 H0 Z" fill="#57a047"/><path d="M0 470 Q300 392 600 470 V600 H0 Z" fill="#3e7d44"/><path d="M282 600 C 292 520, 288 470, 300 420 C 312 470, 308 520, 318 600 Z" fill="#e8cf9a"/><g><rect x="222" y="288" width="156" height="118" fill="#ffffff"/><path d="M206 290 L300 224 L394 290 Z" fill="#8a4b2d"/><rect x="284" y="168" width="32" height="76" fill="#ffffff"/><path d="M276 170 L300 132 L324 170 Z" fill="#8a4b2d"/><rect x="297" y="98" width="6" height="30" fill="#5d3a17"/><rect x="288" y="106" width="24" height="6" fill="#5d3a17"/><rect x="288" y="330" width="24" height="76" fill="#6b4423"/><path d="M236 312 h22 v34 h-22 Z M342 312 h22 v34 h-22 Z" fill="#ffd93b"/><circle cx="300" cy="266" r="13" fill="#ffd93b"/></g><circle cx="120" cy="392" r="42" fill="#2f6b33"/><rect x="114" y="420" width="11" height="40" fill="#6b4423"/><circle cx="492" cy="398" r="48" fill="#2f6b33"/><circle cx="528" cy="420" r="32" fill="#3e8e4a"/><rect x="486" y="432" width="11" height="42" fill="#6b4423"/><g><circle cx="70" cy="520" r="8" fill="#ff5d8f"/><circle cx="112" cy="540" r="8" fill="#ffd93b"/><circle cx="500" cy="528" r="8" fill="#ff8c42"/><circle cx="540" cy="548" r="8" fill="#ffffff"/></g></svg>` }
+];
+function svgURI(svg){ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
+
+/* ---------- UI (browser only) ---------- */
+if (typeof document !== 'undefined'){
+document.addEventListener('DOMContentLoaded', function(){
+  const $=id=>document.getElementById(id);
+  const store={
+    get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  let N=3, picIdx=0, tiles=[], blankPos=0, moves=0, startTs=0, elapsed=0, timerId=null, playing=false, wonGame=false, isDaily=false;
+  let modes={ clock:false, nopeek:false, moves:false };
+  const board=$('board'), peekBox=$('peekImg'), peekImg=peekBox.querySelector('img');
+
+  function premium(){ return premiumState(store.get('pq_premium', null), Date.now()); }
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function entries(){ return store.get('pq_entries', 0); }
+  function addEntries(n){ store.set('pq_entries', entries()+n); $('entryCount').textContent=entries(); }
+
+  /* ----- picture picker ----- */
+  function buildPics(){
+    const row=$('picRow'); row.innerHTML='';
+    SCENES.forEach(function(sc,i){
+      const b=document.createElement('button'); b.className='pic'+(sc.premium?' premium':'')+(i===picIdx?' on':'');
+      b.innerHTML='<img alt="'+sc.name+'" src="'+svgURI(sc.svg)+'">'+(sc.premium?'<div class="lock">⭐ PREMIUM</div>':'')+'<div class="nm">'+sc.name+'</div>';
+      b.addEventListener('click', function(){
+        if(sc.premium && !premium().active){ document.getElementById('premiumCard').scrollIntoView({behavior:'smooth'}); flashMsg('codeMsg','That picture is in the Premium Pack — start the free 3-day trial or unlock it below. 👇', false); return; }
+        picIdx=i; isDaily=false; buildPics(); newGame();
+      });
+      row.appendChild(b);
+    });
+  }
+
+  /* ----- board ----- */
+  function newGame(daily){
+    wonGame=false; moves=0; elapsed=0;
+    let rng;
+    if(daily){
+      isDaily=true;
+      const cfg=dailyConfig(dateStr(new Date()), SCENES.length);
+      picIdx=cfg.pic; N=cfg.n; rng=mulberry32(cfg.seed);
+      document.querySelectorAll('.lvl').forEach(c=>c.classList.toggle('on', +c.dataset.n===N));
+      buildPics();
+    } else if(daily===false){ isDaily=false; }
+    if(!daily) rng=function(){ return Math.random(); };
+    const steps=N*N*10;
+    let res=shuffleBoard(N, steps, rng);
+    let guard=0;
+    while(isSolved(res.state) && guard++<10) res=shuffleBoard(N, steps, rng);
+    tiles=res.state; blankPos=tiles.indexOf(N*N-1);
+    playing=true; startTs=Date.now();
+    clearInterval(timerId); timerId=setInterval(tick, 250); tick();
+    render(); updateStats(); updatePeekBtn();
+    document.querySelector('.boardwrap').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function render(){
+    board.style.gridTemplateColumns='repeat('+N+',1fr)';
+    board.innerHTML='';
+    const uri=svgURI(SCENES[picIdx].svg);
+    tiles.forEach(function(home, pos){
+      const d=document.createElement('div');
+      if(home===N*N-1){ d.className='tile blank'; }
+      else{
+        d.className='tile';
+        const col=home%N, row=Math.floor(home/N);
+        d.style.backgroundImage='url("'+uri+'")';
+        d.style.backgroundSize=(N*100)+'% '+(N*100)+'%';
+        d.style.backgroundPosition=(col*100/(N-1))+'% '+(row*100/(N-1))+'%';
+        d.addEventListener('click', function(){ tapTile(pos); });
+      }
+      board.appendChild(d);
+    });
+  }
+  function tapTile(pos){
+    if(!playing || wonGame) return;
+    if(blankNeighbors(blankPos,N).indexOf(pos)===-1) return;
+    const t=tiles[blankPos]; tiles[blankPos]=tiles[pos]; tiles[pos]=t; blankPos=pos; moves++;
+    render(); updateStats();
+    if(isSolved(tiles)) onWin();
+  }
+  function tick(){
+    if(!playing) return;
+    elapsed=(Date.now()-startTs)/1000;
+    if(modes.clock){
+      const left=CLOCKS[N]-elapsed;
+      $('stTime').textContent=fmt(Math.ceil(left)); $('stTimeK').textContent='Time left';
+      if(left<=0){ onTimeUp(); }
+    } else { $('stTime').textContent=fmt(elapsed); $('stTimeK').textContent='Time'; }
+  }
+  function updateStats(){
+    $('stMoves').textContent=moves;
+    const best=store.get('pq_best', {})[N];
+    $('stBest').textContent=best? (best.moves+' mv · '+fmt(best.time)) : '—';
+    if(!modes.clock){ $('stTime').textContent=fmt(elapsed); }
+  }
+  function stopTimer(){ playing=false; clearInterval(timerId); }
+
+  function onTimeUp(){
+    stopTimer();
+    $('winTitle').textContent="⏰ Time's up!";
+    $('winStars').textContent='';
+    $('winStats').textContent='The clock ran out on the '+SCENES[picIdx].name+' puzzle. Shake it off — try again!';
+    $('winExtra').textContent='';
+    $('winOverlay').style.display='flex';
+  }
+  function onWin(){
+    wonGame=true; stopTimer();
+    const secs=Math.round(elapsed);
+    /* best score per level */
+    const all=store.get('pq_best', {}); const prev=all[N];
+    if(!prev || moves<prev.moves || (moves===prev.moves && secs<prev.time)) all[N]={moves:moves, time:secs};
+    store.set('pq_best', all);
+    /* entries: win = 1, daily completion = 1 bonus */
+    let earned=1; addEntries(1);
+    let extra='You earned 1 entry 🎟️';
+    let streakNote='';
+    if(isDaily){
+      addEntries(1); earned=2;
+      const today=dateStr(new Date());
+      const dd=store.get('pq_daily', {last:'', streak:0});
+      if(dd.last!==today){
+        const y=new Date(); y.setDate(y.getDate()-1);
+        dd.streak=(dd.last===dateStr(y)) ? dd.streak+1 : 1;
+        dd.last=today; store.set('pq_daily', dd);
+      }
+      streakNote='Daily Challenge complete! 🔥 Streak: '+dd.streak+' day'+(dd.streak===1?'':'s')+'.';
+      extra='You earned 2 entries (win + daily bonus) 🎟️';
+      updateStreak();
+    }
+    let stars='';
+    if(modes.moves){
+      const par=PARS[N];
+      const s = moves<=par ? 3 : (moves<=Math.ceil(par*1.5) ? 2 : 1);
+      stars='★'.repeat(s)+'☆'.repeat(3-s);
+    }
+    $('winTitle').textContent='🎉 You did it!';
+    $('winStars').textContent=stars;
+    $('winStats').textContent=SCENES[picIdx].name+' · '+({3:'Easy',4:'Medium',5:'Hard'})[N]+' — '+moves+' moves in '+fmt(secs)+(modes.moves? ' (par '+PARS[N]+')':'');
+    $('winExtra').textContent=(streakNote? streakNote+' ':'')+extra;
+    $('winOverlay').style.display='flex';
+    updateStats();
+  }
+
+  /* ----- streak line ----- */
+  function updateStreak(){
+    const dd=store.get('pq_daily', {last:'', streak:0});
+    const doneToday = dd.last===dateStr(new Date());
+    $('streakLine').textContent='Streak: '+dd.streak+' day'+(dd.streak===1?'':'s')+' 🔥'+(doneToday?' · Today\'s puzzle done ✓':'');
+    $('btnDaily').textContent=doneToday?'Play Today\'s Puzzle Again':'Play Today\'s Puzzle';
+  }
+
+  /* ----- peek ----- */
+  function updatePeekBtn(){ $('btnPeek').disabled = modes.nopeek; $('btnPeek').textContent = modes.nopeek? '🙈 Peek is off (No Peek mode)' : '👀 Peek'; }
+  function showPeek(show){
+    if(modes.nopeek) return;
+    if(show){ peekImg.src=svgURI(SCENES[picIdx].svg); peekBox.style.display='block'; }
+    else peekBox.style.display='none';
+  }
+  ['pointerdown'].forEach(ev=>$('btnPeek').addEventListener(ev, e=>{ e.preventDefault(); showPeek(true); }));
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>$('btnPeek').addEventListener(ev, ()=>showPeek(false)));
+
+  /* ----- controls ----- */
+  document.querySelectorAll('.lvl').forEach(function(c){
+    c.addEventListener('click', function(){ N=+c.dataset.n; document.querySelectorAll('.lvl').forEach(x=>x.classList.toggle('on', x===c)); isDaily=false; newGame(); });
+  });
+  document.querySelectorAll('.mode').forEach(function(c){
+    c.addEventListener('click', function(){
+      if(!premium().active){ document.getElementById('premiumCard').scrollIntoView({behavior:'smooth'}); flashMsg('codeMsg','Challenge Modes are in the Premium Pack — start the free 3-day trial or unlock it below. 👇', false); return; }
+      const m=c.dataset.mode; modes[m]=!modes[m]; c.classList.toggle('on', modes[m]); updatePeekBtn(); if(playing) tick();
+    });
+  });
+  $('btnNew').addEventListener('click', function(){ newGame(isDaily); });
+  $('btnDaily').addEventListener('click', function(){ newGame(true); });
+  $('btnAgain').addEventListener('click', function(){ $('winOverlay').style.display='none'; newGame(isDaily); });
+  $('btnCloseWin').addEventListener('click', function(){ $('winOverlay').style.display='none'; });
+
+  /* ----- premium / trial / codes ----- */
+  function flashMsg(id, text, good){ const el=$(id); el.textContent=text; el.className='msg '+(good?'good':'bad'); }
+  function refreshPremium(){
+    const st=premium(); const body=$('premiumBody'), status=$('premiumStatus');
+    if(st.active){
+      body.style.display='none';
+      if(st.kind==='family') status.innerHTML='<span class="famnote">Family — free forever ❤️</span><p style="margin-top:8px;">Premium is unlocked on this device — all 6 pictures and every Challenge Mode are yours. Enjoy!</p>';
+      else if(st.kind==='trial'){ const h=Math.floor(st.left/3600000), m=Math.floor((st.left%3600000)/60000); status.innerHTML='<span class="oknote">🎁 Free trial active</span><p style="margin-top:8px;">Premium is unlocked for <b>'+h+'h '+m+'m</b> more. When the trial ends, Premium locks again — nothing is charged, ever.</p>'; }
+      else status.innerHTML='<span class="oknote">✅ Premium unlocked</span><p style="margin-top:8px;">All 6 pictures and every Challenge Mode are yours on this device. Thank you for supporting Second Chance!</p>';
+    } else {
+      body.style.display='block';
+      status.innerHTML = st.expired? '<p style="color:#b3261e; font-weight:bold;">Your free 3-day trial has ended — Premium is locked again. Unlock it below for $4.99, one time.</p>' : '';
+    }
+    document.querySelectorAll('.pic').forEach(function(p,i){ if(SCENES[i].premium){ const l=p.querySelector('.lock'); if(l) l.style.display=st.active?'none':'block'; } });
+  }
+  $('btnTrial').addEventListener('click', function(){
+    if(premium().active) return;
+    store.set('pq_premium', {kind:'trial', start:Date.now()});
+    refreshPremium(); flashMsg('codeMsg','🎁 Your free 3-day trial is on! All pictures and Challenge Modes are unlocked for 72 hours.', true);
+  });
+  $('btnCode').addEventListener('click', function(){
+    const code=$('codeInput').value.trim().toUpperCase();
+    if(code===BUYER_CODE){
+      const prev=store.get('pq_premium', null);
+      store.set('pq_premium', {kind:'paid', at:Date.now()});
+      if(!prev || !prev.entriesGranted){ const p=store.get('pq_premium', {}); p.entriesGranted=true; store.set('pq_premium', p); addEntries(5); }
+      refreshPremium(); flashMsg('codeMsg','✅ Premium unlocked — and 5 entries added. Thank you!', true);
+    } else flashMsg('codeMsg','That code doesn\'t match. Check it and try again — Brian sends your code after your Venmo payment.', false);
+  });
+  $('btnFam').addEventListener('click', function(){
+    const code=$('famInput').value.trim().toUpperCase();
+    if(code===FAMILY_CODE){
+      store.set('pq_premium', {kind:'family', at:Date.now()});
+      refreshPremium(); flashMsg('famMsg','❤️ Family unlock is on — Premium is free forever on this device. Love you, family!', true);
+    } else flashMsg('famMsg','That family code doesn\'t match. Ask Brian for the family code.', false);
+  });
+  $('btnGift').addEventListener('click', function(){
+    const code=$('giftInput').value.trim().toUpperCase();
+    if(code===GIFT_CODE){
+      store.set('pq_premium', {kind:'paid', gift:true, at:Date.now()});
+      refreshPremium(); flashMsg('giftMsg','🎁 Gift redeemed — Premium is unlocked on this device. Enjoy!', true);
+    } else flashMsg('giftMsg','That gift code doesn\'t match. Gift codes come from Brian — ask him for one.', false);
+  });
+
+  /* ----- go ----- */
+  $('entryCount').textContent=entries();
+  buildPics(); updateStreak(); refreshPremium();
+  setInterval(refreshPremium, 30000);
+  newGame(false);
+});
+}
+</script>
+</body>
+</html>
