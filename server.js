@@ -1,13 +1,63 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PORT=process.env.PORT||3000, DATA=path.join(__dirname,'data.json');
-let db={orders:[],drivers:[],employees:[],stores:[
+// ---- Storage ---------------------------------------------------------------
+// Render's free disk is ephemeral, so when DATABASE_URL is set (Neon Postgres)
+// all data (orders/drivers/employees) is persisted in Postgres and survives
+// restarts and redeploys. Without DATABASE_URL, behavior is exactly as before:
+// in-memory db backed by the local data.json file.
+const DEFAULT_STORES=[
  {id:'delivery',name:'Second Chance Delivery'},{id:'finds',name:'Second Chance Finds / Dropshipping Hub'},
  {id:'farm',name:'Second Chance Farm Supply'},{id:'packaging',name:'Second Chance Packaging and Moving Supplies'},
  {id:'workbench',name:'Second Chance Workbench'},{id:'publishing',name:'Second Chance Publishing'},
- {id:'travel',name:'Second Chance Travel'},{id:'schools',name:'Second Chance Schools'}]};
+ {id:'travel',name:'Second Chance Travel'},{id:'schools',name:'Second Chance Schools'}];
+const defaultDb=()=>({orders:[],drivers:[],employees:[],stores:DEFAULT_STORES.map(s=>({...s}))});
+let db=defaultDb();
 try{db={...db,...JSON.parse(fs.readFileSync(DATA))}}catch{}
-const save=()=>{try{fs.writeFileSync(DATA,JSON.stringify(db,null,2))}catch{}};
-// NOTE: Render free disk is ephemeral - data resets on redeploy/restart. Add Render Postgres for permanent storage.
+let pool=null;
+if(process.env.DATABASE_URL){
+ try{
+  const {Pool}=require('pg');
+  pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false},connectionTimeoutMillis:10000});
+  pool.on('error',e=>console.error('Postgres pool error:',e.message));
+ }catch(e){console.error('Postgres unavailable, falling back to data.json:',e.message);pool=null}
+}
+let pgDirty=false,pgFlushing=false;
+const flushPg=async()=>{
+ if(!pool||pgFlushing||!pgDirty)return;
+ pgFlushing=true;
+ try{
+  while(pgDirty){
+   pgDirty=false;
+   const payload=JSON.stringify(db);
+   try{await pool.query('INSERT INTO sc_data(id,data) VALUES(1,$1::jsonb) ON CONFLICT (id) DO UPDATE SET data=EXCLUDED.data',[payload])}
+   catch(e){pgDirty=true;console.error('Postgres save failed (will retry):',e.message);break}
+  }
+ }finally{pgFlushing=false}
+};
+// Safety net: if a Postgres write failed, keep retrying until it lands.
+if(pool){const pgRetry=setInterval(()=>{if(pgDirty)flushPg()},5000);if(pgRetry.unref)pgRetry.unref()}
+const save=()=>{
+ if(pool){pgDirty=true;flushPg();return}
+ try{fs.writeFileSync(DATA,JSON.stringify(db,null,2))}catch{}
+};
+const loadFromPg=async()=>{
+ await pool.query('CREATE TABLE IF NOT EXISTS sc_data(id int primary key, data jsonb not null)');
+ const r=await pool.query('SELECT data FROM sc_data WHERE id=1');
+ const stored=r.rows.length?r.rows[0].data:null;
+ if(stored&&typeof stored==='object'){
+  const merged={...defaultDb(),...stored};
+  const defIds=new Set(DEFAULT_STORES.map(s=>s.id));
+  merged.stores=[...DEFAULT_STORES.map(s=>({...s})),...(Array.isArray(stored.stores)?stored.stores:[]).filter(s=>s&&!defIds.has(s.id))];
+  if(!Array.isArray(merged.orders))merged.orders=[];
+  if(!Array.isArray(merged.drivers))merged.drivers=[];
+  if(!Array.isArray(merged.employees))merged.employees=[];
+  db=merged;
+  console.log('Loaded data from Postgres:',db.orders.length,'orders,',db.drivers.length,'drivers,',db.employees.length,'employees');
+ }else{
+  pgDirty=true;await flushPg();
+  console.log('Postgres storage initialized with current data');
+ }
+};
 const send=(res,c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type,X-Owner-Code','Access-Control-Allow-Methods':'GET,POST,OPTIONS'});res.end(JSON.stringify(o))};
 const body=req=>new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>{try{r(JSON.parse(d||'{}'))}catch{r({})}})});
 const cleanCode=v=>String(v||'').trim().replace(/^["']|["']$/g,'').trim();
@@ -20,7 +70,7 @@ const storeCode=(req,st)=>!!st&&!!cleanCode(process.env['CODE_'+st.toUpperCase()
 // so CODE_LAKRISHA opens only lakrisha orders even without the param. Never opens other stores.
 const codeStore=req=>{const g=givenCode(req);if(!g)return null;for(const k of Object.keys(process.env)){if(k.startsWith('CODE_')&&cleanCode(process.env[k])&&g===cleanCode(process.env[k]))return k.slice(5).toLowerCase().replace(/_/g,'-');}return null;};
 const TERRY_SUPPLIERS=[{"name": "Meguiar's Complete Car Care Kit 6-pc", "category": "Wash", "cost": 24.88, "supplier": "Walmart", "retail": 75, "url": "https://www.walmart.com/ip/Meguiar-s-Complete-Car-Care-Kit-Car-Detailing-Gift-Set-for-Car-Lovers-Men-Dads-and-Husbands/280079146"}, {"name": "Turtle Wax Complete Car Care Kit 4-pc", "category": "Wash", "cost": 12.88, "supplier": "Walmart", "retail": 39, "url": "https://www.walmart.com/ip/Turtle-Wax-Complete-Car-Care-4-Piece-Kit-53834/1984512421?classType=VARIANT"}, {"name": "3D Pink Car Soap 1 Gallon", "category": "Wash", "cost": 26.95, "supplier": "The Clean Garage", "retail": 81, "url": ""}, {"name": "Meguiar's D111 Shampoo Plus 1 Gallon", "category": "Wash", "cost": 28.95, "supplier": "The Clean Garage", "retail": 87, "url": ""}, {"name": "Superior Road Warrior Soap / Degreaser 1 Gallon", "category": "Wash", "cost": 16.99, "supplier": "O'Reilly Auto Parts", "retail": 51, "url": "https://www.oreillyauto.com/detail/c/superior-products/superior-products-1-gallon-degreaser/scp0/c461"}, {"name": "Meguiar's Microfiber Wash Mitts 2-Pack", "category": "Wash", "cost": 4.97, "supplier": "Walmart", "retail": 15, "url": ""}, {"name": "P&S Xpress Interior Cleaner 1 Gallon", "category": "Interior", "cost": 24.06, "supplier": "Detailing supply shop", "retail": 72, "url": ""}, {"name": "P&S All Purpose Cleaner 1 Gallon", "category": "Interior", "cost": 16.95, "supplier": "The Clean Garage", "retail": 51, "url": "https://clean-garage.com/all-purpose-cleaners-degreasers/"}, {"name": "Meguiar's D101 All Purpose Cleaner 1 Gallon", "category": "Interior", "cost": 22.95, "supplier": "Detailing supply shop", "retail": 69, "url": ""}, {"name": "Armor All Interior Detailer Spray", "category": "Interior", "cost": 6.97, "supplier": "Walmart", "retail": 21, "url": ""}, {"name": "Turtle Wax Carpet & Upholstery Cleaner", "category": "Interior", "cost": 5.48, "supplier": "Walmart", "retail": 16, "url": ""}, {"name": "Meguiar's Leather Cleaner & Conditioner", "category": "Interior", "cost": 7.97, "supplier": "Walmart / O'Reilly", "retail": 24, "url": ""}, {"name": "Superior Dark Fury Wheel, Tire & Bug Cleaner 1 Gallon", "category": "Wheels & Tires", "cost": 32.99, "supplier": "O'Reilly Auto Parts", "retail": 99, "url": "https://www.oreillyauto.com/detail/c/superior-products/detailing/bug---tar-remover/edb40961db18/superior-products-dark-fury-1-gallon-wheel-tire-and-bug-cleaner/scp0/c661"}, {"name": "Meguiar's Hot Rims Wheel Cleaner Spray", "category": "Wheels & Tires", "cost": 5.97, "supplier": "Walmart", "retail": 18, "url": ""}, {"name": "Armor All Tire Shine Foam", "category": "Wheels & Tires", "cost": 4.48, "supplier": "Walmart", "retail": 13, "url": ""}, {"name": "Meguiar's Endurance Tire Dressing Gel", "category": "Wheels & Tires", "cost": 8.97, "supplier": "Walmart / O'Reilly", "retail": 27, "url": ""}, {"name": "3D BDX Iron Remover Spray", "category": "Wheels & Tires", "cost": 12.97, "supplier": "Walmart / O'Reilly", "retail": 39, "url": ""}, {"name": "Stoner Invisible Glass Cleaner Spray", "category": "Glass", "cost": 3.48, "supplier": "Walmart", "retail": 10, "url": ""}, {"name": "Rain-X Rain Repellent Treatment", "category": "Glass", "cost": 6.47, "supplier": "Walmart", "retail": 19, "url": ""}, {"name": "Meguiar's Perfect Clarity Glass Towels 6-Pack", "category": "Glass", "cost": 5.97, "supplier": "Walmart", "retail": 18, "url": ""}, {"name": "Rain-X Windshield Washer Fluid 1 Gallon", "category": "Glass", "cost": 3.97, "supplier": "Walmart", "retail": 12, "url": ""}, {"name": "Turtle Wax Hybrid Ceramic Spray 16 oz", "category": "Wax & Ceramic", "cost": 12.99, "supplier": "Walmart", "retail": 39, "url": "https://www.walmart.com/ip/Turtle-Wax-53409-16-oz-Hybrid-Solutions-Ceramic-Spray-Coating/423331361"}, {"name": "Meguiar's Ultimate Quik Wax Spray", "category": "Wax & Ceramic", "cost": 6.97, "supplier": "Walmart", "retail": 21, "url": ""}, {"name": "Turtle Wax Super Hard Shell Paste Wax", "category": "Wax & Ceramic", "cost": 9.97, "supplier": "Walmart / O'Reilly", "retail": 30, "url": ""}, {"name": "Meguiar's Smooth Surface Clay Bar Kit", "category": "Wax & Ceramic", "cost": 14.97, "supplier": "Walmart / O'Reilly", "retail": 45, "url": ""}, {"name": "Meguiar's Ultimate Quik Detailer Spray", "category": "Wax & Ceramic", "cost": 7.48, "supplier": "Walmart", "retail": 22, "url": ""}, {"name": "Meguiar's Detailing Brush Set 28-Pc", "category": "Brushes, Towels & Tools", "cost": 15.38, "supplier": "Walmart", "retail": 46, "url": "https://www.walmart.com/ip/15351669880"}, {"name": "Chemical Guys Microfiber Towels 36-Pack", "category": "Brushes, Towels & Tools", "cost": 17.48, "supplier": "Sam's Club / Costco", "retail": 52, "url": "https://www.costco.com/p/-/100356999"}, {"name": "Meguiar's Water Magnet XL Drying Towel", "category": "Brushes, Towels & Tools", "cost": 8.97, "supplier": "Walmart", "retail": 27, "url": ""}, {"name": "Harbor Freight Drill Brush Set", "category": "Brushes, Towels & Tools", "cost": 9.97, "supplier": "Walmart / Harbor Freight", "retail": 30, "url": ""}, {"name": "Armor All Pet Hair Remover Brush", "category": "Brushes, Towels & Tools", "cost": 6.97, "supplier": "Walmart", "retail": 21, "url": ""}, {"name": "Meguiar's Foam Applicator Pads 12-Pack", "category": "Brushes, Towels & Tools", "cost": 4.97, "supplier": "Walmart", "retail": 15, "url": ""}, {"name": "Harbor Freight 5-Gallon Wash Bucket with Grit Guard", "category": "Buckets & Sprayers", "cost": 9.97, "supplier": "Walmart / Harbor Freight", "retail": 30, "url": ""}, {"name": "Harbor Freight Spray Bottles 3-Pack", "category": "Buckets & Sprayers", "cost": 5.97, "supplier": "Walmart / Dollar Tree", "retail": 18, "url": ""}, {"name": "Harbor Freight Pump Sprayer 1 Gallon", "category": "Buckets & Sprayers", "cost": 12.97, "supplier": "Harbor Freight / Walmart", "retail": 39, "url": ""}, {"name": "Harbor Freight Extreme Foaming Spray Gun (Garden Hose)", "category": "Buckets & Sprayers", "cost": 21.99, "supplier": "Harbor Freight", "retail": 66, "url": "https://www.harborfreight.com/extreme-foaming-spray-gun-57457.html"}, {"name": "Harbor Freight Pressure Washer Foam Cannon", "category": "Buckets & Sprayers", "cost": 34.99, "supplier": "Harbor Freight", "retail": 105, "url": "https://www.harborfreight.com/pressure-washer-premium-foam-cannon-58131.html"}, {"name": "BISSELL Little Green Portable Extractor", "category": "Vacuum & Extractor", "cost": 74.62, "supplier": "Walmart", "retail": 224, "url": "https://www.walmart.com/ip/BISSELL-Little-Green-Portable-Carpet-Cleaner-3369/271925562"}, {"name": "Harbor Freight 5-Gallon Shop Vacuum", "category": "Vacuum & Extractor", "cost": 39.97, "supplier": "Walmart / Harbor Freight", "retail": 120, "url": ""}, {"name": "BISSELL Vacuum Detail & Crevice Kit", "category": "Vacuum & Extractor", "cost": 9.97, "supplier": "Walmart / Harbor Freight", "retail": 30, "url": ""}, {"name": "BISSELL Carpet Shampoo Solution", "category": "Vacuum & Extractor", "cost": 8.97, "supplier": "Walmart", "retail": 27, "url": ""}, {"name": "Armor All Vent Clip Air Fresheners 4-Pack", "category": "Air Fresheners", "cost": 4.97, "supplier": "Walmart", "retail": 15, "url": ""}, {"name": "Meguiar's Whole Car Air Re-Fresher Odor Bomb", "category": "Air Fresheners", "cost": 6.97, "supplier": "Walmart / O'Reilly", "retail": 21, "url": ""}, {"name": "Armor All Hanging Air Fresheners 24-Pack", "category": "Air Fresheners", "cost": 5.97, "supplier": "Walmart", "retail": 18, "url": ""}, {"name": "Armor All Interior Detail Kit", "category": "Kits", "cost": 19.97, "supplier": "Walmart", "retail": 60, "url": ""}, {"name": "Meguiar's Wheel & Tire Kit", "category": "Kits", "cost": 17.97, "supplier": "Walmart / O'Reilly", "retail": 54, "url": ""}, {"name": "Turtle Wax Showroom Shine Kit", "category": "Kits", "cost": 39.97, "supplier": "Walmart", "retail": 120, "url": ""}, {"name": "Harbor Freight Mobile Detailer Tote Kit", "category": "Kits", "cost": 24.97, "supplier": "Walmart / Harbor Freight", "retail": 75, "url": ""}];
-http.createServer(async(req,res)=>{
+const server=http.createServer(async(req,res)=>{
  if(req.method==='OPTIONS')return send(res,200,{});
  const u=new URL(req.url,'http://x'),p=u.pathname;
  let am=p.match(/^\/assets\/([a-z0-9-]+\.(?:jpg|jpeg|png|webp|gif|svg))$/i); if(am){try{const f=fs.readFileSync(path.join(__dirname,'assets',am[1]));const e=am[1].split('.').pop().toLowerCase();const ct=e==='png'?'image/png':e==='svg'?'image/svg+xml':e==='webp'?'image/webp':e==='gif'?'image/gif':'image/jpeg';res.writeHead(200,{'Content-Type':ct});return res.end(f)}catch{}}
@@ -123,4 +173,12 @@ http.createServer(async(req,res)=>{
    return send(res,200,out);
  }
  send(res,404,{error:'not found'});
-}).listen(PORT,()=>console.log('Second Chance backend on',PORT));
+});
+const startServer=()=>server.listen(PORT,()=>console.log('Second Chance backend on',PORT));
+if(pool){
+ // Load persisted data BEFORE serving traffic, so no request ever sees a
+ // half-empty db. If Postgres is unreachable, log it and start anyway with
+ // the local defaults/data.json data — never crash-loop the service.
+ const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timed out after '+ms+'ms')),ms))]);
+ withTimeout(loadFromPg(),20000).then(startServer).catch(e=>{console.error('Postgres load failed, starting with local data:',e.message);startServer()});
+}else startServer();
