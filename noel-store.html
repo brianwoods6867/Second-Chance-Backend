@@ -145,6 +145,23 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
 .brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px}
 .brief h3,.books h3{margin:0 0 8px}
 .brief p{margin:6px 0}
+.brief .btn{padding:9px 14px;min-height:40px;font-size:.92rem;margin:2px 4px 2px 0}
+.brief .alert{color:#c0392b;font-weight:700}
+.flow-steps{display:grid;gap:10px;margin-bottom:14px}
+.flow-steps .fstep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.flow-steps .fstep h3{font-size:1.35rem;margin:0 0 4px}
+.flow-steps .fstep p{color:var(--muted);margin:0}
+.tracker h4{margin:12px 0 4px;font-size:1.05rem}
+.steps{list-style:none;margin:6px 0;padding:0}
+.steps li{border-left:3px solid var(--brand);padding:2px 0 8px 10px;color:var(--muted)}
+.steps li.problem{border-left-color:#c0392b;color:#c0392b}
+.step-none{color:var(--muted);margin:6px 0}
+.step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.step-actions .btn{margin-top:0;padding:9px 14px;min-height:40px;font-size:.92rem}
+.step-done{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--good);background:var(--surface2)}
+.prep{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.prep h3{margin:0 0 8px}
+.prep p{white-space:pre-line;margin:6px 0}
 .books{margin-top:22px}
 .books .pot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .books table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0 10px}
@@ -186,16 +203,22 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
 
   <section id="how">
     <div class="section-head">
-      <div><h2>How this store works</h2><p>One store, two kinds of shoppers — and an AI manager running the storefront day to day.</p></div>
+      <div><h2>How this store works</h2><p>No contract, no surprises. You shop online, see the price, accept the total, and send the payment — then we order your items the same day. Every order is recorded start to finish for quality control.</p></div>
+    </div>
+    <div class="flow-steps">
+      <div class="fstep"><h3>1. Look online and see your price</h3><p>Every item shows its price, and your basket shows your full total — fees included, nothing hidden. There is no premium to pay to get premium service: premium service is the standard here, for everyone, at the standard fees in the total you see.</p></div>
+      <div class="fstep"><h3>2. Tell us what you want, accept the total, send the payment</h3><p>Place your order with what you want, check the total, and send the payment by Venmo (the basket shows you how). Nothing is charged on this page — you send the money yourself, and we move the moment it lands.</p></div>
+      <div class="fstep"><h3>3. We order your items the same day</h3><p>Once your money lands, your items are ordered from our suppliers that same day, with your address as the shipping address — they ship straight to you. Local orders are delivered the same day by Second Chance Delivery. For shipped items, the supplier sets the delivery timing — we do not promise a delivery date on those; same-day is for local delivery only.</p></div>
+      <div class="fstep"><h3>4. Recorded start to finish</h3><p>Every order is written down at each step — order placed, payment confirmed, supplier order placed, shipped, delivered — for quality control, so any order can be checked end to end.</p></div>
     </div>
     <div class="model-grid">
       <div class="audience">
         <h3>🚗 Drivers &amp; detailers</h3>
-        <p>You bring your own gear. The products we supply for your delivery work come <strong>at our cost — no markup, nothing added</strong>. Flip the driver pricing switch below, build your basket, and your order lands on the board flagged as a driver order. Noel verifies you are a driver and confirms before filling it at cost.</p>
+        <p>You bring your own gear. The products we supply for your delivery work come <strong>at our cost — no markup, nothing added</strong>. Flip the driver pricing switch below, build your basket, and your order lands on the board flagged as a driver order. Noel verifies you are a driver, you send the payment at cost, and your items are ordered the same day — same recording, same quality control.</p>
       </div>
       <div class="audience">
         <h3>🛒 Everyone else</h3>
-        <p>Same products, same delivery — at the regular store prices. Order right here and Noel confirms your total and how to pay before he fills anything. Nothing is charged on this page.</p>
+        <p>Same products, same premium service — at the regular store prices. You see your full total up front, accept it, and send the payment; once it lands, we order your items the same day — shipped straight to your address, or delivered locally the same day by Second Chance Delivery.</p>
       </div>
     </div>
     <div class="panel driver-switch">
@@ -227,7 +250,7 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
         <button class="btn accent" id="aiAsk" type="button">Ask the manager</button>
       </div>
       <div id="aiPicks"></div>
-      <p class="ai-honest">Straight talk: the AI manager runs this storefront — questions, recommendations and baskets. When you place an order it goes to Noel's private owner board, and <strong>Noel confirms your total and how to pay before filling it. Nothing is charged on this page</strong>, and the manager does not send emails or take payments.</p>
+      <p class="ai-honest">Straight talk: the AI manager runs this storefront — questions, recommendations and baskets. When you place an order it goes to Noel's private owner board. <strong>You see your full total up front, accept it, and send the payment by Venmo yourself — nothing is charged on this page.</strong> Once your payment lands, your items are ordered the same day, and every step is recorded for quality control. The manager does not send emails or take payments.</p>
     </div>
   </section>
 
@@ -262,7 +285,7 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
 
   <section id="basket">
     <div class="section-head">
-      <div><h2>Your basket</h2><p>Send the order to Noel — it lands on his private owner board by itself. He confirms the total and how to pay before he fills it — nothing is charged on this page.</p></div>
+      <div><h2>Your basket</h2><p>Send the order to Noel — it lands on his private owner board by itself. Check your total, accept it, then send the payment by Venmo below. Once your money lands, we order your items the same day — nothing is charged on this page.</p></div>
     </div>
     <div class="panel">
       <div id="cartLines"><p class="empty">Your basket is empty. Add some supplies above.</p></div>
@@ -280,7 +303,7 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
           <legend>How should this order get to you?</legend>
           <label><input type="radio" name="fulfill" value="local" checked><span><strong>Local delivery — Second Chance Delivery.</strong> Brian's own delivery service runs these orders out locally.</span></label>
           <label><input type="radio" name="fulfill" value="ship"><span><strong>Ship it — UPS / FedEx / other carriers.</strong> For orders beyond local delivery.</span></label>
-          <p>Shipping cost is confirmed by Noel before you pay — nothing is charged on this page.</p>
+          <p>The total you see is the total you accept — fees included, nothing hidden, and nothing is charged on this page. You send the payment by Venmo below, and your items are ordered the same day it lands. Local delivery is same-day; the supplier sets the timing on shipped orders.</p>
         </fieldset>
         <p class="msg" id="msg" role="status"></p>
         <div class="form-actions">
@@ -289,10 +312,10 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
         </div>
       </form>
       <div style="background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px">
-        <h3 style="margin:0 0 8px">How you pay — after Noel confirms</h3>
-        <p style="color:var(--muted);margin:0">Place your order above first. <strong>Nothing is charged on this page.</strong> Noel confirms your total with you, and only then do you pay — by Venmo to Brian's business profile (Brian collects payment for Noel's Store):</p>
+        <h3 style="margin:0 0 8px">How you pay — after you place your order</h3>
+        <p style="color:var(--muted);margin:0">Place your order above first. <strong>Nothing is charged on this page.</strong> Then send the payment for the total you accepted — by Venmo to Brian's business profile (Brian collects payment for Noel's Store):</p>
         <p style="font-size:1.35rem;font-weight:800;color:var(--brand);margin:10px 0 4px">@Brian-Woods-504</p>
-        <p style="color:var(--muted);font-size:.93rem;margin:0 0 12px">Search that exact handle in the Venmo app, or tap the button below. Put your name and “Noel's Store order” in the payment note so your payment matches your order. Never pay before Noel has confirmed your total.</p>
+        <p style="color:var(--muted);font-size:.93rem;margin:0 0 12px">Search that exact handle in the Venmo app, or tap the button below. Put your name and “Noel's Store order” in the payment note so your payment matches your order. Once your payment lands, we order your items the same day — and every step of your order is recorded, start to finish, for quality control.</p>
         <a class="btn accent" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Open Venmo — @Brian-Woods-504</a>
         <p style="color:var(--muted);font-size:.85rem;margin:8px 0 0">Opens Venmo in a new tab.</p>
       </div>
@@ -301,7 +324,7 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
 
   <section id="owner">
     <div class="section-head">
-      <div><h2>Noel's order board</h2><p>Private — locked behind the owner code. Orders sent from this page land here by themselves, phone-to-phone. Customer names and phone numbers are never shown to visitors. Orders flagged DRIVER ORDER in their notes were priced at cost — verify the driver before filling those.</p></div>
+      <div><h2>Noel's order board</h2><p>Private — locked behind the owner code. Orders sent from this page land here by themselves, phone-to-phone. Customer names and phone numbers are never shown to visitors. Orders flagged DRIVER ORDER in their notes were priced at cost — verify the driver before filling those. Work each order through its steps — payment confirmed, supplier order placed, shipped, delivered — every step is recorded with its time, and that record is the quality-control trail for the order.</p></div>
     </div>
     <div class="owner">
       <div class="big-count"><b id="toFill">🔒</b>orders still to fill</div>
@@ -315,6 +338,7 @@ fieldset.fulfill p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
         <p class="msg" id="boardStatus" role="status">Locked — enter the owner code above to load live orders.</p>
         <div id="orders"></div>
         <div id="assistantBrief"></div>
+        <div id="supplierPrep"></div>
         <div id="books"></div>
       </div>
     </div>
@@ -943,7 +967,18 @@ function liveFetch(path,opts){
   return fetch(LIVE_API+path,opts);
 }
 function pingLive(){setLiveBanner('waking');liveFetch('/health').then(function(res){if(!res.ok)throw new Error('bad');setLiveBanner('live',liveUnlocked?liveOrders.length:null)}).catch(function(){setLiveBanner('error')});}
-function isFilled(o){return o&&(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered/i.test(String(o.status||'')));}
+function isFilled(o){if(!o)return false;if(o.filled===true||o.pickedUp===true||/filled|done|complete|picked|delivered/i.test(String(o.status||'')))return true;return hasStep(o,'delivered');}
+/* ---------- order step log — the start-to-finish quality-control record ----------
+   Steps are recorded on the server (POST /api/orders/:id/step) with timestamps:
+   payment_confirmed → supplier_order_placed → shipped → delivered, plus problem. */
+var STEP_FLOW=[['payment_confirmed','Payment confirmed'],['supplier_order_placed','Supplier order placed'],['shipped','Shipped'],['delivered','Delivered']];
+var STEP_LABELS={payment_confirmed:'Payment confirmed',supplier_order_placed:'Supplier order placed',shipped:'Shipped',delivered:'Delivered',problem:'Problem'};
+function stepLabel(s){return STEP_LABELS[s]||String(s||'');}
+function orderSteps(o){return (o&&Array.isArray(o.steps))?o.steps:[];}
+function hasStep(o,step){var st=orderSteps(o);for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)return true;return false;}
+function lastStep(o,step){var st=orderSteps(o),r=null;for(var i=0;i<st.length;i++)if(st[i]&&st[i].step===step)r=st[i];return r;}
+function fmtWhen(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return String(t);return d.toLocaleString();}
+function orderIdOf(o){return o&&(o.id||o._id||o.orderId);}
 function itemsText(items){
   if(typeof items==='string'){try{items=JSON.parse(items)}catch(e){return items}}
   if(items&&items.length!==undefined&&typeof items!=='string'){
@@ -971,7 +1006,9 @@ function renderOrders(){
       +(o.phone?'\nPhone: '+esc(o.phone):'')
       +(o.address?'\nAddress: '+esc(o.address):'')+(o.notes?'\nNotes: '+esc(o.notes):'')
       +(whenTxt?'\n'+esc(whenTxt):'')+'</p>'
-      +(filled?'<strong>Filled ✓</strong>':'<button class="btn" data-markfilled="'+i+'">Mark filled ✓</button>')
+      +(filled?'<strong>Filled ✓</strong>':'')
+      +stepsHtml(o)
+      +stepButtons(o,i)
       +'</article>';
   }).join('');
 }
@@ -987,7 +1024,7 @@ function loadLiveOrders(manual){
   }).then(function(data){
     var all=(data&&data.orders)||data||[];liveOrders=[];
     for(var j=0;j<all.length;j++){if(all[j]&&String(all[j].store||'').toLowerCase()===STORE)liveOrders.push(all[j]);}
-    liveOrders.reverse();liveUnlocked=true;setLiveBanner('live',liveOrders.length);renderOrders();
+    liveOrders.reverse();liveUnlocked=true;setLiveBanner('live',liveOrders.length);renderOrders();fetchSuppliers();
     var open=liveOrders.filter(function(o){return !isFilled(o)}).length;
     st.textContent=liveOrders.length?liveOrders.length+' on the board, '+open+' still to fill — newest first. Confirm payment landed before you fill an order.':"No live orders yet — the board is connected and ready.";
     st.className='msg ok';
@@ -1009,6 +1046,55 @@ function markFilled(i,btn){
   .then(function(res){if(!res.ok)throw new Error('bad');loadLiveOrders(false);})
   .catch(function(){btn.disabled=false;btn.textContent='Mark filled ✓';
     $('boardStatus').textContent="Couldn't save that — the server may be waking up. Tap Refresh in a minute.";});
+}
+function stepsHtml(o){
+  var st=orderSteps(o);
+  var hist=st.length?'<ul class="steps">'+st.map(function(s){
+    return '<li'+(s.step==='problem'?' class="problem"':'')+'><strong>'+esc(stepLabel(s.step))+'</strong>'+(s.note?' — '+esc(s.note):'')+(s.at?'<br><small>'+esc(fmtWhen(s.at))+'</small>':'')+'</li>';
+  }).join('')+'</ul>':'<p class="step-none">No steps recorded yet — this order has no quality-control record yet.</p>';
+  return '<div class="tracker"><h4>Order steps — quality-control record</h4>'+hist+'</div>';
+}
+function stepButtons(o,i){
+  var prob='<button class="btn ghost" type="button" data-stepbtn="'+i+':problem">⚠ Flag a problem</button>';
+  if(isFilled(o))return '<div class="step-actions">'+prob+'</div>';
+  var btns=STEP_FLOW.map(function(pair){
+    var rec=lastStep(o,pair[0]);
+    if(rec)return '<span class="step-done">✓ '+pair[1]+(rec.at?' · '+esc(fmtWhen(rec.at)):'')+'</span>';
+    return '<button class="btn" type="button" data-stepbtn="'+i+':'+pair[0]+'">'+pair[1]+'</button>';
+  }).join('');
+  return '<div class="step-actions">'+btns+prob+'</div>';
+}
+function markStep(i,step,btn){
+  var o=liveOrders[i],id=orderIdOf(o);
+  if(!id){$('boardStatus').textContent='No server id on that one — tap Refresh.';return;}
+  var note='';
+  if(step==='supplier_order_placed'){
+    var sup=window.prompt('Supplier name — who did you order from? (Walmart, O\u2019Reilly Auto Parts, Harbor Freight, The Clean Garage, Sam\u2019s/Costco\u2026)');
+    if(sup===null)return;
+    var ref=window.prompt('Supplier order number / confirmation ref:');
+    if(ref===null)return;
+    note=(sup||'').trim()+(ref&&ref.trim()?' — order #'+ref.trim():'');
+    if(!note)note='Supplier order placed';
+  }else if(step==='problem'){
+    var prob=window.prompt('What went wrong with this order?');
+    if(prob===null)return;
+    note=(prob||'').trim()||'Problem flagged';
+  }
+  if(btn){btn.disabled=true;btn.textContent='Saving\u2026';}
+  liveFetch('/api/orders/'+encodeURIComponent(id)+'/step',
+    {method:'POST',headers:{'Content-Type':'application/json','X-Owner-Code':ownerCodeValue},body:JSON.stringify({step:step,note:note})})
+  .then(function(res){if(!res.ok)throw new Error('bad');return res.json();})
+  .then(function(data){
+    if(data&&data.order)liveOrders[i]=data.order;
+    renderOrders();
+    $('boardStatus').textContent='Recorded: '+stepLabel(step)+' — '+(o.customer||o.name||'that order')+'.';
+    $('boardStatus').className='msg ok';
+  })
+  .catch(function(){
+    if(btn){btn.disabled=false;btn.textContent=stepLabel(step);}
+    $('boardStatus').textContent='Couldn\u2019t record that step — the server may be waking up. Tap Refresh and try again.';
+    $('boardStatus').className='msg';
+  });
 }
 function copyBoard(){
   if(!liveUnlocked){$('boardStatus').textContent='Unlock the board first.';return;}
@@ -1054,6 +1140,9 @@ document.addEventListener('click',function(e){
   if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];renderCart();}
   if(t.dataset.cat){activeCat=t.dataset.cat;renderChips();renderGrid();}
   if(t.dataset.markfilled!==undefined&&t.dataset.markfilled!==''){markFilled(+t.dataset.markfilled,t);}
+  if(t.dataset.stepbtn){var sp=t.dataset.stepbtn.split(':');markStep(+sp[0],sp[1],t);}
+  if(t.dataset.prep!==undefined&&t.dataset.prep!==''){prepareSupplierOrder(+t.dataset.prep);}
+  if(t.dataset.copyprep){copyPrep();}
   var shelf=t.closest?t.closest('[data-shelf]'):null;
   if(shelf){activeCat=shelf.dataset.shelf;renderChips();renderGrid();}
 });
@@ -1076,7 +1165,7 @@ $('orderForm').addEventListener('submit',function(e){
   .then(function(){
     clearTimeout(slow);setLiveBanner('live',liveUnlocked?liveOrders.length:null);
     cart={};renderCart();e.target.reset();
-    $('msg').textContent='✓ Order sent, '+d.name+' — it is on Noel\u2019s private owner board. He will confirm the total and payment with you at '+d.phone+' before anything is charged. Thank you!';
+    $('msg').textContent='✓ Order sent, '+d.name+' — it is on Noel\u2019s private owner board. Next step: send the payment for your total by Venmo (see \u201cHow you pay\u201d in the basket) — once it lands, we order your items the same day. Thank you!';
     $('msg').className='msg ok';
     if(ownerCodeValue&&liveUnlocked)loadLiveOrders(false);
   })
@@ -1134,8 +1223,10 @@ function orderItemsList(o){
 function orderInfo(o){
   var items=orderItemsList(o), notes=String((o&&o.notes)||'');
   var inf={customer:(o&&(o.customer||o.name))||'Customer',total:round2(Number(o&&o.total)||0),
-    driver:/DRIVER ORDER/i.test(notes),cost:null,margin:null,matched:false,
+    driver:/DRIVER ORDER/i.test(notes),cost:null,margin:null,matched:false,supplierRef:'',
     when:(o&&(o.createdAt||o.created_at||o.date||o.time))||''};
+  var supSt=orderSteps(o);
+  for(var sj=0;sj<supSt.length;sj++){if(supSt[sj]&&supSt[sj].step==='supplier_order_placed'&&supSt[sj].note)inf.supplierRef=supSt[sj].note;}
   if(items){
     var costSum=0, allMatched=true, allAtCost=items.length>0;
     for(var i=0;i<items.length;i++){
@@ -1191,14 +1282,29 @@ function renderAssistant(){
     if(whenTxt==='Invalid Date')whenTxt='';
     oldestTxt='The oldest waiting order'+(whenTxt?' came in '+whenTxt:'')+(age?' — it has been waiting about '+age+'.':'.');
   }
+  var problems=[], paidNotOrdered=[], prepList=[];
+  for(var k=0;k<liveOrders.length;k++){
+    var oo=liveOrders[k];
+    if(isFilled(oo))continue;
+    var prob=lastStep(oo,'problem');
+    if(prob)problems.push({customer:books.rows[k].customer,note:prob.note||''});
+    if(hasStep(oo,'payment_confirmed')&&!hasStep(oo,'supplier_order_placed'))paidNotOrdered.push({customer:books.rows[k].customer});
+    if(!hasStep(oo,'supplier_order_placed'))prepList.push({i:k,customer:books.rows[k].customer});
+  }
+  var probHtml=problems.length?'<p class="alert">⚠ '+problems.length+(problems.length===1?' order is':' orders are')+' flagged with a problem — look at '+(problems.length===1?'it':'these')+' first: '+problems.map(function(p){return esc(p.customer)+(p.note?' ('+esc(p.note)+')':'');}).join('; ')+'</p>':'';
+  var paidHtml=paidNotOrdered.length?'<p><strong>Paid but not yet ordered from a supplier:</strong> '+paidNotOrdered.length+(paidNotOrdered.length===1?' order':' orders')+' — '+paidNotOrdered.map(function(p){return esc(p.customer);}).join(', ')+'. The money has landed; the supplier order still needs placing.</p>':'';
+  var prepHtml=prepList.length?'<p><strong>Prepare a supplier order</strong> — the AI builds the ready-to-place summary below. You place the order with it, then record the supplier and their order number on the order card.</p><p>'+prepList.map(function(p){return '<button class="btn" type="button" data-prep="'+p.i+'">Prepare supplier order — '+esc(p.customer)+'</button>';}).join('')+'</p>':'';
   briefEl.innerHTML='<div class="brief"><h3>Assistant brief</h3>'
+    +probHtml
+    +paidHtml
     +'<p>'+waiting.length+(waiting.length===1?' order is':' orders are')+' waiting to fill. '
     +drvWaiting.length+' of those '+(drvWaiting.length===1?'is a driver order':'are driver orders')+' waiting on verification. '+oldestTxt+'</p>'
     +'<p>Store money waiting: '+money(storeWaitTotal)+' in public orders still to fill.</p>'
-    +'<p>Driver orders (at cost, pass-through): '+money(drvWaitTotal)+' still to fill across '+drvWaiting.length+(drvWaiting.length===1?' order':' orders')+'.</p></div>';
+    +'<p>Driver orders (at cost, pass-through): '+money(drvWaitTotal)+' still to fill across '+drvWaiting.length+(drvWaiting.length===1?' order':' orders')+'.</p>'
+    +prepHtml+'</div>';
   function potRows(driver){
     return books.rows.filter(function(r){return r.driver===driver;}).map(function(r){
-      return '<tr><td>'+esc(r.customer)+'</td><td>'+(r.driver?'Driver — at cost':'Public')+'</td>'
+      return '<tr><td>'+esc(r.customer)+(r.supplierRef?'<br><small>Supplier order: '+esc(r.supplierRef)+'</small>':'')+'</td><td>'+(r.driver?'Driver — at cost':'Public')+'</td>'
         +'<td class="num">'+money(r.total)+'</td><td class="num">'+(r.matched?money(r.cost):'—')+'</td>'
         +'<td class="num">'+(r.matched?money(r.margin):'—')+'</td></tr>';
     }).join('');
@@ -1221,6 +1327,66 @@ function renderAssistant(){
     +(books.unmatched?'<p class="note">'+books.unmatched+(books.unmatched===1?' order':' orders')+' had items that could not be matched to the catalog — cost shows — and '+(books.unmatched===1?'it is':'they are')+' left out of the cost and margin totals.</p>':'')
     +'</div>';
 }
+/* ---------- Prepare supplier order (AI prepares; the owner places it) ----------
+   Builds a ready-to-place summary from the order + catalog: items, quantities,
+   catalog cost each, the cheapest known supplier source where the reference
+   supplier list names one (Terry's supplier set, fetched with the owner code),
+   the total to charge, and the customer's address as the ship-to. The page does
+   NOT place supplier orders or charge any account — the owner places the order
+   with this summary and records the supplier + order number on the board. */
+var terrySuppliers=null, lastPrepText='';
+function fetchSuppliers(){
+  if(terrySuppliers!==null)return;
+  terrySuppliers=[];
+  liveFetch('/api/suppliers/terry',{headers:{'X-Owner-Code':ownerCodeValue}}).then(function(res){if(!res.ok)throw new Error('bad');return res.json();})
+  .then(function(data){terrySuppliers=(data&&data.suppliers)||[];if(liveUnlocked)renderAssistant();})
+  .catch(function(){terrySuppliers=[];});
+}
+function tokensOf(s){return normName(s).split(' ').filter(function(w){return w.length>2;});}
+function supplierMatch(productName){
+  if(!terrySuppliers||!terrySuppliers.length)return null;
+  var it=tokensOf(productName), best=null, bestScore=0;
+  for(var i=0;i<terrySuppliers.length;i++){
+    var s=terrySuppliers[i], st=tokensOf(s.name), score=0;
+    for(var j=0;j<it.length;j++)if(st.indexOf(it[j])>-1)score++;
+    if(score>bestScore||(score===bestScore&&score>0&&best&&Number(s.cost)<Number(best.cost))){best=s;bestScore=score;}
+  }
+  return bestScore>=2?best:null;
+}
+function prepareSupplierOrder(i){
+  var o=liveOrders[i]; if(!o)return;
+  var box=$('supplierPrep'); if(!box)return;
+  var items=orderItemsList(o), lines=[], total=0, unmatched=0;
+  if(items&&items.length){
+    items.forEach(function(it){
+      if(typeof it==='string'||!it){unmatched++;return;}
+      var p=matchProduct(it), qty=it.qty||1, nm=String(it.name||it.title||'Item');
+      if(!p){unmatched++;lines.push('\u2022 '+qty+' \u00d7 '+nm+' \u2014 cost not in catalog (check before ordering) \u2014 source: owner\u2019s pick');return;}
+      total=round2(total+p.cost*qty);
+      var sm=supplierMatch(p.name);
+      var src=sm?('cheapest known source: '+sm.supplier+' ('+sm.name+', '+money(Number(sm.cost)||0)+')'):'source: owner\u2019s pick';
+      lines.push('\u2022 '+qty+' \u00d7 '+p.name+' ('+p.size+') \u2014 cost '+money(p.cost)+' each \u2014 '+src);
+    });
+  }else{
+    lines.push('\u2022 (Item list not readable on this order \u2014 check the order card above.)');
+  }
+  var addr=String(o.address||'').trim();
+  lastPrepText='SUPPLIER ORDER \u2014 READY TO PLACE\n'
+    +'Customer: '+((o.customer||o.name)||'Customer')+(o.phone?' \u00b7 '+o.phone:'')+'\n'
+    +'Ship to: '+(addr||'No address on this order \u2014 get it from the customer before ordering')+'\n'
+    +lines.join('\n')+'\n'
+    +'Total to charge: '+money(total)+' (at catalog cost)'
+    +(unmatched?'\nNote: '+unmatched+' item(s) could not be matched to the catalog \u2014 price those before ordering.':'')
+    +'\nThe AI prepared this summary. The owner places the supplier order with it and records the supplier and order number on the board. This page does not place supplier orders or charge any account by itself.';
+  box.innerHTML='<div class="prep"><h3>Supplier order \u2014 ready to place</h3><p>'+esc(lastPrepText)+'</p><p><button class="btn ghost" type="button" data-copyprep="1">Copy this summary</button></p></div>';
+  if(box.scrollIntoView)box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function copyPrep(){
+  if(!lastPrepText)return;
+  function done(){$('boardStatus').textContent='Supplier order summary copied.';$('boardStatus').className='msg ok';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastPrepText).then(done,function(){$('boardStatus').textContent=lastPrepText;});}
+  else $('boardStatus').textContent=lastPrepText;
+}
 function renderDriverState(){
   var b=$('driverToggle');if(!b)return;
   b.setAttribute('aria-pressed',driverMode?'true':'false');
@@ -1235,7 +1401,8 @@ renderKits();renderChips();renderGrid();renderCart();renderDriverState();renderO
 <script>
 /* ---------- AI Store Manager — runs the storefront: greets, answers, recommends, builds baskets.
    Honest scope: it works right here on this page from the real product list. Orders go to Noel's
-   owner board; Noel confirms the total and payment before filling. It sends no emails and takes no payments. */
+   owner board; the customer sees the total, accepts it and sends the payment, and the items are
+   ordered the same day the money lands. It sends no emails and takes no payments. */
 var aiPicks=[];
 function aiSay(html){
   var log=$('aiLog');if(!log)return;
@@ -1260,7 +1427,7 @@ function aiShowPicks(ids,intro){
   if(b)b.addEventListener('click',function(){
     aiPicks.forEach(function(id){cart[id]=(cart[id]||0)+1;});
     renderCart();
-    aiSay('<p>Done — those are in your basket now. When you are ready, fill in your name and phone in the basket and tap <strong>Place order</strong>. It lands on Noel\u2019s owner board, and he confirms your total and how to pay before filling it — nothing is charged on this page.</p>');
+    aiSay('<p>Done — those are in your basket now. When you are ready, fill in your name and phone in the basket and tap <strong>Place order</strong>. It lands on Noel\u2019s owner board. You send the payment for your total by Venmo, and once it lands we order your items the same day — nothing is charged on this page.</p>');
   });
   $('aiPicks').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1280,7 +1447,7 @@ function aiAnswer(raw){
     return;
   }
   if(has('pay','payment','order','deliver','ship','checkout','buy how','how do i')){
-    aiSay('<p><strong>How ordering works:</strong> add what you need to the basket, put your name and phone on the order, and tap Place order. It lands on Noel\u2019s private owner board by itself.</p><p>Noel then confirms your total and how to pay with you before he fills anything — <strong>nothing is charged on this page</strong>. I can build the basket for you; I don\u2019t take payments or send messages myself.</p>');
+    aiSay('<p><strong>How ordering works:</strong> add what you need to the basket, put your name and phone on the order, and tap Place order. It lands on Noel\u2019s private owner board by itself, and you see your full total up front — fees included, nothing hidden, no premium to pay for premium service.</p><p>Then you accept the total and send the payment by Venmo. Once your money lands, your items are ordered from our suppliers the same day, shipped straight to your address — or delivered the same day locally by Second Chance Delivery. Shipped items arrive on the supplier\u2019s timing; same-day is local delivery only. Every step is recorded for quality control. <strong>Nothing is charged on this page</strong> — you send the payment yourself. I can build the basket for you; I don\u2019t take payments or send messages myself.</p>');
     return;
   }
   if(has('full detail','whole car','complete detail','everything','full-detail')){
@@ -1359,7 +1526,7 @@ $('aiInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preven
 $('aiChips').addEventListener('click',function(e){
   var t=e.target;if(t&&t.dataset&&t.dataset.aiq)aiAnswer(t.dataset.aiq);
 });
-aiSay('<p>👋 <strong>Welcome to Noel\u2019s Store — I\u2019m the AI store manager.</strong> I run this storefront: ask me about any supply, tell me the job you\u2019re doing, and I\u2019ll recommend the right products and build your basket. Drivers — ask me about driver pricing and I\u2019ll explain the at-cost deal. When you place an order it goes to Noel\u2019s board, and Noel confirms the total and payment before filling it.</p>');
+aiSay('<p>👋 <strong>Welcome to Noel\u2019s Store — I\u2019m the AI store manager.</strong> I run this storefront: ask me about any supply, tell me the job you\u2019re doing, and I\u2019ll recommend the right products and build your basket. Drivers — ask me about driver pricing and I\u2019ll explain the at-cost deal. When you place an order it goes to Noel\u2019s board — you see your total, send the payment, and your items are ordered the same day your money lands.</p>');
 </script>
 </body>
 </html>
