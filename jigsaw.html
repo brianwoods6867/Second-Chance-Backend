@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Second Chance Jigsaw</title>
+    <style>
+      :root{
+        --green-900:#0b3d2e;
+        --green-800:#0d4a37;
+        --green-700:#0e7a3e;
+        --green-500:#17a34a;
+        --gold:#f2b134;
+        --gold-soft:#ffd97a;
+        --cream:#fff8ec;
+        --ink:#17352a;
+        --paper:#fdf3dd;
+        --line:#d9c9a3;
+        --danger:#e2574c;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(1200px 500px at 50% -120px, #14604a 0%, rgba(20,96,74,0) 60%),
+          linear-gradient(180deg, var(--green-800) 0%, var(--green-900) 340px, var(--green-900) 100%);
+        color: var(--cream);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, input { min-height: 2.75rem; }
+      .wrap { max-width: 620px; margin: 0 auto; padding: 0 14px 28px; }
+
+      header { text-align: center; padding: 22px 10px 6px; }
+      header h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.9rem, 7vw, 2.7rem);
+        margin: 0;
+        letter-spacing: .01em;
+        color: var(--cream);
+        text-shadow: 0 2px 0 rgba(0,0,0,.25);
+      }
+      header h1 .gold { color: var(--gold); }
+      .founder { margin: 6px 0 0; font-size: .95rem; color: var(--gold-soft); letter-spacing: .02em; }
+      .badge {
+        display: inline-block; margin-top: 10px; padding: 6px 14px;
+        border: 1.5px solid var(--gold); border-radius: 999px;
+        color: var(--gold-soft); font-weight: 700; font-size: .85rem;
+        background: rgba(242,177,52,.12);
+      }
+      .hidden { display: none !important; }
+
+      .hud {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        margin: 14px 0 10px;
+      }
+      .hud > div {
+        background: rgba(255,248,236,.07);
+        border: 1px solid rgba(255,217,122,.35);
+        border-radius: 12px; padding: 8px 4px; text-align: center;
+      }
+      .hud .lab { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-soft); }
+      .hud .val { display: block; font-size: 1.12rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .hud .val.low { color: #ff9d94; }
+
+      #nowPlaying { text-align: center; margin: 2px 0 10px; font-size: .95rem; color: var(--cream); opacity: .92; }
+      #nowPlaying strong { color: var(--gold-soft); }
+
+      #stageWrap {
+        position: relative; border-radius: 16px; overflow: hidden;
+        border: 2px solid rgba(242,177,52,.55);
+        box-shadow: 0 14px 34px rgba(0,0,0,.4);
+        background: #0a3527;
+      }
+      #stage { display: block; width: 100%; height: auto; touch-action: none; }
+
+      .overlay {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: rgba(6, 32, 23, .72); padding: 18px; z-index: 5;
+      }
+      .overlay-card {
+        background: var(--cream); color: var(--ink); border-radius: 18px;
+        padding: 22px 20px; max-width: 400px; width: 100%; text-align: center;
+        border: 3px solid var(--gold); position: relative; overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      }
+      .overlay-card h2 { font-family: Georgia, serif; margin: 0 0 6px; font-size: 1.55rem; color: var(--green-900); }
+      .overlay-card p { margin: 6px 0; line-height: 1.45; }
+      .stars { font-size: 2rem; color: var(--gold); letter-spacing: .18em; text-shadow: 0 1px 0 #b97e12; min-height: 0; }
+      .stars .dim { color: #d8cba6; text-shadow: none; }
+      .overlay-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+      .confetti { position: absolute; top: -24px; color: var(--gold); font-size: 1.05rem; animation: fall linear forwards; pointer-events: none; }
+      @keyframes fall { to { transform: translateY(340px) rotate(300deg); opacity: .15; } }
+      @media (prefers-reduced-motion: reduce) { .confetti { animation: none; display: none; } }
+
+      .controls { display: flex; gap: 10px; margin: 14px 0 6px; flex-wrap: wrap; }
+      .controls button { flex: 1 1 30%; }
+      button {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 12px;
+        border: 2px solid transparent; padding: 10px 14px;
+      }
+      .btn-gold { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #4a2f00; border-color: #c98f16; }
+      .btn-green { background: var(--green-700); color: #fff; border-color: #0a5c2f; }
+      .btn-ghost { background: rgba(255,248,236,.08); color: var(--cream); border-color: rgba(255,217,122,.5); }
+      .btn-ghost[aria-pressed="true"] { background: rgba(242,177,52,.22); border-color: var(--gold); color: var(--gold-soft); }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      button:active { transform: translateY(1px); }
+
+      .daily-line { text-align: center; margin: 8px 0 0; font-size: .92rem; color: var(--gold-soft); min-height: 1.2em; }
+      .howto { text-align: center; font-size: .88rem; opacity: .85; margin: 8px 4px 0; line-height: 1.45; }
+
+      section.block { margin-top: 26px; }
+      section.block > h2 {
+        font-family: Georgia, serif; font-size: 1.25rem; margin: 0 0 10px; color: var(--cream);
+        border-bottom: 2px solid rgba(242,177,52,.4); padding-bottom: 6px;
+      }
+      .pic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .pic {
+        background: rgba(255,248,236,.06); border: 2px solid rgba(255,217,122,.25);
+        border-radius: 14px; padding: 8px; cursor: pointer; text-align: center; color: var(--cream);
+      }
+      .pic canvas { width: 100%; height: auto; display: block; border-radius: 9px; }
+      .pic .pname { display: block; margin-top: 7px; font-size: .82rem; font-weight: 700; line-height: 1.25; }
+      .pic .ptag { display: block; font-size: .7rem; margin-top: 2px; color: var(--gold-soft); }
+      .pic.sel { border-color: var(--gold); background: rgba(242,177,52,.16); }
+      .pic.locked canvas { filter: grayscale(.55) brightness(.75); }
+      .pic.locked .ptag { color: var(--gold); }
+
+      .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+      .seg button { flex: 1 1 22%; background: rgba(255,248,236,.08); color: var(--cream); border-color: rgba(255,217,122,.35); }
+      .seg button.sel { background: var(--green-500); border-color: #0d6e33; color: #fff; }
+      .seg button .sub { display: block; font-size: .7rem; font-weight: 600; opacity: .85; margin-top: 1px; }
+      .note { font-size: .88rem; opacity: .88; margin: 8px 2px 0; line-height: 1.45; min-height: 1.2em; }
+
+      .card {
+        background: var(--paper); color: var(--ink); border-radius: 18px;
+        padding: 20px 18px; margin-top: 26px; border: 2px solid var(--gold);
+        box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      }
+      .card h2 { font-family: Georgia, serif; margin: 0 0 8px; font-size: 1.35rem; color: var(--green-900); }
+      .card p { line-height: 1.5; margin: 8px 0; }
+      .card .small { font-size: .88rem; }
+      .card ul { margin: 8px 0; padding-left: 20px; line-height: 1.55; }
+      .price { font-size: 1.6rem; font-weight: 800; color: var(--green-700); }
+      .card .btn-gold, .card .btn-green { width: 100%; margin-top: 8px; }
+      a.btn-venmo {
+        display: block; text-align: center; text-decoration: none; margin-top: 10px;
+        background: #3d95ce; color: #fff; font-weight: 800; border-radius: 12px;
+        padding: 13px 14px; border: 2px solid #2b6f9c; min-height: 2.75rem;
+      }
+      .code-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .code-row input {
+        flex: 1 1 180px; font: inherit; padding: 10px 12px; border-radius: 12px;
+        border: 2px solid var(--green-700); background: #fff; color: var(--ink);
+        text-transform: uppercase;
+      }
+      .code-row button { flex: 0 0 auto; }
+      #codeMsg { min-height: 1.3em; font-weight: 700; }
+      #codeMsg.ok { color: var(--green-700); }
+      #codeMsg.err { color: var(--danger); }
+      .status-pill {
+        display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: .85rem;
+        background: #e7dcc0; color: var(--ink);
+      }
+      .status-pill.on { background: var(--green-500); color: #fff; }
+      .entries-big { font-size: 2rem; font-weight: 800; color: var(--green-700); font-variant-numeric: tabular-nums; }
+
+      footer {
+        text-align: center; padding: 30px 18px 10px; color: var(--gold-soft);
+        font-family: Georgia, serif; font-size: 1rem; line-height: 1.55;
+      }
+      footer .sig { display: block; margin-top: 4px; font-size: .92rem; color: var(--cream); opacity: .9; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Second Chance <span class="gold">Jigsaw</span></h1>
+        <p class="founder">Founded and owned by Brian J Woods</p>
+        <div id="familyBadge" class="badge hidden">Family — free forever</div>
+      </header>
+
+      <div class="hud" aria-label="Game status">
+        <div><span class="lab" id="hudTimeLab">Time</span><span class="val" id="hudTime">0:00</span></div>
+        <div><span class="lab">Placed</span><span class="val" id="hudPlaced">0 / 12</span></div>
+        <div><span class="lab">Drags</span><span class="val" id="hudDrags">0</span></div>
+        <div><span class="lab">Best</span><span class="val" id="hudBest">—</span></div>
+      </div>
+
+      <p id="nowPlaying">Pick a picture below to begin.</p>
+
+      <div id="stageWrap">
+        <canvas id="stage" width="1000" height="1220" aria-label="Jigsaw board and piece tray"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card" id="overlayCard">
+            <h2 id="ovTitle">Puzzle complete!</h2>
+            <div id="ovStars" class="stars hidden"></div>
+            <p id="ovText"></p>
+            <p id="ovSub"></p>
+            <div class="overlay-btns">
+              <button id="ovAgain" class="btn-gold">Play again</button>
+              <button id="ovClose" class="btn-green">Keep looking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnNew" class="btn-gold">New Puzzle</button>
+        <button id="btnPeek" class="btn-ghost" aria-pressed="true">Peek: On</button>
+        <button id="btnDaily" class="btn-green">Daily Challenge</button>
+      </div>
+      <p class="daily-line" id="dailyInfo"></p>
+      <p class="howto">Drag pieces from the tray up to the board. A piece snaps in with a click when it lands in the right spot — then it stays put.</p>
+
+      <section class="block">
+        <h2>Choose a picture</h2>
+        <div class="pic-grid" id="picGrid"></div>
+      </section>
+
+      <section class="block">
+        <h2>Level</h2>
+        <div class="seg" id="levelSeg">
+          <button data-level="easy" class="sel">Easy<span class="sub">12 pieces</span></button>
+          <button data-level="medium">Medium<span class="sub">24 pieces</span></button>
+          <button data-level="hard">Hard<span class="sub">48 pieces</span></button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Mode</h2>
+        <div class="seg" id="modeSeg">
+          <button data-mode="free" class="sel">Free Play<span class="sub">Relaxed</span></button>
+          <button data-mode="clock">Beat the Clock<span class="sub">Premium</span></button>
+          <button data-mode="noghost">No Ghost<span class="sub">Premium</span></button>
+          <button data-mode="speed">Speed Run<span class="sub">Premium</span></button>
+        </div>
+        <p class="note" id="modeNote">Free Play: solve at your own pace, with the faint picture guide under the board.</p>
+      </section>
+
+      <section class="card" id="premiumCard">
+        <h2>Premium Pack</h2>
+        <p><span class="price">$4.99</span> one-time — no subscription, yours forever on this device.</p>
+        <p>Premium unlocks three more pictures — <strong>Garden Path</strong>, <strong>Ocean Pier</strong>, and <strong>Church on the Hill</strong> — plus the challenge modes: Beat the Clock, No Ghost, and Speed Run.</p>
+        <p>Status: <span class="status-pill" id="premiumPill">Free version</span></p>
+        <p class="small" id="trialInfo"></p>
+        <button id="btnTrial" class="btn-green">Start free 3-day trial</button>
+        <a class="btn-venmo" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Pay $4.99 with Venmo</a>
+        <p class="small">Set your Venmo note to: <strong>&ldquo;Jigsaw Premium + your phone number&rdquo;</strong> so Brian knows where to send your code.</p>
+        <p class="small">Paying alone does not unlock the game. After your payment, Brian sends you the unlock code personally. Type it below and Premium turns on right away.</p>
+        <div class="code-row">
+          <input id="codeInput" type="text" placeholder="Enter unlock or gift code" autocomplete="off" autocapitalize="characters" aria-label="Unlock or gift code" />
+          <button id="btnCode" class="btn-gold">Apply code</button>
+        </div>
+        <p id="codeMsg" role="status"></p>
+        <p class="small">Premium members can ask Brian for a gift code to give Premium to a friend — entering a gift code unlocks Premium too.</p>
+      </section>
+
+      <section class="card" id="rewardsCard">
+        <h2>Rewards</h2>
+        <p>Your entries: <span class="entries-big" id="entryCount">0</span></p>
+        <ul>
+          <li>Finish any puzzle — <strong>1 entry</strong></li>
+          <li>Finish the Daily Challenge — <strong>1 bonus entry</strong></li>
+          <li>Unlock Premium with the buyer code — <strong>5 entries</strong> (once)</li>
+        </ul>
+        <p><strong>No purchase necessary — playing earns entries too.</strong></p>
+        <p>From time to time, Brian draws names at random from the entries and sends winners a free Premium code personally. There is no fake draw and no made-up winners — when Brian draws, real players win.</p>
+      </section>
+
+      <footer>
+        "I give God all the glory and I couldn't do it without him" — Brian J Woods, Second Chance
+      </footer>
+    </div>
+
+    <script>
+    /*__PURE_START__*/
+    'use strict';
+
+    // Seeded RNG (mulberry32) — same seed, same sequence, on every device.
+    function mulberry32(seed) {
+      var a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // FNV-1a string hash -> unsigned 32-bit integer.
+    function hashStr(str) {
+      var h = 0x811c9dc5;
+      str = String(str);
+      for (var i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return h >>> 0;
+    }
+
+    // Local calendar date as YYYY-MM-DD.
+    function dateStr(d) {
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    }
+
+    var LEVELS = {
+      easy:   { cols: 4, rows: 3, label: 'Easy' },
+      medium: { cols: 6, rows: 4, label: 'Medium' },
+      hard:   { cols: 8, rows: 6, label: 'Hard' }
+    };
+    var LEVEL_KEYS = ['easy', 'medium', 'hard'];
+
+    // Beat the Clock budgets, in seconds.
+    var CLOCK_BUDGETS = { easy: 300, medium: 720, hard: 1500 };
+    // Speed Run par times, in seconds.
+    var SPEED_PARS = { easy: 240, medium: 600, hard: 1320 };
+
+    var TRIAL_MS = 72 * 3600 * 1000;
+
+    // Edge maps for a cols x rows grid. h[r][c] is the BOTTOM edge of piece
+    // (r, c); v[r][c] is the RIGHT edge of piece (r, c). +1 = tab out of the
+    // piece, -1 = blank into the piece. Neighbours are exact complements.
+    function makeEdges(cols, rows, rng) {
+      var h = [], v = [], r, c, row;
+      for (r = 0; r < rows - 1; r++) {
+        row = [];
+        for (c = 0; c < cols; c++) row.push(rng() < 0.5 ? 1 : -1);
+        h.push(row);
+      }
+      for (r = 0; r < rows; r++) {
+        row = [];
+        for (c = 0; c < cols - 1; c++) row.push(rng() < 0.5 ? 1 : -1);
+        v.push(row);
+      }
+      return { h: h, v: v };
+    }
+
+    // The four edges of one piece; border edges are flat (0).
+    function edgesForPiece(edges, r, c, rows, cols) {
+      return {
+        top:    r === 0        ? 0 : -edges.h[r - 1][c],
+        bottom: r === rows - 1 ? 0 :  edges.h[r][c],
+        left:   c === 0        ? 0 : -edges.v[r][c - 1],
+        right:  c === cols - 1 ? 0 :  edges.v[r][c]
+      };
+    }
+
+    // Trace one edge from (x0,y0) to (x1,y1). (nx,ny) is the outward unit
+    // normal of the piece on this side; val +1 draws a tab outward, -1 a
+    // blank inward, 0 a straight line. The knob is a pair of bezier curves
+    // symmetric about the edge midpoint (t = 0.5).
+    function traceEdge(ctx, x0, y0, x1, y1, nx, ny, val, k) {
+      if (!val) { ctx.lineTo(x1, y1); return; }
+      var dx = x1 - x0, dy = y1 - y0;
+      function px(t, off) { return x0 + dx * t + nx * off * val; }
+      function py(t, off) { return y0 + dy * t + ny * off * val; }
+      ctx.lineTo(px(0.30, 0), py(0.30, 0));
+      ctx.bezierCurveTo(px(0.42, 0), py(0.42, 0), px(0.38, k * 0.72), py(0.38, k * 0.72), px(0.50, k), py(0.50, k));
+      ctx.bezierCurveTo(px(0.62, k * 0.72), py(0.62, k * 0.72), px(0.58, 0), py(0.58, 0), px(0.70, 0), py(0.70, 0));
+      ctx.lineTo(x1, y1);
+    }
+
+    // Full outline of one piece, drawn in a local box whose top-left is
+    // (0,0); the piece's cell occupies (k,k) to (k+w, k+h), leaving a k-wide
+    // margin on every side for knobs. Works on a CanvasRenderingContext2D or
+    // a Path2D (both expose the same path methods).
+    function tracePiecePath(ctx, e, w, h, k) {
+      ctx.moveTo(k, k);
+      traceEdge(ctx, k, k, k + w, k, 0, -1, e.top, k);
+      traceEdge(ctx, k + w, k, k + w, k + h, 1, 0, e.right, k);
+      traceEdge(ctx, k + w, k + h, k, k + h, 0, 1, e.bottom, k);
+      traceEdge(ctx, k, k + h, k, k, -1, 0, e.left, k);
+      ctx.closePath();
+    }
+
+    // A drop counts as a snap when the piece's cell corner lands within the
+    // threshold of its home corner.
+    function snapOK(dx, dy, cellW) {
+      var t = Math.max(18, cellW * 0.38);
+      return Math.sqrt(dx * dx + dy * dy) <= t;
+    }
+
+    function allLocked(pieces) {
+      for (var i = 0; i < pieces.length; i++) if (!pieces[i].locked) return false;
+      return true;
+    }
+
+    // Today's daily puzzle: picture and level chosen by a date-seeded RNG,
+    // so everyone gets the same daily puzzle on the same day.
+    function dailyConfigJig(ds, picCount) {
+      var seed = hashStr('second-chance-jigsaw-daily:' + ds);
+      var rng = mulberry32(seed);
+      var pic = Math.floor(rng() * picCount);
+      var level = LEVEL_KEYS[Math.floor(rng() * LEVEL_KEYS.length)];
+      return { pic: pic, level: level, seed: seed };
+    }
+
+    // Premium status from the stored record. stored = {kind, trialStart}.
+    // paid / gift / family are permanent; a trial runs TRIAL_MS from its
+    // start and then re-locks.
+    function premiumState(stored, now) {
+      var res = { active: false, kind: null, permanent: false, trialEndsAt: 0, trialExpired: false };
+      if (!stored) return res;
+      if (stored.kind === 'paid' || stored.kind === 'gift' || stored.kind === 'family') {
+        res.active = true; res.kind = stored.kind; res.permanent = true;
+        return res;
+      }
+      if (stored.trialStart) {
+        var end = stored.trialStart + TRIAL_MS;
+        if (now < end) { res.active = true; res.kind = 'trial'; res.trialEndsAt = end; }
+        else res.trialExpired = true;
+      }
+      return res;
+    }
+
+    // Map a typed code to its unlock kind; anything else is not a code.
+    function classifyCode(raw) {
+      if (raw === null || raw === undefined) return null;
+      var s = String(raw).trim().toUpperCase();
+      if (s === 'SC-JIG-UNLOCK') return 'paid';
+      if (s === 'SC-JIG-GIFT') return 'gift';
+      if (s === 'FAMILY-LOVE') return 'family';
+      return null;
+    }
+
+    // Speed Run stars: 3 at or under the time par with at most 3 drags per
+    // piece; 2 within 1.6x of both pars; otherwise 1.
+    function speedStars(secs, drags, levelKey) {
+      var lv = LEVELS[levelKey];
+      var pieces = lv.cols * lv.rows;
+      var par = SPEED_PARS[levelKey];
+      var dragPar = pieces * 3;
+      if (secs <= par && drags <= dragPar) return 3;
+      if (secs <= par * 1.6 && drags <= dragPar * 1.6) return 2;
+      return 1;
+    }
+    /*__PURE_END__*/
+    </script>
+
+    <script>
+    (function () {
+      'use strict';
+
+      // ---------- storage (all keys prefixed jg_) ----------
+      function lsGet(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v === null ? fallback : JSON.parse(v);
+        } catch (e) { return fallback; }
+      }
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var store = {
+        premium: lsGet('jg_premium', { kind: null, trialStart: 0, buyerBonus: false }),
+        best: lsGet('jg_best', {}),
+        entries: lsGet('jg_entries', 0),
+        streak: lsGet('jg_streak', { count: 0, last: '' }),
+        dailyDone: lsGet('jg_daily_done', '')
+      };
+      function savePremium() { lsSet('jg_premium', store.premium); }
+      function saveEntries() { lsSet('jg_entries', store.entries); document.getElementById('entryCount').textContent = store.entries; }
+
+      function prem() { return premiumState(store.premium, Date.now()); }
+
+      // ---------- scene painting ----------
+      function grad(ctx, x0, y0, x1, y1, stops) {
+        var g = ctx.createLinearGradient(x0, y0, x1, y1);
+        for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+        return g;
+      }
+      function rect(ctx, x, y, w, h, fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
+      function circ(ctx, x, y, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+      function poly(ctx, pts, fill) {
+        ctx.fillStyle = fill; ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath(); ctx.fill();
+      }
+      function cloud(ctx, x, y, s, fill) {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.arc(x, y, s * 0.5, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.arc(x + s * 0.5, y - s * 0.35, s * 0.42, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.arc(x + s * 1.05, y - s * 0.1, s * 0.38, Math.PI * 1.4, Math.PI * 0.45);
+        ctx.arc(x + s * 0.55, y + s * 0.28, s * 0.45, Math.PI * 0.1, Math.PI * 0.9);
+        ctx.closePath(); ctx.fill();
+      }
+      function pine(ctx, x, y, s, dark, light) {
+        rect(ctx, x - s * 0.05, y - s * 0.22, s * 0.1, s * 0.24, '#6b4423');
+        poly(ctx, [[x - s * 0.34, y - s * 0.15], [x + s * 0.34, y - s * 0.15], [x, y - s * 0.62]], dark);
+        poly(ctx, [[x - s * 0.27, y - s * 0.42], [x + s * 0.27, y - s * 0.42], [x, y - s * 0.86]], light || dark);
+        poly(ctx, [[x - s * 0.19, y - s * 0.66], [x + s * 0.19, y - s * 0.66], [x, y - s * 1.0]], dark);
+      }
+      function roundTree(ctx, x, y, s, fill) {
+        rect(ctx, x - s * 0.05, y - s * 0.3, s * 0.1, s * 0.32, '#6b4423');
+        circ(ctx, x, y - s * 0.55, s * 0.42, fill);
+        circ(ctx, x - s * 0.3, y - s * 0.38, s * 0.28, fill);
+        circ(ctx, x + s * 0.3, y - s * 0.38, s * 0.28, fill);
+      }
+      function gull(ctx, x, y, s, color) {
+        ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, s * 0.09); ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x - s, y); ctx.quadraticCurveTo(x - s * 0.4, y - s * 0.55, x, y);
+        ctx.quadraticCurveTo(x + s * 0.4, y - s * 0.55, x + s, y);
+        ctx.stroke();
+      }
+
+      function drawBarn(ctx, w, h) {
+        rect(ctx, 0, 0, w, h, grad(ctx, 0, 0, 0, h, [[0, '#ffdf8e'], [0.45, '#ffb26b'], [0.72, '#ff8a5c'], [1, '#e2603f']]));
+        var sg = ctx.createRadialGradient(w * 0.30, h * 0.60, 4, w * 0.30, h * 0.60, w * 0.34);
+        sg.addColorStop(0, 'rgba(255,246,190,0.95)'); sg.addColorStop(0.25, 'rgba(255,214,110,0.55)'); sg.addColorStop(1, 'rgba(255,180,80,0)');
+        rect(ctx, 0, 0, w, h, sg);
+        circ(ctx, w * 0.30, h * 0.60, w * 0.075, '#fff3b0');
+        poly(ctx, [[0, h * 0.66], [w * 0.36, h * 0.55], [w * 0.62, h * 0.66], [w, h * 0.58], [w, h], [0, h]], '#8a5a2b');
+        rect(ctx, 0, h * 0.68, w, h * 0.32, grad(ctx, 0, h * 0.68, 0, h, [[0, '#57a047'], [1, '#2e6b2e']]));
+        // path
+        poly(ctx, [[w * 0.40, h], [w * 0.485, h * 0.70], [w * 0.545, h * 0.70], [w * 0.64, h]], '#d9b078');
+        // silo
+        rect(ctx, w * 0.665, h * 0.30, w * 0.085, h * 0.42, '#b9c0c7');
+        ctx.fillStyle = '#8d979f'; ctx.beginPath(); ctx.arc(w * 0.7075, h * 0.30, w * 0.0425, Math.PI, 0); ctx.fill();
+        rect(ctx, w * 0.665, h * 0.38, w * 0.085, h * 0.03, '#9aa5ad');
+        rect(ctx, w * 0.665, h * 0.52, w * 0.085, h * 0.03, '#9aa5ad');
+        // barn body
+        rect(ctx, w * 0.36, h * 0.44, w * 0.27, h * 0.28, '#b3372c');
+        poly(ctx, [[w * 0.345, h * 0.44], [w * 0.495, h * 0.315], [w * 0.645, h * 0.44]], '#5d4037');
+        poly(ctx, [[w * 0.375, h * 0.44], [w * 0.495, h * 0.345], [w * 0.615, h * 0.44]], '#795548');
+        rect(ctx, w * 0.452, h * 0.375, w * 0.086, h * 0.075, '#f5efe0');
+        ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = w * 0.006;
+        ctx.strokeRect(w * 0.452, h * 0.375, w * 0.086, h * 0.075);
+        ctx.beginPath(); ctx.moveTo(w * 0.495, h * 0.375); ctx.lineTo(w * 0.495, h * 0.45); ctx.stroke();
+        // doors with X brace
+        rect(ctx, w * 0.445, h * 0.565, w * 0.10, h * 0.155, '#8e2f26');
+        ctx.strokeStyle = '#f5efe0'; ctx.lineWidth = w * 0.007;
+        ctx.strokeRect(w * 0.445, h * 0.565, w * 0.10, h * 0.155);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.445, h * 0.565); ctx.lineTo(w * 0.545, h * 0.72);
+        ctx.moveTo(w * 0.545, h * 0.565); ctx.lineTo(w * 0.445, h * 0.72);
+        ctx.stroke();
+        // fence
+        ctx.fillStyle = '#e8dcc0';
+        for (var i = 0; i < 6; i++) {
+          rect(ctx, w * (0.03 + i * 0.055), h * 0.755, w * 0.014, h * 0.10, '#e8dcc0');
+          rect(ctx, w * (0.70 + i * 0.048), h * 0.755, w * 0.014, h * 0.10, '#e8dcc0');
+        }
+        rect(ctx, 0, h * 0.775, w * 0.36, h * 0.016, '#e8dcc0');
+        rect(ctx, 0, h * 0.815, w * 0.36, h * 0.016, '#e8dcc0');
+        rect(ctx, w * 0.685, h * 0.775, w * 0.315, h * 0.016, '#e8dcc0');
+        rect(ctx, w * 0.685, h * 0.815, w * 0.315, h * 0.016, '#e8dcc0');
+        pine(ctx, w * 0.10, h * 0.70, h * 0.30, '#1e5631', '#2e7d43');
+        pine(ctx, w * 0.90, h * 0.70, h * 0.26, '#1e5631', '#2e7d43');
+        gull(ctx, w * 0.68, h * 0.16, w * 0.03, 'rgba(90,40,20,0.7)');
+        gull(ctx, w * 0.76, h * 0.11, w * 0.022, 'rgba(90,40,20,0.7)');
+      }
+
+      function drawLighthouse(ctx, w, h) {
+        rect(ctx, 0, 0, w, h * 0.58, grad(ctx, 0, 0, 0, h * 0.58, [[0, '#8fd0f2'], [1, '#dff4fd']]));
+        circ(ctx, w * 0.85, h * 0.13, w * 0.045, '#fff6c9');
+        cloud(ctx, w * 0.12, h * 0.13, w * 0.11, 'rgba(255,255,255,0.92)');
+        cloud(ctx, w * 0.55, h * 0.08, w * 0.09, 'rgba(255,255,255,0.85)');
+        rect(ctx, 0, h * 0.56, w, h * 0.44, grad(ctx, 0, h * 0.56, 0, h, [[0, '#2e8bc4'], [1, '#0b4a73']]));
+        // light beam
+        poly(ctx, [[w * 0.475, h * 0.185], [w * 0.06, h * 0.06], [w * 0.06, h * 0.30]], 'rgba(255,240,160,0.35)');
+        // rocks
+        ctx.fillStyle = '#5a6672';
+        ctx.beginPath(); ctx.ellipse(w * 0.47, h * 0.60, w * 0.21, h * 0.075, 0, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#6d7987';
+        ctx.beginPath(); ctx.ellipse(w * 0.44, h * 0.585, w * 0.13, h * 0.055, 0, Math.PI, 0); ctx.fill();
+        // tower (tapered, drawn as stacked bands)
+        var bands = ['#f4f1e8', '#d23c2e', '#f4f1e8', '#d23c2e', '#f4f1e8'];
+        for (var i = 0; i < 5; i++) {
+          var t0 = i / 5, t1 = (i + 1) / 5;
+          var y0 = h * (0.20 + 0.37 * t0), y1 = h * (0.20 + 0.37 * t1);
+          var hw0 = w * (0.052 - 0.016 * t0), hw1 = w * (0.052 - 0.016 * t1);
+          poly(ctx, [[w * 0.47 - hw0, y0], [w * 0.47 + hw0, y0], [w * 0.47 + hw1, y1], [w * 0.47 - hw1, y1]], bands[i]);
+        }
+        rect(ctx, w * 0.452, h * 0.545, w * 0.036, h * 0.045, '#37474f');
+        rect(ctx, w * 0.425, h * 0.175, w * 0.09, h * 0.018, '#37474f');
+        rect(ctx, w * 0.448, h * 0.128, w * 0.044, h * 0.047, '#ffe082');
+        poly(ctx, [[w * 0.438, h * 0.128], [w * 0.47, h * 0.088], [w * 0.502, h * 0.128]], '#263238');
+        circ(ctx, w * 0.47, h * 0.152, w * 0.011, '#fff8e1');
+        // waves
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = h * 0.008; ctx.lineCap = 'round';
+        var wy, wx;
+        for (wy = 0; wy < 3; wy++) for (wx = 0; wx < 5; wx++) {
+          ctx.beginPath();
+          ctx.arc(w * (0.08 + wx * 0.19 + (wy % 2) * 0.05), h * (0.70 + wy * 0.10), w * 0.035, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+        }
+        // boat
+        poly(ctx, [[w * 0.76, h * 0.66], [w * 0.88, h * 0.66], [w * 0.845, h * 0.705], [w * 0.785, h * 0.705]], '#8d5a2b');
+        rect(ctx, w * 0.815, h * 0.52, w * 0.006, h * 0.14, '#5d4037');
+        poly(ctx, [[w * 0.824, h * 0.525], [w * 0.824, h * 0.645], [w * 0.875, h * 0.645]], '#ffffff');
+        poly(ctx, [[w * 0.812, h * 0.545], [w * 0.812, h * 0.645], [w * 0.772, h * 0.645]], '#ffd54f');
+        gull(ctx, w * 0.22, h * 0.20, w * 0.028, 'rgba(38,50,56,0.8)');
+        gull(ctx, w * 0.30, h * 0.26, w * 0.02, 'rgba(38,50,56,0.8)');
+      }
+
+      function drawMountain(ctx, w, h) {
+        rect(ctx, 0, 0, w, h, grad(ctx, 0, 0, 0, h, [[0, '#a8d8f0'], [0.5, '#dff2fa'], [1, '#cfeef7']]));
+        circ(ctx, w * 0.80, h * 0.12, w * 0.042, '#fff3b0');
+        cloud(ctx, w * 0.16, h * 0.10, w * 0.10, 'rgba(255,255,255,0.9)');
+        // far range
+        poly(ctx, [[0, h * 0.52], [w * 0.16, h * 0.20], [w * 0.30, h * 0.40], [w * 0.46, h * 0.14], [w * 0.62, h * 0.38], [w * 0.78, h * 0.22], [w, h * 0.48], [w, h * 0.56], [0, h * 0.56]], '#7d8fb0');
+        poly(ctx, [[w * 0.415, h * 0.225], [w * 0.46, h * 0.14], [w * 0.505, h * 0.225], [w * 0.478, h * 0.20], [w * 0.46, h * 0.245], [w * 0.44, h * 0.20]], '#ffffff');
+        poly(ctx, [[w * 0.125, h * 0.265], [w * 0.16, h * 0.20], [w * 0.195, h * 0.265], [w * 0.172, h * 0.245], [w * 0.16, h * 0.272], [w * 0.148, h * 0.245]], '#ffffff');
+        poly(ctx, [[w * 0.748, h * 0.278], [w * 0.78, h * 0.22], [w * 0.812, h * 0.278], [w * 0.79, h * 0.258], [w * 0.78, h * 0.285], [w * 0.768, h * 0.258]], '#ffffff');
+        // near slopes
+        poly(ctx, [[0, h * 0.56], [w * 0.22, h * 0.38], [w * 0.40, h * 0.56]], '#3d7a4d');
+        poly(ctx, [[w * 0.58, h * 0.56], [w * 0.82, h * 0.36], [w, h * 0.56]], '#35704a');
+        // lake
+        rect(ctx, 0, h * 0.56, w, h * 0.44, grad(ctx, 0, h * 0.56, 0, h, [[0, '#9fd4e8'], [0.3, '#5ea8cc'], [1, '#2c6e9e']]));
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.beginPath(); ctx.ellipse(w * 0.46, h * 0.63, w * 0.05, h * 0.075, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = h * 0.006;
+        [0.72, 0.80, 0.88].forEach(function (fy, i) {
+          ctx.beginPath();
+          ctx.moveTo(w * (0.12 + i * 0.09), h * fy); ctx.lineTo(w * (0.34 + i * 0.09), h * fy);
+          ctx.moveTo(w * (0.58 - i * 0.05), h * (fy + 0.015)); ctx.lineTo(w * (0.80 - i * 0.05), h * (fy + 0.015));
+          ctx.stroke();
+        });
+        // shore + pines
+        poly(ctx, [[0, h * 0.56], [w, h * 0.56], [w, h * 0.585], [0, h * 0.60]], '#4a7d3a');
+        var px = [0.05, 0.12, 0.20, 0.68, 0.78, 0.88, 0.95];
+        for (var i = 0; i < px.length; i++) pine(ctx, w * px[i], h * 0.575, h * (0.16 + (i % 3) * 0.03), '#14532d', '#1e6b3a');
+        circ(ctx, w * 0.33, h * 0.575, w * 0.02, '#8d979f');
+        circ(ctx, w * 0.60, h * 0.58, w * 0.015, '#7a8791');
+      }
+
+      function drawGarden(ctx, w, h) {
+        rect(ctx, 0, 0, w, h, grad(ctx, 0, 0, 0, h, [[0, '#bfe6f7'], [0.4, '#e6f7e3'], [1, '#e6f7e3']]));
+        circ(ctx, w * 0.87, h * 0.11, w * 0.04, '#fff3b0');
+        cloud(ctx, w * 0.30, h * 0.09, w * 0.09, 'rgba(255,255,255,0.92)');
+        rect(ctx, 0, h * 0.34, w, h * 0.66, grad(ctx, 0, h * 0.34, 0, h, [[0, '#69b455'], [1, '#357a33']]));
+        // winding path
+        ctx.fillStyle = '#e3cfa3';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.40, h);
+        ctx.bezierCurveTo(w * 0.44, h * 0.82, w * 0.60, h * 0.68, w * 0.54, h * 0.52);
+        ctx.bezierCurveTo(w * 0.50, h * 0.42, w * 0.46, h * 0.38, w * 0.465, h * 0.335);
+        ctx.lineTo(w * 0.535, h * 0.335);
+        ctx.bezierCurveTo(w * 0.55, h * 0.40, w * 0.62, h * 0.46, w * 0.64, h * 0.55);
+        ctx.bezierCurveTo(w * 0.67, h * 0.70, w * 0.60, h * 0.85, w * 0.66, h);
+        ctx.closePath(); ctx.fill();
+        // stepping stones
+        ctx.fillStyle = '#c9b18a';
+        [[0.50, 0.90], [0.545, 0.76], [0.575, 0.63], [0.545, 0.50], [0.50, 0.40]].forEach(function (p) {
+          ctx.beginPath(); ctx.ellipse(w * p[0], h * p[1], w * 0.032, h * 0.016, 0, 0, Math.PI * 2); ctx.fill();
+        });
+        // picket fence
+        ctx.fillStyle = '#ffffff';
+        var i;
+        for (i = 0; i < 9; i++) rect(ctx, w * (0.02 + i * 0.045), h * 0.40, w * 0.016, h * 0.11, '#ffffff');
+        for (i = 0; i < 8; i++) rect(ctx, w * (0.63 + i * 0.045), h * 0.40, w * 0.016, h * 0.11, '#ffffff');
+        rect(ctx, 0, h * 0.435, w * 0.44, h * 0.014, '#ffffff');
+        rect(ctx, w * 0.615, h * 0.435, w * 0.385, h * 0.014, '#ffffff');
+        // tree
+        roundTree(ctx, w * 0.16, h * 0.52, h * 0.52, '#2e7d43');
+        circ(ctx, w * 0.10, h * 0.30, w * 0.012, '#e23c2e');
+        circ(ctx, w * 0.20, h * 0.24, w * 0.012, '#e23c2e');
+        circ(ctx, w * 0.17, h * 0.36, w * 0.012, '#e23c2e');
+        // flower beds
+        var cols = ['#e23c2e', '#ff7eb6', '#ffd54f', '#b388ff', '#ff8a5c', '#ffffff'];
+        function bed(bx, by, bw, rowsN) {
+          circ(ctx, bx + bw / 2, by + h * 0.015, bw * 0.52, '#2c662e');
+          for (var r2 = 0; r2 < rowsN; r2++) for (var j = 0; j < 7; j++) {
+            circ(ctx, bx + bw * (0.10 + j * 0.135), by - r2 * h * 0.028, w * 0.013, cols[(j + r2 * 2) % cols.length]);
+          }
+        }
+        bed(w * 0.06, h * 0.70, w * 0.30, 3);
+        bed(w * 0.66, h * 0.70, w * 0.30, 3);
+        bed(w * 0.10, h * 0.90, w * 0.24, 2);
+        bed(w * 0.70, h * 0.90, w * 0.24, 2);
+        // butterflies
+        function butterfly(x, y, s, c) {
+          ctx.fillStyle = c;
+          ctx.beginPath(); ctx.ellipse(x - s * 0.5, y - s * 0.2, s * 0.5, s * 0.3, -0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x + s * 0.5, y - s * 0.2, s * 0.5, s * 0.3, 0.5, 0, Math.PI * 2); ctx.fill();
+          rect(ctx, x - s * 0.06, y - s * 0.35, s * 0.12, s * 0.6, '#37474f');
+        }
+        butterfly(w * 0.78, h * 0.24, w * 0.03, '#ff7eb6');
+        butterfly(w * 0.36, h * 0.18, w * 0.024, '#ffd54f');
+      }
+
+      function drawPier(ctx, w, h) {
+        rect(ctx, 0, 0, w, h, grad(ctx, 0, 0, 0, h, [[0, '#5b4a8a'], [0.30, '#c65d7b'], [0.52, '#ff9d5c'], [0.62, '#ffc46b'], [1, '#2c5f8a']]));
+        var sg = ctx.createRadialGradient(w * 0.5, h * 0.60, 4, w * 0.5, h * 0.60, w * 0.30);
+        sg.addColorStop(0, 'rgba(255,240,180,0.9)'); sg.addColorStop(1, 'rgba(255,180,90,0)');
+        rect(ctx, 0, h * 0.3, w, h * 0.4, sg);
+        circ(ctx, w * 0.5, h * 0.60, w * 0.052, '#fff0ae');
+        rect(ctx, 0, h * 0.60, w, h * 0.40, grad(ctx, 0, h * 0.60, 0, h, [[0, '#3f7bab'], [1, '#173f63']]));
+        // sun reflection
+        ctx.fillStyle = 'rgba(255,220,140,0.5)';
+        [0.66, 0.72, 0.79, 0.87, 0.95].forEach(function (fy, i) {
+          var rw = w * (0.05 + i * 0.028);
+          ctx.fillRect(w * 0.5 - rw / 2, h * fy, rw, h * 0.012);
+        });
+        // pier deck (perspective trapezoid)
+        poly(ctx, [[w * 0.06, h], [w * 0.415, h * 0.615], [w * 0.585, h * 0.615], [w * 0.94, h]], '#8a5a33');
+        // planks
+        ctx.strokeStyle = 'rgba(60,35,15,0.55)'; ctx.lineWidth = h * 0.007;
+        [0.68, 0.74, 0.81, 0.89].forEach(function (fy) {
+          var t = (fy - 0.615) / 0.385;
+          var lx = 0.415 - 0.355 * t, rx = 0.585 + 0.355 * t;
+          ctx.beginPath(); ctx.moveTo(w * lx, h * fy); ctx.lineTo(w * rx, h * fy); ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * 0.615); ctx.lineTo(w * 0.5, h);
+        ctx.moveTo(w * 0.455, h * 0.615); ctx.lineTo(w * 0.26, h);
+        ctx.moveTo(w * 0.545, h * 0.615); ctx.lineTo(w * 0.74, h);
+        ctx.stroke();
+        // posts + rails
+        ctx.strokeStyle = '#5d3a1a'; ctx.lineWidth = w * 0.012; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.415, h * 0.615); ctx.lineTo(w * 0.10, h * 0.97);
+        ctx.moveTo(w * 0.585, h * 0.615); ctx.lineTo(w * 0.90, h * 0.97);
+        ctx.stroke();
+        ctx.lineWidth = w * 0.016;
+        [[0.40, 0.635, 0.155, 0.90], [0.60, 0.635, 0.845, 0.90]].forEach(function (p) {
+          ctx.beginPath(); ctx.moveTo(w * p[0], h * p[1]); ctx.lineTo(w * p[2], h * p[3]); ctx.stroke();
+        });
+        rect(ctx, w * 0.135, h * 0.86, w * 0.02, h * 0.14, '#4a2f14');
+        rect(ctx, w * 0.845, h * 0.86, w * 0.02, h * 0.14, '#4a2f14');
+        // lamp posts
+        rect(ctx, w * 0.428, h * 0.47, w * 0.008, h * 0.145, '#263238');
+        rect(ctx, w * 0.564, h * 0.47, w * 0.008, h * 0.145, '#263238');
+        circ(ctx, w * 0.432, h * 0.462, w * 0.014, '#ffe082');
+        circ(ctx, w * 0.568, h * 0.462, w * 0.014, '#ffe082');
+        // waves
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = h * 0.007;
+        [[0.13, 0.70], [0.80, 0.68], [0.20, 0.82], [0.86, 0.84], [0.08, 0.92], [0.70, 0.94]].forEach(function (p) {
+          ctx.beginPath(); ctx.arc(w * p[0], h * p[1], w * 0.03, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+        });
+        gull(ctx, w * 0.24, h * 0.18, w * 0.03, 'rgba(30,20,50,0.85)');
+        gull(ctx, w * 0.33, h * 0.12, w * 0.022, 'rgba(30,20,50,0.85)');
+        gull(ctx, w * 0.70, h * 0.22, w * 0.026, 'rgba(30,20,50,0.85)');
+      }
+
+      function drawChurch(ctx, w, h) {
+        rect(ctx, 0, 0, w, h, grad(ctx, 0, 0, 0, h, [[0, '#8ecdf0'], [0.55, '#d8f1fb'], [1, '#eafaf0']]));
+        circ(ctx, w * 0.12, h * 0.12, w * 0.04, '#fff3b0');
+        cloud(ctx, w * 0.52, h * 0.10, w * 0.10, 'rgba(255,255,255,0.95)');
+        cloud(ctx, w * 0.80, h * 0.20, w * 0.08, 'rgba(255,255,255,0.9)');
+        // hill
+        ctx.fillStyle = grad(ctx, 0, h * 0.38, 0, h, [[0, '#6db85c'], [1, '#2f7031']]);
+        ctx.beginPath(); ctx.ellipse(w * 0.5, h * 1.02, w * 0.78, h * 0.66, 0, Math.PI, 0); ctx.fill();
+        // path up the hill
+        ctx.fillStyle = '#e6d3a3';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.415, h);
+        ctx.bezierCurveTo(w * 0.44, h * 0.86, w * 0.52, h * 0.78, w * 0.50, h * 0.665);
+        ctx.lineTo(w * 0.545, h * 0.665);
+        ctx.bezierCurveTo(w * 0.56, h * 0.78, w * 0.50, h * 0.88, w * 0.585, h);
+        ctx.closePath(); ctx.fill();
+        // church nave
+        rect(ctx, w * 0.375, h * 0.475, w * 0.25, h * 0.20, '#fdfdf8');
+        poly(ctx, [[w * 0.36, h * 0.475], [w * 0.50, h * 0.385], [w * 0.64, h * 0.475]], '#7a4a3a');
+        // tower
+        rect(ctx, w * 0.452, h * 0.30, w * 0.096, h * 0.375, '#fdfdf8');
+        poly(ctx, [[w * 0.44, h * 0.30], [w * 0.50, h * 0.175], [w * 0.56, h * 0.30]], '#5d4037');
+        rect(ctx, w * 0.4965, h * 0.115, w * 0.007, h * 0.055, '#f2b134');
+        rect(ctx, w * 0.484, h * 0.132, w * 0.032, h * 0.007, '#f2b134');
+        // tower window + door + nave windows (lit gold)
+        ctx.fillStyle = '#ffd97a';
+        ctx.beginPath(); ctx.arc(w * 0.50, h * 0.365, w * 0.016, Math.PI, 0); ctx.fill();
+        rect(ctx, w * 0.484, h * 0.365, w * 0.032, h * 0.045, '#ffd97a');
+        rect(ctx, w * 0.478, h * 0.565, w * 0.044, h * 0.11, '#6d4c41');
+        ctx.beginPath(); ctx.arc(w * 0.50, h * 0.565, w * 0.022, Math.PI, 0); ctx.fillStyle = '#6d4c41'; ctx.fill();
+        [0.405, 0.565].forEach(function (fx) {
+          ctx.fillStyle = '#ffd97a';
+          ctx.beginPath(); ctx.arc(w * (fx + 0.014), h * 0.545, w * 0.014, Math.PI, 0); ctx.fill();
+          rect(ctx, w * fx, h * 0.545, w * 0.028, h * 0.055, '#ffd97a');
+        });
+        ctx.strokeStyle = '#cfd8dc'; ctx.lineWidth = w * 0.004;
+        ctx.strokeRect(w * 0.375, h * 0.475, w * 0.25, h * 0.20);
+        // trees + fence + flowers
+        pine(ctx, w * 0.22, h * 0.62, h * 0.30, '#1e5631', '#2e7d43');
+        pine(ctx, w * 0.80, h * 0.60, h * 0.26, '#1e5631', '#2e7d43');
+        roundTree(ctx, w * 0.70, h * 0.72, h * 0.30, '#3d9142');
+        roundTree(ctx, w * 0.28, h * 0.78, h * 0.26, '#357a38');
+        var cols = ['#ffffff', '#ffd54f', '#ff7eb6', '#e23c2e'];
+        for (var i = 0; i < 26; i++) {
+          var fx2 = ((i * 37) % 90 + 5) / 100, fy2 = 0.74 + ((i * 53) % 22) / 100;
+          if (fx2 > 0.40 && fx2 < 0.60 && fy2 > 0.80) continue;
+          circ(ctx, w * fx2, h * fy2, w * 0.008, cols[i % cols.length]);
+        }
+        gull(ctx, w * 0.66, h * 0.14, w * 0.024, 'rgba(55,71,79,0.75)');
+      }
+
+      var PICS = [
+        { name: 'Sunrise Barn', premium: false, draw: drawBarn },
+        { name: 'Lighthouse', premium: false, draw: drawLighthouse },
+        { name: 'Mountain Lake', premium: false, draw: drawMountain },
+        { name: 'Garden Path', premium: true, draw: drawGarden },
+        { name: 'Ocean Pier', premium: true, draw: drawPier },
+        { name: 'Church on the Hill', premium: true, draw: drawChurch }
+      ];
+
+      // ---------- game state ----------
+      var LOGW = 1000, MARGIN = 28, TRAY_H = 440;
+      var canvas = document.getElementById('stage');
+      var ctx = canvas.getContext('2d');
+      var hitCtx = document.createElement('canvas').getContext('2d');
+
+      var G = null; // active game
+      var sel = { pic: 0, level: 'easy', mode: 'free' };
+      var peekOn = true;
+
+      function fmt(secs) {
+        secs = Math.max(0, Math.floor(secs));
+        var m = Math.floor(secs / 60), s = secs % 60;
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+      function elapsed() {
+        if (!G) return 0;
+        if (G.finishedAt) return (G.finishedAt - G.startedAt) / 1000;
+        return (performance.now() - G.startedAt) / 1000;
+      }
+
+      function startGame(picIdx, levelKey, mode, isDaily, seed) {
+        var lv = LEVELS[levelKey];
+        var cols = lv.cols, rows = lv.rows;
+        var boardW = LOGW - MARGIN * 2;
+        var cellW = boardW / cols, cellH = cellW;
+        var boardH = cellH * rows;
+        var knob = cellW * 0.24;
+        var trayY = MARGIN + boardH + 26;
+        var logH = trayY + TRAY_H + MARGIN;
+
+        var rng = mulberry32(seed);
+        var edges = makeEdges(cols, rows, rng);
+
+        var scene = document.createElement('canvas');
+        scene.width = 1200; scene.height = Math.round(1200 * rows / cols);
+        PICS[picIdx].draw(scene.getContext('2d'), scene.width, scene.height);
+
+        var pieces = [];
+        var boxW = cellW + knob * 2, boxH = cellH + knob * 2;
+        var r, c;
+        for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+          var e = edgesForPiece(edges, r, c, rows, cols);
+          var path = new Path2D();
+          tracePiecePath(path, e, cellW, cellH, knob);
+          pieces.push({
+            r: r, c: c, path: path, locked: false, flashUntil: 0,
+            tx: MARGIN + c * cellW - knob,
+            ty: MARGIN + r * cellH - knob,
+            x: 0, y: 0
+          });
+        }
+        // shuffle draw order, then scatter into the tray
+        for (var i = pieces.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = pieces[i]; pieces[i] = pieces[j]; pieces[j] = tmp;
+        }
+        pieces.forEach(function (p) {
+          p.x = MARGIN + rng() * Math.max(10, boardW - boxW);
+          p.y = trayY + 10 + rng() * Math.max(10, TRAY_H - boxH - 16);
+        });
+
+        G = {
+          pic: picIdx, level: levelKey, mode: mode, daily: !!isDaily,
+          cols: cols, rows: rows, cellW: cellW, cellH: cellH, knob: knob,
+          boardW: boardW, boardH: boardH, trayY: trayY, logH: logH,
+          scene: scene, pieces: pieces, placed: 0, drags: 0,
+          startedAt: performance.now(), finishedAt: 0, over: false, won: false,
+          drag: null
+        };
+        sel.pic = picIdx; sel.level = levelKey; sel.mode = mode;
+
+        var SS = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(LOGW * SS);
+        canvas.height = Math.round(logH * SS);
+        canvas.style.aspectRatio = LOGW + ' / ' + logH;
+
+        hideOverlay();
+        syncPickers();
+        updateNowPlaying();
+        updateHUD();
+        draw();
+      }
+
+      // ---------- rendering ----------
+      function draw() {
+        if (!G) return;
+        var s = canvas.width / LOGW;
+        ctx.setTransform(s, 0, 0, s, 0, 0);
+        // table
+        ctx.fillStyle = '#0a3527';
+        ctx.fillRect(0, 0, LOGW, G.logH);
+        // board backing
+        ctx.fillStyle = '#083324';
+        ctx.fillRect(MARGIN - 8, MARGIN - 8, G.boardW + 16, G.boardH + 16);
+        // ghost picture
+        var ghostAllowed = G.mode !== 'noghost';
+        if (ghostAllowed && peekOn) {
+          ctx.save();
+          ctx.globalAlpha = 0.30;
+          ctx.drawImage(G.scene, MARGIN, MARGIN, G.boardW, G.boardH);
+          ctx.restore();
+        } else if (ghostAllowed) {
+          ctx.save();
+          ctx.globalAlpha = 0.07;
+          ctx.drawImage(G.scene, MARGIN, MARGIN, G.boardW, G.boardH);
+          ctx.restore();
+        }
+        // cell grid
+        ctx.strokeStyle = 'rgba(255,248,236,0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(MARGIN, MARGIN, G.boardW, G.boardH);
+        ctx.beginPath();
+        for (var c = 1; c < G.cols; c++) { ctx.moveTo(MARGIN + c * G.cellW, MARGIN); ctx.lineTo(MARGIN + c * G.cellW, MARGIN + G.boardH); }
+        for (var r = 1; r < G.rows; r++) { ctx.moveTo(MARGIN, MARGIN + r * G.cellH); ctx.lineTo(MARGIN + G.boardW, MARGIN + r * G.cellH); }
+        ctx.stroke();
+        // tray
+        ctx.fillStyle = 'rgba(255,248,236,0.05)';
+        ctx.fillRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, TRAY_H + 14);
+        ctx.strokeStyle = 'rgba(255,217,122,0.30)';
+        ctx.strokeRect(MARGIN - 8, G.trayY - 6, G.boardW + 16, TRAY_H + 14);
+        ctx.fillStyle = 'rgba(255,217,122,0.65)';
+        ctx.font = '700 21px system-ui, sans-serif';
+        ctx.fillText('PIECE TRAY', MARGIN + 4, G.trayY + 26);
+
+        var now = performance.now();
+        G.pieces.forEach(function (p) { if (p.locked) drawPiece(p, now); });
+        G.pieces.forEach(function (p) { if (!p.locked && p !== (G.drag && G.drag.piece)) drawPiece(p, now); });
+        if (G.drag) drawPiece(G.drag.piece, now);
+      }
+
+      function drawPiece(p, now) {
+        var dragging = G.drag && G.drag.piece === p;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        if (dragging) {
+          ctx.save();
+          ctx.translate(0, 7);
+          ctx.fillStyle = 'rgba(0,0,0,0.35)';
+          ctx.fill(p.path);
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.clip(p.path);
+        ctx.drawImage(G.scene, G.knob - p.c * G.cellW, G.knob - p.r * G.cellH, G.boardW, G.boardH);
+        ctx.restore();
+        var flash = now < p.flashUntil;
+        ctx.strokeStyle = flash ? '#f2b134' : 'rgba(8,30,20,0.6)';
+        ctx.lineWidth = flash ? 5 : 2;
+        if (flash) { ctx.shadowColor = 'rgba(242,177,52,0.9)'; ctx.shadowBlur = 16; }
+        ctx.stroke(p.path);
+        ctx.restore();
+      }
+
+      // ---------- pointer handling ----------
+      function toLogical(ev) {
+        var rect = canvas.getBoundingClientRect();
+        return {
+          x: (ev.clientX - rect.left) * (LOGW / rect.width),
+          y: (ev.clientY - rect.top) * (G.logH / rect.height)
+        };
+      }
+      canvas.addEventListener('pointerdown', function (ev) {
+        if (!G || G.won || G.over) return;
+        var pt = toLogical(ev);
+        for (var i = G.pieces.length - 1; i >= 0; i--) {
+          var p = G.pieces[i];
+          if (p.locked) continue;
+          var lx = pt.x - p.x, ly = pt.y - p.y;
+          var boxW = G.cellW + G.knob * 2, boxH = G.cellH + G.knob * 2;
+          if (lx < -4 || ly < -4 || lx > boxW + 4 || ly > boxH + 4) continue;
+          hitCtx.setTransform(1, 0, 0, 1);
+          if (hitCtx.isPointInPath(p.path, lx, ly)) {
+            G.pieces.splice(i, 1); G.pieces.push(p);
+            G.drag = { piece: p, dx: lx, dy: ly, moved: false };
+            G.drags++;
+            updateHUD();
+            try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+            draw();
+            ev.preventDefault();
+            return;
+          }
+        }
+      });
+      canvas.addEventListener('pointermove', function (ev) {
+        if (!G || !G.drag) return;
+        var pt = toLogical(ev);
+        var p = G.drag.piece;
+        var boxW = G.cellW + G.knob * 2, boxH = G.cellH + G.knob * 2;
+        p.x = Math.min(Math.max(pt.x - G.drag.dx, -boxW * 0.35), LOGW - boxW * 0.65);
+        p.y = Math.min(Math.max(pt.y - G.drag.dy, -boxH * 0.35), G.logH - boxH * 0.65);
+        G.drag.moved = true;
+        draw();
+      });
+      function endDrag() {
+        if (!G || !G.drag) return;
+        var p = G.drag.piece;
+        G.drag = null;
+        if (snapOK(p.x - p.tx, p.y - p.ty, G.cellW)) {
+          p.x = p.tx; p.y = p.ty; p.locked = true;
+          p.flashUntil = performance.now() + 380;
+          G.placed++;
+          if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+          updateHUD();
+          if (allLocked(G.pieces)) { onWin(); return; }
+        }
+        draw();
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      // ---------- win / time-up ----------
+      function onWin() {
+        G.won = true;
+        G.finishedAt = performance.now();
+        var secs = elapsed();
+        if (navigator.vibrate) { try { navigator.vibrate([40, 60, 40]); } catch (e) {} }
+        // best time per level
+        var prevBest = store.best[G.level];
+        var newBest = false;
+        if (!prevBest || secs < prevBest) { store.best[G.level] = Math.round(secs); lsSet('jg_best', store.best); newBest = true; }
+        // entries
+        var earned = 1;
+        store.entries += 1;
+        var sub = 'You earned 1 reward entry.';
+        if (G.daily) {
+          var today = dateStr(new Date());
+          if (store.dailyDone !== today) {
+            store.entries += 1; earned = 2;
+            lsSet('jg_daily_done', today); store.dailyDone = today;
+            var yest = new Date(); yest.setDate(yest.getDate() - 1);
+            store.streak.count = (store.streak.last === dateStr(yest)) ? store.streak.count + 1 : 1;
+            store.streak.last = today;
+            lsSet('jg_streak', store.streak);
+            sub = 'Daily Challenge complete — 2 reward entries (1 for the win, 1 bonus). Streak: ' + store.streak.count + (store.streak.count === 1 ? ' day' : ' days') + '.';
+          } else {
+            sub = 'Daily already counted today — 1 reward entry for this win.';
+          }
+        }
+        saveEntries();
+        // overlay
+        var stars = null;
+        if (G.mode === 'speed') stars = speedStars(secs, G.drags, G.level);
+        showOverlay(
+          G.daily ? 'Daily Challenge complete!' : 'Puzzle complete!',
+          stars,
+          'Finished in ' + fmt(secs) + ' with ' + G.drags + ' drags.' + (newBest ? ' That is a new best time for ' + LEVELS[G.level].label + '!' : ''),
+          sub,
+          'Play again'
+        );
+        updateHUD();
+        updateDailyInfo();
+        draw();
+      }
+
+      function onTimeUp() {
+        G.over = true;
+        showOverlay('Time is up!', null,
+          'The clock ran out with ' + G.placed + ' of ' + G.pieces.length + ' pieces placed.',
+          'Try again — the pieces will be reshuffled.',
+          'Try again');
+        draw();
+      }
+
+      var overlay = document.getElementById('overlay');
+      function showOverlay(title, stars, text, sub, againLabel) {
+        document.getElementById('ovTitle').textContent = title;
+        document.getElementById('ovText').textContent = text;
+        document.getElementById('ovSub').textContent = sub || '';
+        document.getElementById('ovAgain').textContent = againLabel || 'Play again';
+        var st = document.getElementById('ovStars');
+        if (stars) {
+          st.classList.remove('hidden');
+          var html = '';
+          for (var i = 1; i <= 3; i++) html += i <= stars ? '★' : '<span class="dim">★</span>';
+          st.innerHTML = html;
+        } else st.classList.add('hidden');
+        overlay.classList.remove('hidden');
+        // a little gold-star celebration
+        var card = document.getElementById('overlayCard');
+        card.querySelectorAll('.confetti').forEach(function (n) { n.remove(); });
+        if (G && G.won) {
+          for (var k = 0; k < 14; k++) {
+            var sp = document.createElement('span');
+            sp.className = 'confetti';
+            sp.textContent = '★';
+            sp.style.left = (4 + Math.random() * 92) + '%';
+            sp.style.animationDuration = (1.1 + Math.random() * 1.3) + 's';
+            sp.style.animationDelay = (Math.random() * 0.5) + 's';
+            sp.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+            card.appendChild(sp);
+          }
+        }
+      }
+      function hideOverlay() { overlay.classList.add('hidden'); }
+      document.getElementById('ovClose').addEventListener('click', hideOverlay);
+      document.getElementById('ovAgain').addEventListener('click', function () {
+        hideOverlay();
+        startGame(sel.pic, sel.level, sel.mode, G ? G.daily : false, (Math.random() * 1e9) | 0);
+      });
+
+      // ---------- HUD / pickers ----------
+      var MODE_NOTES = {
+        free: 'Free Play: solve at your own pace, with the faint picture guide under the board.',
+        clock: 'Beat the Clock: finish before the countdown ends — Easy 5:00, Medium 12:00, Hard 25:00.',
+        noghost: 'No Ghost: no picture guide under the board and no peeking. Just you and the pieces.',
+        speed: 'Speed Run: finish fast with few drags to earn up to 3 stars.'
+      };
+      function updateNowPlaying() {
+        var el = document.getElementById('nowPlaying');
+        if (!G) { el.textContent = 'Pick a picture below to begin.'; return; }
+        var modeName = { free: 'Free Play', clock: 'Beat the Clock', noghost: 'No Ghost', speed: 'Speed Run' }[G.mode];
+        el.innerHTML = '';
+        var strong = document.createElement('strong');
+        strong.textContent = PICS[G.pic].name;
+        el.appendChild(strong);
+        el.appendChild(document.createTextNode(' · ' + LEVELS[G.level].label + ' · ' + (G.daily ? 'Daily Challenge' : modeName)));
+      }
+      function updateHUD() {
+        if (!G) return;
+        var tEl = document.getElementById('hudTime');
+        var lab = document.getElementById('hudTimeLab');
+        if (G.mode === 'clock' && !G.won) {
+          var left = CLOCK_BUDGETS[G.level] - elapsed();
+          lab.textContent = 'Time left';
+          tEl.textContent = fmt(Math.max(0, left));
+          tEl.classList.toggle('low', left <= 60 && left > 0);
+        } else {
+          lab.textContent = 'Time';
+          tEl.textContent = fmt(elapsed());
+          tEl.classList.remove('low');
+        }
+        document.getElementById('hudPlaced').textContent = G.placed + ' / ' + G.pieces.length;
+        document.getElementById('hudDrags').textContent = G.drags;
+        var b = store.best[G.level];
+        document.getElementById('hudBest').textContent = b ? fmt(b) : '—';
+      }
+      function syncPickers() {
+        document.querySelectorAll('#picGrid .pic').forEach(function (el) {
+          el.classList.toggle('sel', Number(el.getAttribute('data-pic')) === sel.pic);
+        });
+        document.querySelectorAll('#levelSeg button').forEach(function (b) {
+          b.classList.toggle('sel', b.getAttribute('data-level') === sel.level);
+        });
+        document.querySelectorAll('#modeSeg button').forEach(function (b) {
+          b.classList.toggle('sel', b.getAttribute('data-mode') === sel.mode);
+        });
+        document.getElementById('modeNote').textContent = MODE_NOTES[sel.mode];
+        var peekBtn = document.getElementById('btnPeek');
+        var noGhost = sel.mode === 'noghost';
+        peekBtn.disabled = noGhost;
+        peekBtn.textContent = noGhost ? 'Peek: Off (No Ghost)' : (peekOn ? 'Peek: On' : 'Peek: Off');
+        peekBtn.setAttribute('aria-pressed', String(peekOn && !noGhost));
+      }
+
+      // picture picker with live canvas thumbnails
+      var picGrid = document.getElementById('picGrid');
+      PICS.forEach(function (pic, idx) {
+        var d = document.createElement('button');
+        d.className = 'pic';
+        d.setAttribute('data-pic', idx);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 126;
+        pic.draw(cv.getContext('2d'), cv.width, cv.height);
+        d.appendChild(cv);
+        var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = pic.name;
+        var tg = document.createElement('span'); tg.className = 'ptag'; tg.setAttribute('data-tag', idx);
+        tg.textContent = pic.premium ? 'Premium' : 'Free';
+        d.appendChild(nm); d.appendChild(tg);
+        d.addEventListener('click', function () {
+          if (pic.premium && !prem().active) {
+            document.getElementById('premiumCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            flashCodeMsg('That picture is in the Premium Pack — start the free 3-day trial or unlock below.', false);
+            return;
+          }
+          startGame(idx, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
+          document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        picGrid.appendChild(d);
+      });
+
+      document.querySelectorAll('#levelSeg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          startGame(sel.pic, b.getAttribute('data-level'), sel.mode, false, (Math.random() * 1e9) | 0);
+        });
+      });
+      document.querySelectorAll('#modeSeg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var m = b.getAttribute('data-mode');
+          if (m !== 'free' && !prem().active) {
+            document.getElementById('premiumCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            flashCodeMsg('Challenge modes are part of the Premium Pack — start the free 3-day trial or unlock below.', false);
+            return;
+          }
+          startGame(sel.pic, sel.level, m, false, (Math.random() * 1e9) | 0);
+        });
+      });
+
+      document.getElementById('btnNew').addEventListener('click', function () {
+        startGame(sel.pic, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
+      });
+      document.getElementById('btnPeek').addEventListener('click', function () {
+        if (sel.mode === 'noghost') return;
+        peekOn = !peekOn;
+        syncPickers();
+        draw();
+      });
+
+      // ---------- daily challenge ----------
+      function updateDailyInfo() {
+        var today = dateStr(new Date());
+        var dc = dailyConfigJig(today, PICS.length);
+        var done = store.dailyDone === today;
+        document.getElementById('dailyInfo').textContent =
+          'Today: ' + PICS[dc.pic].name + ' · ' + LEVELS[dc.level].label +
+          ' · Streak: ' + store.streak.count + (store.streak.count === 1 ? ' day' : ' days') +
+          (done ? ' · Done today ✓' : '');
+      }
+      document.getElementById('btnDaily').addEventListener('click', function () {
+        var today = dateStr(new Date());
+        var dc = dailyConfigJig(today, PICS.length);
+        // The daily puzzle plays free even when it lands on a Premium picture.
+        startGame(dc.pic, dc.level, 'free', true, dc.seed);
+        document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // ---------- premium / trial / codes ----------
+      function fmtDur(ms) {
+        var secs = Math.max(0, Math.floor(ms / 1000));
+        var d = Math.floor(secs / 86400), h = Math.floor((secs % 86400) / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+        if (d > 0) return d + 'd ' + h + 'h ' + m + 'm';
+        if (h > 0) return h + 'h ' + m + 'm ' + s + 's';
+        return m + 'm ' + s + 's';
+      }
+      function refreshPremiumUI() {
+        var ps = prem();
+        var pill = document.getElementById('premiumPill');
+        var trialBtn = document.getElementById('btnTrial');
+        var trialInfo = document.getElementById('trialInfo');
+        document.getElementById('familyBadge').classList.toggle('hidden', !(ps.active && ps.kind === 'family'));
+        if (ps.active && ps.permanent) {
+          pill.textContent = ps.kind === 'family' ? 'Family — free forever' : 'Premium — unlocked';
+          pill.classList.add('on');
+          trialBtn.classList.add('hidden');
+          trialInfo.textContent = ps.kind === 'family'
+            ? 'Family code active: every picture and mode is free forever on this device.'
+            : 'Premium is unlocked on this device. Enjoy all six pictures and every challenge mode.';
+        } else if (ps.active && ps.kind === 'trial') {
+          pill.textContent = 'Premium — free trial';
+          pill.classList.add('on');
+          trialBtn.classList.add('hidden');
+          trialInfo.textContent = 'Trial time left: ' + fmtDur(ps.trialEndsAt - Date.now()) + '. When it ends, Premium pictures and modes lock again — no card, nothing charged.';
+        } else {
+          pill.textContent = 'Free version';
+          pill.classList.remove('on');
+          if (store.premium.trialStart) {
+            trialBtn.classList.add('hidden');
+            trialInfo.textContent = ps.trialExpired ? 'Your free 3-day trial has ended. Unlock Premium below to keep the extra pictures and modes.' : '';
+          } else {
+            trialBtn.classList.remove('hidden');
+            trialInfo.textContent = 'Try everything free for 3 days — no card, nothing charged. The trial starts the moment you tap.';
+          }
+        }
+        // picture locks
+        document.querySelectorAll('#picGrid .pic').forEach(function (el) {
+          var idx = Number(el.getAttribute('data-pic'));
+          var locked = PICS[idx].premium && !ps.active;
+          el.classList.toggle('locked', locked);
+          var tag = el.querySelector('[data-tag]');
+          if (tag) tag.textContent = PICS[idx].premium ? (locked ? 'Premium · Locked' : 'Premium') : 'Free';
+        });
+      }
+      document.getElementById('btnTrial').addEventListener('click', function () {
+        if (store.premium.trialStart || prem().active) return;
+        store.premium.trialStart = Date.now();
+        savePremium();
+        refreshPremiumUI();
+        flashCodeMsg('Your free 3-day trial is on — every picture and mode is unlocked. Enjoy!', true);
+      });
+
+      var codeMsgTimer = 0;
+      function flashCodeMsg(msg, ok) {
+        var el = document.getElementById('codeMsg');
+        el.textContent = msg;
+        el.className = ok ? 'ok' : 'err';
+        if (codeMsgTimer) clearTimeout(codeMsgTimer);
+        codeMsgTimer = setTimeout(function () { el.textContent = ''; el.className = ''; }, 9000);
+      }
+      document.getElementById('btnCode').addEventListener('click', function () {
+        var input = document.getElementById('codeInput');
+        var kind = classifyCode(input.value);
+        if (!kind) { flashCodeMsg('That code did not work — check it and try again.', false); return; }
+        if (store.premium.kind === kind || (store.premium.kind === 'family' && kind !== 'family')) {
+          flashCodeMsg('Premium is already unlocked on this device.', true);
+          return;
+        }
+        store.premium.kind = kind;
+        var extra = '';
+        if (kind === 'paid' && !store.premium.buyerBonus) {
+          store.premium.buyerBonus = true;
+          store.entries += 5;
+          saveEntries();
+          extra = ' You also earned 5 reward entries.';
+        }
+        savePremium();
+        refreshPremiumUI();
+        input.value = '';
+        flashCodeMsg(
+          kind === 'family' ? 'Family code accepted — Premium is free forever on this device. Welcome to the family!' :
+          kind === 'gift' ? 'Gift code accepted — Premium is unlocked. Enjoy!' :
+          'Unlock code accepted — Premium is yours. Thank you!' + extra,
+          true
+        );
+      });
+
+      // ---------- clocks ----------
+      var trialWasActive = false;
+      setInterval(function () {
+        if (G && !G.won && !G.over) {
+          updateHUD();
+          if (G.mode === 'clock' && elapsed() >= CLOCK_BUDGETS[G.level]) onTimeUp();
+        }
+        // live trial countdown while it runs; one refresh to re-lock on expiry
+        var ps = prem();
+        if (ps.active && ps.kind === 'trial') { trialWasActive = true; refreshPremiumUI(); }
+        else if (trialWasActive && ps.trialExpired) { trialWasActive = false; refreshPremiumUI(); }
+      }, 500);
+
+      // ---------- go ----------
+      saveEntries();
+      refreshPremiumUI();
+      updateDailyInfo();
+      startGame(0, 'easy', 'free', false, (Math.random() * 1e9) | 0);
+    })();
+    </script>
+  </body>
+</html>
