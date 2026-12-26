@@ -118,6 +118,7 @@
         border-bottom: 2px solid rgba(242,177,52,.4); padding-bottom: 6px;
       }
       .pic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .pic-set-label { grid-column: 1 / -1; margin: 8px 2px 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-soft); }
       .pic {
         background: rgba(255,248,236,.06); border: 2px solid rgba(255,217,122,.25);
         border-radius: 14px; padding: 8px; cursor: pointer; text-align: center; color: var(--cream);
@@ -222,6 +223,7 @@
       <section class="block">
         <h2>Choose a picture</h2>
         <div class="pic-grid" id="picGrid"></div>
+        <p class="note hidden" id="natureMsg" role="status"></p>
         <p class="note">Your photo stays on your phone — it's cut into pieces right here and never uploaded.</p>
         <p class="note err hidden" id="photoMsg" role="status"></p>
         <input type="file" id="photoInput" accept="image/*" class="visually-hidden" aria-label="Choose a photo for your puzzle" />
@@ -251,7 +253,7 @@
       <section class="card" id="premiumCard">
         <h2>Premium Pack</h2>
         <p><span class="price">$4.99</span> one-time — no subscription, yours forever on this device.</p>
-        <p>Premium unlocks three more pictures — <strong>Garden Path</strong>, <strong>Ocean Pier</strong>, and <strong>Church on the Hill</strong> — plus the challenge modes: Beat the Clock, No Ghost, and Speed Run.</p>
+        <p>Premium unlocks six more pictures — three drawn scenes and three real nature photos — plus the challenge modes: Beat the Clock, No Ghost, and Speed Run.</p>
         <p>Status: <span class="status-pill" id="premiumPill">Free version</span></p>
         <p class="small" id="trialInfo"></p>
         <button id="btnTrial" class="btn-green">Start free 3-day trial</button>
@@ -276,6 +278,7 @@
         </ul>
         <p><strong>No purchase necessary — playing earns entries too.</strong></p>
         <p>From time to time, Brian draws names at random from the entries and sends winners a free Premium code personally. There is no fake draw and no made-up winners — when Brian draws, real players win.</p>
+        <p class="small">Nature photos from Pexels photographers — full credits in the game files.</p>
       </section>
 
       <footer>
@@ -482,6 +485,24 @@
       var scale = maxEdge / longEdge;
       return { w: Math.max(1, Math.round(imgW * scale)), h: Math.max(1, Math.round(imgH * scale)) };
     }
+
+    // ---------- nature photo scenes ----------
+    // Real photographs (Pexels License — see img/CREDITS.md in the game
+    // files), served by the backend from its /assets/ folder. Same split
+    // as the drawn scenes: the first three are free, the last three are
+    // Premium. The Daily Challenge never uses these — it stays on the
+    // drawn scenes only, so everyone's daily is identical.
+    var NATURE_PHOTOS = [
+      { id: 'sunrise',    name: 'Sunrise Fields',   file: 'nature-sunrise.jpg',    premium: false },
+      { id: 'lighthouse', name: 'Lighthouse Coast', file: 'nature-lighthouse.jpg', premium: false },
+      { id: 'lake',       name: 'Mountain Lake',    file: 'nature-lake.jpg',       premium: false },
+      { id: 'path',       name: 'Forest Path',      file: 'nature-path.jpg',       premium: true },
+      { id: 'pier',       name: 'Ocean Pier',       file: 'nature-pier.jpg',       premium: true },
+      { id: 'mountains',  name: 'Misty Mountains',  file: 'nature-mountains.jpg',  premium: true }
+    ];
+    // Same-origin path — server.js serves /assets/<file> from the
+    // backend's assets/ folder, so no server change is needed.
+    function naturePhotoURL(np) { return '/assets/' + np.file; }
     /*__PURE_END__*/
     </script>
 
@@ -874,9 +895,106 @@
         { name: 'Church on the Hill', premium: true, draw: drawChurch }
       ];
 
-      // The Daily Challenge only ever uses the built-in pictures, so it is
-      // the same puzzle for everyone, photo or no photo.
+      // The Daily Challenge only ever uses the drawn scenes, so it is the
+      // same puzzle for everyone — the nature photos and Your Photo never
+      // enter the daily rotation.
       var BUILTIN_PIC_COUNT = PICS.length;
+
+      // ---------- nature photo scenes ----------
+      // Each photo draws its loaded image center-cropped to the board,
+      // exactly like Your Photo; pieces, ghost and the win screen all work
+      // from that canvas as usual. Photos load lazily, the first time the
+      // picture is picked — until then the scene draws a placeholder.
+      function drawNaturePlaceholder(c2, w, h) {
+        rect(c2, 0, 0, w, h, grad(c2, 0, 0, 0, h, [[0, '#7fb2d9'], [0.62, '#cfe8d8'], [1, '#2e7d43']]));
+        circ(c2, w * 0.78, h * 0.24, w * 0.07, '#ffd97a');
+        poly(c2, [[0, h * 0.80], [w * 0.30, h * 0.40], [w * 0.54, h * 0.80]], '#3a6b4f');
+        poly(c2, [[w * 0.36, h * 0.80], [w * 0.66, h * 0.34], [w, h * 0.80]], '#2c5741');
+        rect(c2, 0, h * 0.80, w, h * 0.20, '#2e7d43');
+      }
+
+      function drawNatureScene(c2, w, h, pic) {
+        var img = pic.img;
+        if (!img) { drawNaturePlaceholder(c2, w, h); return; }
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        var r = cropRectFor(iw, ih, w / h);
+        c2.drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, w, h);
+      }
+
+      var natureMsgTimer = 0;
+      function showNatureMsg(msg, isErr) {
+        var el = document.getElementById('natureMsg');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isErr ? 'note err' : 'note';
+        if (natureMsgTimer) clearTimeout(natureMsgTimer);
+        if (isErr) {
+          natureMsgTimer = setTimeout(function () { el.classList.add('hidden'); el.textContent = ''; }, 9000);
+        }
+      }
+      function hideNatureMsg() {
+        var el = document.getElementById('natureMsg');
+        if (!el) return;
+        el.classList.add('hidden');
+        el.textContent = '';
+        if (natureMsgTimer) clearTimeout(natureMsgTimer);
+      }
+
+      // Load a nature photo once; everyone waiting on it is called back
+      // together. On success the picker thumbnail redraws with the photo.
+      function loadNaturePic(pic, cb) {
+        if (pic.img) { cb(null); return; }
+        pic.waiters = pic.waiters || [];
+        pic.waiters.push(cb);
+        if (pic.loading) return;
+        pic.loading = true;
+        var img = new Image();
+        img.onload = function () {
+          pic.img = img;
+          pic.loading = false;
+          if (pic.thumbCtx) pic.draw(pic.thumbCtx, 168, 126);
+          var ws = pic.waiters; pic.waiters = [];
+          ws.forEach(function (f) { f(null); });
+        };
+        img.onerror = function () {
+          pic.loading = false;
+          var ws = pic.waiters; pic.waiters = [];
+          ws.forEach(function (f) { f(new Error('nature photo load failed')); });
+        };
+        img.src = pic.url;
+      }
+
+      function pickNaturePic(idx) {
+        var pic = PICS[idx];
+        if (pic.img) {
+          hideNatureMsg();
+          startGame(idx, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
+          document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        showNatureMsg('Loading photo…', false);
+        loadNaturePic(pic, function (err) {
+          if (err) {
+            // Keep the current game — just say what happened.
+            showNatureMsg('That photo could not be loaded. Check your connection and try again.', true);
+            return;
+          }
+          hideNatureMsg();
+          startGame(idx, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
+          document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      NATURE_PHOTOS.forEach(function (np) {
+        var pic = {
+          name: np.name, premium: np.premium, photo: true,
+          url: naturePhotoURL(np), img: null, loading: false, waiters: null, thumbCtx: null
+        };
+        pic.draw = function (c2, w, h) { drawNatureScene(c2, w, h, pic); };
+        PICS.push(pic);
+      });
+      var NATURE_PIC_START = BUILTIN_PIC_COUNT;
+
       PICS.push({ name: 'Your Photo', premium: false, custom: true, draw: drawCustomScene });
       var CUSTOM_PIC_INDEX = PICS.length - 1;
 
@@ -1288,7 +1406,15 @@
       // picture picker with live canvas thumbnails
       var picGrid = document.getElementById('picGrid');
       var customThumbCtx = null;
+      var natureLabelAdded = false;
       PICS.forEach(function (pic, idx) {
+        if (pic.photo && !natureLabelAdded) {
+          natureLabelAdded = true;
+          var setLab = document.createElement('div');
+          setLab.className = 'pic-set-label';
+          setLab.textContent = 'Nature — Real Photos';
+          picGrid.appendChild(setLab);
+        }
         var d = document.createElement('button');
         d.className = 'pic';
         d.setAttribute('data-pic', idx);
@@ -1296,6 +1422,7 @@
         cv.width = 168; cv.height = 126;
         pic.draw(cv.getContext('2d'), cv.width, cv.height);
         if (pic.custom) customThumbCtx = cv.getContext('2d');
+        if (pic.photo) pic.thumbCtx = cv.getContext('2d');
         d.appendChild(cv);
         var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = pic.name;
         var tg = document.createElement('span'); tg.className = 'ptag'; tg.setAttribute('data-tag', idx);
@@ -1308,6 +1435,7 @@
             flashCodeMsg('That picture is in the Premium Pack — start the free 3-day trial or unlock below.', false);
             return;
           }
+          if (pic.photo) { pickNaturePic(idx); return; }
           startGame(idx, sel.level, sel.mode, false, (Math.random() * 1e9) | 0);
           document.getElementById('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
