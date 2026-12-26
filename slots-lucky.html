@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Second Chance Slots: Lucky Sevens</title>
+<style>
+  :root{
+    --green-900:#07271a; --green-800:#0b3d24; --green-600:#0e7a3e; --green-500:#12924c;
+    --gold:#f4b41a; --gold-dark:#b97f06; --cream:#fdf6e0; --ink:#10231a;
+    --tile:#fffdf4; --red:#d92338; --teal:#39c2d7;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:Georgia,'Times New Roman',serif; background:linear-gradient(180deg,var(--green-900),var(--green-800) 40%,var(--green-900)); color:var(--cream); min-height:100vh;}
+  header{text-align:center; padding:18px 12px 6px;}
+  header h1{margin:0; font-size:1.7rem; letter-spacing:.5px; color:var(--gold); text-shadow:0 2px 0 rgba(0,0,0,.35);}
+  header h1 .sevens{color:#ff5b6a;}
+  header p{margin:4px 0 0; font-size:.85rem; opacity:.85; font-style:italic;}
+  .fun-banner{max-width:560px; margin:10px auto 0; background:rgba(244,180,26,.14); border:1px solid var(--gold); border-radius:10px; padding:8px 12px; font-size:.85rem; text-align:center;}
+  .wrap{max-width:560px; margin:0 auto; padding:10px 12px 30px;}
+  .statbar{display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin:12px 0;}
+  .stat{flex:1 1 30%; background:rgba(255,255,255,.07); border:1px solid rgba(244,180,26,.45); border-radius:10px; padding:8px 6px; text-align:center;}
+  .stat .lbl{font-size:.68rem; text-transform:uppercase; letter-spacing:1px; opacity:.8;}
+  .stat .val{font-size:1.15rem; font-weight:bold; color:var(--gold);}
+  .stat .val.coins{color:#ffe89a;}
+  .machine{background:linear-gradient(180deg,#0f5130,#0b3d24); border:3px solid var(--gold); border-radius:18px; padding:14px 12px; box-shadow:0 10px 30px rgba(0,0,0,.45);}
+  .grid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
+  .cell{background:var(--tile); border-radius:10px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; border:2px solid #d8c98a; overflow:hidden; position:relative;}
+  .cell svg{width:78%; height:78%;}
+  .cell .sym-seven{font-size:2rem; font-weight:900; color:var(--red); font-family:Arial,sans-serif; text-shadow:0 1px 0 #7d0f1e;}
+  .cell .sym-bar{font-family:Arial,sans-serif; font-weight:900; font-size:.95rem; color:#fff; background:#20303f; padding:3px 7px; border-radius:4px; letter-spacing:1px; border:1px solid #0c1620;}
+  .cell.win{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 0 14px rgba(244,180,26,.8); animation:pulse .5s ease-in-out 3;}
+  @keyframes pulse{50%{transform:scale(1.06);}}
+  .msg{min-height:1.5em; text-align:center; margin:12px 4px 4px; font-size:1rem; color:#ffe89a;}
+  .msg.big{font-size:1.25rem; font-weight:bold; color:var(--gold);}
+  .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:stretch; margin-top:10px;}
+  .betbox{flex:1 1 100%; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap;}
+  .betbox span{font-size:.8rem; text-transform:uppercase; letter-spacing:1px; opacity:.85;}
+  .betbtn{background:#123f27; color:var(--cream); border:1px solid rgba(244,180,26,.5); border-radius:8px; padding:8px 12px; font-size:.95rem; cursor:pointer; font-family:inherit;}
+  .betbtn.sel{background:var(--gold); color:#231a00; font-weight:bold; border-color:var(--gold);}
+  #spinBtn{flex:1 1 55%; background:linear-gradient(180deg,#ffb62e,var(--gold) 55%,#d99a06); color:#231a00; border:none; border-radius:12px; font-size:1.3rem; font-weight:900; letter-spacing:1px; padding:14px; cursor:pointer; box-shadow:0 4px 0 var(--gold-dark); font-family:Arial,sans-serif;}
+  #spinBtn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--gold-dark);}
+  #spinBtn:disabled{opacity:.5;}
+  .autobox{flex:1 1 35%; display:flex; gap:6px;}
+  .autobox select{flex:1; border-radius:10px; padding:10px; font-size:1rem; font-family:inherit; background:#123f27; color:var(--cream); border:1px solid rgba(244,180,26,.5);}
+  #autoBtn{background:#123f27; color:var(--cream); border:1px solid rgba(244,180,26,.5); border-radius:10px; padding:10px 12px; font-size:.95rem; cursor:pointer; font-family:inherit;}
+  .freeline{text-align:center; font-size:.9rem; margin-top:8px; color:#aef0c1;}
+  .panel{background:rgba(255,255,255,.06); border:1px solid rgba(244,180,26,.35); border-radius:14px; padding:14px; margin-top:16px;}
+  .panel h2{margin:0 0 8px; font-size:1.05rem; color:var(--gold); letter-spacing:.4px;}
+  .panel p, .panel li{font-size:.88rem; line-height:1.45;}
+  .panel ul{margin:6px 0; padding-left:18px;}
+  .tray{display:flex; gap:6px; flex-wrap:wrap;}
+  .perk-chip{background:#123f27; border:1px solid var(--gold); color:#ffe89a; border-radius:999px; padding:5px 10px; font-size:.8rem;}
+  .tray .none{font-size:.85rem; opacity:.75;}
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:430px){ .cards{grid-template-columns:1fr;} }
+  .card{background:rgba(0,0,0,.25); border:1px solid rgba(244,180,26,.4); border-radius:12px; padding:12px;}
+  .card h3{margin:0 0 4px; font-size:1rem; color:#ffe89a;}
+  .card p{margin:4px 0; font-size:.83rem;}
+  .card .cost{font-weight:bold; color:var(--gold);}
+  .buybtn{display:inline-block; margin-top:8px; background:var(--green-500); color:#fff; border:none; border-radius:9px; padding:10px 14px; font-size:.95rem; cursor:pointer; font-family:inherit; font-weight:bold; width:100%;}
+  .buybtn:disabled{opacity:.45;}
+  .venmobtn{display:inline-block; margin-top:8px; background:#008cff; color:#fff; text-decoration:none; border-radius:9px; padding:10px 14px; font-size:.95rem; font-weight:bold; width:100%; text-align:center;}
+  .price{font-size:1.1rem; font-weight:bold; color:var(--gold);}
+  .codebox{display:flex; gap:6px; margin-top:10px;}
+  .codebox input{flex:1; padding:11px; border-radius:9px; border:1px solid rgba(244,180,26,.5); background:#0a2e1c; color:var(--cream); font-size:1rem; text-transform:uppercase; font-family:inherit;}
+  .codebox button{background:var(--gold); color:#231a00; border:none; border-radius:9px; padding:11px 14px; font-weight:bold; cursor:pointer; font-family:inherit;}
+  .codemsg{font-size:.85rem; margin-top:6px; min-height:1.2em; color:#aef0c1;}
+  table.pay{width:100%; border-collapse:collapse; font-size:.85rem;}
+  table.pay td, table.pay th{padding:5px 6px; border-bottom:1px solid rgba(244,180,26,.25); text-align:left;}
+  table.pay th{color:var(--gold); font-size:.75rem; text-transform:uppercase; letter-spacing:.6px;}
+  table.pay td.sym{display:flex; align-items:center; gap:8px;}
+  table.pay td.sym svg{width:22px; height:22px;}
+  table.pay td.sym .sym-seven{font-weight:900; color:var(--red); font-family:Arial,sans-serif; font-size:1.05rem;}
+  table.pay td.sym .sym-bar{font-family:Arial,sans-serif; font-weight:900; font-size:.62rem; color:#fff; background:#20303f; padding:2px 5px; border-radius:3px;}
+  .dailybtn{background:linear-gradient(180deg,#ffb62e,var(--gold) 55%,#d99a06); color:#231a00; border:none; border-radius:10px; padding:11px 16px; font-weight:900; cursor:pointer; font-family:Arial,sans-serif; width:100%; font-size:1rem;}
+  .dailybtn:disabled{opacity:.45;}
+  footer{text-align:center; padding:20px 14px 30px; font-size:.9rem; color:#ffe89a;}
+  footer .own{opacity:.8; font-size:.8rem; color:var(--cream); margin-top:6px;}
+  .modal{position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; z-index:50; padding:16px;}
+  .modal.open{display:flex;}
+  .modal-inner{background:linear-gradient(180deg,#0f5130,#0b3d24); border:3px solid var(--gold); border-radius:18px; padding:20px; max-width:420px; width:100%; text-align:center;}
+  .wheel-wrap{position:relative; width:280px; height:280px; margin:14px auto;}
+  .pointer{position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:13px solid transparent; border-right:13px solid transparent; border-top:22px solid var(--red); z-index:3;}
+  #wheel{width:280px; height:280px; border-radius:50%; border:6px solid var(--gold); position:relative; transition:transform 4.2s cubic-bezier(.12,.8,.16,1); background:conic-gradient(#0e7a3e 0deg 45deg, #f4b41a 45deg 90deg, #0e7a3e 90deg 135deg, #f4b41a 135deg 180deg, #0e7a3e 180deg 225deg, #f4b41a 225deg 270deg, #0e7a3e 270deg 315deg, #f4b41a 315deg 360deg);}
+  #wheel .wlabel{position:absolute; left:50%; top:50%; font-family:Arial,sans-serif; font-weight:900; font-size:1rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.7); transform-origin:0 0;}
+  #wheelBtn{background:linear-gradient(180deg,#ffb62e,var(--gold) 55%,#d99a06); color:#231a00; border:none; border-radius:12px; font-size:1.1rem; font-weight:900; padding:12px 22px; cursor:pointer; font-family:Arial,sans-serif;}
+  #wheelBtn:disabled{opacity:.5;}
+  .coinrain{font-size:1.4rem; color:var(--gold); font-weight:bold; min-height:1.4em;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Second Chance Slots: <span class="sevens">Lucky Sevens</span></h1>
+  <p>Founded and owned by Brian J Woods</p>
+</header>
+
+<div class="wrap">
+  <div class="fun-banner"><strong>FUN ONLY.</strong> Coins are for fun only — they can't be cashed out, traded, or exchanged for money or prizes. This is a game, not gambling.</div>
+
+  <div class="statbar">
+    <div class="stat"><div class="lbl">Your Coins</div><div class="val coins" id="uiBalance">1,000</div></div>
+    <div class="stat"><div class="lbl">Jackpot (coins)</div><div class="val" id="uiJackpot">5,000</div></div>
+    <div class="stat"><div class="lbl">Drawing Entries</div><div class="val" id="uiEntries">0</div></div>
+  </div>
+
+  <div class="machine">
+    <div class="grid" id="grid"></div>
+    <div class="msg" id="msg">Pick your bet and hit SPIN. Good luck!</div>
+    <div class="controls">
+      <div class="betbox" id="betbox">
+        <span>Bet:</span>
+        <button class="betbtn" data-bet="10">10</button>
+        <button class="betbtn sel" data-bet="25">25</button>
+        <button class="betbtn" data-bet="50">50</button>
+        <button class="betbtn" data-bet="100">100</button>
+        <span style="text-transform:none; letter-spacing:0;">coins / spin · 10 lines</span>
+      </div>
+      <button id="spinBtn">SPIN</button>
+      <div class="autobox">
+        <select id="autoCount"><option value="10">10 spins</option><option value="25">25 spins</option></select>
+        <button id="autoBtn">Autoplay</button>
+      </div>
+    </div>
+    <div class="freeline" id="freeline"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Your Active Perks</h2>
+    <div class="tray" id="perkTray"><span class="none">No perks running. Buy one below — perks really do raise your odds, exactly as stated.</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Perks Shop — pay with coins, raise your odds</h2>
+    <p>Every perk below does <strong>exactly</strong> what it says inside the game's math, for exactly as many spins as it says. Active perks count down one per spin (free spins count too).</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Lucky Charm</h3>
+        <p>+50% weight on the paying symbols (Bell, Horseshoe, BAR, Diamond, Seven) <strong>and the Star</strong> for your next <strong>20 spins</strong> — the symbols that pay best land more often, and the Bonus Wheel comes around more too.</p>
+        <p class="cost">800 coins</p>
+        <button class="buybtn" data-perk="charm">Buy Lucky Charm</button>
+      </div>
+      <div class="card">
+        <h3>Bonus Magnet</h3>
+        <p>Scatter (Star) weight +50% for your next <strong>20 spins</strong> — the Bonus Wheel triggers more often.</p>
+        <p class="cost">1,200 coins</p>
+        <button class="buybtn" data-perk="magnet">Buy Bonus Magnet</button>
+      </div>
+      <div class="card">
+        <h3>Double Dip</h3>
+        <p>Every line win pays <strong>double (×2)</strong> for your next <strong>15 spins</strong>.</p>
+        <p class="cost">1,000 coins</p>
+        <button class="buybtn" data-perk="double">Buy Double Dip</button>
+      </div>
+      <div class="card">
+        <h3>Free Spin Bundle</h3>
+        <p><strong>10 free spins</strong> at whatever bet you have selected when you spin. No coins come out of your balance for these spins; wins still pay.</p>
+        <p class="cost">600 coins</p>
+        <button class="buybtn" data-perk="bundle">Buy Free Spin Bundle</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Daily Bonus &amp; Daily Challenge</h2>
+    <p><strong>Daily bonus:</strong> 500 free coins, once a day. Come back tomorrow for more.</p>
+    <button class="dailybtn" id="dailyBtn">Claim Today's 500 Coins</button>
+    <p id="dailyMsg" style="margin-top:8px;"></p>
+    <p><strong>Today's challenge:</strong> land 3 line wins today and you earn <strong>1 drawing entry</strong>. Progress: <span id="challengeProgress">0 / 3 line wins</span></p>
+  </div>
+
+  <div class="panel">
+    <h2>Coin Shop — coin packages</h2>
+    <p>Want a bigger coin pile? Buy a package on Venmo, and Brian will send you a coin code. Type the code below and the coins land in your balance. <strong>Paying alone doesn't credit coins — Brian sends your code after payment.</strong> Each code works once on your device. Every package also earns <strong>+5 drawing entries</strong>.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Starter Pack</h3>
+        <p>5,000 coins</p>
+        <p class="price">$1.99</p>
+        <a class="venmobtn" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Pay on Venmo</a>
+        <p>Venmo note: <em>"Lucky Sevens Starter + your phone number"</em></p>
+      </div>
+      <div class="card">
+        <h3>Value Pack</h3>
+        <p>30,000 coins</p>
+        <p class="price">$4.99</p>
+        <a class="venmobtn" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Pay on Venmo</a>
+        <p>Venmo note: <em>"Lucky Sevens Value + your phone number"</em></p>
+      </div>
+      <div class="card">
+        <h3>High Roller Pack</h3>
+        <p>150,000 coins</p>
+        <p class="price">$14.99</p>
+        <a class="venmobtn" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Pay on Venmo</a>
+        <p>Venmo note: <em>"Lucky Sevens High Roller + your phone number"</em></p>
+      </div>
+      <div class="card">
+        <h3>Family — free forever</h3>
+        <p>Lexie, Kim, Brenda, and Brian: enter the family code and coins are on the house — free refills and free perks, forever.</p>
+        <button class="buybtn" id="refillBtn" style="display:none;">Family Refill: +10,000 Coins</button>
+      </div>
+    </div>
+    <div class="codebox">
+      <input id="codeInput" type="text" placeholder="Enter coin / gift / family code" autocomplete="off">
+      <button id="codeBtn">Redeem</button>
+    </div>
+    <div class="codemsg" id="codeMsg"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Rewards &amp; Gifts</h2>
+    <ul>
+      <li><strong>No purchase necessary — playing earns entries too.</strong></li>
+      <li>Finish today's Daily Challenge: <strong>+1 entry</strong>.</li>
+      <li>Win the Bonus Wheel or hit the Jackpot: <strong>+1 entry</strong> each.</li>
+      <li>Redeem a coin package code: <strong>+5 entries</strong>.</li>
+      <li>From time to time, Brian draws names at random from the entries and personally sends the winners a free code. No fake winners here — the drawing is real, and Brian runs it himself.</li>
+      <li><strong>Gifting:</strong> Premium and family members can ask Brian for a gift code to give a friend. A gift code credits <strong>25,000 coins</strong>, once per device.</li>
+    </ul>
+    <p>Your entries: <strong id="uiEntries2">0</strong></p>
+  </div>
+
+  <div class="panel">
+    <h2>Paytable</h2>
+    <p>Pays are per line, in multiples of your bet-per-line (your total bet ÷ 10 lines). Only the highest win per line pays. Wins pay left to right starting on the first reel. Star is a scatter: 3 or more Stars anywhere spin the Bonus Wheel.</p>
+    <table class="pay">
+      <tr><th>Symbol</th><th>3 in a row</th><th>4 in a row</th><th>5 in a row</th></tr>
+      <tr><td class="sym"><span class="sym-seven">7</span> Seven</td><td>50</td><td>200</td><td>1,000</td></tr>
+      <tr><td class="sym"><span data-sym="DIAMOND"></span> Diamond</td><td>30</td><td>100</td><td>500</td></tr>
+      <tr><td class="sym"><span class="sym-bar">BAR</span> BAR</td><td>25</td><td>75</td><td>300</td></tr>
+      <tr><td class="sym"><span data-sym="BELL"></span> Bell</td><td>18</td><td>45</td><td>180</td></tr>
+      <tr><td class="sym"><span data-sym="HORSESHOE"></span> Horseshoe</td><td>12</td><td>35</td><td>120</td></tr>
+      <tr><td class="sym"><span data-sym="CHERRY"></span> Cherry</td><td>8</td><td>20</td><td>80</td></tr>
+      <tr><td class="sym"><span data-sym="LEMON"></span> Lemon</td><td>6</td><td>15</td><td>60</td></tr>
+      <tr><td class="sym"><span data-sym="CHERRY"></span> Cherry — just 2 from the left</td><td colspan="3">pays 2</td></tr>
+      <tr><td class="sym"><span data-sym="STAR"></span> Star (scatter)</td><td colspan="3">3+ anywhere = Bonus Wheel</td></tr>
+    </table>
+    <p><strong>Bonus Wheel prizes</strong> (multiples of your total bet): 2×, 3×, 4×, 5×, 8×, 10×, 12×, 20×.</p>
+    <p><strong>Jackpot:</strong> starts at 5,000 coins and grows by 2% of every bet placed. Any spin can hit it — the chance is small and stated honestly: <strong>1 in 10,000 per spin</strong>. Hit it and the whole meter is yours, in coins.</p>
+  </div>
+
+  <div class="panel">
+    <h2>How It Works — the honest math</h2>
+    <ul>
+      <li>Every reel stop is picked by a random draw from a fixed weight table. Base weights (out of 100): Cherry 20, Lemon 20, Bell 16, Horseshoe 14, BAR 12, Diamond 8, Seven 5, Star 5. Common symbols land often and pay small; rare symbols land seldom and pay big.</li>
+      <li>Spins are random. Nothing you do changes a spin except the perks, and perks change the chances <em>for real</em>: Lucky Charm multiplies the weights of Bell, Horseshoe, BAR, Diamond, Seven and the Star by 1.5 while it lasts; Bonus Magnet multiplies the Star's weight by 1.5; Double Dip doubles every line win. When a perk runs out, the weights go straight back to the table above.</li>
+      <li>Like every slot machine, this game is built so that over a very long time the machine keeps some of what is bet. Play for fun, bet small, and enjoy the ride.</li>
+      <li>Coins have <strong>no cash value</strong>. They can't be cashed out, sold, or traded. Ever.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  I give God all the glory and I couldn't do it without him<br>
+  <div class="own">— Brian J Woods, Second Chance</div>
+</footer>
+
+<div class="modal" id="wheelModal">
+  <div class="modal-inner">
+    <h2 style="color:var(--gold); margin:0;">BONUS WHEEL!</h2>
+    <p style="margin:6px 0 0;">3+ Stars! Spin the wheel for a coin prize (a multiple of your bet).</p>
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <div id="wheel"></div>
+    </div>
+    <div class="coinrain" id="wheelResult"></div>
+    <button id="wheelBtn">SPIN THE WHEEL</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   Second Chance Slots: Lucky Sevens — core game logic
+   FUN ONLY. Coins have no cash value and can never be cashed out.
+   ============================================================ */
+
+// ---------- Symbols, weights, paytable ----------
+// Base weight table (documented, sums to 100). Each cell of the 5x3
+// grid is an independent weighted-random draw from this table.
+var SYMBOLS = ['SEVEN','DIAMOND','BAR','BELL','HORSESHOE','CHERRY','LEMON','STAR'];
+var BASE_WEIGHTS = { CHERRY:20, LEMON:20, BELL:16, HORSESHOE:14, BAR:12, DIAMOND:8, SEVEN:5, STAR:5 };
+// Symbols whose weights Lucky Charm raises (the mid/high paying symbols).
+var MIDHIGH = ['BELL','HORSESHOE','BAR','DIAMOND','SEVEN'];
+// Pays in multiples of bet-per-line. CHERRY also pays for 2-of-a-kind.
+var PAYTABLE = {
+  SEVEN:    {3:50, 4:200, 5:1000},
+  DIAMOND:  {3:30, 4:100, 5:500},
+  BAR:      {3:25, 4:75,  5:300},
+  BELL:     {3:18, 4:45,  5:180},
+  HORSESHOE:{3:12, 4:35,  5:120},
+  CHERRY:   {2:2,  3:8,   4:20, 5:80},
+  LEMON:    {3:6,  4:15,  5:60}
+  // STAR is scatter-only: 3+ anywhere triggers the Bonus Wheel.
+};
+// 10 paylines over the 5x3 grid. Each line = row index (0 top,1 mid,2 bottom) per reel.
+var LINES = [
+  [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2], [0,1,2,1,0], [2,1,0,1,2],
+  [0,0,1,0,0], [2,2,1,2,2], [1,0,0,0,1], [1,2,2,2,1], [0,1,1,1,0]
+];
+// Bonus Wheel segments (prize = mult x total bet) with weights (sum 100).
+// Expected wheel prize = 5.23x bet — deliberately modest, because the wheel
+// triggers often enough that a richer wheel would swamp the line pays.
+var WHEEL = [
+  {mult:2,  w:20}, {mult:3,  w:20}, {mult:4,  w:18}, {mult:5,  w:15},
+  {mult:8,  w:12}, {mult:10, w:8},  {mult:12, w:5},  {mult:20, w:2}
+];
+var JACKPOT_SEED = 5000;          // coins; meter resets to this after a hit
+var JACKPOT_CHANCE = 1/10000;      // per spin, stated in the game
+var JACKPOT_GROWTH = 0.02;         // 2% of every paid bet feeds the meter
+var DAILY_BONUS = 500;
+var FAMILY_CODE = 'FAMILY-LOVE';
+var COIN_CODES = { 'COINS-STARTER':5000, 'COINS-VALUE':30000, 'COINS-HIGHROLLER':150000 };
+var GIFT_CODE = 'SC-SLOTS-GIFT';
+var GIFT_COINS = 25000;
+var PERKS = {
+  charm:  { name:'Lucky Charm',     cost:800,  spins:20 },
+  magnet: { name:'Bonus Magnet',    cost:1200, spins:20 },
+  double: { name:'Double Dip',      cost:1000, spins:15 },
+  bundle: { name:'Free Spin Bundle',cost:600,  spins:0  } // grants 10 free spins instead
+};
+
+// ---------- State ----------
+function defaultState(){
+  return {
+    balance: 1000,
+    jackpot: JACKPOT_SEED,
+    freeSpins: 0,
+    perks: { charm:0, magnet:0, double:0 },
+    redeemed: {},
+    family: false,
+    entries: 0,
+    lastDaily: '',
+    dailyKey: '',
+    dailyLineWins: 0,
+    dailyDone: false,
+    totalSpins: 0
+  };
+}
+var LS_KEY = 'scSlotsLuckyV1';
+var store = (typeof localStorage !== 'undefined') ? localStorage
+  : { getItem:function(){ return null; }, setItem:function(){}, removeItem:function(){} };
+function loadState(){
+  try {
+    var raw = store.getItem(LS_KEY);
+    if (!raw) return defaultState();
+    var s = JSON.parse(raw), d = defaultState();
+    for (var k in d) { if (s[k] === undefined) s[k] = d[k]; }
+    for (var p in d.perks) { if (s.perks[p] === undefined) s.perks[p] = 0; }
+    return s;
+  } catch(e){ return defaultState(); }
+}
+function saveState(s){ try { store.setItem(LS_KEY, JSON.stringify(s)); } catch(e){} }
+
+// ---------- Helpers ----------
+function dayKey(date){
+  var d = date || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function lcg(seed){ // deterministic RNG for headless tests
+  var s = seed >>> 0;
+  return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+// ---------- Core math ----------
+function effectiveWeights(perks){
+  var w = {}, i, s;
+  for (i = 0; i < SYMBOLS.length; i++) { s = SYMBOLS[i]; w[s] = BASE_WEIGHTS[s]; }
+  if (perks && perks.charm > 0)  { for (i = 0; i < MIDHIGH.length; i++) w[MIDHIGH[i]] = w[MIDHIGH[i]] * 1.5; w.STAR = w.STAR * 1.5; }
+  if (perks && perks.magnet > 0) { w.STAR = w.STAR * 1.5; }
+  return w;
+}
+function drawSymbol(weights, rng){
+  var total = 0, i, s;
+  for (i = 0; i < SYMBOLS.length; i++) total += weights[SYMBOLS[i]];
+  var r = rng() * total;
+  for (i = 0; i < SYMBOLS.length; i++) { s = SYMBOLS[i]; r -= weights[s]; if (r < 0) return s; }
+  return SYMBOLS[SYMBOLS.length - 1];
+}
+function drawGrid(weights, rng){
+  var grid = [], c, r;
+  for (c = 0; c < 5; c++) { var col = []; for (r = 0; r < 3; r++) col.push(drawSymbol(weights, rng)); grid.push(col); }
+  return grid;
+}
+function evaluateGrid(grid, betPerLine, doubleDip){
+  var total = 0, wins = [];
+  for (var li = 0; li < LINES.length; li++){
+    var line = LINES[li];
+    var s = grid[0][line[0]];
+    if (s === 'STAR' || !PAYTABLE[s]) continue;
+    var count = 1;
+    for (var c = 1; c < 5; c++){ if (grid[c][line[c]] === s) count++; else break; }
+    var pay = PAYTABLE[s][count];
+    if (pay){
+      var amt = Math.round(pay * betPerLine * (doubleDip ? 2 : 1));
+      total += amt;
+      wins.push({ line: li + 1, symbol: s, count: count, amount: amt });
+    }
+  }
+  var scatters = 0;
+  for (var i = 0; i < 5; i++) for (var j = 0; j < 3; j++) if (grid[i][j] === 'STAR') scatters++;
+  return { total: total, wins: wins, scatters: scatters };
+}
+function spinWheel(rng){
+  var total = 0, i;
+  for (i = 0; i < WHEEL.length; i++) total += WHEEL[i].w;
+  var r = rng() * total;
+  for (i = 0; i < WHEEL.length; i++){ r -= WHEEL[i].w; if (r < 0) return { mult: WHEEL[i].mult, index: i }; }
+  return { mult: WHEEL[0].mult, index: 0 };
+}
+
+// One full spin against the state. Wheel is settled separately via settleWheel()
+// so the UI can animate it; simulations call settleWheel right away.
+function resolveSpin(state, bet, rng){
+  var free = state.freeSpins > 0;
+  if (!free && state.balance < bet) return { ok:false, msg:'Not enough coins for that bet.' };
+  if (free) { state.freeSpins--; }
+  else {
+    state.balance -= bet;
+    state.jackpot += Math.round(bet * JACKPOT_GROWTH); // meter grows with bets
+  }
+  state.totalSpins++;
+  var perksActive = {
+    charm: state.perks.charm > 0, magnet: state.perks.magnet > 0, double: state.perks.double > 0
+  };
+  var grid = drawGrid(effectiveWeights(state.perks), rng);
+  var ev = evaluateGrid(grid, bet / 10, perksActive.double);
+  state.balance += ev.total;
+
+  // Jackpot roll — 1 in 10,000 per spin, paid in coins, meter reseeds.
+  var jackpotWin = 0;
+  if (rng() < JACKPOT_CHANCE){
+    jackpotWin = Math.floor(state.jackpot);
+    state.balance += jackpotWin;
+    state.jackpot = JACKPOT_SEED;
+    state.entries += 1;
+  }
+
+  // Daily challenge: 3 line wins in a day = 1 drawing entry.
+  var challengeJustDone = false;
+  var today = dayKey();
+  if (state.dailyKey !== today){ state.dailyKey = today; state.dailyLineWins = 0; state.dailyDone = false; }
+  if (ev.wins.length > 0){
+    state.dailyLineWins += ev.wins.length;
+    if (!state.dailyDone && state.dailyLineWins >= 3){
+      state.dailyDone = true; state.entries += 1; challengeJustDone = true;
+    }
+  }
+
+  // Perks tick down one per spin (the spin just played used them).
+  if (state.perks.charm > 0) state.perks.charm--;
+  if (state.perks.magnet > 0) state.perks.magnet--;
+  if (state.perks.double > 0) state.perks.double--;
+
+  return {
+    ok: true, free: free, grid: grid, wins: ev.wins, lineWin: ev.total,
+    scatters: ev.scatters, bonusTriggered: ev.scatters >= 3,
+    jackpotWin: jackpotWin, challengeJustDone: challengeJustDone, perksActive: perksActive
+  };
+}
+function settleWheel(state, bet, rng){
+  var res = spinWheel(rng);
+  var amount = res.mult * bet;
+  state.balance += amount;
+  state.entries += 1; // a Bonus Wheel win earns a drawing entry
+  return { mult: res.mult, index: res.index, amount: amount };
+}
+
+// ---------- Shop / codes / daily ----------
+function buyPerk(state, key){
+  var p = PERKS[key];
+  if (!p) return { ok:false, msg:'Unknown perk.' };
+  var cost = state.family ? 0 : p.cost;
+  if (state.balance < cost) return { ok:false, msg:'Not enough coins for ' + p.name + '.' };
+  state.balance -= cost;
+  if (key === 'bundle') state.freeSpins += 10;
+  else state.perks[key] += p.spins;
+  return { ok:true, msg: state.family ? p.name + ' added — free for family!' : p.name + ' is ON. Good luck!' };
+}
+function redeemCode(state, raw){
+  var code = (raw || '').trim().toUpperCase();
+  if (!code) return { ok:false, msg:'Type a code first.' };
+  if (code === FAMILY_CODE){
+    state.family = true;
+    return { ok:true, family:true, msg:'Family — free forever is ON. Refills and perks are free now.' };
+  }
+  if (COIN_CODES[code]){
+    if (state.redeemed[code]) return { ok:false, msg:'That code was already used on this device.' };
+    state.redeemed[code] = true;
+    state.balance += COIN_CODES[code];
+    state.entries += 5;
+    return { ok:true, coins: COIN_CODES[code], msg:'+' + COIN_CODES[code].toLocaleString() + ' coins added, and +5 drawing entries!' };
+  }
+  if (code === GIFT_CODE){
+    if (state.redeemed[code]) return { ok:false, msg:'That gift code was already used on this device.' };
+    state.redeemed[code] = true;
+    state.balance += GIFT_COINS;
+    return { ok:true, coins: GIFT_COINS, msg:'Gift received! +' + GIFT_COINS.toLocaleString() + ' coins added.' };
+  }
+  return { ok:false, msg:'That code is not recognized. Check the letters and try again.' };
+}
+function claimDailyBonus(state, date){
+  var k = dayKey(date);
+  if (state.lastDaily === k) return { ok:false, msg:'You already claimed today\'s bonus. Come back tomorrow!' };
+  state.lastDaily = k;
+  state.balance += DAILY_BONUS;
+  return { ok:true, coins: DAILY_BONUS, msg:'+' + DAILY_BONUS + ' coins! See you tomorrow.' };
+}
+function familyRefill(state){
+  if (!state.family) return { ok:false };
+  state.balance += 10000;
+  return { ok:true, coins:10000 };
+}
+
+// ---------- Simulation (used by headless tests; harmless in browser) ----------
+function simulateSpins(n, perkKey, bet, seed){
+  var st = defaultState();
+  st.balance = 1000000000; // test bankroll so spins never block
+  if (perkKey){
+    if (perkKey === 'bundle') st.freeSpins = n + 10;
+    else st.perks[perkKey] = n + 10; // keep the perk active for the whole run
+  }
+  var rng = lcg(seed || 12345);
+  var totalBet = 0, totalReturned = 0, lineHitSpins = 0, bonusTriggers = 0, jackpots = 0;
+  for (var i = 0; i < n; i++){
+    var wasFree = st.freeSpins > 0;
+    var r = resolveSpin(st, bet, rng);
+    if (!r.ok) break;
+    if (!wasFree) totalBet += bet;
+    totalReturned += r.lineWin + r.jackpotWin;
+    if (r.jackpotWin > 0) jackpots++;
+    if (r.wins.length > 0) lineHitSpins++;
+    if (r.bonusTriggered){ bonusTriggers++; var sw = settleWheel(st, bet, rng); totalReturned += sw.amount; }
+  }
+  return {
+    spins: i, totalBet: totalBet, totalReturned: totalReturned,
+    returnPct: totalBet ? (100 * totalReturned / totalBet) : 0,
+    lineHitRate: 100 * lineHitSpins / i,
+    bonusTriggers: bonusTriggers, jackpots: jackpots, endBalance: st.balance
+  };
+}
+
+/* ============================================================
+   UI layer (browser only)
+   ============================================================ */
+var SYM_HTML = {
+  SEVEN: '<span class="sym-seven">7</span>',
+  BAR: '<span class="sym-bar">BAR</span>',
+  DIAMOND: '<svg viewBox="0 0 64 64"><polygon points="32,5 55,26 32,59 9,26" fill="#39c2d7" stroke="#1b7f96" stroke-width="3"/><polyline points="9,26 55,26" stroke="#1b7f96" stroke-width="2" fill="none"/><polyline points="21,26 32,59 43,26" stroke="#1b7f96" stroke-width="2" fill="none"/></svg>',
+  BELL: '<svg viewBox="0 0 64 64"><path d="M32 7c-9 0-15 7-15 16 0 10-3 14-6 18h42c-3-4-6-8-6-18 0-9-6-16-15-16z" fill="#f4b41a" stroke="#b97f06" stroke-width="3"/><circle cx="32" cy="50" r="6" fill="#b97f06"/></svg>',
+  CHERRY: '<svg viewBox="0 0 64 64"><path d="M46 6c-8 10-14 18-18 28M46 6c-11 1-19 7-22 16" stroke="#2e8b3a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="45" r="11" fill="#d92338"/><circle cx="45" cy="41" r="12" fill="#e5324a"/><circle cx="18" cy="41" r="3.5" fill="#ff8f9d"/><circle cx="41" cy="37" r="3.5" fill="#ff8f9d"/></svg>',
+  LEMON: '<svg viewBox="0 0 64 64"><g transform="rotate(-25 32 34)"><ellipse cx="32" cy="34" rx="23" ry="15" fill="#f7d038" stroke="#c9a227" stroke-width="3"/></g><path d="M16 20c4-5 10-7 15-6" stroke="#2e8b3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  STAR: '<svg viewBox="0 0 64 64"><polygon points="32,4 40,24 61,24 44,37 50,58 32,45 14,58 20,37 3,24 24,24" fill="#ffd94d" stroke="#d9a400" stroke-width="3" stroke-linejoin="round"/></svg>',
+  HORSESHOE: '<svg viewBox="0 0 64 64"><path d="M19 56V31a13 13 0 0 1 26 0v25" fill="none" stroke="#9aa0a8" stroke-width="9"/><circle cx="19" cy="56" r="5" fill="#5c6067"/><circle cx="45" cy="56" r="5" fill="#5c6067"/><circle cx="32" cy="13" r="2.6" fill="#5c6067"/><circle cx="21" cy="22" r="2.6" fill="#5c6067"/><circle cx="43" cy="22" r="2.6" fill="#5c6067"/></svg>'
+};
+
+if (typeof document !== 'undefined' && document.getElementById) {
+  var state = loadState();
+  var curBet = 25, spinning = false, autoLeft = 0, pendingWheelBet = 0;
+  var $ = function(id){ return document.getElementById(id); };
+
+  var gridEl = $('grid'), cells = [];
+  (function(){
+    var byColRow = [];
+    for (var c = 0; c < 5; c++){ byColRow.push([]); }
+    for (var r = 0; r < 3; r++){
+      for (var cc = 0; cc < 5; cc++){
+        var d = document.createElement('div');
+        d.className = 'cell';
+        d.innerHTML = SYM_HTML[drawSymbol(BASE_WEIGHTS, Math.random)];
+        gridEl.appendChild(d);
+        byColRow[cc][r] = d;
+      }
+    }
+    cells = byColRow;
+  })();
+  function setCell(c, r, sym){ cells[c][r].innerHTML = SYM_HTML[sym]; }
+  function clearWin(){ for (var c = 0; c < 5; c++) for (var r = 0; r < 3; r++) cells[c][r].classList.remove('win'); }
+
+  var pts = document.querySelectorAll('[data-sym]');
+  for (var pi = 0; pi < pts.length; pi++) pts[pi].innerHTML = SYM_HTML[pts[pi].getAttribute('data-sym')];
+
+  (function(){
+    var wheel = $('wheel');
+    for (var i = 0; i < WHEEL.length; i++){
+      var lab = document.createElement('div');
+      lab.className = 'wlabel';
+      var ang = i * 45 + 22.5;
+      lab.style.transform = 'rotate(' + ang + 'deg) translate(0,-118px) rotate(90deg)';
+      lab.textContent = WHEEL[i].mult + 'x';
+      wheel.appendChild(lab);
+    }
+  })();
+
+  function fmt(n){ return Math.floor(n).toLocaleString(); }
+  function render(){
+    $('uiBalance').textContent = fmt(state.balance);
+    $('uiJackpot').textContent = fmt(state.jackpot);
+    $('uiEntries').textContent = state.entries;
+    $('uiEntries2').textContent = state.entries;
+    $('freeline').textContent = state.freeSpins > 0 ? ('You have ' + state.freeSpins + ' FREE SPIN' + (state.freeSpins === 1 ? '' : 'S') + ' — spins are on the house!') : '';
+    var tray = $('perkTray'), chips = [];
+    if (state.perks.charm > 0) chips.push('<span class="perk-chip">Lucky Charm: ' + state.perks.charm + ' spins left</span>');
+    if (state.perks.magnet > 0) chips.push('<span class="perk-chip">Bonus Magnet: ' + state.perks.magnet + ' spins left</span>');
+    if (state.perks.double > 0) chips.push('<span class="perk-chip">Double Dip: ' + state.perks.double + ' spins left</span>');
+    if (state.family) chips.push('<span class="perk-chip">Family — free forever</span>');
+    tray.innerHTML = chips.length ? chips.join('') : '<span class="none">No perks running. Buy one below — perks really do raise your odds, exactly as stated.</span>';
+    $('refillBtn').style.display = state.family ? 'block' : 'none';
+    var claimed = state.lastDaily === dayKey();
+    $('dailyBtn').disabled = claimed;
+    $('dailyBtn').textContent = claimed ? 'Today\'s Bonus Claimed — See You Tomorrow' : 'Claim Today\'s 500 Coins';
+    var dk = state.dailyKey === dayKey();
+    $('challengeProgress').textContent = (dk ? Math.min(state.dailyLineWins, 3) : 0) + ' / 3 line wins' + (dk && state.dailyDone ? ' — ENTRY EARNED!' : '');
+    saveState(state);
+  }
+  function setMsg(t, big){ var m = $('msg'); m.textContent = t; m.className = 'msg' + (big ? ' big' : ''); }
+
+  function doSpin(){
+    if (spinning) return;
+    var bet = curBet;
+    if (state.freeSpins <= 0 && state.balance < bet){
+      setMsg('Not enough coins for a ' + bet + '-coin bet. Lower your bet, claim the daily bonus, or grab a coin package below.');
+      autoLeft = 0; $('autoBtn').textContent = 'Autoplay';
+      return;
+    }
+    spinning = true; $('spinBtn').disabled = true; clearWin();
+    var res = resolveSpin(state, bet, Math.random);
+    if (!res.ok){ spinning = false; $('spinBtn').disabled = false; setMsg(res.msg); return; }
+    var timers = [];
+    for (var c = 0; c < 5; c++){
+      (function(col){
+        var iv = setInterval(function(){
+          for (var r = 0; r < 3; r++) setCell(col, r, drawSymbol(BASE_WEIGHTS, Math.random));
+        }, 70);
+        timers.push(iv);
+        setTimeout(function(){
+          clearInterval(iv);
+          for (var r = 0; r < 3; r++) setCell(col, r, res.grid[col][r]);
+          if (col === 4) finishSpin(res, bet);
+        }, 450 + col * 170);
+      })(c);
+    }
+    render();
+  }
+  function finishSpin(res, bet){
+    spinning = false; $('spinBtn').disabled = false;
+    res.wins.forEach(function(w){
+      var line = LINES[w.line - 1];
+      for (var c = 0; c < w.count; c++) cells[c][line[c]].classList.add('win');
+    });
+    var parts = [];
+    if (res.jackpotWin > 0) parts.push('JACKPOT!!! You won ' + fmt(res.jackpotWin) + ' coins!');
+    if (res.lineWin > 0) parts.push('You won ' + fmt(res.lineWin) + ' coins!');
+    if (res.challengeJustDone) parts.push('Daily Challenge complete — +1 drawing entry!');
+    if (res.bonusTriggered) parts.push('BONUS WHEEL time!');
+    if (!parts.length) parts.push(res.free ? 'Free spin — no win that time.' : 'No win that time. Spin again!');
+    setMsg(parts.join(' '), res.lineWin > 0 || res.jackpotWin > 0);
+    render();
+    if (res.bonusTriggered){
+      pendingWheelBet = bet;
+      $('wheelResult').textContent = '';
+      $('wheelBtn').disabled = false;
+      $('wheelModal').classList.add('open');
+      return;
+    }
+    continueAuto();
+  }
+  function continueAuto(){
+    if (autoLeft > 0){
+      autoLeft--;
+      $('autoBtn').textContent = autoLeft > 0 ? ('Stop Autoplay (' + autoLeft + ')') : 'Autoplay';
+      if (autoLeft > 0 && (state.freeSpins > 0 || state.balance >= curBet)) setTimeout(doSpin, 650);
+      else autoLeft = 0;
+    }
+  }
+
+  $('spinBtn').addEventListener('click', function(){ autoLeft = 0; $('autoBtn').textContent = 'Autoplay'; doSpin(); });
+  $('autoBtn').addEventListener('click', function(){
+    if (autoLeft > 0 || spinning){ autoLeft = 0; this.textContent = 'Autoplay'; return; }
+    autoLeft = parseInt($('autoCount').value, 10) || 10;
+    this.textContent = 'Stop Autoplay (' + autoLeft + ')';
+    doSpin();
+  });
+  var betBtns = document.querySelectorAll('.betbtn');
+  betBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      curBet = parseInt(b.getAttribute('data-bet'), 10);
+      betBtns.forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+    });
+  });
+
+  var wheelSpinning = false;
+  $('wheelBtn').addEventListener('click', function(){
+    if (wheelSpinning) return;
+    wheelSpinning = true; this.disabled = true;
+    var res = settleWheel(state, pendingWheelBet, Math.random);
+    var wheel = $('wheel');
+    var target = 360 * 6 - (res.index * 45 + 22.5);
+    wheel.style.transform = 'rotate(' + target + 'deg)';
+    setTimeout(function(){
+      $('wheelResult').textContent = 'You won ' + res.mult + 'x = ' + fmt(res.amount) + ' coins! (+1 drawing entry)';
+      render();
+      setTimeout(function(){
+        $('wheelModal').classList.remove('open');
+        wheel.style.transition = 'none';
+        wheel.style.transform = 'rotate(0deg)';
+        setTimeout(function(){ wheel.style.transition = ''; wheelSpinning = false; }, 60);
+        continueAuto();
+      }, 1600);
+    }, 4400);
+  });
+
+  document.querySelectorAll('[data-perk]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var r = buyPerk(state, btn.getAttribute('data-perk'));
+      setMsg(r.msg, r.ok);
+      render();
+    });
+  });
+
+  $('dailyBtn').addEventListener('click', function(){
+    var r = claimDailyBonus(state);
+    $('dailyMsg').textContent = r.msg;
+    render();
+  });
+
+  $('codeBtn').addEventListener('click', function(){
+    var r = redeemCode(state, $('codeInput').value);
+    $('codeMsg').textContent = r.msg;
+    if (r.ok) $('codeInput').value = '';
+    render();
+  });
+  $('refillBtn').addEventListener('click', function(){
+    var r = familyRefill(state);
+    if (r.ok) $('codeMsg').textContent = 'Family refill: +10,000 coins. Enjoy!';
+    render();
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
