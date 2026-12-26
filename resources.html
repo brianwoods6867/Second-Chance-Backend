@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Indiana Resource Finder — Find Help, Programs & People Who Can Help</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f3; --surface:#ffffff; --surface2:#eef3ec; --ink:#17251d; --muted:#5a6b60; --line:#dde5da;
+  --green:#14532d; --green2:#166534; --amber:#92400e; --amber-bg:#fef3c7; --teal:#0f766e; --red:#991b1b; --red-bg:#fef2f2;
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1712; --surface:#16221a; --surface2:#1c2e21; --ink:#e8f0e9; --muted:#a7b8ab; --line:#2a3d2f; --green:#4ade80; --green2:#86efac; --amber-bg:#3a2a0a; --red-bg:#2a1212; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green2)}
+h1,h2,h3{font-family:"Lora",serif;line-height:1.15;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hero{background:var(--green);color:#fff;padding:28px 0 26px}
+@media (prefers-color-scheme: dark){.hero{background:#12291a}}
+.hero p.lead{font-size:1.08rem;opacity:.92;max-width:640px;margin:10px 0 0}
+.hero h1{font-size:2.15rem;letter-spacing:-.02em;max-width:700px}
+.badge{display:inline-block;background:#fbbf24;color:#451a03;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+@media(max-width:640px){.quick{grid-template-columns:1fr}}
+.quick a{background:#fff;color:#14532d;text-decoration:none;border-radius:12px;padding:14px;display:block}
+.quick b{font-size:1.25rem;display:block}
+.quick span{font-size:.9rem;color:#475569}
+.searchbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.filterbar{padding-bottom:2px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;padding:14px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;min-height:52px}
+.searchrow select{padding:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:52px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 0 8px;scroll-margin-top:88px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.12rem;margin:6px 0 6px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--surface2);color:var(--green)}
+.card p{margin:6px 0;color:var(--muted);font-size:.95rem}
+.card .helps{color:var(--ink)}
+.tip{background:var(--amber-bg);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:10px}
+.tip b{color:var(--amber)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.92rem}
+.btn-primary{background:var(--green);color:#fff}
+.btn-secondary{background:var(--surface2);color:var(--ink)}
+section.block{padding:26px 0}
+section.block h2{font-size:1.6rem;margin-bottom:8px}
+.sub{color:var(--muted);max-width:680px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.people{grid-template-columns:1fr}}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.person h3{margin-bottom:6px}
+.barriers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:800px){.barriers{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.barriers{grid-template-columns:1fr}}
+.barrier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.barrier h3{font-family:"Public Sans",sans-serif;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{background:var(--green);color:#fff;border-radius:14px;padding:18px}
+.step b{font-size:1.6rem}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:.9rem}
+.count{font-weight:700;color:var(--muted);padding-top:12px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.hardbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hardbar button{border:1.5px dashed var(--green2);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px;font-size:.88rem}
+.userbadge{display:inline-block;font-size:.72rem;font-weight:800;padding:4px 8px;border-radius:999px;background:#7c2d12;color:#fff;margin-left:6px;vertical-align:middle}
+.addbox{background:var(--surface);border:2px solid var(--green);border-radius:var(--radius);padding:20px;margin:22px 0}
+.addbox label{font-weight:700;display:block;margin:14px 0 6px;font-size:.95rem}
+.addbox input,.addbox select,.addbox textarea{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;min-height:48px;font-family:inherit}
+.addbox textarea{min-height:84px}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.addgrid{grid-template-columns:1fr}}
+.savednote{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:12px;display:none}
+.deletebtn{border:none;background:var(--red-bg);color:var(--red);padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;min-height:44px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Indiana • Statewide + Lafayette</span>
+    <h1>Find help in Indiana — even when the system makes it hard to get.</h1>
+    <p class="lead">Housing — including felony-friendly, Section 8 / voucher, no-credit-check, sober living, and straight-out-of-prison housing — plus food with no ID, free clinics, expungement help, rides, phones, childcare, and emergency help with no paperwork. And the actual <strong>people</strong> who know how to get you unstuck.</p>
+    <div class="quick">
+      <a href="tel:211"><b>Call 2-1-1</b><span>Free, 24/7 — every local resource in Indiana. Text your ZIP to 898-211.</span></a>
+      <a href="tel:988"><b>Call or text 988</b><span>Crisis &amp; suicide lifeline — 24/7, free, confidential.</span></a>
+      <a href="tel:18006624357"><b>1-800-662-4357</b><span>SAMHSA helpline — addiction &amp; mental health referrals, 24/7.</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="searchbar">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Try: felony, Section 8, sober living, no ID, free clinic, rides…" aria-label="Search resources" />
+      <select id="city" aria-label="Area">
+        <option value="all">All Indiana</option>
+        <option value="lafayette">Lafayette / Tippecanoe</option>
+        <option value="statewide">Statewide</option>
+        <option value="indy">Indianapolis</option>
+      </select>
+    </div>
+  </div>
+  <div class="filterbar">
+    <div class="chips" id="chips"></div>
+    <div class="hardbar" aria-label="Hard-to-find help shortcuts">
+      <button data-hard="felony">🏠 Felony-friendly housing</button>
+      <button data-hard="Section 8">🎟️ Section 8 / vouchers</button>
+      <button data-hard="no credit">💳 No-credit-check rentals</button>
+      <button data-hard="sober living">🌱 Sober living</button>
+      <button data-hard="transitional">🛏️ Transitional housing</button>
+      <button data-hard="no ID">🪪 No ID required</button>
+      <button data-hard="free clinic">🏥 Free clinics</button>
+      <button data-hard="expungement">⚖️ Expungement</button>
+      <button data-hard="rides">🚌 Rides to work</button>
+      <button data-hard="Lifeline">📱 Phones / internet</button>
+      <button data-hard="childcare">🧒 Childcare help</button>
+      <button data-hard="no paperwork">🆘 No-paperwork emergency help</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div id="empty" class="empty" style="display:none">No match for that search. Try “felony”, “Section 8”, “sober living”, or clear the filters — or call <a href="tel:211"><b>2-1-1</b></a> and tell them what you need. They will find the local option.</div>
+
+  <section class="addbox" id="add">
+    <h2 style="font-size:1.45rem">Add a landlord / helper you know</h2>
+    <p style="color:var(--muted);margin:8px 0 0">Know a private landlord who rents to people with a felony, an eviction, or no credit? A person who gives rides, helps with paperwork, or just shows up? Add them here. <strong>Only add people you know personally</strong> — entries you add are saved on this device only and are labeled <strong>“Added by Brian — not verified”</strong> so nobody mistakes them for a checked program. They show up in the search and filters above, just like the other resources.</p>
+    <form id="addForm">
+      <div class="addgrid">
+        <div><label for="f-name">Name — landlord, person, or place *</label><input id="f-name" required placeholder="e.g. Mr. Johnson — rents houses on the north side" /></div>
+        <div><label for="f-contact">How to reach them *</label><input id="f-contact" required placeholder="Phone, text, email, or where to find them" /></div>
+        <div><label for="f-area">Area</label><select id="f-area"><option value="lafayette">Lafayette / Tippecanoe</option><option value="statewide">Statewide</option><option value="indy">Indianapolis</option><option value="other">Other Indiana town</option></select></div>
+        <div><label for="f-cat">What kind of help?</label><select id="f-cat"><option>Housing</option><option>Jobs &amp; Reentry</option><option>Recovery</option><option>Food</option><option>Health</option><option>Benefits &amp; ID</option><option>Legal</option><option>Money &amp; Utilities</option><option>Family</option><option>Training</option></select></div>
+      </div>
+      <label for="f-offer">What they offer *</label>
+      <textarea id="f-offer" required placeholder="e.g. Rents 2-bed houses, will work with a felony and no credit, asks for first month + deposit. Accepts people straight out of prison."></textarea>
+      <div style="margin-top:16px"><button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;font-size:1rem">＋ Add to my finder — saves on this device</button></div>
+      <div class="savednote" id="savedNote">✅ Saved on this device. Scroll up — your entry is now in the list and searchable. It is labeled “Added by Brian — not verified.”</div>
+    </form>
+  </section>
+
+  <section class="block">
+    <h2>Find a person, not just a program</h2>
+    <p class="sub">Programs have waitlists and forms. People open doors. These are the helpers most people never hear about — ask for them by name at any agency, clinic, or 2-1-1 call.</p>
+    <div class="people">
+      <article class="person"><h3>🤝 Peer Recovery Coach</h3><p>Someone who has lived through addiction / reentry and is trained to walk with you — rides, meetings, paperwork, court dates. In Indiana, ask for a <strong>Certified Peer Recovery Coach (CPRC)</strong> or <strong>Certified Peer Support Professional (CPSP)</strong>.</p><p><strong>Where to find one:</strong> Call 2-1-1 and say “peer recovery coach near me,” or contact Indiana Recovery Network / Mental Health America of Indiana, or your local recovery community organization.</p></article>
+      <article class="person"><h3>🧭 Community Health Worker (CHW)</h3><p>A front-line navigator who helps you get health care, housing, food, benefits, and rides — and follows up so you don’t fall through the cracks. CHWs can bill Medicaid in Indiana.</p><p><strong>Where to find one:</strong> Ask your clinic, FSSA office, or Area Agency on Aging for a CHW. In Lafayette, LARA’s CHW Pre-Apprenticeship (Kathy Parker, kparker@lara.lafayette.in.us, 765-476-2920) trains CHWs through ASPIN.</p></article>
+      <article class="person"><h3>🏠 Housing Navigator / Case Manager</h3><p>Knows every shelter bed, voucher list, and landlord who will work with a record. Start at your local <strong>Continuum of Care</strong> coordinated entry — in Lafayette that’s through LTHC Homeless Services.</p><p><strong>What to say:</strong> “I need coordinated entry and a housing navigator.” That phrase puts you on the official housing list.</p></article>
+      <article class="person"><h3>⚖️ Legal Aid Attorney — for free</h3><p>Record clearing (expungement / sealing), eviction, benefits denials, and ID problems. You do not need money to talk to one.</p><p><strong>Where to find one:</strong> Indiana Legal Services — 866-550-2929 — and Neighborhood Christian Legal Clinic in Indianapolis. Ask specifically about Indiana’s Second Chance Law.</p></article>
+      <article class="person"><h3>💼 WorkOne Career Coach + Reentry Staff</h3><p>Every WorkOne office has staff who work with people with records, plus free training money (WIOA) you may qualify for without knowing it.</p><p><strong>What to say:</strong> “I’m justice-involved. Do I qualify for WIOA or reentry services?”</p></article>
+      <article class="person"><h3>📋 Benefits Navigator</h3><p>SNAP, Medicaid / HIP, TANF, SSI/SSDI applications are denied most often for missing paper — not because you don’t qualify. A navigator does the paperwork with you.</p><p><strong>Where to find one:</strong> FSSA Division of Family Resources (800-403-0864), Covering Kids &amp; Families of Indiana, or any federally qualified health center.</p></article>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <h2>Blocked? Try this instead.</h2>
+    <p class="sub">The most common reasons people get turned away in Indiana — and the workaround for each one.</p>
+    <div class="barriers">
+      <div class="barrier"><h3>No photo ID</h3><p>You can still get shelter, food, and crisis help. For a free Indiana ID, ask Legal Aid or LTHC about ID assistance and BMV fee help. A shelter letter can count as proof of address at many agencies.</p></div>
+      <div class="barrier"><h3>No fixed address</h3><p>Use a shelter, Day Center, or trusted agency address for mail and applications. In Lafayette, LTHC Day Center, 815 N 12th St, is the intake point — go early, Mon–Fri.</p></div>
+      <div class="barrier"><h3>Felony record</h3><p>Ask for “felony-friendly” / “second chance” on every job and housing search. Ask Legal Aid if your record can be sealed under Indiana’s Second Chance Law — sealing changes what landlords and employers can see.</p></div>
+      <div class="barrier"><h3>No insurance</h3><p>Apply for Healthy Indiana Plan (HIP) / Medicaid at FSSA — 800-403-0864. Federally qualified health centers must see you on a sliding scale even with no insurance.</p></div>
+      <div class="barrier"><h3>No phone / no internet</h3><p>Ask any agency about the federal Lifeline program for a free / low-cost phone. Libraries offer free computers, printing, and help with online applications.</p></div>
+      <div class="barrier"><h3>No transportation</h3><p>Medicaid HIP / traditional Medicaid includes rides to medical appointments. CityBus (Lafayette) and 2-1-1 can connect you to church and nonprofit ride programs.</p></div>
+      <div class="barrier"><h3>Denied for benefits</h3><p>A denial is not the end — you can appeal, and most deadlines are short. Call Indiana Legal Services (866-550-2929) the same week you get the letter.</p></div>
+      <div class="barrier"><h3>Waitlist is months long</h3><p>Get on the list anyway, keep your contact info updated, and ask the navigator: “Who else does this with a shorter list?” There is almost always a second door.</p></div>
+      <div class="barrier"><h3>Don’t know what to ask for</h3><p>Call 2-1-1 and say: “I need help and I don’t know where to start.” That is exactly what they are trained for — you don’t need the right words first.</p></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <h2>How to use this finder</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 style="color:#fff;margin:6px 0">Search what you need</h3><p style="opacity:.9;margin:0">Type it in plain words — “rent”, “food today”, “get my record cleared.” Filter by Lafayette or statewide.</p></div>
+      <div class="step"><b>2</b><h3 style="color:#fff;margin:6px 0">Call, don’t just click</h3><p style="opacity:.9;margin:0">A 5-minute call beats 5 online forms. Use the exact phrases in the gold tip boxes — they are the words agencies respond to.</p></div>
+      <div class="step"><b>3</b><h3 style="color:#fff;margin:6px 0">Ask for a person</h3><p style="opacity:.9;margin:0">End every call with: “Can you connect me to a navigator, peer coach, or case manager?” That one sentence changes everything.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Indiana Resource Finder</strong> — built to help Hoosiers find every program and every person who can help. Information gathered November 2026. Always confirm hours and eligibility when you call — programs change.</p>
+    <p>If you are in immediate danger, call <a href="tel:911">911</a>. For a mental health crisis, call or text <a href="tel:988">988</a>.</p>
+    <p>Created by Brian J Woods • Developer: Brian J Woods</p>
+  </footer>
+</div>
+
+<script>
+var CATS=["All","Housing","Food","Jobs & Reentry","Recovery","Health","Benefits & ID","Legal","Money & Utilities","Family","Training"];
+var DATA=[
+ {n:"Indiana 2-1-1",c:"Benefits & ID",area:"statewide",loc:"Statewide — phone / text / online",helps:"The master directory. One call connects you to housing, food, utilities, health, jobs, and local nonprofits near your ZIP.",phone:"211",phoneLabel:"Call 2-1-1",url:"https://in211.communityos.org",tip:"Say: “I need help with [need] near [your town].” Text your ZIP code to 898-211 if you can’t call."},
+ {n:"LTHC Homeless Services — Day Center",c:"Housing",area:"lafayette",loc:"815 N 12th St, Lafayette",helps:"Day Center intake, meals, showers, laundry, case management, Housing Stability Coordinator, and shelter referrals. Adult emergency shelter at 420 N 4th St (Tippecanoe Co. ID, 7–11am for a bed).",phone:"7654234880",phoneLabel:"765-423-4880",url:"https://www.lthc.net",tip:"Go early in the morning, Mon–Fri. Ask for coordinated entry — that puts you on the housing list."},
+ {n:"FSSA — SNAP, Medicaid / HIP, TANF",c:"Benefits & ID",area:"statewide",loc:"Statewide — Division of Family Resources",helps:"Food assistance (SNAP), health coverage (Medicaid / Healthy Indiana Plan), cash help (TANF), and child care. Apply online, by phone, or in person.",phone:"8004030864",phoneLabel:"800-403-0864",url:"https://www.in.gov/fssa",tip:"Denied? You can appeal. Call Indiana Legal Services the same week — deadlines are short."},
+ {n:"Food Finders Food Bank",c:"Food",area:"lafayette",loc:"Lafayette — serves 16 Indiana counties",helps:"Food pantries, mobile pantry schedule, Senior Grocery Program, and BackPack food for kids. Find the pantry closest to you on their site.",phone:"7654710062",phoneLabel:"765-471-0062",url:"https://www.food-finders.org",tip:"No ID or proof of income at most pantries. Ask for the mobile pantry date in your town."},
+ {n:"FindHelp.org — Search Any Need by ZIP",c:"Benefits & ID",area:"statewide",loc:"Online — all Indiana ZIP codes",helps:"Free search for food, housing, goods, transit, health, money, care, education, work, and legal help — thousands of local programs in one place.",url:"https://www.findhelp.org",tip:"Use this when 2-1-1 is busy. Search your ZIP, then call the program directly."},
+ {n:"WorkOne — Jobs, Training & Reentry Help",c:"Jobs & Reentry",area:"statewide",loc:"Offices statewide — incl. Lafayette",helps:"Job search, resume help, free training funds (WIOA), and reentry services for people with records. Ask about felony-friendly employers.",url:"https://www.in.gov/dwd",tip:"Say: “I’m justice-involved — do I qualify for WIOA or reentry services?” That unlocks training money."},
+ {n:"Indiana Legal Services",c:"Legal",area:"statewide",loc:"Statewide — free civil legal aid",helps:"Free lawyers for expungement / record sealing, eviction, benefits denials, family, and consumer problems — if you qualify by income.",phone:"8665502929",phoneLabel:"866-550-2929",url:"https://www.indianalegalservices.org",tip:"Ask specifically about Indiana’s Second Chance Law for sealing your record."},
+ {n:"Valley Oaks Health",c:"Health",area:"lafayette",loc:"Lafayette / Wabash Valley region",helps:"Mental health, addiction treatment, primary care, and crisis services on a sliding scale. The local community mental health center.",phone:"7657420244",phoneLabel:"765-742-0244",url:"https://www.valleyoaks.org",tip:"No insurance? Ask about sliding-scale and Medicaid enrollment help at intake."},
+ {n:"Mental Health America of Indiana + Indiana Recovery Network",c:"Recovery",area:"statewide",loc:"Statewide",helps:"Peer support, recovery community organizations, Certified Peer Recovery Coaches, and recovery housing connections across Indiana.",url:"https://mhai.net",tip:"Ask: “Connect me to a peer recovery coach or recovery community organization near me.”"},
+ {n:"SAMHSA National Helpline",c:"Recovery",area:"statewide",loc:"National — serves Indiana 24/7",helps:"Free, confidential referrals for addiction and mental health treatment — even with no insurance. English and Spanish.",phone:"18006624357",phoneLabel:"1-800-662-4357",url:"https://www.samhsa.gov/find-help",tip:"They will find treatment near you and tell you the low-cost / no-cost options first if you ask."},
+ {n:"Salvation Army — Lafayette",c:"Money & Utilities",area:"lafayette",loc:"Lafayette",helps:"Emergency help with rent, utilities, food, clothing, and seasonal assistance, plus case management.",phone:"7657420006",phoneLabel:"765-742-0006",url:"https://centralusa.salvationarmy.org/lafayette",tip:"Bring what paper you have — bill, lease, ID if you have it. If you lack a paper, say so; they work with that."},
+ {n:"IHCDA — Housing & Energy Assistance",c:"Housing",area:"statewide",loc:"Indiana Housing & Community Development Authority",helps:"Energy Assistance Program (EAP) for heating bills, weatherization, rental help, and the Indiana Housing Help portal.",phone:"8008720371",phoneLabel:"800-872-0371",url:"https://www.in.gov/ihcda",tip:"For a utility shutoff notice, call your local Community Action Agency the same day — EAP is first-come."},
+ {n:"Community Action — CAPWI (West Indiana)",c:"Money & Utilities",area:"lafayette",loc:"Serves Tippecanoe & west-central Indiana",helps:"Energy assistance, weatherization, housing help, and family support programs for low-income households.",url:"https://capwi.org",tip:"This is the agency that actually processes EAP / energy help locally — ask 2-1-1 for your county’s CAP."},
+ {n:"YWCA Greater Lafayette — Domestic Violence Help",c:"Family",area:"lafayette",loc:"Lafayette",helps:"Domestic violence shelter, crisis line, advocacy, and support for women and families. Confidential.",phone:"7657420075",phoneLabel:"765-742-0075",url:"https://www.ywcalafayette.org",tip:"You can call just to make a safety plan — you do not have to leave today to get help."},
+ {n:"Indiana Department of Correction — Reentry",c:"Jobs & Reentry",area:"statewide",loc:"Statewide — parole & reentry division",helps:"Reentry planning, HIRE (Hoosier Initiative for Reentry) employer connections, and community corrections programs by county.",url:"https://www.in.gov/idoc",tip:"Ask your parole / community corrections office about HIRE and local reentry coalitions by name."},
+ {n:"LARA — Lafayette Adult Resource Academy",c:"Training",area:"lafayette",loc:"Lafayette",helps:"Free adult education, GED / HSE, job readiness, and the Community Health Worker Pre-Apprenticeship with ASPIN — a path to paid helping work.",phone:"7654762920",phoneLabel:"765-476-2920 (Kathy Parker)",url:"https://lara.lafayette.in.us",tip:"Ask when the next CHW class starts and whether tuition help is available — CHW needs only a diploma / GED."},
+ {n:"ICAADA — Peer Recovery Credentials",c:"Training",area:"statewide",loc:"Statewide — Indiana Counselor’s Assoc. on Alcohol & Drug Abuse",helps:"How to become a Certified Peer Recovery Coach (CPRC / CPRC-A). Requires lived experience, training hours, and the peer exam.",url:"https://icaada.org",tip:"Do the training first — ICAADA deletes applications started before prerequisites are done."},
+ {n:"ASPIN — Community Health Worker Training",c:"Training",area:"statewide",loc:"Statewide — online, instructor-supported",helps:"Indiana’s long-running CHW training (47+ hours) and CHW apprenticeships. CHWs help people navigate health, housing, and benefits.",phone:"8775748954",phoneLabel:"877-574-8954",url:"https://aspin.org",tip:"CHW alone has no recovery-time requirement — the dual CHW/peer track does. Ask for CHW-only if needed."},
+ {n:"Covering Kids & Families of Indiana",c:"Health",area:"statewide",loc:"Statewide — free enrollment help",helps:"Free, unbiased help enrolling in Medicaid / HIP, CHIP, and Marketplace health coverage — and keeping it at renewal.",url:"https://www.ckfindiana.org",tip:"Renewal letters are where most people lose coverage. A navigator can renew with you in one visit."},
+ {n:"Indiana Housing Help / Rental Assistance Search",c:"Housing",area:"statewide",loc:"Statewide — online + 2-1-1",helps:"Search affordable rentals, housing choice voucher waitlists, and emergency rental help by county.",url:"https://www.indianahousinghelp.org",tip:"Get on every waitlist you qualify for — lists move at different speeds. Keep your phone/address updated."},
+ {n:"United Way of Greater Lafayette",c:"Family",area:"lafayette",loc:"Lafayette / Tippecanoe County",helps:"Funds and connects local nonprofits for child care, family support, financial coaching, and Volunteer Income Tax Assistance (free tax help).",url:"https://uwlafayette.org",tip:"Ask about free tax filing (VITA) in season — refunds are often people’s biggest check of the year."},
+ {n:"Neighborhood Christian Legal Clinic",c:"Legal",area:"indy",loc:"Indianapolis — serves Indiana",helps:"Free legal clinics including expungement help days, immigration, housing, and consumer law.",url:"https://www.nclegalclinic.org",tip:"Ask for the next Expungement Help Desk date — bring your case numbers if you have them; if not, they can look them up."},
+ {n:"988 Suicide & Crisis Lifeline — Indiana",c:"Health",area:"statewide",loc:"Statewide — call / text / chat 24/7",helps:"Free, confidential crisis support for you or someone you’re worried about. Indiana crisis centers answer local calls.",phone:"988",phoneLabel:"Call or text 988",url:"https://988lifeline.org",tip:"You don’t have to be suicidal to call — any emotional crisis counts."},
+ {n:"Indiana WIC — Food for Moms & Young Kids",c:"Food",area:"statewide",loc:"Clinics statewide",helps:"Healthy food, breastfeeding support, and referrals for pregnant/postpartum parents and kids under 5.",phone:"8005220874",phoneLabel:"800-522-0874",url:"https://www.in.gov/health/wic",tip:"Many working families qualify and don’t know it — ask WIC to check, it takes minutes."},
+ {n:"Felony-Friendly & Second-Chance Housing — How to Find Private Landlords",c:"Housing",area:"statewide",loc:"Statewide — via 2-1-1, housing navigators & reentry coalitions",helps:"There is no official public list of private landlords who rent to people with felony records, evictions, or no credit — they are found through people. This is the route: 2-1-1, LTHC / your local coordinated entry, IDOC reentry & HIRE staff, and local reentry coalitions keep informal lists of second-chance landlords, no-credit-check rentals, and landlords who take people straight out of prison.",phone:"211",phoneLabel:"Call 2-1-1",url:"https://www.findhelp.org",tip:"Say these exact words: “felony-friendly landlord, no credit check, second chance housing.” Also check the “Add a landlord / helper you know” list in this finder — Brian adds private landlords he finds there."},
+ {n:"Section 8 / Housing Choice Vouchers — Local Housing Authorities",c:"Housing",area:"statewide",loc:"Your city’s housing authority — Lafayette Housing Authority in Tippecanoe Co.",helps:"Section 8 / Housing Choice Vouchers pay part of your rent with private landlords who accept vouchers. Apply at your local housing authority when its waitlist opens, and search voucher-accepting rentals on AffordableHousing.com (formerly GoSection8).",url:"https://www.affordablehousing.com",tip:"Waitlists open without much notice — ask 2-1-1 and your housing authority to alert you, and apply the same day a list opens. A voucher is no use without a voucher-accepting landlord, so search both at once."},
+ {n:"Oxford House Indiana — Sober Living Houses",c:"Housing",area:"statewide",loc:"Houses statewide — incl. Lafayette / West Lafayette area",helps:"Sober living / recovery housing: self-run, democratically managed houses for people in recovery. No staff, low cost split among residents. Search the vacancy directory by city. Also a transitional housing option for people coming straight out of prison or treatment who are committed to sobriety.",url:"https://www.oxfordhouse.org",tip:"Call the house directly from the directory — vacancies change daily. You interview with the house members, not an office."},
+ {n:"Home With Hope — Recovery & Transitional Housing, Lafayette",c:"Housing",area:"lafayette",loc:"Lafayette",helps:"Transitional housing and support for men and women in recovery from addiction in the Lafayette area — a bridge after treatment, incarceration, or homelessness.",url:"https://homewithhope.org",tip:"Ask about current openings and what sobriety / program requirements apply before you go."},
+ {n:"Lafayette Urban Ministry (LUM) — Emergency Help With Little Paperwork",c:"Money & Utilities",area:"lafayette",loc:"420 N 4th St, Lafayette",helps:"Emergency shelter, food pantry, emergency financial help, and youth programs. Known locally for low-barrier, no-paperwork-heavy emergency help — if you have almost nothing, start here.",phone:"7654232691",phoneLabel:"765-423-2691",url:"https://www.lumserve.org",tip:"For tonight-level emergencies, go in person and say what you need plainly. LUM works alongside LTHC at the same neighborhood."},
+ {n:"St. Vincent de Paul Society — No-Paperwork Emergency Help",c:"Money & Utilities",area:"statewide",loc:"Local Catholic parishes statewide — incl. Lafayette",helps:"Volunteers who help with rent, utilities, food, furniture, and clothing — often with very little paperwork, based on a home visit and a real conversation, not just forms.",url:"https://ssvpusa.org",tip:"You do not have to be Catholic. Call the nearest parish and ask for the St. Vincent de Paul conference."},
+ {n:"Riggs Community Health Center — Free / Sliding-Scale Clinic, Lafayette",c:"Health",area:"lafayette",loc:"1716 Hartford St, Lafayette (+ other sites)",helps:"Free clinic alternative: a federally qualified health center offering primary care, dental, and behavioral health on a sliding scale based on income — you can be seen with no insurance. This is the free clinic route for Lafayette.",phone:"7657421567",phoneLabel:"765-742-1567",url:"https://www.riggshealth.com",tip:"Bring proof of income if you have it for the lowest fee — if you have none, tell them; they have a process for that too."},
+ {n:"HRSA Health Center Finder — Free & Sliding-Scale Clinics Anywhere in Indiana",c:"Health",area:"statewide",loc:"Online locator — every Indiana county",helps:"The federal finder for free clinics and sliding-scale health centers near any address. Every listed center must see you regardless of ability to pay.",url:"https://findahealthcenter.hrsa.gov",tip:"Search your ZIP, then call and ask: “What is your sliding-scale fee with no insurance and no income?”"},
+ {n:"Lifeline Program — Free / Low-Cost Phone & Internet Help",c:"Benefits & ID",area:"statewide",loc:"Federal program — apply online or through a phone company",helps:"Phones / internet help: Lifeline gives a monthly discount on phone or broadband for low-income households, and many carriers offer a free phone with it. If you get SNAP, Medicaid, SSI, or housing assistance, you likely qualify.",phone:"8002349473",phoneLabel:"800-234-9473 (Lifeline Support)",url:"https://www.usac.org/lifeline",tip:"Apply at a Lifeline carrier or via USAC, then keep your address updated — losing the phone is how many people lose jobs and benefits."},
+ {n:"Childcare Help — Indiana CCDF & Early Ed Connect",c:"Family",area:"statewide",loc:"Statewide — FSSA",helps:"Childcare help: the Child Care and Development Fund (CCDF) pays part of childcare so you can work, train, or go to school. Apply through Early Ed Connect. Local Child Care Resource & Referral agencies help you find licensed care with openings.",phone:"8004030864",phoneLabel:"800-403-0864 (FSSA)",url:"https://www.in.gov/fssa/childcarefinder",tip:"Get on the CCDF waitlist even if you don’t have a job yet — starting work is much harder without childcare already lined up."},
+ {n:"CityBus — Rides in Lafayette / West Lafayette",c:"Jobs & Reentry",area:"lafayette",loc:"Greater Lafayette",helps:"Rides to work: public bus routes across Lafayette / West Lafayette, plus paratransit (Access) for people with disabilities. Route maps and passes online.",url:"https://www.gocitybus.com",tip:"Ask about reduced-fare passes and whether your employer or WorkOne offers free bus passes for new hires."},
+ {n:"Area IV Agency on Aging & Community Action — Rides, CHWs & Senior / Family Help",c:"Jobs & Reentry",area:"lafayette",loc:"Lafayette — serves Tippecanoe & surrounding counties",helps:"Rides to work and appointments, Community Health Workers, in-home help, and family support programs. A key hard-to-find helper agency for west-central Indiana.",url:"https://www.areaivagency.org",tip:"Ask for a Community Health Worker by name — they can help with rides, benefits, and housing in one relationship."},
+ {n:"Expungement Help — Indiana Legal Help & Second Chance Law",c:"Legal",area:"statewide",loc:"Statewide — online self-help + free legal aid",helps:"Free legal aid for expungement: IndianaLegalHelp.org has the forms and step-by-step for sealing / expunging a record under Indiana’s Second Chance Law, and Indiana Legal Services (866-550-2929) and Neighborhood Christian Legal Clinic run free expungement help.",url:"https://indianalegalhelp.org",tip:"Sealing a record can change housing and job background checks. Start with the free clinic — do not pay an online ‘expungement service’ first."},
+ {n:"Food Pantries With No ID Required — Lafayette & Statewide Search",c:"Food",area:"statewide",loc:"Statewide — via Food Finders & FindHelp",helps:"Food pantries with no ID required: most Food Finders partner pantries and many church pantries serve you with no ID and no proof of income. Search FindHelp.org by ZIP and filter for food pantries, or call Food Finders for the no-ID pantry nearest you.",phone:"7654710062",phoneLabel:"765-471-0062 (Food Finders)",url:"https://www.findhelp.org",tip:"If a pantry asks for ID and you have none, say so — most will still serve you that day and help you get ID for next time."}
+];
+var activeCat="All";
+var LSKEY='irf-user-entries-v1';
+function loadUser(){ try{ var v=JSON.parse(localStorage.getItem(LSKEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function saveUser(list){ try{ localStorage.setItem(LSKEY,JSON.stringify(list)); }catch(e){} }
+var userEntries=loadUser();
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var chipsEl=document.getElementById('chips');
+CATS.forEach(function(c){
+  var b=document.createElement('button'); b.className='chip'+(c==='All'?' active':''); b.textContent=c;
+  b.onclick=function(){ activeCat=c; document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); render(); };
+  chipsEl.appendChild(b);
+});
+document.querySelectorAll('[data-hard]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.getElementById('q').value=btn.getAttribute('data-hard');
+    activeCat='All'; document.querySelectorAll('.chip').forEach(function(x,i){x.classList.toggle('active',i===0)});
+    render(); document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+function allData(){ return DATA.concat(userEntries); }
+function render(){
+  var q=(document.getElementById('q').value||'').toLowerCase().trim();
+  var city=document.getElementById('city').value;
+  var list=allData().filter(function(r){
+    if(activeCat!=='All'&&r.c!==activeCat) return false;
+    if(city==='lafayette'&&!(r.area==='lafayette'||r.area==='statewide'||r.area==='other')) return false;
+    if(city==='statewide'&&r.area!=='statewide') return false;
+    if(city==='indy'&&!(r.area==='indy'||r.area==='statewide')) return false;
+    if(q){ var hay=(r.n+' '+r.c+' '+r.loc+' '+r.helps+' '+(r.tip||'')+' '+(r.contact||'')).toLowerCase(); if(hay.indexOf(q)===-1) return false; }
+    return true;
+  });
+  var grid=document.getElementById('grid'); grid.innerHTML='';
+  list.forEach(function(r){
+    var d=document.createElement('article'); d.className='card';
+    var actions='';
+    if(r.user){
+      actions+='<div style="font-weight:700;margin-bottom:8px">How to reach them: '+esc(r.contact)+'</div>';
+      actions+='<button class="deletebtn" data-del="'+esc(r.id)+'">Remove my entry</button>';
+    } else {
+      if(r.phone) actions+='<a class="btn btn-primary" href="tel:'+r.phone+'">📞 '+esc(r.phoneLabel||r.phone)+'</a>';
+      if(r.url) actions+='<a class="btn btn-secondary" href="'+esc(r.url)+'" target="_blank" rel="noopener">Visit website →</a>';
+    }
+    var badge=r.user?'<span class="userbadge">Added by Brian — not verified</span>':'';
+    var tipHtml=r.user?'<div class="tip"><b>Your note: </b>'+esc(r.helps)+'</div>':'<div class="tip"><b>Insider tip: </b>'+esc(r.tip)+'</div>';
+    var locLabel=r.area==='lafayette'?'Lafayette / Tippecanoe':(r.area==='indy'?'Indianapolis':(r.area==='other'?'Indiana':(r.loc||'')));
+    d.innerHTML='<span class="tag">'+esc(r.c)+'</span>'+badge+'<h3>'+esc(r.n)+'</h3><p>📍 '+esc(r.user?locLabel:r.loc)+'</p>'+(r.user?'<p class="helps">'+esc(r.helps)+'</p>':'<p class="helps">'+esc(r.helps)+'</p>')+(r.user?'':tipHtml)+'<div class="actions">'+actions+'</div>';
+    if(r.user){ /* tip already shown as helps; skip duplicate */ }
+    grid.appendChild(d);
+  });
+  grid.querySelectorAll('[data-del]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-del');
+      userEntries=userEntries.filter(function(x){return String(x.id)!==String(id)});
+      saveUser(userEntries); render();
+    });
+  });
+  document.getElementById('count').textContent=list.length+' resource'+(list.length===1?'':'s')+' found'+(userEntries.length?' — including '+userEntries.length+' added by Brian':'');
+  document.getElementById('empty').style.display=list.length?'none':'block';
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('city').addEventListener('change',render);
+document.getElementById('addForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('f-name').value.trim();
+  var contact=document.getElementById('f-contact').value.trim();
+  var offer=document.getElementById('f-offer').value.trim();
+  if(!name||!contact||!offer) return;
+  userEntries.unshift({id:Date.now(),user:true,n:name,c:document.getElementById('f-cat').value,area:document.getElementById('f-area').value,loc:document.getElementById('f-area').value,helps:offer,contact:contact,tip:offer});
+  saveUser(userEntries);
+  ev.target.reset();
+  document.getElementById('savedNote').style.display='block';
+  document.getElementById('q').value=''; activeCat='All';
+  document.querySelectorAll('.chip').forEach(function(x,i){x.classList.toggle('active',i===0)});
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+render();
+</script>
+</body>
+</html>

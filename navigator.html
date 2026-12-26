@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0d2247" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Record Navigator" />
+    <meta name="description" content="Plain-English guide to sealing or expunging a criminal record. Indiana (IC 35-38-9) in full detail — waiting periods, forms, fees, courts, checklist and reminders." />
+    <link rel="icon" href="data:," />
+    <title>Record-Clearing Navigator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#eef1f6;
+        --surface:#ffffff;
+        --surface-2:#dde3ee;
+        --ink:#0f2040;
+        --ink-soft:#4a5872;
+        --line:#c3ccd9;
+        --brand:#0d2247;
+        --brand-2:#16305e;
+        --brand-ink:#ffffff;
+        --brand-soft:#dfe6f2;
+        --gold:#b8860b;
+        --gold-bright:#c9a227;
+        --gold-soft:#f7ecd0;
+        --good:#17603a;
+        --good-soft:#e0f0e3;
+        --wait:#8a5a00;
+        --wait-soft:#f8ecd0;
+        --bad:#9c2b1e;
+        --bad-soft:#f9e3de;
+        --info:#274b73;
+        --info-soft:#e2eaf3;
+        --shadow:0 1px 2px rgba(13,34,71,.08),0 8px 24px rgba(13,34,71,.08);
+        --radius:10px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#081226;
+          --surface:#101f3a;
+          --surface-2:#1a2c4f;
+          --ink:#eef2fa;
+          --ink-soft:#a9b6cc;
+          --line:#2c3f63;
+          --brand:#8fb0e8;
+          --brand-2:#16305e;
+          --brand-soft:#16294d;
+          --gold:#e3b94e;
+          --gold-bright:#e3b94e;
+          --gold-soft:#33290f;
+          --good:#6fce93;
+          --good-soft:#173325;
+          --wait:#e5b95c;
+          --wait-soft:#33290f;
+          --bad:#f0927f;
+          --bad-soft:#3a1e18;
+          --info:#93b8dd;
+          --info-soft:#1b2a3d;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;line-height:1.55;
+      }
+      h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+      p{margin:0}
+      a{color:var(--brand);text-underline-offset:2px}
+      @media (prefers-color-scheme: dark){ a{color:var(--good)} }
+      button,[role="button"],select,input,summary{min-height:44px}
+      :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+      .wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+
+      /* ---------- top action bar ---------- */
+      .topbar{
+        position:sticky;top:0;z-index:20;
+        background:#0d2247;
+        border-bottom:3px solid var(--gold-bright);
+      }
+      .topbar-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+      .topbar .brandmark{font-family:"Source Serif 4",Georgia,serif;font-weight:900;font-size:1.02rem;letter-spacing:.01em;margin-right:auto;line-height:1.1;color:#fff}
+      .topbar .brandmark small{display:block;font-family:"Public Sans",sans-serif;font-weight:700;font-size:.68rem;color:#e3b94e;letter-spacing:.14em}
+      .topbar .btn{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+      .topbar .btn.primary{background:var(--gold-bright);border-color:var(--gold-bright);color:#0d2247}
+      .btn{
+        appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;
+        padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+      .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+      @media (prefers-color-scheme: dark){ .btn.gold{color:#1c1503} }
+      .btn.block{width:100%}
+      .btn svg{width:18px;height:18px;flex:none}
+
+      /* ---------- hero / courthouse cover ---------- */
+      .hero{
+        background:#0d2247;color:#fff;
+        margin:18px -4px 8px;padding:0 22px 26px;
+        border:1px solid #0d2247;border-bottom:5px solid var(--gold-bright);
+        border-radius:6px;overflow:hidden;text-align:center;
+        box-shadow:0 10px 30px rgba(13,34,71,.28);
+      }
+      .hero-pediment{display:block;width:min(520px,92%);height:auto;margin:18px auto 4px;color:#c9a227}
+      .hero-scales{
+        width:92px;height:92px;margin:8px auto 10px;border:2px solid #c9a227;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;background:#102a56;
+      }
+      .hero-scales svg{width:58px;height:58px;color:#e3b94e}
+      .hero .cover-kicker{font-size:.72rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#e3b94e;margin-top:6px}
+      .hero h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:900;max-width:14em;margin:10px auto 0;color:#fff;line-height:1.02;text-transform:uppercase;letter-spacing:.01em}
+      .hero h1 em{font-style:normal;color:#e3b94e}
+      .hero .gold-rule{width:120px;height:3px;background:#c9a227;margin:18px auto;border:0}
+      .hero .gold-rule::after{content:""}
+      .hero .lede{margin:0 auto;font-size:1.05rem;color:#d6deee;max-width:38em}
+      .hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+      .hero-points span{
+        background:transparent;border:1px solid rgba(227,185,78,.75);color:#fff;border-radius:3px;
+        padding:7px 13px;font-size:.85rem;font-weight:700;letter-spacing:.02em;
+      }
+      .saved-device{
+        margin-top:16px;border:1px solid #c9a227;background:#fff8e1;color:#0d2247;
+        border-left:6px solid #c9a227;border-radius:6px;padding:14px 16px;font-size:.95rem;text-align:left;
+      }
+      .saved-device strong{color:#0d2247}
+      .danger-btn{border-color:var(--bad);color:var(--bad);background:var(--surface)}
+      .danger-btn.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
+      .notice{
+        margin-top:20px;border:1px solid var(--gold);background:var(--gold-soft);
+        border-radius:var(--radius);padding:14px 16px;font-size:.95rem;
+      }
+      .notice strong{color:var(--gold)}
+      @media (prefers-color-scheme: dark){ .notice strong{color:var(--gold)} }
+
+      /* ---------- sections & cards ---------- */
+      section{margin-top:38px}
+      .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+      .sec-head .num{
+        font-family:"Source Serif 4",Georgia,serif;font-weight:900;font-size:1.5rem;color:#e3b94e;
+        background:#0d2247;border:2px solid var(--gold-bright);border-radius:50%;width:40px;height:40px;flex:none;
+        display:inline-flex;align-items:center;justify-content:center;align-self:center;
+      }
+      .sec-head h2{font-size:1.55rem;font-weight:700}
+      .sec-sub{color:var(--ink-soft);margin:2px 0 16px 52px}
+      @media (max-width:560px){ .sec-sub{margin-left:0} }
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+
+      /* ---------- pickers ---------- */
+      .pick-grid{display:grid;grid-template-columns:1fr;gap:10px}
+      @media (min-width:620px){ .pick-grid{grid-template-columns:1fr 1fr} }
+      .pick{
+        text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);
+        border-radius:var(--radius);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);
+        display:flex;gap:12px;align-items:flex-start;min-height:56px;
+      }
+      .pick .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink-soft);flex:none;margin-top:2px;position:relative}
+      .pick[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+      .pick[aria-pressed="true"] .dot{border-color:var(--brand)}
+      .pick[aria-pressed="true"] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand)}
+      .pick b{display:block;font-size:1rem}
+      .pick small{display:block;color:var(--ink-soft);font-size:.86rem;margin-top:2px;line-height:1.4}
+      .field{margin-top:16px}
+      .field label{display:block;font-weight:700;margin-bottom:6px}
+      .field .hint{font-weight:400;color:var(--ink-soft);font-size:.88rem;display:block;margin-top:2px}
+      .field input[type="date"],.field select,.field input[type="text"]{
+        width:100%;font:inherit;color:var(--ink);background:var(--surface);
+        border:2px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px;
+      }
+      .field-row{display:grid;grid-template-columns:1fr;gap:0}
+      @media (min-width:620px){ .field-row{grid-template-columns:1fr 1fr;gap:16px} }
+      .check-btn{margin-top:22px;font-size:1.05rem;padding:14px 22px}
+
+      /* ---------- result ---------- */
+      #result{display:none;margin-top:22px}
+      #result.show{display:block}
+      .verdict{border-radius:var(--radius);padding:20px;border:2px solid}
+      .verdict h3{font-size:1.45rem;margin-bottom:6px}
+      .verdict .vlabel{font-weight:800;letter-spacing:.05em;font-size:.78rem;text-transform:uppercase;display:block;margin-bottom:8px}
+      .verdict.good{background:var(--good-soft);border-color:var(--good)}
+      .verdict.wait{background:var(--wait-soft);border-color:var(--wait)}
+      .verdict.bad{background:var(--bad-soft);border-color:var(--bad)}
+      .verdict.info{background:var(--info-soft);border-color:var(--info)}
+      .verdict ul{margin:12px 0 0;padding-left:20px}
+      .verdict li{margin:5px 0}
+      .verdict .bigdate{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;font-weight:700}
+      .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+      /* ---------- fact cards ---------- */
+      .fact-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+      @media (min-width:700px){ .fact-grid{grid-template-columns:repeat(3,1fr)} }
+      .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+      .fact h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+      .fact h3 svg{width:20px;height:20px;color:var(--brand);flex:none}
+      @media (prefers-color-scheme: dark){ .fact h3 svg{color:var(--good)} }
+      .fact p,.fact li{font-size:.94rem;color:var(--ink-soft)}
+      .fact p strong,.fact li strong{color:var(--ink)}
+      .fact ul{margin:6px 0 0;padding-left:18px}
+      .fact li{margin:4px 0}
+
+      /* ---------- waiting periods ---------- */
+      .wait-list{display:grid;grid-template-columns:1fr;gap:12px}
+      @media (min-width:700px){ .wait-list{grid-template-columns:1fr 1fr} }
+      .wait-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+      .wait-card .when{font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;font-weight:900;color:var(--brand)}
+      @media (prefers-color-scheme: dark){ .wait-card .when{color:var(--good)} }
+      .wait-card h3{font-size:1.08rem;margin:2px 0 6px}
+      .wait-card p{color:var(--ink-soft);font-size:.93rem}
+      .wait-card .cite{margin-top:8px;font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--gold)}
+      .callout{border:2px solid var(--bad);background:var(--bad-soft);border-radius:var(--radius);padding:16px 18px;margin-top:16px}
+      .callout h3{font-size:1.15rem;margin-bottom:6px}
+      .callout p{font-size:.96rem}
+
+      /* ---------- checklist ---------- */
+      .progress-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+      .progress-track{flex:1;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+      .progress-fill{height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .25s ease}
+      .progress-text{font-weight:700;font-size:.9rem;white-space:nowrap}
+      .step{
+        width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+        display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+        border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;min-height:52px;
+      }
+      .step .box{
+        width:26px;height:26px;flex:none;border:2px solid var(--ink-soft);border-radius:7px;margin-top:1px;
+        display:inline-flex;align-items:center;justify-content:center;color:transparent;font-weight:900;
+      }
+      .step.done .box{background:var(--brand);border-color:var(--brand);color:#fff}
+      .step.done .step-text{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1px}
+      .step b{display:block}
+      .step small{display:block;color:var(--ink-soft);font-size:.87rem;margin-top:1px;line-height:1.45}
+
+      /* ---------- saved checks / reminders ---------- */
+      .empty{color:var(--ink-soft);border:1px dashed var(--line);border-radius:var(--radius);padding:16px;text-align:center}
+      .saved-item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;background:var(--surface)}
+      .saved-item b{display:block}
+      .saved-item .meta{color:var(--ink-soft);font-size:.88rem;margin-top:2px}
+      .saved-item .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-top:7px}
+      .tag.good{background:var(--good-soft);color:var(--good)}
+      .tag.wait{background:var(--wait-soft);color:var(--wait)}
+      .tag.bad{background:var(--bad-soft);color:var(--bad)}
+      .tag.info{background:var(--info-soft);color:var(--info)}
+      .mini-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .mini-actions .btn{padding:8px 14px;font-size:.85rem;min-height:40px}
+
+      /* ---------- states ---------- */
+      .state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+      .state-chip{
+        border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);
+        font-size:.9rem;font-weight:600;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:52px;
+      }
+      .state-chip .soon{font-size:.62rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--wait);white-space:nowrap;flex:none}
+      .state-chip.live{border-color:var(--brand);background:var(--brand-soft)}
+      .state-chip.live .soon{color:var(--good)}
+
+      /* ---------- install / misc ---------- */
+      .two-col{display:grid;grid-template-columns:1fr;gap:12px}
+      @media (min-width:700px){ .two-col{grid-template-columns:1fr 1fr} }
+      .plain-list{margin:8px 0 0;padding-left:20px}
+      .plain-list li{margin:6px 0;color:var(--ink-soft)}
+      .plain-list li strong{color:var(--ink)}
+      .free-note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+      .free-note h3{font-size:1.1rem;margin-bottom:6px}
+      footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink-soft);font-size:.9rem}
+      footer .credit{color:var(--ink);font-weight:700}
+      footer p{margin:6px 0}
+      .toast{
+        position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+        background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.92rem;
+        opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50;max-width:92vw;text-align:center;
+      }
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      @media (prefers-reduced-motion: reduce){
+        *{transition:none !important}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <div class="brandmark">Record-Clearing Navigator<small>INDIANA · IC 35-38-9</small></div>
+        <button class="btn" id="shareBtn" type="button" aria-label="Share this app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+          Share
+        </button>
+        <button class="btn primary" id="downloadBtn" type="button" aria-label="Download this app as an HTML file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="hero">
+        <svg class="hero-pediment" viewBox="0 0 520 72" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M260 6 L500 52 H20 Z"/><path d="M52 62 V52 M140 62 V52 M228 62 V52 M292 62 V52 M380 62 V52 M468 62 V52"/><path d="M14 66 H506"/></svg>
+        <div class="hero-scales" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v38"/><path d="M14 16h36"/><circle cx="32" cy="8" r="3"/><path d="M14 16l-7 14h14z"/><path d="M50 16l-7 14h14z"/><path d="M7 30a7 4 0 0 0 14 0"/><path d="M43 30a7 4 0 0 0 14 0"/><path d="M22 52h20"/><path d="M18 56h28"/><path d="M32 46v6"/></svg>
+        </div>
+        <p class="cover-kicker">Indiana &middot; Second Chance Law &middot; IC 35-38-9</p>
+        <h1>Record-Clearing <em>Navigator</em></h1>
+        <hr class="gold-rule" />
+        <p class="lede">Can Indiana clear your record? Tap your charge type, enter one or two dates, and get a plain-English answer: whether you can likely get your record expunged or sealed, what form to file, what it costs, and which court to file in &mdash; with a step-by-step checklist and reminders.</p>
+        <div class="hero-points" aria-label="What this app does">
+          <span>Free to use</span>
+          <span>Plain English, no law degree needed</span>
+          <span>Works on iPhone &amp; Android</span>
+          <span>Saved on this device</span>
+        </div>
+        <div class="saved-device" role="note">
+          <strong>Saved on this device.</strong> Your saved eligibility checks, checklist marks, and reminders are stored in this browser on this device only, so they are still here after you close and reopen the app on this device. They <strong>do not sync</strong> to other devices or phones, and clearing your browser data will erase them. Use &ldquo;Clear all my entries&rdquo; in My checks &amp; reminders below to remove them all.
+        </div>
+        <div class="notice" role="note">
+          <strong>Please read first:</strong> This app gives <strong>general information only &mdash; it is not legal advice</strong>, and it is not a lawyer. Expungement law is detailed, and your exact case can turn on facts this app can&rsquo;t see. Before you file, double-check your case at <a href="https://www.indianalegalhelp.org" target="_blank" rel="noopener">Indiana Legal Help</a> or talk to an Indiana attorney &mdash; many do a first expungement consultation for free.
+        </div>
+      </header>
+
+      <!-- STEP 1 : STATE -->
+      <section aria-labelledby="h-state">
+        <div class="sec-head"><span class="num" aria-hidden="true">1</span><h2 id="h-state">Pick your state</h2></div>
+        <p class="sec-sub">Indiana is fully built out right now. Every other state is listed further down as coming soon.</p>
+        <div class="pick-grid" role="group" aria-label="State">
+          <button class="pick" type="button" id="stateIN" aria-pressed="true">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Indiana</b><small>Full guide &mdash; Indiana Code 35-38-9, the Second Chance Law. Waiting periods, forms, fees and courts below.</small></span>
+          </button>
+          <button class="pick" type="button" id="stateOther" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Another state</b><small>Coming soon. Tap to see the full list of states on the way.</small></span>
+          </button>
+        </div>
+        <p id="otherStateMsg" class="sec-sub" style="display:none;margin:12px 0 0">Indiana is the only state live today &mdash; the rest are on the <a href="#states">coming-soon list</a> below. If your case is in another state, its law and waiting periods will be different, so don&rsquo;t file using Indiana&rsquo;s rules.</p>
+      </section>
+
+      <!-- STEP 2 : CHARGE -->
+      <section aria-labelledby="h-charge">
+        <div class="sec-head"><span class="num" aria-hidden="true">2</span><h2 id="h-charge">What kind of case is it?</h2></div>
+        <p class="sec-sub">Pick the one that fits best. If you have more than one case, run the check once for each kind &mdash; Indiana makes you list <em>every</em> case when you file.</p>
+        <div class="pick-grid" role="group" aria-label="Charge type" id="chargeGroup">
+          <button class="pick" type="button" data-charge="arrest" aria-pressed="true">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Arrest only &mdash; no conviction</b><small>Charges were dropped, dismissed, never filed, you were found not guilty, or a conviction was overturned on appeal.</small></span>
+          </button>
+          <button class="pick" type="button" data-charge="misdemeanor" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Misdemeanor conviction</b><small>You were convicted of a misdemeanor (Class B, A, or C). Includes a felony that a court reduced to a misdemeanor.</small></span>
+          </button>
+          <button class="pick" type="button" data-charge="level6" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Minor felony conviction</b><small>A Class D felony or Level 6 felony &mdash; the lowest felony levels in Indiana.</small></span>
+          </button>
+          <button class="pick" type="button" data-charge="felony" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Most other felony convictions</b><small>Higher-level felonies that are not in the &ldquo;serious&rdquo; group below.</small></span>
+          </button>
+          <button class="pick" type="button" data-charge="serious" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Serious felony, or 2+ unrelated felonies</b><small>A serious felony, or two or more felony convictions that were not part of the same episode.</small></span>
+          </button>
+          <button class="pick" type="button" data-charge="excluded" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b>Homicide, sex offense, or official misconduct</b><small>Convictions in these groups are treated differently under Indiana law &mdash; tap to see what that means.</small></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3 : DATES -->
+      <section aria-labelledby="h-dates">
+        <div class="sec-head"><span class="num" aria-hidden="true">3</span><h2 id="h-dates">Enter your dates</h2></div>
+        <p class="sec-sub">Close is fine if you don&rsquo;t remember the exact day &mdash; but check the real dates on <strong>mycase.IN.gov</strong> before you file, because the court will.</p>
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="mainDate" id="mainDateLabel">Date of arrest</label>
+              <input type="date" id="mainDate" />
+              <span class="hint" id="mainDateHint">The day you were arrested or charged.</span>
+            </div>
+            <div class="field" id="sentenceField" style="display:none">
+              <label for="sentenceDate">Date your sentence was fully finished</label>
+              <input type="date" id="sentenceDate" />
+              <span class="hint">Count everything: jail/prison time, probation, and parole. Use the day the last part ended.</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pendingQ">Do you have any criminal charges pending right now?</label>
+              <select id="pendingQ">
+                <option value="no">No &mdash; nothing pending</option>
+                <option value="yes">Yes &mdash; a case is still open</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="paidQ">Have you paid all fines, fees, court costs, and restitution in full?</label>
+              <select id="paidQ">
+                <option value="yes">Yes &mdash; paid in full</option>
+                <option value="no">No &mdash; I still owe</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="newConvQ">Have you been convicted of anything new since this case?</label>
+            <select id="newConvQ">
+              <option value="no">No new convictions</option>
+              <option value="yes">Yes &mdash; I picked up a new conviction</option>
+              <option value="unsure">Not sure</option>
+            </select>
+            <span class="hint">A new conviction can restart your waiting period. If you&rsquo;re not sure, check your Indiana criminal history before filing.</span>
+          </div>
+          <button class="btn primary block check-btn" id="checkBtn" type="button">Check my eligibility</button>
+        </div>
+
+        <div id="result" aria-live="polite"></div>
+      </section>
+
+      <!-- FORM / FEE / COURT -->
+      <section aria-labelledby="h-facts">
+        <div class="sec-head"><span class="num" aria-hidden="true">4</span><h2 id="h-facts">Form, fee &amp; court</h2></div>
+        <p class="sec-sub" id="factsSub">For an Indiana arrest with no conviction. Change the charge type above and this updates.</p>
+        <div class="fact-grid">
+          <div class="fact">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>The form</h3>
+            <div id="factForm"></div>
+          </div>
+          <div class="fact">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 2.9 6 1.6 6 4.1 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/></svg>The fee</h3>
+            <div id="factFee"></div>
+          </div>
+          <div class="fact">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M19 21V10"/><path d="M2 10l10-6 10 6z"/></svg>The court</h3>
+            <div id="factCourt"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAITING PERIODS -->
+      <section aria-labelledby="h-wait">
+        <div class="sec-head"><span class="num" aria-hidden="true">5</span><h2 id="h-wait">Indiana waiting periods at a glance</h2></div>
+        <p class="sec-sub">Under Indiana Code 35-38-9, the clock and the rules depend on the kind of case. In every group you must also have <strong>no charges pending</strong> and have <strong>paid everything you owe</strong> on the case.</p>
+        <div class="wait-list">
+          <div class="wait-card">
+            <div class="when">1 year</div>
+            <h3>Arrest, no conviction</h3>
+            <p>Arrested but never convicted &mdash; charges dismissed, never filed, not guilty, or a conviction overturned on appeal. Wait 1 year from the arrest. No filing fee.</p>
+            <div class="cite">IC 35-38-9-1</div>
+          </div>
+          <div class="wait-card">
+            <div class="when">5 years</div>
+            <h3>Misdemeanor conviction</h3>
+            <p>Wait 5 years from the conviction date, with no new conviction in those 5 years. If you meet every requirement, the court <strong>must</strong> grant it.</p>
+            <div class="cite">IC 35-38-9-2</div>
+          </div>
+          <div class="wait-card">
+            <div class="when">8 years</div>
+            <h3>Class D / Level 6 felony</h3>
+            <p>Wait 8 years from the conviction date, with no new conviction in those 8 years. If you meet every requirement, the court <strong>must</strong> grant it.</p>
+            <div class="cite">IC 35-38-9-3</div>
+          </div>
+          <div class="wait-card">
+            <div class="when">8 yrs / +3 yrs</div>
+            <h3>Most other felonies</h3>
+            <p>Wait until the <strong>later</strong> of: 8 years from conviction, or 3 years after your whole sentence (including probation and parole) was finished. The court <strong>may</strong> grant it.</p>
+            <div class="cite">IC 35-38-9-4</div>
+          </div>
+          <div class="wait-card">
+            <div class="when">10 yrs / +5 yrs</div>
+            <h3>Serious felony or 2+ unrelated felonies</h3>
+            <p>Wait until the <strong>later</strong> of: 10 years from conviction, or 5 years after your sentence was finished &mdash; and the prosecutor must agree <strong>in writing</strong> first.</p>
+            <div class="cite">IC 35-38-9-5</div>
+          </div>
+          <div class="wait-card">
+            <div class="when">Not covered</div>
+            <h3>Homicide, sex offenses, official misconduct</h3>
+            <p>People convicted of murder and certain other offenses &mdash; including sex offenses that require registration and official misconduct &mdash; generally <strong>cannot</strong> use IC 35-38-9. Other options (like a pardon) may exist; talk to a lawyer.</p>
+            <div class="cite">IC 35-38-9-5 &amp; EXCLUSIONS</div>
+          </div>
+        </div>
+        <div class="callout" role="note">
+          <h3>One petition in a lifetime &mdash; plan it like it matters</h3>
+          <p>Indiana generally lets you file an expungement petition <strong>only once in your life</strong> (you can fix and re-file it within 30 days if the court denies it for a fixable reason). That means: wait until <em>every</em> case you have is eligible, list <em>every</em> case in <em>every</em> county, and don&rsquo;t file early on one case and burn your one shot. This is the single biggest mistake people make &mdash; and the strongest reason to have a lawyer or legal aid look over your petition before you file.</p>
+        </div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section aria-labelledby="h-checklist">
+        <div class="sec-head"><span class="num" aria-hidden="true">6</span><h2 id="h-checklist">Your filing checklist</h2></div>
+        <p class="sec-sub">Tap each step as you finish it. <strong>Saved on this device:</strong> your checkmarks are saved in this browser and will still be here after you close and reopen the app on this device. They do not sync to other devices.</p>
+        <div class="progress-line" aria-hidden="true">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text" id="progressText">0 of 9 done</div>
+        </div>
+        <div id="checklist"></div>
+      </section>
+
+      <!-- MY CHECKS & REMINDERS -->
+      <section aria-labelledby="h-saved">
+        <div class="sec-head"><span class="num" aria-hidden="true">7</span><h2 id="h-saved">My checks &amp; reminders</h2></div>
+        <p class="sec-sub"><strong>Saved on this device.</strong> Every eligibility check you save, every checklist mark, and every reminder below is stored in this browser on this device only and stays after you close and reopen the app on this device. It does <strong>not</strong> sync to other devices. You can also download your plan as a backup file.</p>
+        <div class="card" style="margin-bottom:16px;border-color:var(--gold-bright)">
+          <h3 style="font-size:1.05rem;margin-bottom:6px">Your entries on this device</h3>
+          <p style="color:var(--ink-soft);font-size:.94rem;margin-bottom:12px">Saved checks, checklist marks, and reminders live in this browser&rsquo;s local storage on this device. Clearing your browser data, or using a different browser or phone, will not show them.</p>
+          <button class="btn danger-btn" id="clearAllBtn" type="button">Clear all my entries</button>
+          <span id="clearAllNote" style="margin-left:10px;font-size:.9rem;color:var(--ink-soft)" aria-live="polite"></span>
+        </div>
+        <div id="savedList">
+          <div class="empty">No saved checks yet. Run the checker above and tap &ldquo;Save this check.&rdquo;</div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 style="font-size:1.1rem;margin-bottom:6px">Set a reminder</h3>
+          <p style="color:var(--ink-soft);font-size:.94rem">Pick a date &mdash; for example, the day you become eligible, or a week before it &mdash; and this app will create a calendar file you can add to your phone&rsquo;s calendar, so the reminder lives on your phone even after you close the app.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="reminderLabel">Reminder for</label>
+              <input type="text" id="reminderLabel" placeholder="e.g. File my expungement petition" />
+            </div>
+            <div class="field">
+              <label for="reminderDate">Date</label>
+              <input type="date" id="reminderDate" />
+            </div>
+          </div>
+          <div class="mini-actions">
+            <button class="btn primary" id="reminderBtn" type="button">Add to my calendar (download)</button>
+            <button class="btn" id="planBtn" type="button">Download my plan</button>
+          </div>
+          <div id="reminderList" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- STATES -->
+      <section aria-labelledby="h-states" id="states">
+        <div class="sec-head"><span class="num" aria-hidden="true">8</span><h2 id="h-states">Other states &mdash; coming soon</h2></div>
+        <p class="sec-sub">Every state has its own record-clearing law, its own waiting periods, and its own forms. Indiana is live now; the rest are being built state by state. Don&rsquo;t use Indiana&rsquo;s rules for another state&rsquo;s case.</p>
+        <div class="state-grid" id="stateGrid"></div>
+      </section>
+
+      <!-- INSTALL -->
+      <section aria-labelledby="h-install">
+        <div class="sec-head"><span class="num" aria-hidden="true">9</span><h2 id="h-install">Put it on your home screen</h2></div>
+        <p class="sec-sub">This app is <strong>not on the App Store or Google Play</strong> &mdash; and it doesn&rsquo;t need to be. Add it to your home screen and it opens full-screen, like a regular app.</p>
+        <div class="two-col">
+          <div class="card">
+            <h3 style="font-size:1.1rem">iPhone (Safari)</h3>
+            <ol class="plain-list">
+              <li>Open this page in <strong>Safari</strong>.</li>
+              <li>Tap the <strong>Share</strong> button (square with an arrow pointing up).</li>
+              <li>Scroll down and tap <strong>&ldquo;Add to Home Screen.&rdquo;</strong></li>
+              <li>Tap <strong>Add</strong>. The Navigator icon is now on your home screen.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.1rem">Android (Chrome)</h3>
+            <ol class="plain-list">
+              <li>Open this page in <strong>Chrome</strong>.</li>
+              <li>Tap the <strong>three-dot menu</strong> in the top corner.</li>
+              <li>Tap <strong>&ldquo;Add to Home screen&rdquo;</strong> or <strong>&ldquo;Install app.&rdquo;</strong></li>
+              <li>Confirm. The Navigator icon is now on your home screen.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="free-note" style="margin-top:12px">
+          <h3>Free to use &mdash; no card, no checkout</h3>
+          <p style="color:var(--ink-soft)"><strong style="color:var(--ink)">No card checkout is connected to this app yet.</strong> Nobody will be charged for using it, and this app will never ask you for a card number. If paid features are added later, that will be stated plainly here first.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p class="credit">Created by Brian J Woods &middot; Developer: Brian J Woods</p>
+        <p>Record-Clearing Navigator is Brian J Woods&rsquo; app. He owns all rights to it.</p>
+        <p><strong>General information only &mdash; not legal advice.</strong> This app summarizes Indiana Code 35-38-9 in plain English. Laws change, counties set their own filing fees and local rules, and your case may have facts this app cannot see. Confirm your eligibility and your forms with the court clerk in the county of your case, at <a href="https://www.indianalegalhelp.org" target="_blank" rel="noopener">indianalegalhelp.org</a>, or with an Indiana attorney before you file.</p>
+        <p><strong>Saved on this device only.</strong> Nothing you type into this app is sent anywhere. Your saved checks, checklist marks, and reminders are stored in this browser&rsquo;s local storage on this device only &mdash; they stay after you close and reopen the app on this device, they do not sync to other devices, and clearing your browser data will erase them. Use &ldquo;Clear all my entries&rdquo; above to remove them all at once.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function(){
+        "use strict";
+
+        /* ---------------- data ---------------- */
+        var CATS = {
+          arrest: {
+            name: "Arrest only — no conviction",
+            statute: "IC 35-38-9-1",
+            dateLabel: "Date of arrest",
+            dateHint: "The day you were arrested or charged.",
+            showSentence: false,
+            waitText: "1 year from the arrest",
+            form: "<p><strong>Petition for Expungement</strong> under Indiana Code 35-38-9-1, plus a proposed <strong>Order Granting Expungement</strong> for the judge to sign.</p><ul><li>Free fill-in forms are available from <strong>Indiana Legal Help</strong> (indianalegalhelp.org) and from the court clerk.</li><li>Attach a copy of your Indiana criminal history record if the clerk asks for it.</li></ul>",
+            fee: "<p><strong>No filing fee.</strong> Petitions for arrests that never led to a conviction, under IC 35-38-9-1, are filed free.</p><ul><li>Getting your own Indiana State Police criminal history printout may carry a small fee.</li></ul>",
+            court: "<p>File in the <strong>court in the county where you were arrested or charged</strong> &mdash; the court that handled (or would have handled) the case.</p><ul><li>Cases in more than one county? File a separate petition in <strong>each</strong> county, and list every case you have.</li><li>Find your case details first at <strong>mycase.IN.gov</strong>.</li></ul>"
+          },
+          misdemeanor: {
+            name: "Misdemeanor conviction",
+            statute: "IC 35-38-9-2",
+            dateLabel: "Date of conviction",
+            dateHint: "The day the court found you guilty or accepted your plea — not the arrest date.",
+            showSentence: false,
+            waitText: "5 years from the conviction",
+            form: "<p><strong>Petition for Expungement</strong> under Indiana Code 35-38-9-2, plus a proposed <strong>Order Granting Expungement</strong>.</p><ul><li>Free fill-in forms: <strong>Indiana Legal Help</strong> (indianalegalhelp.org) or the court clerk.</li><li>Your petition must list <strong>every</strong> conviction and arrest you want covered, in every county.</li></ul>",
+            fee: "<p><strong>Civil filing fee — about $157</strong>, and it varies a little by county. Ask the clerk for the exact amount before you go.</p><ul><li>Can&rsquo;t afford it? Ask the clerk for a <strong>fee waiver</strong> (filing &ldquo;in forma pauperis&rdquo;) and fill out the waiver form instead.</li><li>The prosecutor gets a copy of your petition &mdash; there&rsquo;s no extra charge for that.</li></ul>",
+            court: "<p>File in the <strong>sentencing court</strong> &mdash; the court in the county where you were convicted.</p><ul><li>Cases in more than one county? A separate petition in <strong>each</strong> county, listing every case.</li><li>Look up your case number first at <strong>mycase.IN.gov</strong>.</li></ul>"
+          },
+          level6: {
+            name: "Class D / Level 6 felony conviction",
+            statute: "IC 35-38-9-3",
+            dateLabel: "Date of conviction",
+            dateHint: "The day the court found you guilty or accepted your plea — not the arrest date.",
+            showSentence: false,
+            waitText: "8 years from the conviction",
+            form: "<p><strong>Petition for Expungement</strong> under Indiana Code 35-38-9-3, plus a proposed <strong>Order Granting Expungement</strong>.</p><ul><li>Free fill-in forms: <strong>Indiana Legal Help</strong> (indianalegalhelp.org) or the court clerk.</li><li>List <strong>every</strong> case, in every county &mdash; remember the one-petition rule below.</li></ul>",
+            fee: "<p><strong>Civil filing fee — about $157</strong>, varying a little by county. Confirm the exact amount with the clerk.</p><ul><li>Can&rsquo;t afford it? Ask about a <strong>fee waiver</strong> (in forma pauperis).</li></ul>",
+            court: "<p>File in the <strong>sentencing court</strong> in the county of conviction.</p><ul><li>Multiple counties = a separate petition in each one.</li><li>Case numbers and dates: <strong>mycase.IN.gov</strong>.</li></ul>"
+          },
+          felony: {
+            name: "Other felony conviction",
+            statute: "IC 35-38-9-4",
+            dateLabel: "Date of conviction",
+            dateHint: "The day the court found you guilty or accepted your plea — not the arrest date.",
+            showSentence: true,
+            waitText: "the later of 8 years from conviction or 3 years after your sentence ended",
+            form: "<p><strong>Petition for Expungement</strong> under Indiana Code 35-38-9-4, plus a proposed <strong>Order Granting Expungement</strong>.</p><ul><li>Free fill-in forms: <strong>Indiana Legal Help</strong> (indianalegalhelp.org) or the court clerk.</li><li>The prosecutor is served with your petition and can object &mdash; a clean record since the case matters a lot here.</li></ul>",
+            fee: "<p><strong>Civil filing fee — about $157</strong>, varying a little by county. Confirm with the clerk.</p><ul><li>Can&rsquo;t afford it? Ask about a <strong>fee waiver</strong> (in forma pauperis).</li></ul>",
+            court: "<p>File in the <strong>sentencing court</strong> in the county of conviction.</p><ul><li>Multiple counties = a separate petition in each one.</li><li>Case numbers and dates: <strong>mycase.IN.gov</strong>.</li></ul>"
+          },
+          serious: {
+            name: "Serious felony / 2+ unrelated felonies",
+            statute: "IC 35-38-9-5",
+            dateLabel: "Date of conviction",
+            dateHint: "The day the court found you guilty or accepted your plea — not the arrest date.",
+            showSentence: true,
+            waitText: "the later of 10 years from conviction or 5 years after your sentence ended — plus the prosecutor&rsquo;s written consent",
+            form: "<p><strong>Petition for Expungement</strong> under Indiana Code 35-38-9-5, plus a proposed <strong>Order</strong> &mdash; and you must first get the <strong>prosecutor&rsquo;s written consent</strong> in the county of conviction and file it with your petition.</p><ul><li>Because consent and judicial discretion are involved, most people in this group should have an Indiana expungement lawyer handle the filing.</li></ul>",
+            fee: "<p><strong>Civil filing fee — about $157</strong>, varying a little by county, plus whatever a lawyer charges if you hire one (many quote a flat fee for expungements).</p><ul><li>Fee waiver (in forma pauperis) may be available for the court fee if you can&rsquo;t afford it.</li></ul>",
+            court: "<p>File in the <strong>sentencing court</strong> in the county of conviction, with the prosecutor&rsquo;s written consent attached.</p><ul><li>Multiple counties = consent and a petition in <strong>each</strong> county.</li></ul>"
+          },
+          excluded: {
+            name: "Homicide / sex offense / official misconduct",
+            statute: "IC 35-38-9 exclusions",
+            dateLabel: "Date of conviction",
+            dateHint: "For reference — this group generally cannot use IC 35-38-9.",
+            showSentence: false,
+            waitText: "no waiting period — this group is generally excluded from IC 35-38-9",
+            form: "<p><strong>There is no IC 35-38-9 petition for this group.</strong> Indiana&rsquo;s expungement statute generally excludes people convicted of murder and certain other offenses, including sex offenses requiring registration and official misconduct.</p><ul><li>Other paths can exist &mdash; a <strong>governor&rsquo;s pardon</strong>, or relief aimed at a specific part of a record. An Indiana criminal-law attorney can tell you what, if anything, applies to your case.</li></ul>",
+            fee: "<p><strong>No filing fee applies</strong>, because there is no petition to file under this statute.</p><ul><li>A lawyer consultation is often free or low-cost; legal aid offices can also review your options.</li></ul>",
+            court: "<p><strong>No court filing under IC 35-38-9</strong> for this group.</p><ul><li>If you believe your conviction was recorded wrong, the sentencing court&rsquo;s clerk can still help you get your case records to review with a lawyer.</li></ul>"
+          }
+        };
+
+        var STEPS = [
+          { t: "Pull your Indiana criminal history", d: "Get your record from the Indiana State Police (in.gov/isp) so you can see every arrest and case the court will see. A small fee may apply." },
+          { t: "Find every case on mycase.IN.gov", d: "Write down the county, court, case number, charge, and conviction date for every case — including old ones you barely remember." },
+          { t: "Confirm everything is paid off", d: "Check with each court clerk that fines, fees, court costs, and restitution are paid in full. Unpaid balances block expungement." },
+          { t: "Check your waiting period for every case", d: "Run each case through the checker above. Wait until your newest case is eligible too — you normally get only one petition in a lifetime." },
+          { t: "Get the prosecutor's written consent, if your group needs it", d: "Only for serious felonies and 2+ unrelated felonies (IC 35-38-9-5). Contact the prosecutor's office in the county of conviction first." },
+          { t: "Fill out the Petition for Expungement", d: "Use the free forms from Indiana Legal Help or the clerk. List every case, in every county, with correct case numbers and dates." },
+          { t: "File one petition in each county", d: "File in the sentencing court in each county where you have a case, pay the filing fee (or file your fee waiver), and keep stamped copies of everything." },
+          { t: "Serve the prosecutor and watch for a hearing", d: "The clerk/prosecutor process varies by county — follow the clerk's instructions. If a hearing is set, show up on time, dressed neatly, with your copies." },
+          { t: "Keep your signed Order somewhere safe", d: "When the judge signs, agencies update their records. Keep copies of the Order for employers, landlords, and your own files — and give agencies time to update." }
+        ];
+
+        var STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming","District of Columbia"];
+
+        /* ---------------- state ---------------- */
+        var STORAGE_KEY = "record-clearing-navigator-entries-v1";
+        var currentCharge = "arrest";
+        var savedChecks = [];
+        var reminders = [];
+        var lastResult = null;
+        var stepsDone = [];
+        for (var i = 0; i < STEPS.length; i++) stepsDone.push(false);
+
+        /* ---------------- helpers ---------------- */
+        var $ = function(id){ return document.getElementById(id); };
+        var toastTimer = null;
+        function toast(msg){
+          var t = $("toast"); t.textContent = msg; t.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+        }
+        function fmtDate(d){
+          return d.toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+        }
+        function addYears(d, y){
+          var n = new Date(d.getTime());
+          n.setFullYear(n.getFullYear() + y);
+          return n;
+        }
+        function parseDateInput(v){
+          if (!v) return null;
+          var parts = v.split("-");
+          if (parts.length !== 3) return null;
+          var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function todayStart(){
+          var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        }
+        function esc(s){
+          return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+        function saveState(){
+          try{
+            var data = {
+              savedChecks: savedChecks,
+              reminders: reminders,
+              stepsDone: stepsDone,
+              currentCharge: currentCharge,
+              form: {
+                mainDate: $("mainDate") ? $("mainDate").value : "",
+                sentenceDate: $("sentenceDate") ? $("sentenceDate").value : "",
+                pendingQ: $("pendingQ") ? $("pendingQ").value : "no",
+                paidQ: $("paidQ") ? $("paidQ").value : "yes",
+                newConvQ: $("newConvQ") ? $("newConvQ").value : "no",
+                reminderLabel: $("reminderLabel") ? $("reminderLabel").value : "",
+                reminderDate: $("reminderDate") ? $("reminderDate").value : ""
+              }
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }catch(e){}
+        }
+        function loadState(){
+          try{
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (data && Array.isArray(data.savedChecks)) savedChecks = data.savedChecks;
+            if (data && Array.isArray(data.reminders)) reminders = data.reminders;
+            if (data && Array.isArray(data.stepsDone)){
+              for (var j = 0; j < STEPS.length; j++) stepsDone[j] = !!data.stepsDone[j];
+            }
+            if (data && data.currentCharge && CATS[data.currentCharge]) currentCharge = data.currentCharge;
+            if (data && data.form){
+              if ($("mainDate") && data.form.mainDate) $("mainDate").value = data.form.mainDate;
+              if ($("sentenceDate") && data.form.sentenceDate) $("sentenceDate").value = data.form.sentenceDate;
+              if ($("pendingQ") && data.form.pendingQ) $("pendingQ").value = data.form.pendingQ;
+              if ($("paidQ") && data.form.paidQ) $("paidQ").value = data.form.paidQ;
+              if ($("newConvQ") && data.form.newConvQ) $("newConvQ").value = data.form.newConvQ;
+              if ($("reminderLabel") && data.form.reminderLabel) $("reminderLabel").value = data.form.reminderLabel;
+              if ($("reminderDate") && data.form.reminderDate) $("reminderDate").value = data.form.reminderDate;
+            }
+            // restore charge picker UI
+            var btns = document.querySelectorAll("#chargeGroup [data-charge]");
+            btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-charge") === currentCharge ? "true" : "false"); });
+          }catch(e){}
+        }
+        function clearAllEntries(){
+          savedChecks = [];
+          reminders = [];
+          for (var k = 0; k < STEPS.length; k++) stepsDone[k] = false;
+          lastResult = null;
+          try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+          var r = $("result"); if (r){ r.innerHTML = ""; r.classList.remove("show"); }
+          renderSaved(); renderReminders(); renderChecklist();
+        }
+
+        /* ---------------- facts panel ---------------- */
+        function renderFacts(){
+          var c = CATS[currentCharge];
+          $("factForm").innerHTML = c.form;
+          $("factFee").innerHTML = c.fee;
+          $("factCourt").innerHTML = c.court;
+          $("factsSub").textContent = "For Indiana — " + c.name.toLowerCase() + " (" + c.statute + "). Change the charge type above and this updates.";
+          $("mainDateLabel").textContent = c.dateLabel;
+          $("mainDateHint").textContent = c.dateHint;
+          $("sentenceField").style.display = c.showSentence ? "" : "none";
+        }
+
+        /* ---------------- pickers ---------------- */
+        $("stateIN").addEventListener("click", function(){
+          $("stateIN").setAttribute("aria-pressed","true");
+          $("stateOther").setAttribute("aria-pressed","false");
+          $("otherStateMsg").style.display = "none";
+        });
+        $("stateOther").addEventListener("click", function(){
+          $("stateOther").setAttribute("aria-pressed","true");
+          $("stateIN").setAttribute("aria-pressed","false");
+          $("otherStateMsg").style.display = "";
+        });
+        var chargeBtns = $("chargeGroup").querySelectorAll("[data-charge]");
+        chargeBtns.forEach(function(btn){
+          btn.addEventListener("click", function(){
+            chargeBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+            btn.setAttribute("aria-pressed","true");
+            currentCharge = btn.getAttribute("data-charge");
+            renderFacts();
+            saveState();
+          });
+        });
+
+        /* ---------------- eligibility ---------------- */
+        function earliestDate(cat, main, sentence){
+          if (!main) return null;
+          switch(cat){
+            case "arrest": return addYears(main, 1);
+            case "misdemeanor": return addYears(main, 5);
+            case "level6": return addYears(main, 8);
+            case "felony": {
+              var a = addYears(main, 8);
+              if (sentence){ var b = addYears(sentence, 3); return b > a ? b : a; }
+              return a;
+            }
+            case "serious": {
+              var c = addYears(main, 10);
+              if (sentence){ var d = addYears(sentence, 5); return d > c ? d : c; }
+              return c;
+            }
+            default: return null;
+          }
+        }
+
+        function runCheck(){
+          var cat = CATS[currentCharge];
+          var main = parseDateInput($("mainDate").value);
+          var sentence = parseDateInput($("sentenceDate").value);
+          var pending = $("pendingQ").value;
+          var paid = $("paidQ").value;
+          var newConv = $("newConvQ").value;
+          var box = $("result");
+
+          if (currentCharge === "excluded"){
+            lastResult = { verdict:"bad", verdictLabel:"Likely not eligible under IC 35-38-9", cat: currentCharge, earliest:null };
+            box.innerHTML =
+              '<div class="verdict bad"><span class="vlabel">Your result — ' + esc(cat.statute) + '</span>' +
+              "<h3>Likely not eligible under Indiana&rsquo;s expungement law</h3>" +
+              "<p>Indiana Code 35-38-9 generally <strong>excludes</strong> people convicted of murder and certain other offenses — including sex offenses that require registration and official misconduct. There is no waiting period that changes this.</p>" +
+              "<ul><li>That does <strong>not</strong> always mean no options at all: a governor&rsquo;s pardon, or correcting a wrong record, can sometimes help.</li>" +
+              "<li>Because the details matter a lot here, talk to an Indiana criminal-law attorney or a legal aid office before spending money on any filing.</li></ul></div>" +
+              resultActionsHtml();
+            box.classList.add("show"); wireResultActions(); box.scrollIntoView({behavior:"smooth", block:"nearest"});
+            return;
+          }
+
+          if (!main){
+            box.innerHTML = '<div class="verdict info"><span class="vlabel">One more thing needed</span><h3>Enter your ' + esc(cat.dateLabel.toLowerCase()) + " first</h3><p>The waiting period runs from that date, so the checker needs it. If you don&rsquo;t know it, find your case at <strong>mycase.IN.gov</strong> — the conviction or arrest date is on the case summary.</p></div>";
+            box.classList.add("show"); box.scrollIntoView({behavior:"smooth", block:"nearest"});
+            lastResult = null;
+            return;
+          }
+
+          var earliest = earliestDate(currentCharge, main, sentence);
+          var now = todayStart();
+          var reasons = [];
+          var blockers = [];
+
+          if (pending === "yes") blockers.push("You have a charge pending right now. Indiana requires <strong>no pending charges</strong> — that case has to be finished first.");
+          if (pending === "unsure") reasons.push("You weren&rsquo;t sure about pending charges — check mycase.IN.gov, because any open case blocks filing.");
+          if (currentCharge !== "arrest"){
+            if (paid === "no") blockers.push("You still owe fines, fees, court costs, or restitution. Indiana requires <strong>everything paid in full</strong> before the court can grant expungement.");
+            if (paid === "unsure") reasons.push("You weren&rsquo;t sure everything is paid — call the clerk in the county of your case and confirm a $0 balance.");
+            if (newConv === "yes") blockers.push("A new conviction during the waiting period usually <strong>restarts the clock</strong> — for a misdemeanor, you need 5 clean years (8 for a Level 6 felony) with no new conviction before filing. Recheck using the date of the newest conviction, or have a lawyer review your timeline.");
+            if (newConv === "unsure") reasons.push("You weren&rsquo;t sure about new convictions — your Indiana State Police criminal history will show them, and the court will check.");
+          } else {
+            if (newConv === "yes") reasons.push("A later conviction doesn&rsquo;t usually block clearing an arrest that never led to a conviction — but it may have its own waiting period, so run a separate check for that case.");
+          }
+          if (cat.showSentence && !sentence){
+            reasons.push("You didn&rsquo;t enter the date your sentence was fully finished. For felonies, the clock also runs from the end of your sentence (probation and parole included) — if that date is later, your real eligibility date is later too.");
+          }
+
+          var verdict, vlabel, html = "";
+          if (earliest > now){
+            verdict = "wait"; vlabel = "Not yet — your time isn&rsquo;t up";
+            html += "<h3>Not yet — you&rsquo;ll likely qualify on <span class='bigdate'>" + fmtDate(earliest) + "</span></h3>";
+            html += "<p>For a " + esc(cat.name.toLowerCase()) + ", Indiana&rsquo;s wait is <strong>" + cat.waitText + "</strong> (" + esc(cat.statute) + "). Filing early can waste your one lifetime petition, so mark the date and use the reminder tool below.</p>";
+          } else if (blockers.length){
+            verdict = "wait"; vlabel = "Almost — fix these first";
+            html += "<h3>Your waiting time is up, but something still blocks you</h3>";
+            html += "<p>Your date math works — you passed the waiting period for " + esc(cat.statute) + " on <span class='bigdate'>" + fmtDate(earliest) + "</span>. Clear the item(s) below before you file:</p>";
+          } else {
+            verdict = "good"; vlabel = "Looks eligible now";
+            html += "<h3>You look eligible to file now</h3>";
+            html += "<p>Based on what you entered, you passed Indiana&rsquo;s waiting period for a " + esc(cat.name.toLowerCase()) + " (" + esc(cat.statute) + ") on <span class='bigdate'>" + fmtDate(earliest) + "</span>, with nothing pending and everything paid.</p>";
+            if (currentCharge === "misdemeanor" || currentCharge === "level6" || currentCharge === "arrest"){
+              html += "<p>Good news about this group: if you meet every requirement in the statute, the court <strong>must</strong> grant your petition — it isn&rsquo;t left to the judge&rsquo;s mood.</p>";
+            }
+            if (currentCharge === "felony"){
+              html += "<p>For this group the court <strong>may</strong> grant expungement — the judge has some discretion, and the prosecutor can object, so a clean record since the case and a complete, accurate petition matter.</p>";
+            }
+            if (currentCharge === "serious"){
+              html += "<p>For this group you also need the <strong>prosecutor&rsquo;s written consent</strong> before you file, and the court <strong>may</strong> grant it. Most people in this group should have an Indiana expungement lawyer handle it.</p>";
+            }
+          }
+          if (blockers.length){
+            html += "<ul>" + blockers.map(function(b){ return "<li>" + b + "</li>"; }).join("") + "</ul>";
+          }
+          if (reasons.length){
+            html += "<ul>" + reasons.map(function(r){ return "<li>" + r + "</li>"; }).join("") + "</ul>";
+          }
+          html += "<p style='margin-top:12px'><strong>What happens if it&rsquo;s granted:</strong> the records are sealed from public view. For most job and housing applications you can answer as if the case had not occurred — but law enforcement and some licensing agencies can still see expunged records, and federal rules can differ. Keep your signed Order as proof.</p>";
+          html += "<p style='margin-top:8px'>Remember the <strong>one-petition rule</strong>: if you have other cases, wait until they&rsquo;re all eligible and list every one of them. This result is general information, not legal advice.</p>";
+
+          lastResult = { verdict: verdict, verdictLabel: vlabel, cat: currentCharge, earliest: earliest };
+          box.innerHTML = '<div class="verdict ' + verdict + '"><span class="vlabel">Your result — ' + esc(cat.statute) + " · wait: " + cat.waitText.replace(/<[^>]+>/g,"") + "</span>" + html + "</div>" + resultActionsHtml();
+          box.classList.add("show"); wireResultActions();
+          box.scrollIntoView({behavior:"smooth", block:"nearest"});
+        }
+
+        function resultActionsHtml(){
+          return '<div class="result-actions">' +
+            '<button class="btn primary" type="button" id="saveCheckBtn">Save this check</button>' +
+            '<button class="btn" type="button" id="remindMeBtn">Remind me on my eligible date</button>' +
+            '<a class="btn" href="#checklist-title" id="goChecklist" style="text-decoration:none">See the checklist</a></div>';
+        }
+        function wireResultActions(){
+          var s = $("saveCheckBtn"), r = $("remindMeBtn");
+          if (s) s.addEventListener("click", saveCurrentCheck);
+          if (r) r.addEventListener("click", function(){
+            if (lastResult && lastResult.earliest){
+              var d = lastResult.earliest;
+              var iso = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+              $("reminderDate").value = iso;
+              $("reminderLabel").value = "I can file for expungement — " + CATS[lastResult.cat].name;
+              saveState();
+              toast("Reminder filled in below — tap “Add to my calendar” to save it on this device.");
+              $("reminderDate").scrollIntoView({behavior:"smooth", block:"center"});
+            } else {
+              toast("Run a check with your date first, then set the reminder.");
+            }
+          });
+        }
+        $("checkBtn").addEventListener("click", runCheck);
+
+        /* ---------------- saved checks ---------------- */
+        function saveCurrentCheck(){
+          if (!lastResult){ toast("Run the checker first."); return; }
+          var main = parseDateInput($("mainDate").value);
+          savedChecks.push({
+            catName: CATS[lastResult.cat].name,
+            statute: CATS[lastResult.cat].statute,
+            verdict: lastResult.verdict,
+            verdictLabel: lastResult.verdictLabel,
+            mainDate: main ? fmtDate(main) : "—",
+            earliest: lastResult.earliest ? fmtDate(lastResult.earliest) : "—",
+            savedOn: fmtDate(todayStart())
+          });
+          renderSaved();
+          saveState();
+          toast("Check saved on this device — see My checks & reminders below.");
+        }
+        function renderSaved(){
+          var list = $("savedList");
+          if (!savedChecks.length){
+            list.innerHTML = '<div class="empty">No saved checks yet. Run the checker above and tap &ldquo;Save this check.&rdquo;</div>';
+            return;
+          }
+          list.innerHTML = savedChecks.map(function(c, idx){
+            return '<div class="saved-item"><b>' + esc(c.catName) + ' <span style="color:var(--ink-soft);font-weight:600">(' + esc(c.statute) + ')</span></b>' +
+              '<div class="meta">' + (c.catName.indexOf("Arrest") === 0 ? "Arrest date: " : "Conviction date: ") + esc(c.mainDate) +
+              " · Earliest filing date: " + esc(c.earliest) + " · Saved " + esc(c.savedOn) + "</div>" +
+              '<span class="tag ' + c.verdict + '">' + esc(c.verdictLabel) + "</span>" +
+              '<div class="mini-actions"><button class="btn" type="button" data-remove="' + idx + '">Remove</button></div></div>';
+          }).join("");
+          list.querySelectorAll("[data-remove]").forEach(function(b){
+            b.addEventListener("click", function(){
+              savedChecks.splice(parseInt(b.getAttribute("data-remove"),10), 1);
+              renderSaved();
+              saveState();
+            });
+          });
+        }
+
+        /* ---------------- checklist ---------------- */
+        function renderChecklist(){
+          var wrap = $("checklist");
+          wrap.innerHTML = STEPS.map(function(s, idx){
+            return '<button class="step' + (stepsDone[idx] ? " done" : "") + '" type="button" data-step="' + idx + '" aria-pressed="' + stepsDone[idx] + '">' +
+              '<span class="box" aria-hidden="true">&#10003;</span>' +
+              '<span class="step-text"><b>' + (idx+1) + ". " + esc(s.t) + "</b><small>" + esc(s.d) + "</small></span></button>";
+          }).join("");
+          wrap.querySelectorAll("[data-step]").forEach(function(b){
+            b.addEventListener("click", function(){
+              var i = parseInt(b.getAttribute("data-step"),10);
+              stepsDone[i] = !stepsDone[i];
+              renderChecklist();
+              saveState();
+            });
+          });
+          var done = stepsDone.filter(Boolean).length;
+          $("progressFill").style.width = (STEPS.length ? (done / STEPS.length) * 100 : 0) + "%";
+          $("progressText").textContent = done + " of " + STEPS.length + " done";
+        }
+
+        /* ---------------- reminders / ICS ---------------- */
+        function downloadFile(name, content, type){
+          var blob = new Blob([content], { type: type });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = name;
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+        }
+        function icsDate(d){
+          return d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+        }
+        $("reminderBtn").addEventListener("click", function(){
+          var label = $("reminderLabel").value.trim() || "Record-clearing reminder";
+          var d = parseDateInput($("reminderDate").value);
+          if (!d){ toast("Pick a reminder date first."); return; }
+          var end = new Date(d.getTime()); end.setDate(end.getDate()+1);
+          var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Record-Clearing Navigator//EN","BEGIN:VEVENT",
+            "UID:" + Date.now() + "@record-clearing-navigator",
+            "DTSTAMP:" + icsDate(todayStart()) + "T120000Z",
+            "DTSTART;VALUE=DATE:" + icsDate(d),
+            "DTEND;VALUE=DATE:" + icsDate(end),
+            "SUMMARY:" + label.replace(/[\r\n,;]/g," "),
+            "DESCRIPTION:Reminder from Record-Clearing Navigator (Created by Brian J Woods). General information only — not legal advice.",
+            "BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","DESCRIPTION:" + label.replace(/[\r\n,;]/g," ") ,"END:VALARM",
+            "END:VEVENT","END:VCALENDAR"].join("\r\n");
+          downloadFile("record-clearing-reminder.ics", ics, "text/calendar");
+          reminders.push({ label: label, date: fmtDate(d), iso: $("reminderDate").value });
+          renderReminders();
+          saveState();
+          toast("Reminder saved on this device — calendar file downloaded too. Open it to add the reminder to your phone calendar.");
+        });
+        function renderReminders(){
+          var box = $("reminderList");
+          if (!reminders.length){ box.innerHTML = ""; return; }
+          box.innerHTML = reminders.map(function(r, idx){
+            return '<div class="saved-item"><b>' + esc(r.label) + '</b><div class="meta">Reminder date: ' + esc(r.date) + " · Saved on this device · also in your plan download</div>" +
+              '<div class="mini-actions"><button class="btn" type="button" data-remove-reminder="' + idx + '">Remove</button></div></div>';
+          }).join("");
+          box.querySelectorAll("[data-remove-reminder]").forEach(function(b){
+            b.addEventListener("click", function(){
+              reminders.splice(parseInt(b.getAttribute("data-remove-reminder"),10), 1);
+              renderReminders();
+              saveState();
+            });
+          });
+        }
+
+        /* ---------------- download plan ---------------- */
+        $("planBtn").addEventListener("click", function(){
+          var lines = [];
+          lines.push("RECORD-CLEARING NAVIGATOR — MY PLAN");
+          lines.push("Created by Brian J Woods · Developer: Brian J Woods");
+          lines.push("Saved " + fmtDate(todayStart()));
+          lines.push("");
+          lines.push("General information only — not legal advice. Indiana law summarized: Indiana Code 35-38-9.");
+          lines.push("");
+          lines.push("MY SAVED CHECKS");
+          if (!savedChecks.length) lines.push("- (none yet)");
+          savedChecks.forEach(function(c){
+            lines.push("- " + c.catName + " (" + c.statute + "): " + c.verdictLabel + ". Key date: " + c.mainDate + ". Earliest filing date: " + c.earliest + ".");
+          });
+          lines.push("");
+          lines.push("MY REMINDERS");
+          if (!reminders.length) lines.push("- (none yet)");
+          reminders.forEach(function(r){ lines.push("- " + r.date + ": " + r.label); });
+          lines.push("");
+          lines.push("FILING CHECKLIST");
+          STEPS.forEach(function(s, i){
+            lines.push((stepsDone[i] ? "[x] " : "[ ] ") + (i+1) + ". " + s.t + " — " + s.d);
+          });
+          lines.push("");
+          lines.push("REMEMBER: Indiana generally allows only ONE expungement petition in a lifetime.");
+          lines.push("Wait until every case is eligible, list every case in every county, and have a");
+          lines.push("lawyer or legal aid review your petition before you file.");
+          downloadFile("my-record-clearing-plan.txt", lines.join("\n"), "text/plain");
+          toast("Your plan downloaded — keep it with your court papers.");
+        });
+
+        /* ---------------- share & download app ---------------- */
+        $("shareBtn").addEventListener("click", function(){
+          var shareText = "Record-Clearing Navigator — find out in plain English if Indiana can seal or expunge your record: your waiting period, the form, the fee, and the court, with a checklist and reminders. Free to use. (General information, not legal advice.)";
+          if (navigator.share){
+            navigator.share({ title: "Record-Clearing Navigator", text: shareText }).catch(function(){});
+          } else if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(shareText).then(function(){
+              toast("Share text copied — paste it anywhere, and send this page's link with it.");
+            }, function(){ toast("Use your browser's share button to send this app."); });
+          } else {
+            toast("Use your browser's share button to send this app.");
+          }
+        });
+        $("downloadBtn").addEventListener("click", function(){
+          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          downloadFile("record-clearing-navigator.html", html, "text/html");
+          toast("App downloaded — open the file anytime, or add it to your home screen.");
+        });
+
+        /* ---------------- states grid ---------------- */
+        (function(){
+          $("stateGrid").innerHTML = STATES.map(function(s){
+            if (s === "Indiana") return '<div class="state-chip live"><span>Indiana</span><span class="soon">Live now</span></div>';
+            return '<div class="state-chip"><span>' + esc(s) + '</span><span class="soon">Coming soon</span></div>';
+          }).join("");
+        })();
+
+        /* fix checklist anchor target */
+        var cl = document.querySelector('[aria-labelledby="h-checklist"] h2');
+        if (cl) cl.id = "checklist-title";
+
+        /* ---------------- persistence: restore + auto-save inputs ---------------- */
+        loadState();
+        ["mainDate","sentenceDate","pendingQ","paidQ","newConvQ","reminderLabel","reminderDate"].forEach(function(id){
+          var el = $(id);
+          if (el){ el.addEventListener("change", saveState); el.addEventListener("input", saveState); }
+        });
+        var clearBtn = $("clearAllBtn");
+        if (clearBtn){
+          var clearTimer = null;
+          clearBtn.addEventListener("click", function(){
+            var note = $("clearAllNote");
+            if (!clearBtn.classList.contains("armed")){
+              clearBtn.classList.add("armed");
+              clearBtn.textContent = "Tap again to confirm — clear all my entries";
+              if (note) note.textContent = "This removes all saved checks, checklist marks, and reminders from this device.";
+              clearTimer = setTimeout(function(){
+                clearBtn.classList.remove("armed");
+                clearBtn.textContent = "Clear all my entries";
+                if (note) note.textContent = "";
+              }, 5000);
+              return;
+            }
+            if (clearTimer) clearTimeout(clearTimer);
+            clearAllEntries();
+            // also clear the form fields that were saved on this device
+            if ($("mainDate")) $("mainDate").value = "";
+            if ($("sentenceDate")) $("sentenceDate").value = "";
+            if ($("reminderLabel")) $("reminderLabel").value = "";
+            if ($("reminderDate")) $("reminderDate").value = "";
+            clearBtn.classList.remove("armed");
+            clearBtn.textContent = "Clear all my entries";
+            if (note) note.textContent = "All entries cleared from this device.";
+            toast("All entries cleared from this device.");
+          });
+        }
+
+        renderFacts();
+        renderChecklist();
+        renderSaved();
+        renderReminders();
+      })();
+    </script>
+    <footer style="text-align:center;padding:18px 12px;font-size:14px;color:#2e5e3f;border-top:1px solid #d8e4d8;margin-top:24px;">I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</footer>
+  </body>
+</html>

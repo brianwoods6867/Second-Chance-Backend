@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d7a6f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Reentry Buddy — 90-Day Reentry Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700;8..60,900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf6ec; --bg-warm:#fff7e8; --card:#fffef9; --card2:#dff2e2; --card-warm:#fff3d6;
+  --ink:#17332a; --muted:#557065; --line:#cfe6d3;
+  --teal:#0d7a6f; --teal-dark:#0a5f57; --teal-deep:#083f3a; --teal-light:#ccfbf1;
+  --sun:#e99a1f; --sun-soft:#fbbf24; --sun-bg:#fff0c2;
+  --amber:#9a5b08; --amber-bg:#fff0c2;
+  --red:#b91c1c; --red-bg:#fef6f2;
+  --green:#2e7d4f; --radius:26px;
+  --shadow:0 10px 30px rgba(23,80,64,.09),0 2px 8px rgba(23,80,64,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1a16; --bg-warm:#1a2016; --card:#18251f; --card2:#1c2f27; --card-warm:#2a2110; --ink:#f2f7ee; --muted:#a9bcb0; --line:#2e4539; --teal:#3ec9b6; --teal-dark:#7de8d8; --sun-bg:#2a2110; --amber-bg:#2a2110; --red-bg:#2a1614; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff3d1 0,#edf6ec 340px,var(--bg) 100%);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#1e2b22 0,#0e1a16 340px,var(--bg) 100%)}}
+a{color:var(--teal-dark)}
+button,input,select,textarea{font:inherit}
+button,[role="button"]{min-height:48px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;min-height:48px;font-size:15px}
+.btn-primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(13,122,111,.22)}
+@media (prefers-color-scheme: dark){.btn-primary{color:#04201c}}
+.btn-amber{background:var(--sun);border-color:var(--sun);color:#fff}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-ghost{background:transparent}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:9px 14px;font-size:14px}
+/* ——— Sunrise hero ——— */
+.hero{position:relative;overflow:hidden;color:#123b33;border-radius:34px;padding:0;margin-bottom:16px;background:linear-gradient(180deg,#7fc8bc 0%,#a8d8b8 34%,#f7d98a 68%,#ffedb8 100%);box-shadow:0 16px 36px rgba(13,90,80,.18);border:1px solid #bfe3c8}
+.hero-inner{position:relative;z-index:2;padding:26px 22px 18px}
+.hero-note{position:relative;z-index:2;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:8px 10px}
+.hero h1{font-family:"Source Serif 4",Georgia,serif;font-size:48px;line-height:.92;margin:0 0 10px;letter-spacing:-.02em;color:#083f3a;font-weight:900}
+.hero h1 em{font-style:italic;font-weight:700}
+.hero p{margin:0;max-width:640px;font-size:17px;color:#23483e}
+.sunrise-scene{display:block;width:100%;height:auto;margin-top:6px}
+.dawn-line{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);color:#7c4a03;border:1px solid rgba(255,255,255,.9);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.02em;margin-bottom:14px}
+.dawn-line i{width:10px;height:10px;border-radius:50%;background:var(--sun-soft);box-shadow:0 0 0 4px rgba(251,191,36,.28);display:inline-block}
+.day-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.day-box{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:13px 14px;flex:1;min-width:150px;color:#17332a;backdrop-filter:blur(4px)}
+.day-box b{font-size:28px;display:block;line-height:1;color:#0a5f57}
+.day-box span{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.progress{height:12px;background:rgba(255,255,255,.65);border-radius:999px;overflow:hidden;margin-top:14px;border:1px solid rgba(255,255,255,.8)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun-soft));width:0%}
+.hero .field span{color:#17332a !important}
+.hero input[type="date"]{background:#fff !important;color:#111 !important;border:1.5px solid #fff !important;border-radius:16px !important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-family:"Source Serif 4",Georgia,serif;font-size:24px;margin:0 0 6px;line-height:1.15;color:var(--ink)}
+.card h3{font-size:17px;margin:18px 0 8px}
+.card p.lead{color:var(--muted);margin:0 0 14px}
+.crisis{border:2px solid #e8a09a;background:var(--red-bg);border-radius:26px}
+.crisis h2{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:999px;margin-bottom:14px}
+@media(min-width:700px){.tabs{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-color-scheme: dark){.tabs{background:rgba(255,255,255,.06)}}
+.tab{white-space:normal;padding:12px 10px;border-radius:999px;border:0;background:transparent;font-weight:800;cursor:pointer;text-align:center;color:var(--muted)}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 6px 14px rgba(13,122,111,.25)}
+@media (prefers-color-scheme: dark){.tab.active{color:#04201c}}
+label.field{display:block;margin-bottom:14px}
+label.field span{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input[type="text"],input[type="tel"],input[type="date"],input[type="number"],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mood{padding:10px 4px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;text-align:center;font-weight:700}
+.mood small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.mood.sel{border-color:var(--teal);background:var(--card2);outline:2px solid var(--teal)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 14px;border:1px solid var(--line);border-radius:18px;margin-bottom:8px;background:var(--card);cursor:pointer;min-height:52px}
+.check input{width:22px;height:22px;margin-top:2px;flex-shrink:0;accent-color:var(--teal)}
+.check.done{opacity:.75}
+.check.done .ct{text-decoration:line-through}
+.check small{display:block;color:var(--muted)}
+.job{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px;background:linear-gradient(180deg,var(--card),var(--card2))}
+.job h3{margin:0 0 4px;font-size:17px}
+.job p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.02em}
+.badge-teal{background:var(--card2);color:var(--teal-dark)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.stat{grid-template-columns:repeat(4,1fr)}}
+.stat-box{background:var(--card2);border-radius:20px;padding:16px 14px;text-align:center}
+.stat-box b{font-size:30px;display:block;line-height:1;color:var(--teal-dark)}
+.stat-box span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.history-item{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.history-item:first-of-type{border-top:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#123b33;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;max-width:90vw;text-align:center}
+.notice{background:var(--amber-bg);border:1px solid #e9c46a;border-radius:16px;padding:12px 14px;font-size:14px}
+footer{padding:22px 0 8px;text-align:center;color:var(--muted);font-size:14px}
+footer strong{color:var(--ink)}
+.hidden{display:none !important}
+.person-call{background:linear-gradient(135deg,#0a5f57,#2e7d4f);color:#fff;border-radius:26px;padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
+.person-call a{color:inherit}
+.big-call{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff8dc;color:#17332a;text-decoration:none;font-weight:900;font-size:19px;padding:16px;border-radius:999px;margin-top:12px;min-height:56px;border:1px solid #ffe9a8}
+@media (prefers-color-scheme: dark){.big-call{background:#f2f7ee}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.install{font-size:14px}
+.install ol{margin:8px 0 0 18px;padding:0}
+.install li{margin-bottom:6px}
+@media(max-width:520px){.hero h1{font-size:40px}.card{padding:20px 16px}.tabs{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Share / Download -->
+  <div class="top-actions" aria-label="Share and download">
+    <button class="btn btn-primary" id="shareBtn" type="button">↗ Share Reentry Buddy</button>
+    <button class="btn" id="downloadBtn" type="button">⬇ Download app (HTML)</button>
+    <button class="btn btn-ghost" id="exportBtn" type="button">Export my entries</button>
+  </div>
+  <p id="shareStatus" style="margin:0 0 12px;font-size:14px;color:var(--muted)" aria-live="polite"></p>
+
+  <!-- Hero / Day counter — Sunrise / New Day cover -->
+  <section class="hero">
+    <div class="hero-inner">
+    <div class="dawn-line"><i aria-hidden="true"></i> A new day · A fresh start</div>
+    <div class="kicker" style="color:#7c4a03">90-day reentry companion • Free for the person coming home</div>
+    <h1>Reentry <em>Buddy</em></h1>
+    <p><strong>Every sunrise is a second chance.</strong> One day at a time for your first 90 days home — daily check-in, job leads for today, housing, food &amp; ID checklist, and your person one tap away.</p>
+    <div class="day-row">
+      <div class="day-box"><span>Today is</span><b id="dayNum">Day 1</b><span id="dayDate">of 90 days</span></div>
+      <div class="day-box"><span>Check-ins done</span><b id="streakNum">0</b><span>days logged</span></div>
+      <div class="day-box"><span>Checklist</span><b id="checkPct">0%</b><span>complete</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <label class="field" style="margin-top:16px">
+      <span>My release / start date</span>
+      <input type="date" id="releaseDate">
+    </label>
+    <p class="hero-note" style="font-size:13px;margin:10px 0 0;color:#23483e">Not on the App Store. Add it to your Home Screen — see instructions below — and it opens like a real app on iPhone &amp; Android.</p>
+    </div>
+    <svg class="sunrise-scene" viewBox="0 0 800 110" role="img" aria-label="Sun rising over green hills at dawn" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:88px">
+      <circle cx="620" cy="52" r="38" fill="#fbbf24"/>
+      <circle cx="620" cy="52" r="58" fill="#fbbf24" opacity=".22"/>
+      <path d="M0 78 Q 160 44 340 72 T 800 62 V110 H0 Z" fill="#2e7d4f" opacity=".9"/>
+      <path d="M0 92 Q 220 68 440 88 T 800 82 V110 H0 Z" fill="#0a5f57"/>
+    </svg>
+  </section>
+
+  <!-- Crisis help — always near the top -->
+  <section class="card crisis" aria-labelledby="crisis-h">
+    <h2 id="crisis-h">Need help right now?</h2>
+    <p class="lead" style="color:var(--ink)">You don’t have to carry a crisis alone. These lines are free, confidential, and open 24/7.</p>
+    <div class="grid3">
+      <a class="btn btn-red btn-block" href="tel:988">Call 988</a>
+      <a class="btn btn-block" href="sms:988">Text 988</a>
+      <a class="btn btn-block" href="tel:211">Call Indiana 211</a>
+    </div>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <a class="btn btn-block" href="tel:18006624357">SAMHSA Helpline — 1-800-662-4357</a>
+      <p style="margin:0;font-size:14px"><strong>988</strong> = Suicide &amp; Crisis Lifeline (call or text). <strong>SAMHSA</strong> = substance use &amp; mental health referrals. <strong>211</strong> = Indiana housing, food, utilities &amp; local help. If you’re in immediate danger, call <a href="tel:911"><strong>911</strong></a>.</p>
+    </div>
+  </section>
+
+  <!-- Call my person -->
+  <section class="person-call">
+    <div style="font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.8">My person — one tap</div>
+    <div id="personDisplay" style="font-size:24px;font-weight:900;margin-top:4px">Set your person below</div>
+    <a class="big-call" id="callPersonBtn" href="#">📞 Call my person</a>
+    <a class="big-call" id="textPersonBtn" href="#" style="font-size:16px;min-height:48px">💬 Text my person</a>
+  </section>
+
+  <div style="height:14px"></div>
+
+  <!-- Tabs -->
+  <nav class="tabs" aria-label="Main sections">
+    <button class="tab active" data-tab="today" type="button">Today</button>
+    <button class="tab" data-tab="checklist" type="button">Checklist</button>
+    <button class="tab" data-tab="jobs" type="button">Jobs</button>
+    <button class="tab" data-tab="manager" type="button">Case Manager</button>
+  </nav>
+
+  <!-- TODAY -->
+  <div id="tab-today">
+    <section class="card">
+      <h2>Daily check-in</h2>
+      <p class="lead">Takes 60 seconds. Honest counts — a hard day logged is still a day you showed up.</p>
+      <label class="field"><span>How are you doing today?</span></label>
+      <div class="moods" id="moods" role="group" aria-label="Mood">
+        <button type="button" class="mood" data-mood="1">1<small>Rough</small></button>
+        <button type="button" class="mood" data-mood="2">2<small>Low</small></button>
+        <button type="button" class="mood" data-mood="3">3<small>Okay</small></button>
+        <button type="button" class="mood" data-mood="4">4<small>Good</small></button>
+        <button type="button" class="mood" data-mood="5">5<small>Strong</small></button>
+      </div>
+      <div style="height:12px"></div>
+      <label class="check"><input type="checkbox" id="ciSlept"><span><span class="ct">I slept okay last night</span></span></label>
+      <label class="check"><input type="checkbox" id="ciAte"><span><span class="ct">I ate today</span></span></label>
+      <label class="check"><input type="checkbox" id="ciMeds"><span><span class="ct">I took my meds / went to my appointment (if I have them)</span></span></label>
+      <label class="check"><input type="checkbox" id="ciUrge"><span><span class="ct">I had urges or cravings today</span><small>If you check this, call your person or 988 / SAMHSA — no shame, that’s what they’re for.</small></span></label>
+      <label class="check"><input type="checkbox" id="ciSafe"><span><span class="ct">I have a safe place to stay tonight</span></span></label>
+      <label class="field"><span>One win today — even a small one</span><input type="text" id="ciWin" placeholder="e.g. Made my check-in call, applied for a job, stayed clean"></label>
+      <label class="field"><span>What do I need help with tomorrow?</span><textarea id="ciNeed" placeholder="Ride, food, ID paperwork, a call back…"></textarea></label>
+      <button class="btn btn-primary btn-block" id="saveCheckin" type="button">Save today’s check-in</button>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Entries save on this device only — in this browser on this phone. They don’t go to a server. Export them below if you switch phones.</p>
+      <h3>Last 7 check-ins</h3>
+      <div id="history"><p style="color:var(--muted);font-size:14px">No check-ins yet. Your first one is above.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Today’s job leads</h2>
+      <p class="lead">Three leads picked for today. Openings change daily — call or search to confirm before you go.</p>
+      <div id="todayJobs"></div>
+      <button class="btn btn-block" type="button" onclick="switchTab('jobs')">See all job leads &amp; tracker →</button>
+    </section>
+
+    <section class="card">
+      <h2>My people</h2>
+      <p class="lead">The two numbers that matter most. Saved on this device.</p>
+      <label class="field"><span>My person — name</span><input type="text" id="personName" placeholder="e.g. My sister, my sponsor, my pastor" autocomplete="name"></label>
+      <label class="field"><span>My person — phone</span><input type="tel" id="personPhone" placeholder="e.g. 765-555-0123" autocomplete="tel"></label>
+      <label class="field"><span>Case manager / parole officer — name</span><input type="text" id="cmName" placeholder="Name"></label>
+      <label class="field"><span>Case manager / parole — phone</span><input type="tel" id="cmPhone" placeholder="Phone"></label>
+      <button class="btn btn-primary btn-block" id="savePeople" type="button">Save my people</button>
+    </section>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="tab-checklist" class="hidden">
+    <section class="card">
+      <h2>Housing, food &amp; ID checklist</h2>
+      <p class="lead">Work it in any order. Check a box and it saves on this device. <span id="checkCount"></span></p>
+      <div id="checklistWrap"></div>
+      <button class="btn btn-block" id="resetChecklist" type="button" style="margin-top:12px">Reset checklist</button>
+    </section>
+    <section class="card">
+      <h2>Indiana help — free to call</h2>
+      <div style="display:grid;gap:8px">
+        <a class="btn btn-block" href="tel:211">Indiana 211 — housing, food, bills, rides</a>
+        <a class="btn btn-block" href="https://www.in.gov/fssa/" target="_blank" rel="noopener">Indiana FSSA — SNAP, Medicaid, benefits ↗</a>
+        <a class="btn btn-block" href="https://www.in.gov/bmv/" target="_blank" rel="noopener">Indiana BMV — state ID &amp; license ↗</a>
+        <a class="btn btn-block" href="https://www.ssa.gov/" target="_blank" rel="noopener">Social Security — replace SS card ↗</a>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">In Lafayette: LTHC Homeless Services Day Center, 815 N 12th St — meals, showers, laundry &amp; case management, Mon–Fri. Go early in the day for intake.</p>
+    </section>
+  </div>
+
+  <!-- JOBS -->
+  <div id="tab-jobs" class="hidden">
+    <section class="card">
+      <h2>Job leads for today</h2>
+      <p class="lead">Felony-friendly focus. These are employers &amp; routes to check today — not a promise of an opening. Tap “Mark applied” when you’ve applied and it goes in your tracker.</p>
+      <div id="allJobs"></div>
+    </section>
+    <section class="card">
+      <h2>Jobs I’ve applied to</h2>
+      <label class="field"><span>Add a job I applied to</span><input type="text" id="newJob" placeholder="e.g. Warehouse — Staffing agency, Nov 15"></label>
+      <button class="btn btn-primary btn-block" id="addJob" type="button">Add to my tracker</button>
+      <div id="appliedList" style="margin-top:14px"></div>
+    </section>
+    <section class="card">
+      <h2>Search right now</h2>
+      <div style="display:grid;gap:8px">
+        <a class="btn btn-block" href="https://www.indeed.com/jobs?q=&l=Lafayette%2C+IN" target="_blank" rel="noopener">Indeed — jobs in Lafayette, IN ↗</a>
+        <a class="btn btn-block" href="https://www.google.com/search?q=felony+friendly+jobs+near+Lafayette+Indiana" target="_blank" rel="noopener">Search: felony-friendly jobs near Lafayette ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CASE MANAGER -->
+  <div id="tab-manager" class="hidden">
+    <section class="card">
+      <div class="kicker">Case manager dashboard view</div>
+      <h2>Progress at a glance</h2>
+      <p class="lead">Show this screen to your case manager, parole officer, or sponsor — or export the summary and send it to them. This view reads the same entries saved on this device; nothing is sent anywhere automatically.</p>
+      <div class="stat">
+        <div class="stat-box"><b id="cmDay">1</b><span>Day of 90</span></div>
+        <div class="stat-box"><b id="cmCheckins">0</b><span>Check-ins</span></div>
+        <div class="stat-box"><b id="cmChecklist">0%</b><span>Checklist done</span></div>
+        <div class="stat-box"><b id="cmJobs">0</b><span>Jobs applied</span></div>
+      </div>
+      <h3>Flags to talk about</h3>
+      <div id="cmFlags"><p style="color:var(--muted)">No flags yet.</p></div>
+      <h3>Recent check-ins</h3>
+      <div id="cmHistory"></div>
+      <h3>Still to do on the checklist</h3>
+      <div id="cmTodo"></div>
+      <div style="display:grid;gap:8px;margin-top:16px">
+        <button class="btn btn-primary btn-block" id="copySummary" type="button">Copy summary for my case manager</button>
+        <p id="summaryStatus" style="margin:0;font-size:14px;color:var(--muted);text-align:center" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Install + pricing -->
+  <section class="card install">
+    <h2>Put it on your phone</h2>
+    <p class="lead">iOS &amp; Android compatible via Add to Home Screen. Not on the App Store — no store account or fee needed.</p>
+    <div class="grid2">
+      <div><strong>iPhone (Safari)</strong><ol><li>Open this page in Safari</li><li>Tap Share ↑</li><li>Tap “Add to Home Screen”</li><li>Tap Add — Reentry Buddy is on your home screen</li></ol></div>
+      <div><strong>Android (Chrome)</strong><ol><li>Open this page in Chrome</li><li>Tap the ⋮ menu</li><li>Tap “Add to Home screen” / “Install app”</li><li>Confirm — it opens full-screen like an app</li></ol></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cost — stated plainly</h2>
+    <p style="margin:0 0 10px"><strong>Free for the person in reentry. No card checkout is connected yet</strong> — this app does not take payments and will never ask for your card. Programs and agencies that want a managed version for their clients can talk to the owner about pilots and memberships — no payment is taken inside this app.</p>
+    <div class="notice"><strong>Your entries save on this device only.</strong> If you clear your browser data or get a new phone, they’re gone — use “Export my entries” at the top to keep a copy you can show your case manager.</div>
+  </section>
+
+  <footer>
+    <p><strong>Created by Brian J Woods</strong> &nbsp;•&nbsp; <strong>Developer: Brian J Woods</strong></p>
+    <p>© 2026 Brian J Woods. All rights reserved. This is Brian J Woods’ app — he owns all rights to Reentry Buddy, its name, design, and content. Do not copy or resell it without his written permission.</p>
+    <p>Reentry Buddy is a support tool, not a case manager, lawyer, or medical provider. In a crisis, call or text <a href="tel:988">988</a>.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var KEY='reentryBuddyV1';
+var CHECKLIST=[
+ {group:'🏠 Housing',items:[
+   ['safe-tonight','A safe place to sleep tonight','If not: call Indiana 211 or go to a shelter / Day Center early'],
+   ['shelter-intake','Shelter / Day Center intake done','Lafayette: LTHC Day Center, 815 N 12th St, Mon–Fri — earlier is better'],
+   ['mail-address','An address where I can get mail','A shelter, family member, or PO Box you check often'],
+   ['housing-list','On a housing / transitional housing list','Ask 211 and your case manager what you qualify for'],
+   ['housing-apps','Applied for housing help','Section 8 / local housing authority waitlists — get on them early, they are long']
+ ]},
+ {group:'🍲 Food',items:[
+   ['food-today','Food for today','Pantry, Day Center meals, or SNAP — no shame in using them'],
+   ['snap','Applied for SNAP (food stamps)','Indiana FSSA — apply online or at your county office'],
+   ['pantry','Found my nearest food pantry','Call 211 and ask for pantries near you and their hours'],
+   ['id-food','Know what ID the pantry needs','Some need ID, some don’t — call first so you don’t waste a trip']
+ ]},
+ {group:'🪪 ID & Documents',items:[
+   ['release-papers','My release papers are in a safe place','Photograph them with your phone as a backup'],
+   ['state-id','Indiana state ID','BMV — bring release papers + proof of address; ask about fee help'],
+   ['ss-card','Social Security card','Order a free replacement at ssa.gov or your local SS office'],
+   ['birth-cert','Birth certificate copy','Order from the health department in the county/state you were born'],
+   ['dd214','DD-214 (veterans only)','Unlocks VA housing, health care & jobs help — skip if not a veteran']
+ ]},
+ {group:'✅ First-Week Basics',items:[
+   ['parole-checkin','First check-in with parole / probation done','Know your officer, address, and next date — put it in your phone'],
+   ['phone-works','A working phone & charger','Lifeline / ACP programs can help with a free or cheap phone'],
+   ['meds','Meds refilled / doctor set up','Don’t run out — call SAMHSA 1-800-662-4357 if treatment help is needed'],
+   ['bank','Bank account or prepaid card for pay','You need somewhere for a paycheck to land'],
+   ['clothes','Work clothes & hygiene basics','Goodwill / Salvation Army / Day Center can help to start']
+ ]}
+];
+var ALL_ITEMS=[]; CHECKLIST.forEach(function(g){g.items.forEach(function(i){ALL_ITEMS.push(i[0])})});
+
+var JOB_POOL=[
+ {name:'Indiana Packers — Delphi, IN',role:'Production / processing roles',note:'Large local employer that has hired people with records. Ask about current shifts and what they check.'},
+ {name:'Staffing agencies — Lafayette',role:'Warehouse, production, general labor',note:'Temp-to-hire is a real door in. Be upfront, bring ID, and ask what starts this week.'},
+ {name:'Restaurants & kitchens — Lafayette / West Lafayette',role:'Cook, prep, dish, shift lead',note:'Kitchens hire on skill and showing up. Walk in between lunch and dinner rush, not during it.'},
+ {name:'Construction & day labor',role:'Laborer, cleanup, framing help',note:'Show up early with boots if you have them. Ask about ride-share / carpool from the yard.'},
+ {name:'Warehouses & logistics',role:'Picker / packer, forklift (if certified)',note:'Second and third shift often have the most openings.'},
+ {name:'Goodwill & reentry employment programs',role:'Job readiness, placement help, work programs',note:'Free help with resumes, interview clothes, and employers who already say yes to second chances.'},
+ {name:'Landscaping & snow / seasonal crews',role:'Crew member',note:'Seasonal work pays and builds a recent work record fast.'},
+ {name:'Manufacturing — Lafayette area plants',role:'Machine operator, assembly, quality',note:'Bring your story short and straight: what happened, what changed, why you’ll show up.'},
+ {name:'Trucking / CDL training routes',role:'CDL-A training & driving',note:'Some programs fund CDL school for people in reentry — ask your case manager and 211 what’s open now.'}
+];
+
+var state={releaseDate:'',personName:'',personPhone:'',cmName:'',cmPhone:'',checkins:{},checklist:{},applied:[],selectedMood:0};
+try{var saved=localStorage.getItem(KEY); if(saved){var p=JSON.parse(saved); for(var k in p) state[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} renderStats();}
+function todayKey(){var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayNumber(){ if(!state.releaseDate) return 1; var s=new Date(state.releaseDate+'T00:00:00'); var t=new Date(); t.setHours(0,0,0,0); var n=Math.floor((t-s)/86400000)+1; return Math.max(1,Math.min(999,n)); }
+function toast(msg){var t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none'},2600);}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function todaysJobs(){var d=dayNumber(); var out=[]; for(var i=0;i<3;i++){ out.push(JOB_POOL[(d-1+i)%JOB_POOL.length]); } return out;}
+function jobHTML(j,showBtn){
+ return '<div class="job"><span class="badge">Lead for today</span> <span class="badge badge-teal">Felony-friendly focus</span><h3>'+esc(j.name)+'</h3><p><strong>'+esc(j.role)+'</strong><br>'+esc(j.note)+'</p>'+(showBtn?'<button class="btn btn-sm" type="button" data-apply="'+esc(j.name)+'">Mark applied</button>':'')+'</div>';
+}
+function renderJobs(){
+ document.getElementById('todayJobs').innerHTML=todaysJobs().map(function(j){return jobHTML(j,false)}).join('');
+ document.getElementById('allJobs').innerHTML=JOB_POOL.map(function(j){return jobHTML(j,true)}).join('');
+ document.querySelectorAll('[data-apply]').forEach(function(b){b.addEventListener('click',function(){
+   var v=b.getAttribute('data-apply'); if(state.applied.indexOf(v)===-1){state.applied.push(v); save(); renderApplied(); toast('Added to your tracker ✓');} else toast('Already in your tracker');
+ })});
+}
+function renderApplied(){
+ var el=document.getElementById('appliedList');
+ if(!state.applied.length){el.innerHTML='<p style="color:var(--muted);font-size:14px">Nothing tracked yet — your first application is a real step. Log it here.</p>'; return;}
+ el.innerHTML=state.applied.map(function(j,i){return '<div class="job" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span>✅ '+esc(j)+'</span><button class="btn btn-sm" type="button" data-del="'+i+'">Remove</button></div>'}).join('');
+ el.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){state.applied.splice(+b.getAttribute('data-del'),1); save(); renderApplied(); renderStats();})});
+}
+function renderChecklist(){
+ var wrap=document.getElementById('checklistWrap'); var html='';
+ CHECKLIST.forEach(function(g){
+   html+='<h3>'+g.group+'</h3>';
+   g.items.forEach(function(it){
+     var done=!!state.checklist[it[0]];
+     html+='<label class="check'+(done?' done':'')+'"><input type="checkbox" data-check="'+it[0]+'" '+(done?'checked':'')+'><span><span class="ct">'+esc(it[1])+'</span><small>'+esc(it[2])+'</small></span></label>';
+   });
+ });
+ wrap.innerHTML=html;
+ wrap.querySelectorAll('[data-check]').forEach(function(c){c.addEventListener('change',function(){state.checklist[c.getAttribute('data-check')]=c.checked; save(); renderChecklist();})});
+ var doneN=ALL_ITEMS.filter(function(id){return state.checklist[id]}).length;
+ document.getElementById('checkCount').textContent=doneN+' of '+ALL_ITEMS.length+' done.';
+}
+function renderHistory(){
+ var keys=Object.keys(state.checkins).sort().reverse().slice(0,7);
+ var html=keys.length? keys.map(function(k){var c=state.checkins[k]; return '<div class="history-item"><strong>'+esc(k)+'</strong> — Mood '+(c.mood||'—')+'/5 '+(c.urge?'• ⚠️ urges reported':'')+(c.win?'<br>Win: '+esc(c.win):'')+(c.need?'<br>Needs: '+esc(c.need):'')+'</div>'}).join('') : '<p style="color:var(--muted);font-size:14px">No check-ins yet.</p>';
+ document.getElementById('history').innerHTML=html;
+ document.getElementById('cmHistory').innerHTML=html;
+}
+function renderStats(){
+ var d=dayNumber();
+ document.getElementById('dayNum').textContent='Day '+Math.min(d,90)+(d>90?' ✓':'');
+ document.getElementById('dayDate').textContent=d>90?'90 days complete — keep going':'of 90 days • '+new Date().toLocaleDateString();
+ document.getElementById('progressBar').style.width=Math.min(100,Math.round(d/90*100))+'%';
+ var n=Object.keys(state.checkins).length;
+ document.getElementById('streakNum').textContent=n;
+ var doneN=ALL_ITEMS.filter(function(id){return state.checklist[id]}).length;
+ var pct=ALL_ITEMS.length?Math.round(doneN/ALL_ITEMS.length*100):0;
+ document.getElementById('checkPct').textContent=pct+'%';
+ document.getElementById('cmDay').textContent=Math.min(d,90);
+ document.getElementById('cmCheckins').textContent=n;
+ document.getElementById('cmChecklist').textContent=pct+'%';
+ document.getElementById('cmJobs').textContent=state.applied.length;
+ // flags
+ var flags=[]; var tk=todayKey();
+ if(!state.checkins[tk]) flags.push('No check-in logged yet today.');
+ var recent=Object.keys(state.checkins).sort().reverse()[0];
+ if(recent && state.checkins[recent].urge) flags.push('⚠️ Most recent check-in reported urges / cravings — check in with them and review their support plan.');
+ if(recent && state.checkins[recent].safe===false) flags.push('⚠️ Most recent check-in did not confirm a safe place to stay that night.');
+ if(!state.checklist['state-id']) flags.push('State ID not yet checked off — often the blocker for jobs and housing.');
+ if(!state.applied.length) flags.push('No job applications tracked yet.');
+ document.getElementById('cmFlags').innerHTML=flags.length? flags.map(function(f){return '<p style="margin:0 0 6px">• '+esc(f)+'</p>'}).join('') : '<p style="color:var(--muted)">No flags — steady progress.</p>';
+ var todo=ALL_ITEMS.filter(function(id){return !state.checklist[id]});
+ var labels={}; CHECKLIST.forEach(function(g){g.items.forEach(function(i){labels[i[0]]=i[1]})});
+ document.getElementById('cmTodo').innerHTML=todo.length? todo.slice(0,8).map(function(id){return '<p style="margin:0 0 4px;font-size:14px">☐ '+esc(labels[id])+'</p>'}).join('')+(todo.length>8?'<p style="font-size:14px;color:var(--muted)">…and '+(todo.length-8)+' more</p>':'') : '<p>🎉 Checklist complete.</p>';
+ renderHistory();
+ // person
+ var pd=document.getElementById('personDisplay');
+ pd.textContent=state.personName? state.personName+(state.personPhone?' • '+state.personPhone:'') : 'Set your person below';
+ var cp=document.getElementById('callPersonBtn'); var tp=document.getElementById('textPersonBtn');
+ if(state.personPhone){cp.href='tel:'+state.personPhone.replace(/[^0-9+]/g,''); tp.href='sms:'+state.personPhone.replace(/[^0-9+]/g,'');}
+ else {cp.href='#'; tp.href='#';}
+}
+function switchTab(name){
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-tab')===name)});
+ ['today','checklist','jobs','manager'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',n!==name)});
+ window.scrollTo({top:document.querySelector('.tabs').offsetTop-10,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){switchTab(t.getAttribute('data-tab'))})});
+
+// init fields
+document.getElementById('releaseDate').value=state.releaseDate||todayKey();
+if(!state.releaseDate){state.releaseDate=todayKey();}
+document.getElementById('personName').value=state.personName||'';
+document.getElementById('personPhone').value=state.personPhone||'';
+document.getElementById('cmName').value=state.cmName||'';
+document.getElementById('cmPhone').value=state.cmPhone||'';
+var existing=state.checkins[todayKey()];
+if(existing){
+ state.selectedMood=existing.mood||0;
+ document.getElementById('ciSlept').checked=!!existing.slept;
+ document.getElementById('ciAte').checked=!!existing.ate;
+ document.getElementById('ciMeds').checked=!!existing.meds;
+ document.getElementById('ciUrge').checked=!!existing.urge;
+ document.getElementById('ciSafe').checked=!!existing.safe;
+ document.getElementById('ciWin').value=existing.win||'';
+ document.getElementById('ciNeed').value=existing.need||'';
+}
+document.querySelectorAll('.mood').forEach(function(m){
+ if(+m.getAttribute('data-mood')===state.selectedMood) m.classList.add('sel');
+ m.addEventListener('click',function(){state.selectedMood=+m.getAttribute('data-mood'); document.querySelectorAll('.mood').forEach(function(x){x.classList.toggle('sel',x===m)})});
+});
+document.getElementById('releaseDate').addEventListener('change',function(e){state.releaseDate=e.target.value; save(); renderJobs(); toast('Start date saved ✓')});
+document.getElementById('savePeople').addEventListener('click',function(){
+ state.personName=document.getElementById('personName').value.trim();
+ state.personPhone=document.getElementById('personPhone').value.trim();
+ state.cmName=document.getElementById('cmName').value.trim();
+ state.cmPhone=document.getElementById('cmPhone').value.trim();
+ save(); toast('My people saved on this device ✓');
+});
+document.getElementById('callPersonBtn').addEventListener('click',function(e){ if(!state.personPhone){e.preventDefault(); toast('Add your person’s phone number first — in “My people” below'); switchTab('today');}});
+document.getElementById('textPersonBtn').addEventListener('click',function(e){ if(!state.personPhone){e.preventDefault(); toast('Add your person’s phone number first');}});
+document.getElementById('saveCheckin').addEventListener('click',function(){
+ state.checkins[todayKey()]={mood:state.selectedMood,slept:document.getElementById('ciSlept').checked,ate:document.getElementById('ciAte').checked,meds:document.getElementById('ciMeds').checked,urge:document.getElementById('ciUrge').checked,safe:document.getElementById('ciSafe').checked,win:document.getElementById('ciWin').value.trim(),need:document.getElementById('ciNeed').value.trim()};
+ save(); toast(document.getElementById('ciUrge').checked?'Check-in saved. You flagged urges — please call your person or 988 now.':'Check-in saved ✓ Day '+Math.min(dayNumber(),90)+' logged.');
+});
+document.getElementById('addJob').addEventListener('click',function(){
+ var v=document.getElementById('newJob').value.trim(); if(!v){toast('Type the job first');return;}
+ state.applied.push(v); document.getElementById('newJob').value=''; save(); renderApplied(); toast('Job added ✓');
+});
+document.getElementById('resetChecklist').addEventListener('click',function(){state.checklist={}; save(); renderChecklist(); toast('Checklist reset')});
+
+// Share — sends the direct public link with the message
+var SHARE_URL='https://second-chance-backend-sjqc.onrender.com/reentry';
+function shareText(){return 'Reentry Buddy — a free 90-day reentry companion: daily check-in, job leads, housing / food / ID checklist, and crisis help (988). Created by Brian J Woods. Open it here: '+SHARE_URL;}
+document.getElementById('shareBtn').addEventListener('click',function(){
+ var text=shareText();
+ if(navigator.share){ navigator.share({title:'Reentry Buddy',text:text,url:SHARE_URL}).catch(function(){}); }
+ else { document.getElementById('shareStatus').textContent='Use your browser’s Share menu to send Reentry Buddy: '+text; toast('Use your browser Share menu to share'); }
+});
+// Download — saves this app itself as a single HTML file
+document.getElementById('downloadBtn').addEventListener('click',function(){
+ var html='<!doctype html>\n'+document.documentElement.outerHTML;
+ var blob=new Blob([html],{type:'text/html'}); var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob); a.download='reentry-buddy.html'; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast('Reentry Buddy downloaded — open the file or share it');
+});
+// Export entries
+document.getElementById('exportBtn').addEventListener('click',function(){
+ var lines=['Reentry Buddy — my entries','Day '+Math.min(dayNumber(),90)+' of 90 • Start: '+(state.releaseDate||''),'My person: '+(state.personName||'')+' '+(state.personPhone||''),'Case manager: '+(state.cmName||'')+' '+(state.cmPhone||''),'','Check-ins:'];
+ Object.keys(state.checkins).sort().forEach(function(k){var c=state.checkins[k]; lines.push(k+' — mood '+(c.mood||'—')+'/5, win: '+(c.win||'' )+', needs: '+(c.need||''));});
+ lines.push('','Jobs applied:'); state.applied.forEach(function(j){lines.push('- '+j)});
+ var blob=new Blob([lines.join('\n')],{type:'text/plain'}); var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob); a.download='my-reentry-entries.txt'; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast('Entries exported ✓');
+});
+document.getElementById('copySummary').addEventListener('click',function(){
+ var doneN=ALL_ITEMS.filter(function(id){return state.checklist[id]}).length;
+ var txt='Reentry Buddy summary — Day '+Math.min(dayNumber(),90)+' of 90. Check-ins logged: '+Object.keys(state.checkins).length+'. Checklist: '+doneN+' of '+ALL_ITEMS.length+' done. Jobs applied: '+state.applied.length+(state.applied.length?' ('+state.applied.join('; ')+')':'')+'.';
+ if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){document.getElementById('summaryStatus').textContent='Summary copied — paste it in a text or email to your case manager.';});}
+ else{document.getElementById('summaryStatus').textContent=txt;}
+});
+
+renderChecklist(); renderJobs(); renderApplied(); save();
+</script>
+</body>
+</html>
