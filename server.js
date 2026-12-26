@@ -62,7 +62,10 @@ const send=(res,c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Acces
 const body=req=>new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>{try{r(JSON.parse(d||'{}'))}catch{r({})}})});
 const cleanCode=v=>String(v||'').trim().replace(/^["']|["']$/g,'').trim();
 const givenCode=req=>cleanCode(req.headers['x-owner-code']);
-const master=req=>!!cleanCode(process.env.OWNER_CODE)&&givenCode(req)===cleanCode(process.env.OWNER_CODE);
+const master=req=>{const g=givenCode(req);if(!g)return false;const oc=cleanCode(process.env.OWNER_CODE),rc=cleanCode(process.env.REVIEW_CODE);return (!!oc&&g===oc)||(!!rc&&g===rc)};
+// REVIEW_CODE (optional, set in Render by Brian) is a second master-level code, created so
+// Google Play reviewers can be given a working owner code for app review WITHOUT Brian's real
+// OWNER_CODE. It opens exactly the same owner endpoints as OWNER_CODE. Unset/empty never matches.
 // Per-owner codes: set CODE_LAKRISHA, CODE_TERRY, CODE_SAMANTHA etc in Render.
 // A store code ONLY opens that one store's orders. OWNER_CODE (Brian) opens all.
 const storeCode=(req,st)=>!!st&&!!cleanCode(process.env['CODE_'+st.toUpperCase().replace(/-/g,'_')])&&givenCode(req)===cleanCode(process.env['CODE_'+st.toUpperCase().replace(/-/g,'_')]);
