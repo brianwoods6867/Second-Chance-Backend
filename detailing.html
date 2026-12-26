@@ -172,8 +172,8 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
       <p class="small">We confirm the final price with you before work starts — that’s the price you pay, no surprises. Pay when the job is done, using the Venmo or Square link Noel’s Detailing Service sends you. We will never ask for bank numbers, passwords, or codes.</p>
       <div class="paybox" id="pay-now" hidden>
         <h3>💳 Pay Noel’s Detailing Service — on this phone</h3>
-        <p>Tap below and enter <strong id="pay-now-amount">$149</strong> exactly — put your name in the payment note so we match it to your booking.</p>
-        <div class="btn-row"><a class="btn btn-coral" id="pay-now-btn" href="#" target="_blank" rel="noopener">Pay now — Venmo / Square</a></div>
+        <p>Tap below to open Venmo (<strong>@Brian-Woods-504</strong>) and enter <strong id="pay-now-amount">$149</strong> exactly — put your name in the payment note so we match it to your booking.</p>
+        <div class="btn-row"><a class="btn btn-coral" id="pay-now-btn" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Pay now — Venmo @Brian-Woods-504</a></div>
       </div>
       <div class="btn-row">
         <button class="btn btn-coral" type="submit" id="send-booking">✅ Book it — send to Noel</button>
@@ -208,13 +208,13 @@ footer .faith{font-size:1.05rem;color:var(--ink);font-weight:bold}
         <li><strong>After each job,</strong> tap “Copy payment message” and text it to the customer with their total filled in. They pay, you match the name in the note to the booking, mark it done above.</li>
       </ol>
       <label class="f" for="pay-link">Venmo or Square pay link</label>
-      <input type="text" id="pay-link" placeholder="Paste link, or type Venmo @name" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <input type="text" id="pay-link" value="https://venmo.com/u/Brian-Woods-504" placeholder="Paste link, or type Venmo @name" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div class="btn-row">
         <button class="btn btn-coral" type="button" id="set-pay">Set my pay link</button>
         <a class="btn btn-gold" id="test-pay" href="#" target="_blank" rel="noopener" hidden>Test my pay link ($1 test)</a>
         <button class="btn btn-ghost" type="button" id="copy-pay-msg">📋 Copy payment message</button>
       </div>
-      <p class="status-msg" id="pay-status" aria-live="polite">No pay link set yet — paste it above, test it, then text customers the payment message so they can pay without a hitch.</p>
+      <p class="status-msg" id="pay-status" aria-live="polite">Brian’s Venmo — @Brian-Woods-504 — is set as the pay link above. Test it, then text customers the payment message after you confirm their total so they can pay without a hitch. Paste a different link above only if the pay link ever changes.</p>
     </div>
     <p class="small" style="margin-top:16px">Money split on every paid job, held for Noel: <strong>30% taxes · 50% savings · 20% spending</strong> — taxes set aside first, before a cent is spent.</p>
   </section>
@@ -480,7 +480,7 @@ setInterval(function(){if(ownerCodeValue&&liveUnlocked)loadBoard(false);},60000)
 renderBoard();
 
 /* ---------- Pay setup ---------- */
-var payLink="";
+var payLink="https://venmo.com/u/Brian-Woods-504";
 function normalizePayLink(v){
   v=String(v||"").trim();
   if(!v)return "";
