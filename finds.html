@@ -4425,7 +4425,7 @@ renderSavOwner=function(){ _renderSavOwnerOrig(); renderBooks(); };
 
 
 /* ===== LIVE BACKEND — orders POST/GET (Render free tier sleeps; waking is normal) ===== */
-var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+var LIVE_API=location.origin;
 var liveOrdersCache=null, liveLoading=false, ownerCodeValue="";
 function setLiveBanner(state,count){
   var b=document.getElementById("liveBanner"), t=document.getElementById("liveBannerText"), r=document.getElementById("liveRetryBtn");
