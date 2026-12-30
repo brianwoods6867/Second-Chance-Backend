@@ -209,7 +209,7 @@
 <script>
 (function(){
   "use strict";
-  var LIVE_API="https://second-chance-backend-sjqc.onrender.com", STORE="schools", SCHOOL="Second Chance Schools";
+  var LIVE_API=location.origin, STORE="schools", SCHOOL="Second Chance Schools";
   var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],applySending=false,msgSending=false;
   function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function liveFetch(path,opts){opts=opts||{};if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},90000);}return fetch(LIVE_API+path,opts);}
