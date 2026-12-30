@@ -366,7 +366,7 @@ function copyText(t,btn,label){
 }
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 var boardLoadError=false;
-var BACKEND="https://second-chance-backend-sjqc.onrender.com";
+var BACKEND="https://second-chance-backend-production.up.railway.app";
 function setBanner(html){var b=document.getElementById("backendBanner");if(b)b.innerHTML=html}
 function fetchTimeout(url,opts,ms){
  opts=opts||{};ms=ms||90000;

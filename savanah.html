@@ -362,7 +362,7 @@
     <script>
     /* Live backend — Savanah's orders sync phone-to-phone. All rights Savanah's. */
     (function(){
-      var LIVE_API = "https://second-chance-backend-sjqc.onrender.com";
+      var LIVE_API = "https://second-chance-backend-production.up.railway.app";
       var ownerCodeValue = "", liveUnlocked = false, liveLoading = false, liveOrders = [];
       function $(id){ return document.getElementById(id); }
       function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }

@@ -550,7 +550,7 @@ footer a{color:#ffd9a8}
   });
 
   // Trip requests -> live backend; owner board behind owner code
-  var BACKEND="https://second-chance-backend-sjqc.onrender.com";
+  var BACKEND="https://second-chance-backend-production.up.railway.app";
   function fetchTimeout(url,opts,ms){
     opts=opts||{}; ms=ms||90000;
     if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){c.abort();},ms);}

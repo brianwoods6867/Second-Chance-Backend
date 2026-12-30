@@ -499,7 +499,7 @@ document.getElementById('addJob').addEventListener('click',function(){
 document.getElementById('resetChecklist').addEventListener('click',function(){state.checklist={}; save(); renderChecklist(); toast('Checklist reset')});
 
 // Share — sends the direct public link with the message
-var SHARE_URL='https://second-chance-backend-sjqc.onrender.com/reentry';
+var SHARE_URL='https://second-chance-backend-production.up.railway.app/reentry';
 function shareText(){return 'Reentry Buddy — a free 90-day reentry companion: daily check-in, job leads, housing / food / ID checklist, and crisis help (988). Created by Brian J Woods. Open it here: '+SHARE_URL;}
 document.getElementById('shareBtn').addEventListener('click',function(){
  var text=shareText();

@@ -582,7 +582,7 @@ $("emailBooking").addEventListener("click",function(){
 });
 
 /* ===== LIVE BACKEND — bookings sync phone-to-phone ===== */
-var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+var LIVE_API="https://second-chance-backend-production.up.railway.app";
 var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],sending=false;
 function setLiveBanner(state,count){
   var t=$("liveBannerText"),r=$("liveRetryBtn");if(!t)return;
