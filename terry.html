@@ -1074,5 +1074,56 @@ $("callBtn").addEventListener("click",function(){
 addMsg("Hey Terry 👋 I'm your AI mentor. This business is yours — all rights, all decisions, all the money you earn. Ask me anything: getting customers, setting up Square, pricing a truck, taxes, supplies. Type below, tap Talk, or start a hands-free call.","ai");
 })();
 </script>
+
+<!-- SC-GUIDED-HELPER v1 terry : scripted guided helper, no backend, answers from this page's own facts -->
+<style>
+#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0a1a2f;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#14202e;border:2px solid #0a1a2f;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
+#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0a1a2f}
+#scgh-panel .scgh-role{font-size:14px;margin:0 0 6px}
+#scgh-panel .scgh-note{font-size:12.5px;color:#555;margin:0 0 12px}
+.scgh-topic{display:block;width:100%;text-align:left;background:#0a1a2f;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
+.scgh-topic:hover{background:#14304f}
+#scgh-answer{font-size:14.5px;line-height:1.5}
+#scgh-answer ol{margin:8px 0 8px 20px;padding:0}
+#scgh-answer li{margin:0 0 7px}
+.scgh-back{background:none;border:0;color:#0a1a2f;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
+#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #ddd;padding-top:10px}
+#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0a1a2f;line-height:1}
+</style>
+<div id="scgh-terry">
+<button class="scgh-btn" id="scgh-btn" type="button">❓ Questions? Ask the Terry Smith Detailing Helper</button>
+<div class="scgh-panel" id="scgh-panel" style="display:none">
+<button class="scgh-close" id="scgh-close" type="button" aria-label="Close">×</button>
+<h3>Terry Smith Detailing Helper</h3>
+<p class="scgh-role">Guided helper for Terry Smith Detailing in Lafayette / West Lafayette.</p>
+<p class="scgh-note">This is a guided helper, not a live person and not an AI chat. It gives instant answers from this page. Tap a topic:</p>
+<div class="scgh-topics"></div>
+<div class="scgh-answer" style="display:none"></div>
+<p id="scgh-contact">Anything else? Call or text <a href="tel:+17654406726">(765) 440-6726</a>.</p>
+</div>
+</div>
+<script>/*SCGH*/
+(function(){
+var CFG={"id": "scgh-terry", "topics": [{"title": "How to book", "steps": ["Call or text Terry at (765) 440-6726.", "Pick your package \u2014 $79, $149, or $229.", "Terry confirms your time. Detailing runs Monday\u2013Saturday, 9 AM\u20137 PM."]}, {"title": "Prices", "text": "Three packages: $79, Full Detail $149, and Showroom Shine $229."}, {"title": "Hours", "text": "Terry Smith Detailing is open Monday through Saturday, 9 AM to 7 PM."}, {"title": "Talk to Terry", "text": "For anything this helper cannot answer, call or text Terry Smith at (765) 440-6726."}]};
+var root=document.getElementById(CFG.id);
+var btn=root.querySelector('.scgh-btn'),panel=root.querySelector('.scgh-panel'),
+topicsEl=root.querySelector('.scgh-topics'),ansEl=root.querySelector('.scgh-answer');
+function esc(s){return s;}
+function showTopics(){ansEl.style.display='none';ansEl.innerHTML='';topicsEl.style.display='block';}
+function showAnswer(t){
+  topicsEl.style.display='none';ansEl.style.display='block';ansEl.innerHTML='';
+  var h=document.createElement('h4');h.textContent=t.title;h.style.margin='2px 0 8px';ansEl.appendChild(h);
+  if(t.steps){var ol=document.createElement('ol');t.steps.forEach(function(s,i){var li=document.createElement('li');li.textContent=s;ol.appendChild(li);});ansEl.appendChild(ol);}
+  if(t.text){var p=document.createElement('p');p.textContent=t.text;ansEl.appendChild(p);}
+  var b=document.createElement('button');b.className='scgh-back';b.textContent='← Back to topics';b.onclick=showTopics;ansEl.appendChild(b);
+}
+CFG.topics.forEach(function(t){var b=document.createElement('button');b.className='scgh-topic';b.textContent=t.title;b.onclick=function(){showAnswer(t);};topicsEl.appendChild(b);});
+btn.onclick=function(){panel.style.display=(panel.style.display==='block')?'none':'block';};
+root.querySelector('.scgh-close').onclick=function(){panel.style.display='none';};
+})();
+</script>
+<!-- /SC-GUIDED-HELPER terry -->
+
 </body>
 </html>

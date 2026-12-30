@@ -1400,5 +1400,56 @@ footer{padding:28px 0 36px;background:var(--bg2);border-top:1px solid var(--line
   renderLive();
 })();
 </script>
+
+<!-- SC-GUIDED-HELPER v1 publishing : scripted guided helper, no backend, answers from this page's own facts -->
+<style>
+#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0a1a2f;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#14202e;border:2px solid #0a1a2f;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
+#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0a1a2f}
+#scgh-panel .scgh-role{font-size:14px;margin:0 0 6px}
+#scgh-panel .scgh-note{font-size:12.5px;color:#555;margin:0 0 12px}
+.scgh-topic{display:block;width:100%;text-align:left;background:#0a1a2f;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
+.scgh-topic:hover{background:#14304f}
+#scgh-answer{font-size:14.5px;line-height:1.5}
+#scgh-answer ol{margin:8px 0 8px 20px;padding:0}
+#scgh-answer li{margin:0 0 7px}
+.scgh-back{background:none;border:0;color:#0a1a2f;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
+#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #ddd;padding-top:10px}
+#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0a1a2f;line-height:1}
+</style>
+<div id="scgh-publishing">
+<button class="scgh-btn" id="scgh-btn" type="button">❓ Questions? Ask the Second Chance Publishing Helper</button>
+<div class="scgh-panel" id="scgh-panel" style="display:none">
+<button class="scgh-close" id="scgh-close" type="button" aria-label="Close">×</button>
+<h3>Second Chance Publishing Helper</h3>
+<p class="scgh-role">Guided helper for Second Chance Publishing — Christian eBooks by Brian J Woods.</p>
+<p class="scgh-note">This is a guided helper, not a live person and not an AI chat. It gives instant answers from this page. Tap a topic:</p>
+<div class="scgh-topics"></div>
+<div class="scgh-answer" style="display:none"></div>
+<p id="scgh-contact">Anything else? Call or text <a href="tel:+17658398707">765-839-8707</a>.</p>
+</div>
+</div>
+<script>/*SCGH*/
+(function(){
+var CFG={"id": "scgh-publishing", "topics": [{"title": "What books are here", "text": "Second Chance Publishing carries Christian books \u2014 children's, teen, and adult \u2014 as eBooks only."}, {"title": "Children's books \u2014 free under 12", "text": "Children's books are free for children under 12. For everyone else, the children's bundle is $14.99."}, {"title": "How to order", "steps": ["Pick your book on this page.", "Pay by Venmo @Brian-Woods-504 or by card through Square, and put your email in the payment note.", "Brian sends your book after your payment lands."]}, {"title": "Talk to Brian", "text": "For anything this helper cannot answer, call or text Brian Woods at 765-839-8707. He reads every message himself."}]};
+var root=document.getElementById(CFG.id);
+var btn=root.querySelector('.scgh-btn'),panel=root.querySelector('.scgh-panel'),
+topicsEl=root.querySelector('.scgh-topics'),ansEl=root.querySelector('.scgh-answer');
+function esc(s){return s;}
+function showTopics(){ansEl.style.display='none';ansEl.innerHTML='';topicsEl.style.display='block';}
+function showAnswer(t){
+  topicsEl.style.display='none';ansEl.style.display='block';ansEl.innerHTML='';
+  var h=document.createElement('h4');h.textContent=t.title;h.style.margin='2px 0 8px';ansEl.appendChild(h);
+  if(t.steps){var ol=document.createElement('ol');t.steps.forEach(function(s,i){var li=document.createElement('li');li.textContent=s;ol.appendChild(li);});ansEl.appendChild(ol);}
+  if(t.text){var p=document.createElement('p');p.textContent=t.text;ansEl.appendChild(p);}
+  var b=document.createElement('button');b.className='scgh-back';b.textContent='← Back to topics';b.onclick=showTopics;ansEl.appendChild(b);
+}
+CFG.topics.forEach(function(t){var b=document.createElement('button');b.className='scgh-topic';b.textContent=t.title;b.onclick=function(){showAnswer(t);};topicsEl.appendChild(b);});
+btn.onclick=function(){panel.style.display=(panel.style.display==='block')?'none':'block';};
+root.querySelector('.scgh-close').onclick=function(){panel.style.display='none';};
+})();
+</script>
+<!-- /SC-GUIDED-HELPER publishing -->
+
 </body>
 </html>
