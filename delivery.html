@@ -4782,7 +4782,7 @@ document.addEventListener('keydown', function(e){
    check-ins retry automatically until the backend answers.
    ============================================================ */
 (function(){
-  var API = "https://second-chance-backend-sjqc.onrender.com";
+  var API = location.origin;
   var STORE = "delivery";
   var OTHER_STORES = ["finds","farm","packaging","workbench","publishing","travel","schools"];
   var lastOk = 0, syncing = false, pendingCheckin = null, empSig = "", drvSig = {};
