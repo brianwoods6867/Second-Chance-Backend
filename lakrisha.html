@@ -160,7 +160,7 @@ function orderText(){return "Order for LaKrisha Kaysha Lane Beauty\n"+cart.map(f
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast(msg)});else toast(t)}
 function copyOrder(){if(!cart.length)return toast("Pick an item first — tap Add to basket.");copyText(orderText(),"Order copied — paste it to LaKrisha.")}
 /* live backend — LaKrisha's orders & messages sync phone-to-phone */
-var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+var LIVE_API="https://second-chance-backend-production.up.railway.app";
 var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],sending=false;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function setLiveBanner(state,count){

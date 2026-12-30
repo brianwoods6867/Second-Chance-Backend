@@ -1544,7 +1544,7 @@ a hand reaches out &mdash; a faithful friend.</p>
           sendingOrder=true; btn.disabled=true; btn.textContent="Sending order\u2026";
           st.textContent="Sending your order to Kimberly\u2019s live board\u2026";
           var slow=setTimeout(function(){ st.textContent="Still sending \u2014 the free server is waking up, this can take up to a minute. Don\u2019t tap again."; },4000);
-          var fetchFn=window.liveFetch||function(path,opts){ return fetch("https://second-chance-backend-sjqc.onrender.com"+path,opts); };
+          var fetchFn=window.liveFetch||function(path,opts){ return fetch("https://second-chance-backend-production.up.railway.app"+path,opts); };
           fetchFn("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
             body:JSON.stringify({store:"kim",customer:customer,phone:phone,items:items,total:total})})
           .then(function(res){ if(!res.ok) throw new Error("order "+res.status); return res.json().catch(function(){return {};}); })
@@ -1821,7 +1821,7 @@ a hand reaches out &mdash; a faithful friend.</p>
     <script>
       /* Live backend — Kimberly's orders sync phone-to-phone. All rights Kimberly's. */
       (function(){
-        var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+        var LIVE_API="https://second-chance-backend-production.up.railway.app";
         var ownerCodeValue="", liveUnlocked=false, liveLoading=false, liveOrders=[];
         function $(id){ return document.getElementById(id); }
         function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }

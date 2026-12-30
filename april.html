@@ -489,7 +489,7 @@ function askMentor(text){addMsg(text,'me');setTimeout(function(){addMsg(mentorRe
 function sendMentor(e){e.preventDefault();var i=$('mentor-in');var t=i.value.trim();if(!t)return false;i.value='';askMentor(t);return false}
 
 /* live backend — April's orders & messages sync phone-to-phone */
-var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+var LIVE_API="https://second-chance-backend-production.up.railway.app";
 var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],sending=false;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function setLiveBanner(state,count){

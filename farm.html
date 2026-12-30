@@ -436,7 +436,7 @@ function isFilledOrder(o){return !!(o&&(o.filled||hasStep(o,"delivered")))}
 function isCancelledOrder(o){return !!(o&&/cancel/.test(String(o.statusRaw||"")))}
 var boardLoadError=false;
 var ownerCodeValue="",liveUnlocked=false,liveLoading=false;
-var BACKEND="https://second-chance-backend-sjqc.onrender.com";
+var BACKEND="https://second-chance-backend-production.up.railway.app";
 function setBanner(html){var b=document.getElementById("backendBanner");if(b)b.innerHTML=html}
 function fetchTimeout(url,opts,ms){
  opts=opts||{};ms=ms||90000;

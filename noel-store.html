@@ -897,7 +897,7 @@ var cart={}, activeCat='All';
 var driverMode=false;
 function unitPrice(p){return driverMode?p.cost:p.price}
 /* live backend — orders sync phone-to-phone to Noel's private owner board */
-var LIVE_API='https://second-chance-backend-sjqc.onrender.com';
+var LIVE_API='https://second-chance-backend-production.up.railway.app';
 var STORE='noel-store';
 var ownerCodeValue='', liveUnlocked=false, liveLoading=false, liveOrders=[], sending=false;
 function $(id){return document.getElementById(id)}

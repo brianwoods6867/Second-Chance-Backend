@@ -711,7 +711,7 @@
   /* ---- Live backend: applications -> Brian's owner board ----
      POST /api/orders {store:'cyber',customer,phone,items,total}
      Owner board GET /api/orders (X-Owner-Code), filtered to store 'cyber'. */
-  var LIVE_API="https://second-chance-backend-sjqc.onrender.com";
+  var LIVE_API="https://second-chance-backend-production.up.railway.app";
   var ownerCodeValue="",liveUnlocked=false,liveLoading=false,liveOrders=[],applySending=false;
   function escHtml(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function liveFetch(path,opts){opts=opts||{};if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){try{c.abort();}catch(e){}},90000);}return fetch(LIVE_API+path,opts);}
