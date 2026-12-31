@@ -178,6 +178,11 @@ footer a{display:inline-flex;align-items:center;min-height:36px;padding:4px 2px}
 .ai-scrim{position:fixed;inset:0;z-index:65;background:rgba(10,14,10,.45);display:none}
 .ai-scrim.open{display:block}
 body.ai-locked{overflow:hidden}
+
+.sc-stats{margin:18px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.sc-stats-line{margin:0 0 12px;font-size:1.05rem}
+.sc-stats-line strong{color:var(--accent)}
+.sc-note{font-weight:600;color:var(--green);align-self:center}
 </style>
 </head>
 <body>
@@ -218,6 +223,18 @@ body.ai-locked{overflow:hidden}
     </div>
   </div>
 </header>
+
+
+<div class="wrap">
+  <div class="sc-stats" id="scStats" hidden>
+    <p class="sc-stats-line">👥 <strong id="scUses">0</strong> uses · 🔗 <strong id="scShares">0</strong> shares · ❤️ <strong id="scLikes">0</strong> likes — real people have used this page, shared it, and liked it. Counting started December 31, 2026, from zero.</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="scShareBtn" type="button">🔗 Share this</button>
+      <button class="btn btn-ghost" id="scLikeBtn" type="button" aria-pressed="false">🤍 Like</button>
+      <span class="sc-note" id="scNote" role="status"></span>
+    </div>
+  </div>
+</div>
 
 <nav class="toc" aria-label="On this page">
   <div class="wrap">
@@ -1373,5 +1390,37 @@ root.querySelector('.scgh-close').onclick=function(){panel.style.display='none';
 </script>
 <!-- /SC-GUIDED-HELPER workbench -->
 
+
+<script>
+/* Second Chance usage counters — fail silently: if the stats API is down,
+   this block hides itself and the page works exactly as before. */
+(function(){
+  var APP='workbench';
+  var box=document.getElementById('scStats'); if(!box) return;
+  var usesEl=document.getElementById('scUses'), sharesEl=document.getElementById('scShares'), likesEl=document.getElementById('scLikes');
+  var likeBtn=document.getElementById('scLikeBtn'), shareBtn=document.getElementById('scShareBtn'), note=document.getElementById('scNote');
+  function render(s){ if(!s||typeof s.uses!=='number') return; usesEl.textContent=s.uses; sharesEl.textContent=s.shares; likesEl.textContent=s.likes; box.hidden=false; }
+  function get(){ return fetch('/api/stats/'+APP).then(function(r){return r.json()}).then(render).catch(function(){}); }
+  function track(m){ return fetch('/api/track/'+APP+'/'+m,{method:'POST'}).then(function(r){return r.json()}).then(render).catch(function(){}); }
+  /* USE: once per browser session — refreshing the page does not inflate it. */
+  var counted=false;
+  try{ counted=!!sessionStorage.getItem('sc-use-'+APP); if(!counted) sessionStorage.setItem('sc-use-'+APP,'1'); }catch(e){}
+  if(counted) get(); else track('use');
+  /* LIKE: one per device (localStorage); tapping again un-likes. */
+  var liked=false;
+  try{ liked=localStorage.getItem('sc-like-'+APP)==='1'; }catch(e){}
+  function paintLike(){ likeBtn.setAttribute('aria-pressed',liked?'true':'false'); likeBtn.textContent=liked?'❤️ Liked':'🤍 Like'; }
+  paintLike();
+  likeBtn.addEventListener('click',function(){ liked=!liked; try{ localStorage.setItem('sc-like-'+APP,liked?'1':'0'); }catch(e){} paintLike(); track(liked?'like':'unlike'); });
+  /* SHARE: counted only after the share completes or the link is copied. */
+  shareBtn.addEventListener('click',function(){
+    var url=location.href, title=document.title;
+    function done(msg){ if(msg) note.textContent=msg; track('share'); }
+    if(navigator.share){ navigator.share({title:title,url:url}).then(function(){ done('Thanks for sharing!'); }).catch(function(){}); }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ done('Link copied — paste it anywhere to share.'); }).catch(function(){}); }
+    else{ try{ var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done('Link copied — paste it anywhere to share.'); }catch(e){} }
+  });
+})();
+</script>
 </body>
 </html>

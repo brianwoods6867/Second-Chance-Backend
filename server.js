@@ -99,6 +99,30 @@ const server=http.createServer(async(req,res)=>{
    const e={id:crypto.randomUUID().slice(0,8),name:b.name||'',country:b.country||'US',area:b.area||'',stage:b.stage||'applied',w4:!!b.w4,i9:!!b.i9,licenseVerified:!!b.licenseVerified,insuranceVerified:!!b.insuranceVerified,cleared:!!(b.w4&&b.i9&&b.licenseVerified&&b.insuranceVerified),updated:new Date().toISOString()};
    db.employees.push(e);save();return send(res,201,{ok:true,employee:e,note:'No SSN/license/bank numbers stored. Use secure provider for documents.'})}
  if(p==='/api/employees'){if(!master(req))return send(res,401,{error:'owner code required'});return send(res,200,{employees:db.employees})}
+ // ---- Usage counters (use / share / like) for the two Workbench pages ----
+ // Public, no owner code: page visitors call these. Counts start at an honest
+ // zero on 2026-12-31. With Postgres, counts live in their own sc_stats table
+ // and every bump is one atomic UPDATE, so simultaneous visitors can never
+ // lose a count. Without Postgres, counts ride the normal db/save() path.
+ const STAT_APPS=['workbench','workbench-junior'];
+ const memStats=app=>{if(!db.stats||typeof db.stats!=='object')db.stats={};if(!db.stats[app])db.stats[app]={use:0,share:0,like:0};return db.stats[app]};
+ const statsShape=(app,s)=>({app:app,uses:s.use||0,shares:s.share||0,likes:s.like||0});
+ const getStats=async app=>{
+  if(pool){const r=await pool.query('SELECT metric,count FROM sc_stats WHERE app=$1',[app]);const o={use:0,share:0,like:0};for(const row of r.rows){if(row.metric in o)o[row.metric]=row.count}return statsShape(app,o)}
+  return statsShape(app,memStats(app));
+ };
+ const bumpStats=async(app,metric,delta)=>{
+  if(pool){
+   if(delta<0)await pool.query('UPDATE sc_stats SET count=GREATEST(count-1,0) WHERE app=$1 AND metric=$2',[app,metric]);
+   else await pool.query('INSERT INTO sc_stats(app,metric,count) VALUES($1,$2,1) ON CONFLICT (app,metric) DO UPDATE SET count=sc_stats.count+1',[app,metric]);
+   return getStats(app);
+  }
+  const s=memStats(app);s[metric]=Math.max(0,(s[metric]||0)+delta);save();return statsShape(app,s);
+ };
+ let stm=p.match(/^\/api\/stats\/([a-z0-9-]+)$/);
+ if(stm&&req.method==='GET'){if(!STAT_APPS.includes(stm[1]))return send(res,400,{error:'unknown app'});try{return send(res,200,await getStats(stm[1]))}catch(e){console.error('Stats read failed:',e.message);return send(res,500,{error:'stats unavailable'})}}
+ let trm=p.match(/^\/api\/track\/([a-z0-9-]+)\/([a-z]+)$/);
+ if(trm&&req.method==='POST'){const app=trm[1],metric=trm[2];if(!STAT_APPS.includes(app)||!['use','share','like','unlike'].includes(metric))return send(res,400,{error:'unknown app or metric'});try{return send(res,200,await bumpStats(app,metric==='unlike'?'like':metric,metric==='unlike'?-1:1))}catch(e){console.error('Stats track failed:',e.message);return send(res,500,{error:'track failed'})}}
  // ---- Live job feed for the Workbench board (GET /api/jobs) ----
  // Primary: Adzuna Job Search API (developer.adzuna.com) — env ADZUNA_APP_ID + ADZUNA_APP_KEY.
  // Secondary: USAJobs API (developer.usajobs.gov) — env USAJOBS_API_KEY + USAJOBS_USER_AGENT (registered email).
@@ -189,5 +213,6 @@ if(pool){
  // half-empty db. If Postgres is unreachable, log it and start anyway with
  // the local defaults/data.json data — never crash-loop the service.
  const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timed out after '+ms+'ms')),ms))]);
- withTimeout(loadFromPg(),20000).then(startServer).catch(e=>{console.error('Postgres load failed, starting with local data:',e.message);startServer()});
+ const initStatsPg=async()=>{await pool.query('CREATE TABLE IF NOT EXISTS sc_stats(app text not null, metric text not null, count int not null default 0, PRIMARY KEY(app,metric))');for(const a of ['workbench','workbench-junior'])for(const m of ['use','share','like'])await pool.query('INSERT INTO sc_stats(app,metric,count) VALUES($1,$2,0) ON CONFLICT (app,metric) DO NOTHING',[a,m]);console.log('Stats table ready (workbench, workbench-junior)')};
+ withTimeout(loadFromPg(),20000).then(async()=>{try{await initStatsPg()}catch(e){console.error('Stats init failed:',e.message)}startServer()}).catch(e=>{console.error('Postgres load failed, starting with local data:',e.message);startServer()});
 }else startServer();
