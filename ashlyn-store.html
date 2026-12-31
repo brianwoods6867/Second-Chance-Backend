@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ashlyn's Store — Everyday Goods, Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe9; --surface:#ffffff; --surface2:#eae2d5; --ink:#241a12; --muted:#6b5d4f;
+  --line:#d8cbb8; --brand:#8c4a12; --brand-ink:#ffffff; --accent:#e8930c; --accent-ink:#241300;
+  --good:#147a4d; --shadow:0 10px 28px rgba(36,26,18,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171008;--surface:#241a10;--surface2:#2f2113;--ink:#f7ecdd;--muted:#c9b299;--line:#4a3823;--brand:#d98a2b;--accent:#f5ae1d;--shadow:0 10px 28px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.45;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero{background:#241a12;color:#fff;padding:56px 0 40px}
+.eyebrow{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:5px 12px;border-radius:999px;font-size:.92rem}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.02em}
+h1{font-size:clamp(3.2rem,11vw,6rem);margin-top:12px}
+.hero p{max-width:620px;font-size:1.18rem;margin:10px 0 0;color:#f0e4d2}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn.accent{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+.notice{background:var(--surface);border-bottom:3px solid var(--accent)}
+.notice .wrap{display:flex;gap:14px;align-items:center;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.notice strong{font-size:1.12rem}
+.notice span{color:var(--muted)}
+section{padding:38px 0 8px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:clamp(2.2rem,6vw,3.4rem)}
+.section-head p{color:var(--muted);max-width:560px;margin:6px 0 0}
+.flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fstep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fstep h3{font-size:1.35rem;margin:0 0 4px}
+.fstep p{color:var(--muted);margin:0}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:50px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:7px}
+.tag{align-self:flex-start;background:var(--surface2);color:var(--brand);font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-size:1.35rem;text-transform:none;font-family:Barlow,sans-serif;font-weight:700;line-height:1.15}
+.card p{color:var(--muted);margin:0;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.price{font-size:1.45rem;font-weight:700}
+.add{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.empty{color:var(--muted);padding:28px 0;font-size:1.1rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.cart-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:42px;height:42px;border-radius:10px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:1.15rem}
+.totals{font-size:1.15rem;margin:16px 0}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{font-size:1.45rem;font-weight:700;border-top:2px solid var(--line);margin-top:8px;padding-top:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+label{font-weight:600;display:block}
+label.full{grid-column:1/-1}
+input,textarea,select{width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);min-height:50px}
+textarea{min-height:88px;resize:vertical}
+.form-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.msg{grid-column:1/-1;font-weight:600;min-height:1.4em}
+.msg.ok{color:var(--good)}
+.honest-label{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.97rem}
+.private-note{border:2px dashed var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:14px;background:var(--surface)}
+.owner-tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+.owner-tool h3{font-size:1.9rem;margin-bottom:8px}
+.tool-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.tool-form label.full{grid-column:1/-1}
+.empty-box{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.mail-item,.order{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;background:var(--bg)}
+.mail-item p,.order p{margin:5px 0;white-space:pre-line}
+.mail-item .from{font-weight:700}
+.reply-box{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2.4rem;line-height:1}
+.stat span{font-size:.9rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.owner{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.big-count{background:var(--brand);color:#fff;border-radius:16px;padding:20px;text-align:center}
+.big-count b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:4.6rem;line-height:1}
+.big-count span{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.fill-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.step-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;min-height:42px}
+.step-btn[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.order.done{opacity:.75}
+.order .done-tag{color:var(--good);font-weight:700}
+footer{margin-top:46px;background:#241a12;color:#f0e4d2;padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;gap:8px}
+footer strong{color:#fff;font-size:1.15rem}
+footer .faith{font-size:1.05rem;color:#fff}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.cartbar-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.cartbar b{font-size:1.2rem}
+@media(max-width:820px){.flow-steps,.grid{grid-template-columns:1fr 1fr}.owner{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow-steps,.grid,form,.tool-form{grid-template-columns:1fr}.panel,.owner-tool{padding:18px}.cartbar b{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">A Second Chance Mentored Store</span>
+    <h1>Ashlyn&rsquo;s Store</h1>
+    <p>Everyday goods for your home, kitchen, and family &mdash; picked with care, priced fair, and delivered to your door. This store is mentored by Brian J Woods of Second Chance, who helps run it while Ashlyn learns the business.</p>
+    <div class="hero-actions">
+      <a class="btn accent" href="#shop">Shop the store</a>
+    </div>
+  </div>
+</header>
+
+<div class="notice">
+  <div class="wrap">
+    <strong>Delivery only</strong>
+    <span>Everything here is delivered &mdash; there is no pickup. Prices are the full price you see; a $2.99 domain fee is added once per paid order, shown plainly in your basket before you pay.</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>How ordering works</h2>
+        <p>Three plain steps &mdash; nothing is charged on this page.</p>
+      </div>
+    </div>
+    <div class="flow-steps">
+      <div class="fstep"><h3>1. Pick what you want</h3><p>Add items to your basket and check your total &mdash; the total you see is the total you accept, fees included, nothing hidden.</p></div>
+      <div class="fstep"><h3>2. Place your order</h3><p>Put your name, phone, and delivery address on the order form. Your order lands on the store&rsquo;s order board.</p></div>
+      <div class="fstep"><h3>3. Send the payment</h3><p>Send the payment for your total by Venmo (the basket shows you how). Nothing is charged on this page &mdash; you send the money yourself, and we move the moment it lands.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Shop the store</h2>
+        <p>A starter shelf of everyday, home, and seasonal goods. More is coming as Ashlyn and her family help steer what the store carries.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search the store&hellip;" aria-label="Search products">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <p class="empty" id="resultCount" style="padding:14px 0 0"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyMsg" hidden>No matches &mdash; try a different word or category.</p>
+  </div>
+</section>
+
+<section id="basket">
+  <div class="wrap">
+    <div class="panel">
+      <div class="section-head" style="margin-bottom:6px">
+        <div>
+          <h2>Your basket</h2>
+          <p>Check your total, place the order, then send the payment by Venmo below. Once your money lands, we order your items the same day &mdash; nothing is charged on this page.</p>
+        </div>
+      </div>
+      <div id="cartLines"></div>
+      <p class="empty" id="cartEmpty">Your basket is empty. Add something from the shelf above and it will show up here.</p>
+      <div class="totals" id="totals" hidden>
+        <div><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+        <div><span>Domain fee (once per order)</span><span>$2.99</span></div>
+        <div class="grand"><span>Total</span><span id="grandTotal">$0.00</span></div>
+      </div>
+      <form id="orderForm">
+        <label>Your name
+          <input id="custName" type="text" autocomplete="name" placeholder="Your full name">
+        </label>
+        <label>Your phone
+          <input id="custPhone" type="tel" autocomplete="tel" placeholder="Best number to reach you">
+        </label>
+        <label class="full">Delivery address
+          <input id="custAddress" type="text" autocomplete="street-address" placeholder="Street, city, ZIP &mdash; delivery only, no pickup">
+        </label>
+        <label class="full">Anything we should know? (optional)
+          <textarea id="custNotes" placeholder="Size, color, or delivery notes"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn accent" type="submit">Place order</button>
+        </div>
+        <p class="msg" id="orderMsg" role="status" aria-live="polite"></p>
+      </form>
+      <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+        <h3 style="font-size:1.5rem;margin-bottom:8px">How you pay</h3>
+        <p style="color:var(--muted);margin:0 0 10px">Place your order above first. <strong>Nothing is charged on this page.</strong> Then send the payment for the total you accepted &mdash; by Venmo to Brian&rsquo;s business profile (Brian collects payment for Ashlyn&rsquo;s Store while he mentors it):</p>
+        <p style="font-size:1.3rem;font-weight:700;margin:0 0 6px">Venmo: @Brian-Woods-504</p>
+        <p style="color:var(--muted);font-size:.93rem;margin:0 0 12px">Search that exact handle in the Venmo app, or tap the button below. Put your name and &ldquo;Ashlyn&rsquo;s Store order&rdquo; in the payment note so your payment matches your order. Once your payment lands, we order your items the same day.</p>
+        <a class="btn accent" href="https://venmo.com/u/Brian-Woods-504" target="_blank" rel="noopener">Open Venmo &mdash; @Brian-Woods-504</a>
+        <p style="color:var(--muted);font-size:.85rem;margin:8px 0 0">Opens Venmo in a new tab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="owner-tools">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Owner tools</h2>
+        <p>Ashlyn&rsquo;s mailbox and order-filling board. Big buttons, plain words &mdash; tap your way through each order.</p>
+      </div>
+    </div>
+
+    <div class="private-note"><strong>Mentored store:</strong> Ashlyn&rsquo;s Store is mentored by Brian J Woods, Second Chance. Brian runs the money side of this store until Ashlyn turns 18 &mdash; then the store is Ashlyn&rsquo;s to run. All payments go to Brian&rsquo;s business Venmo, @Brian-Woods-504. This page never asks for bank numbers, card numbers, or passwords &mdash; never type those here.</div>
+
+    <div class="owner-tool" id="mailbox">
+      <h3>Owner Mailbox &mdash; read &amp; reply</h3>
+      <p class="honest-label"><strong>Honest label &mdash; in-page for this visit only:</strong> this mailbox does <strong>not</strong> send or receive real messages, and it does <strong>not</strong> save anything. When a customer messages you in Messenger, text, or email, paste or type their message here so you can read it and write your reply, then tap <strong>Copy reply</strong> and paste it back to them yourself. Closing or refreshing this page clears the mailbox &mdash; copy anything important before you leave. Never type bank, card, or password numbers here.</p>
+      <form class="tool-form" id="mailForm">
+        <label>Who is the message from?
+          <input id="mailName" type="text" placeholder="Example: Mrs. Carter" autocomplete="off">
+        </label>
+        <label class="full">Their message
+          <textarea id="mailText" placeholder="Paste the customer&rsquo;s message here&hellip;"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Add message to my mailbox</button>
+        </div>
+        <p class="msg" id="mailFormStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div id="mailList"></div>
+      <div class="empty-box" id="mailEmpty">No messages in the mailbox yet this visit. Paste a customer&rsquo;s message above and it will show up here to read and reply to.</div>
+    </div>
+
+    <div class="owner-tool" id="orders">
+      <h3>Order-Filling Board</h3>
+      <p class="honest-label"><strong>Honest label &mdash; in-page for this visit only:</strong> this board lives on this page while it is open. Orders placed from the basket above land here by themselves during this visit, and you can also add an order by hand below. Nothing here is emailed or saved when the page closes &mdash; copy anything important before you leave.</p>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><b id="statOrders">0</b><span>Orders on board</span></div>
+        <div class="stat"><b id="statToFill">0</b><span>Still to fill</span></div>
+        <div class="stat"><b id="statFilled">0</b><span>Filled</span></div>
+        <div class="stat"><b id="statValue">$0.00</b><span>Order value</span></div>
+      </div>
+      <div class="owner">
+        <div class="big-count"><b id="stillToFill">0</b><span>Still to fill</span></div>
+        <div>
+          <form class="tool-form" id="boardForm" style="margin-top:0">
+            <label>Customer name
+              <input id="ordName" type="text" placeholder="Example: Mrs. Carter" autocomplete="off">
+            </label>
+            <label>Order total ($)
+              <input id="ordTotal" type="number" min="0" step="0.01" placeholder="Example: 31.98">
+            </label>
+            <label class="full">Items ordered
+              <textarea id="ordItems" placeholder="Example: 1 x Cozy Fleece Throw Blanket, 1 x Ceramic Mug Set &mdash; size / color notes here too"></textarea>
+            </label>
+            <label>Paid yet?
+              <select id="ordPay">
+                <option value="waiting">Waiting on payment</option>
+                <option value="paid">Paid</option>
+              </select>
+            </label>
+            <label>Note (optional)
+              <input id="ordNote" type="text" placeholder="Example: Deliver to her home address" autocomplete="off">
+            </label>
+            <div class="form-actions">
+              <button class="btn" type="submit">Add order to the board</button>
+            </div>
+            <p class="msg" id="boardFormStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div id="orderList"></div>
+          <div class="empty-box" id="orderEmpty">No orders on the board yet this visit. When a customer orders, add their order above &mdash; it counts in STILL TO FILL until all four fill steps are tapped done.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Ashlyn&rsquo;s Store</strong>
+    <span>Everyday goods, delivered. Mentored by Brian J Woods, Second Chance &mdash; Brian runs the money side of this store until Ashlyn turns 18.</span>
+    <span>Questions about an order? Text Brian J Woods: 765-839-8707</span>
+    <p class="faith">&ldquo;I give God all the glory and I couldn&rsquo;t do it without him&rdquo; &mdash; Brian J Woods, Second Chance</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartbar-inner">
+    <b>Basket: <span id="cartbarTotal">$0.00</span></b>
+    <a class="btn accent" href="#basket">Go to my basket</a>
+  </div>
+</div>
+
+<script>
+var PRODUCTS=[
+ {id:'fleece-throw',name:'Cozy Fleece Throw Blanket',cat:'Home',price:24.99,cost:8.33,desc:'Soft, warm throw for the couch or the foot of the bed. 50 x 60 inches.'},
+ {id:'soy-candle',name:'Scented Soy Candle — Vanilla Amber',cat:'Home',price:14.99,cost:5.00,desc:'Hand-poured soy candle with a warm vanilla amber scent. About 45 hours of burn time.'},
+ {id:'string-lights',name:'LED String Lights — Warm White, 33 ft',cat:'Home',price:16.99,cost:5.66,desc:'Warm white fairy lights for a bedroom, porch, or holiday tree. Plug-in with 8 light modes.'},
+ {id:'pillow-covers',name:'Decorative Throw Pillow Covers — Set of 2',cat:'Home',price:19.99,cost:6.66,desc:'Two soft pillow covers, 18 x 18 inches, hidden zipper. Inserts not included.'},
+ {id:'towel-set',name:'Cotton Bath Towel Set — 4 Pieces',cat:'Home',price:29.99,cost:10.00,desc:'Two bath towels and two hand towels in absorbent cotton.'},
+ {id:'mixing-bowls',name:'Stainless Steel Mixing Bowl Set — 5 Pieces',cat:'Kitchen',price:27.99,cost:9.33,desc:'Nesting mixing bowls with lids, from small prep to big batches.'},
+ {id:'bamboo-utensils',name:'Bamboo Utensil Set — 6 Pieces',cat:'Kitchen',price:15.99,cost:5.33,desc:'Spoons, spatula, and turners in smooth bamboo — gentle on nonstick pans.'},
+ {id:'travel-mug',name:'Insulated Travel Mug — 20 oz',cat:'Kitchen',price:17.99,cost:6.00,desc:'Double-wall stainless mug keeps drinks hot or cold for hours. Leak-proof lid.'},
+ {id:'mug-set',name:'Ceramic Mug Set — Set of 4',cat:'Kitchen',price:22.99,cost:7.66,desc:'Four sturdy 12 oz ceramic mugs for coffee, tea, or cocoa.'},
+ {id:'baking-sheets',name:'Nonstick Baking Sheet Set — 3 Pieces',cat:'Kitchen',price:21.99,cost:7.33,desc:'Three everyday baking sheets for cookies, roasts, and sheet-pan suppers.'},
+ {id:'tote-set',name:'Reusable Shopping Tote Set — 3 Bags',cat:'Everyday',price:12.99,cost:4.33,desc:'Three strong fold-up totes for groceries and errands.'},
+ {id:'cleaning-cloths',name:'Microfiber Cleaning Cloths — 12 Pack',cat:'Everyday',price:13.99,cost:4.66,desc:'Lint-free cloths for counters, glass, cars, and screens.'},
+ {id:'wash-bags',name:'Laundry Mesh Wash Bags — 5 Pack',cat:'Everyday',price:9.99,cost:3.33,desc:'Protect delicates in the wash — five sizes with zippers.'},
+ {id:'umbrella',name:'Windproof Compact Umbrella',cat:'Everyday',price:18.99,cost:6.33,desc:'Folds small for a bag or car door, stands up to windy rain.'},
+ {id:'first-aid',name:'First Aid Kit — 120 Pieces',cat:'Everyday',price:19.99,cost:6.66,desc:'Bandages, gauze, antiseptic, and more in a zip case for home or car.'},
+ {id:'beanie-gloves',name:'Winter Knit Beanie & Gloves Set',cat:'Seasonal',price:21.99,cost:7.33,desc:'Warm knit hat and matching gloves for cold Indiana days.'},
+ {id:'holiday-wreath',name:'Holiday Wreath — 18 Inch',cat:'Seasonal',price:34.99,cost:11.66,desc:'Full, classic greenery wreath for a door or wall, ready to hang.'},
+ {id:'gift-wrap-set',name:'Gift Wrap Set — Paper, Ribbon & Tags',cat:'Seasonal',price:11.99,cost:4.00,desc:'Wrapping paper rolls, ribbon, and gift tags for birthdays and holidays.'},
+ {id:'cozy-socks',name:'Fuzzy Cozy Socks — 3 Pairs',cat:'Seasonal',price:13.99,cost:4.66,desc:'Three pairs of soft, warm slipper socks with grip dots.'},
+ {id:'journal-set',name:'Hardcover Journal & Pen Set',cat:'Gifts',price:16.99,cost:5.66,desc:'A lined hardcover journal with a smooth-writing pen — a kind gift for anyone.'},
+ {id:'jigsaw-1000',name:'Jigsaw Puzzle — 1000 Pieces, Countryside Scene',cat:'Gifts',price:15.99,cost:5.33,desc:'A peaceful countryside picture that takes a few good evenings to finish.'},
+ {id:'card-game-set',name:'Classic Card Game Set — 6 Games',cat:'Gifts',price:18.99,cost:6.33,desc:'Six classic card games in one box for family game night.'}
+];
+var DOMAIN_FEE=2.99;
+var cart={};
+function money(n){return '$'+n.toFixed(2)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var cats=['All'];PRODUCTS.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+var activeCat='All';
+var chipsEl=document.getElementById('chips');
+cats.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
+  b.setAttribute('aria-pressed',c==='All'?'true':'false');
+  b.addEventListener('click',function(){activeCat=c;chipsEl.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.textContent===c?'true':'false')});renderGrid()});
+  chipsEl.appendChild(b);
+});
+function renderGrid(){
+  var q=(document.getElementById('search').value||'').toLowerCase();
+  var grid=document.getElementById('grid');grid.innerHTML='';var shown=0;
+  PRODUCTS.forEach(function(p){
+    if(activeCat!=='All'&&p.cat!==activeCat)return;
+    if(q&&(p.name+' '+p.cat+' '+p.desc).toLowerCase().indexOf(q)<0)return;
+    shown++;
+    var card=document.createElement('div');card.className='card';
+    card.innerHTML='<span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'
+      +'<div class="card-foot"><span class="price">'+money(p.price)+'</span><button class="add" type="button">Add to basket</button></div>';
+    card.querySelector('.add').addEventListener('click',function(){cart[p.id]=(cart[p.id]||0)+1;renderCart()});
+    grid.appendChild(card);
+  });
+  document.getElementById('emptyMsg').hidden=shown>0;
+  document.getElementById('resultCount').textContent=shown+' item'+(shown===1?'':'s')+' on the shelf';
+}
+document.getElementById('search').addEventListener('input',renderGrid);
+function cartEntries(){return Object.keys(cart).filter(function(id){return cart[id]>0}).map(function(id){var p=PRODUCTS.filter(function(x){return x.id===id})[0];return {p:p,qty:cart[id]}})}
+function subtotal(){return cartEntries().reduce(function(s,e){return s+e.p.price*e.qty},0)}
+function renderCart(){
+  var lines=document.getElementById('cartLines');lines.innerHTML='';
+  var es=cartEntries();
+  document.getElementById('cartEmpty').style.display=es.length?'none':'';
+  document.getElementById('totals').hidden=!es.length;
+  es.forEach(function(e){
+    var row=document.createElement('div');row.className='cart-line';
+    row.innerHTML='<div><strong>'+esc(e.p.name)+'</strong><br><span style="color:var(--muted)">'+money(e.p.price)+' each</span></div>'
+      +'<div class="qty"><button type="button" aria-label="One less">&minus;</button><b>'+e.qty+'</b><button type="button" aria-label="One more">+</button></div>'
+      +'<b>'+money(e.p.price*e.qty)+'</b>';
+    var btns=row.querySelectorAll('.qty button');
+    btns[0].addEventListener('click',function(){cart[e.p.id]--;if(cart[e.p.id]<=0)delete cart[e.p.id];renderCart()});
+    btns[1].addEventListener('click',function(){cart[e.p.id]++;renderCart()});
+    lines.appendChild(row);
+  });
+  var sub=subtotal();
+  document.getElementById('subTotal').textContent=money(sub);
+  document.getElementById('grandTotal').textContent=money(es.length?sub+DOMAIN_FEE:0);
+  var bar=document.getElementById('cartbar');
+  bar.hidden=!es.length;
+  document.getElementById('cartbarTotal').textContent=money(es.length?sub+DOMAIN_FEE:0);
+}
+renderGrid();renderCart();
+
+/* ---- Owner board (this visit only) ---- */
+var boardOrders=[];
+var FILL_STEPS=['Payment confirmed','Order placed with supplier','Shipped','Delivered'];
+function orderDone(o){return o.steps.every(function(s){return s})}
+function renderBoard(){
+  var list=document.getElementById('orderList');list.innerHTML='';
+  var toFill=boardOrders.filter(function(o){return !orderDone(o)}).length;
+  var filled=boardOrders.length-toFill;
+  var value=boardOrders.reduce(function(s,o){return s+(o.total||0)},0);
+  document.getElementById('stillToFill').textContent=toFill;
+  document.getElementById('statOrders').textContent=boardOrders.length;
+  document.getElementById('statToFill').textContent=toFill;
+  document.getElementById('statFilled').textContent=filled;
+  document.getElementById('statValue').textContent=money(value);
+  document.getElementById('orderEmpty').style.display=boardOrders.length?'none':'';
+  boardOrders.forEach(function(o,idx){
+    var div=document.createElement('div');div.className='order'+(orderDone(o)?' done':'');
+    var stepsHtml=o.steps.map(function(on,i){
+      return '<button type="button" class="step-btn" data-order="'+idx+'" data-step="'+i+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'✓ ':'')+FILL_STEPS[i]+'</button>';
+    }).join('');
+    div.innerHTML='<p><strong>'+esc(o.name)+'</strong> &mdash; '+money(o.total||0)+(o.paid?' &middot; Paid':' &middot; Waiting on payment')
+      +(orderDone(o)?' &middot; <span class="done-tag">Filled ✓</span>':'')+'</p>'
+      +'<p>'+esc(o.items)+'</p>'
+      +(o.note?'<p>'+esc(o.note)+'</p>':'')
+      +'<div class="fill-steps">'+stepsHtml+'</div>';
+    list.appendChild(div);
+  });
+  list.querySelectorAll('.step-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var o=boardOrders[Number(b.getAttribute('data-order'))];var s=Number(b.getAttribute('data-step'));
+      o.steps[s]=!o.steps[s];renderBoard();
+    });
+  });
+}
+document.getElementById('boardForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('ordName').value.trim();
+  var items=document.getElementById('ordItems').value.trim();
+  var total=parseFloat(document.getElementById('ordTotal').value)||0;
+  var st=document.getElementById('boardFormStatus');
+  if(!name||!items){st.textContent='Add the customer name and the items ordered first.';return}
+  boardOrders.push({name:name,items:items,total:total,paid:document.getElementById('ordPay').value==='paid',note:document.getElementById('ordNote').value.trim(),steps:[false,false,false,false]});
+  renderBoard();
+  st.textContent='✓ Order added to the board, '+name+'. It counts in STILL TO FILL until all four fill steps are tapped done.';
+  ev.target.reset();
+});
+document.getElementById('orderForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var msg=document.getElementById('orderMsg');
+  var es=cartEntries();
+  var name=document.getElementById('custName').value.trim();
+  var phone=document.getElementById('custPhone').value.trim();
+  var address=document.getElementById('custAddress').value.trim();
+  if(!es.length){msg.textContent='Your basket is empty — add something from the shelf first.';return}
+  if(!name||!phone||!address){msg.textContent='Please add your name, phone, and delivery address so we can fill your order.';return}
+  var items=es.map(function(e){return e.qty+' x '+e.p.name}).join(', ');
+  var notes=document.getElementById('custNotes').value.trim();
+  boardOrders.push({name:name,items:items+(notes?' — '+notes:''),total:subtotal()+DOMAIN_FEE,paid:false,note:'Deliver to: '+address+' · Phone: '+phone,steps:[false,false,false,false]});
+  renderBoard();
+  cart={};renderCart();
+  msg.className='msg ok';
+  msg.textContent='✓ Thank you, '+name+' — your order is on the store\u2019s order board. Next step: send the payment for your total by Venmo to @Brian-Woods-504 (see \u201cHow you pay\u201d above) — once it lands, we order your items the same day.';
+  ev.target.reset();
+  document.getElementById('orders').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ---- Owner mailbox (this visit only) ---- */
+var mailItems=[];
+function renderMail(){
+  var list=document.getElementById('mailList');list.innerHTML='';
+  document.getElementById('mailEmpty').style.display=mailItems.length?'none':'';
+  mailItems.forEach(function(m,idx){
+    var div=document.createElement('div');div.className='mail-item';
+    div.innerHTML='<p class="from">From: '+esc(m.from)+'</p><p>'+esc(m.text)+'</p>'
+      +'<div class="reply-box"><label>Your reply<textarea id="reply-'+idx+'" placeholder="Write your reply here&hellip;">'+esc(m.reply||'')+'</textarea></label>'
+      +'<div class="form-actions" style="margin-top:10px"><button type="button" class="btn copy-reply" data-idx="'+idx+'">Copy reply</button></div>'
+      +'<p class="msg" id="replyStatus-'+idx+'" role="status" aria-live="polite"></p></div>';
+    list.appendChild(div);
+  });
+  list.querySelectorAll('.copy-reply').forEach(function(b){
+    b.addEventListener('click',function(){
+      var idx=Number(b.getAttribute('data-idx'));
+      var ta=document.getElementById('reply-'+idx);
+      var st=document.getElementById('replyStatus-'+idx);
+      mailItems[idx].reply=ta.value;
+      function done(){st.textContent='✓ Reply copied — paste it back to the customer in Messenger, text, or email.'}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done).catch(function(){ta.select();document.execCommand('copy');done()})}
+      else{ta.select();document.execCommand('copy');done()}
+    });
+  });
+}
+document.getElementById('mailForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var from=document.getElementById('mailName').value.trim();
+  var text=document.getElementById('mailText').value.trim();
+  var st=document.getElementById('mailFormStatus');
+  if(!from||!text){st.textContent='Add who the message is from and the message itself first.';return}
+  mailItems.push({from:from,text:text,reply:''});
+  renderMail();
+  st.textContent='✓ Message added to your mailbox for this visit.';
+  ev.target.reset();
+});
+renderBoard();renderMail();
+</script>
+</body>
+</html>
