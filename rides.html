@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Second Chance Rides — local rideshare for Lafayette and West Lafayette, Indiana. Book a ride, drive and earn. No login. Android and iPhone: Add to Home Screen and name it Second Chance Rides.">
-<meta name="theme-color" content="#0A1F3D">
+<meta name="theme-color" content="#0B3D2E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,75 +16,81 @@
 <meta property="og:title" content="Second Chance Rides">
 <meta property="og:description" content="Second Chance Rides — local rideshare for Lafayette / West Lafayette, Indiana. Book a ride in plain steps. Founded and owned by Brian J Woods.">
 <title>Second Chance Rides</title>
-<style>
-:root{
-  --bg:#F4F7F9; --surface:#FFFFFF; --surface2:#EEF2F6; --ink:#14243E; --muted:#5B6B82; --line:#E2E8F0;
-  --green:#0A1F3D; --green2:#14365E; --navy:#0A1F3D; --navy2:#102A4F; --orange:#E86A1C; --gold:#FFB81C; --red:#B42318;
-  --radius:20px; --shadow:0 6px 20px rgba(16,42,79,.08);
+<style>:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --surface2:#EFEEE7; --ink:#1B2420; --muted:#5A655E; --line:#E2E0D5;
+  --green:#0B3D2E; --green2:#0E5A40; --navy:#0B3D2E; --navy2:#0E4A38; --orange:#B45309; --gold:#E9B44C; --red:#B42318;
+  --radius:18px; --shadow:0 1px 2px rgba(11,45,34,.05),0 12px 32px rgba(11,45,34,.08);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0B1526; --surface:#14243E; --surface2:#1B2F4F; --ink:#F2F5F9; --muted:#A8B6C8; --line:#263A5A; --shadow:0 8px 24px rgba(0,0,0,.35); }
+  :root{ --bg:#0B120E; --surface:#16211B; --surface2:#1E2C24; --ink:#F0EFE9; --muted:#A9B4AB; --line:#2A3A30; --orange:#E9B44C; --shadow:0 10px 30px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
-h1,h2,h3,.btn,.badge,.pay,.stat-num{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--orange);font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+.btn,.badge,.pay,.stat-num{font-family:inherit}
+a{color:var(--green2);font-weight:700}
+::selection{background:#F0BE55;color:#231A04}
+:focus-visible{outline:3px solid rgba(233,180,76,.75);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-header.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-bottom:6px solid var(--orange)}
-header.hero h1{font-size:42px;line-height:1.05;margin:0 0 8px}
+header.hero{background:linear-gradient(155deg,#0E4A38 0%,#0B3D2E 55%,#06231A 100%);color:#fff;padding:40px 0 34px;border-bottom:4px solid var(--gold)}
+header.hero h1{font-size:clamp(2.5rem,8vw,3.7rem);line-height:1.02;margin:0 0 10px}
 header.hero h1 span{color:var(--gold)}
 header.hero p{margin:6px 0;max-width:720px}
-.eyebrow{margin:0 0 6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
-.btn-green{background:var(--navy);color:#fff}
-.btn-orange{background:var(--orange);color:#fff}
-.btn-gold{background:var(--gold);color:#14231C}
-.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+header.hero a{color:var(--gold)}
+.eyebrow{margin:0 0 8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;min-height:48px;font-size:16.5px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;transition:filter .15s ease,transform .1s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-orange{background:linear-gradient(180deg,#F0BE55,#DFA32E);color:#231A04;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(176,126,16,.28)}
+.btn-gold{background:var(--gold);color:#231A04}
+.btn-outline{background:transparent;border:2px solid var(--green);color:var(--green)}
 @media (prefers-color-scheme: dark){.btn-outline{border-color:#fff;color:#fff}}
-.btn-big{display:block;width:100%;font-size:21px;padding:18px 26px;margin-top:16px}
+.btn-big{display:block;width:100%;font-size:20px;padding:16px 24px;margin-top:16px;min-height:56px}
 .btn[disabled]{opacity:.55;cursor:wait}
-section{padding:26px 0 6px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+section{padding:30px 0 8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:18px}
 @media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
-label{display:block;font-weight:700;margin:14px 0 6px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit;min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(14,90,64,.16);outline:none}
 textarea{min-height:84px;resize:vertical}
 .small{font-size:14px;color:var(--muted)}
-.price-card{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface)}
-.price-card b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;color:var(--navy);white-space:nowrap}
+.price-card{border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface)}
+.price-card b{font-size:26px;font-weight:800;color:var(--green);white-space:nowrap}
 @media (prefers-color-scheme: dark){.price-card b{color:var(--gold)}}
 .jobs{display:grid;gap:14px;margin:14px 0 8px}
 @media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
 .job{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
 .job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.pay{font-size:30px;color:var(--navy);text-align:right;line-height:1}
+.pay{font-size:30px;font-weight:800;color:var(--green);text-align:right;line-height:1}
 @media (prefers-color-scheme: dark){.pay{color:var(--gold)}}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
-.badge.live{background:var(--gold);color:#14231C;border-color:var(--gold)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.live{background:var(--gold);color:#231A04;border-color:var(--gold)}
 .stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 @media(min-width:760px){.stat-row{grid-template-columns:repeat(4,1fr)}}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.stat-num{font-size:30px;font-weight:900;line-height:1;color:var(--navy)}
+.stat-num{font-size:30px;font-weight:900;line-height:1;color:var(--green)}
 @media (prefers-color-scheme: dark){.stat-num{color:#fff}}
-.big-count{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:64px;font-weight:900;line-height:1;color:var(--orange)}
+.big-count{font-size:64px;font-weight:900;line-height:1;color:var(--green)}
 .step-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.step-btns .btn{padding:10px 16px;font-size:15px}
-.step-btns .btn.current{background:var(--gold);color:#14231C}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), 0px));background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:99;text-align:center;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.step-btns .btn{padding:10px 16px;font-size:15px;min-height:44px}
+.step-btns .btn.current{background:var(--gold);color:#231A04}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), 0px));background:var(--green);color:#fff;padding:13px 22px;border-radius:999px;font-weight:800;display:none;z-index:99;text-align:center;max-width:92vw;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 .toast.show{display:block}
 .steps3{display:grid;gap:14px}
 @media(min-width:760px){.steps3{grid-template-columns:1fr 1fr 1fr}}
-.step3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.step3 .n{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;font-weight:900;color:var(--orange)}
-footer{background:var(--navy);color:#fff;padding:28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), 0px));margin-top:26px}
+.step3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.step3 .n{font-size:26px;font-weight:900;color:var(--orange)}
+footer{background:#06231A;color:#fff;padding:30px 0 calc(30px + max(env(safe-area-inset-bottom, 0px), 0px));margin-top:30px}
 footer a{color:var(--gold)}
-.est-line{margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-weight:700;background:var(--surface2)}
+.est-line{margin-top:12px;border:2px dashed var(--gold);border-radius:14px;padding:13px 15px;font-weight:700;background:var(--surface2)}
 .req-list{margin:10px 0 0;padding-left:20px}
 .req-list li{margin:6px 0}
 .msg-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
-.driver-board-shell{width:100vw;margin-left:calc(50% - 50vw);background:var(--navy);padding:30px 16px 34px;margin-top:26px;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange);color:#fff}
+.driver-board-shell{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(155deg,#0E4A38 0%,#0B3D2E 55%,#06231A 100%);padding:34px 16px 38px;margin-top:30px;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);color:#fff}
+@media (prefers-reduced-motion: reduce){ .btn{transition:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
@@ -96,7 +102,7 @@ footer a{color:var(--gold)}
     <p style="font-size:19px">A local rideshare with a second-chance heart. Real local drivers, plain prices, no surge games — book a ride in about a minute.</p>
     <p>Founded and owned by <strong>Brian J Woods</strong> · Call or text <a href="tel:+17658398707" style="color:var(--gold)">765-839-8707</a></p>
     <a class="btn btn-orange btn-big" href="#book">Book a ride</a>
-    <p class="small" style="color:#C9D6E8">Drivers: <a href="#drive" style="color:var(--gold)">check in and drive for Second Chance Rides ↓</a></p>
+    <p class="small" style="color:#C9D8CE">Drivers: <a href="#drive" style="color:var(--gold)">check in and drive for Second Chance Rides ↓</a></p>
   </div>
 </header>
 
@@ -201,7 +207,7 @@ footer a{color:var(--gold)}
       </div>
 
       <h3 style="color:#fff;margin:22px 0 4px">Driver Board — <span style="color:var(--gold)">Who's On the Road</span></h3>
-      <div id="driverBoard"><p style="color:#C9D6E8">No drivers checked in yet. Be the first — check in above.</p></div>
+      <div id="driverBoard"><p style="color:#C9D8CE">No drivers checked in yet. Be the first — check in above.</p></div>
     </div>
   </div>
 
@@ -887,19 +893,19 @@ updateEstimate();
 
 <!-- SC-GUIDED-HELPER v1 rides : scripted guided helper, no backend, answers from this page's own facts -->
 <style>
-#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0a1a2f;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#14202e;border:2px solid #0a1a2f;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
-#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0a1a2f}
+#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0B3D2E;color:#E9B44C;border:2px solid #E9B44C;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#1B2420;border:2px solid #0B3D2E;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
+#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0B3D2E}
 #scgh-panel .scgh-role{font-size:14px;margin:0 0 6px}
-#scgh-panel .scgh-note{font-size:12.5px;color:#555;margin:0 0 12px}
-.scgh-topic{display:block;width:100%;text-align:left;background:#0a1a2f;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
-.scgh-topic:hover{background:#14304f}
+#scgh-panel .scgh-note{font-size:12.5px;color:#5A655E;margin:0 0 12px}
+.scgh-topic{display:block;width:100%;text-align:left;background:#0B3D2E;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
+.scgh-topic:hover{background:#0E5A40}
 #scgh-answer{font-size:14.5px;line-height:1.5}
 #scgh-answer ol{margin:8px 0 8px 20px;padding:0}
 #scgh-answer li{margin:0 0 7px}
-.scgh-back{background:none;border:0;color:#0a1a2f;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
-#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #ddd;padding-top:10px}
-#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0a1a2f;line-height:1}
+.scgh-back{background:none;border:0;color:#0B3D2E;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
+#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #E2E0D5;padding-top:10px}
+#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0B3D2E;line-height:1}
 </style>
 <div id="scgh-rides">
 <button class="scgh-btn" id="scgh-btn" type="button">❓ Questions? Ask the Second Chance Rides Helper</button>
