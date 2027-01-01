@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Second Chance Medical Delivery — local delivery of medical supplies in Lafayette and West Lafayette, Indiana. Facilities first: pharmacies, clinics, home-health, hospice and supply stores set up sealed-package runs with pickup and drop-off signatures. Patients can order too.">
+<meta name="theme-color" content="#0A1F3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Second Chance Medical Delivery">
+<meta name="application-name" content="Second Chance Medical Delivery">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Chance Medical Delivery">
+<meta property="og:title" content="Second Chance Medical Delivery">
+<meta property="og:description" content="Medical-supply delivery for facilities and patients in Lafayette / West Lafayette, Indiana. Sealed packages, signatures on pickup and drop-off, same-day local runs.">
+<title>Second Chance Medical Delivery</title>
+<style>
+:root{
+  --bg:#F4F7F9; --surface:#FFFFFF; --surface2:#EEF2F6; --ink:#14243E; --muted:#5B6B82; --line:#E2E8F0;
+  --green:#0A1F3D; --green2:#14365E; --navy:#0A1F3D; --navy2:#102A4F; --orange:#E86A1C; --gold:#FFB81C; --red:#B42318;
+  --radius:20px; --shadow:0 6px 20px rgba(16,42,79,.08);
+  --bottom-nav-h:78px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1526; --surface:#14243E; --surface2:#1B2F4F; --ink:#F2F5F9; --muted:#A8B6C8; --line:#263A5A; --shadow:0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:calc(var(--bottom-nav-h) + max(env(safe-area-inset-bottom, 0px), 0px));font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-transform:none;line-height:1.08;margin:0;font-weight:800}
+a{color:var(--green2)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--surface);color:var(--ink);padding:22px 0 0;border-bottom:none;text-align:center}
+.topbar h1{font-size:clamp(36px,6.5vw,58px)}
+.topbar h1 span{color:var(--orange)}
+.topbar p{margin:10px auto 0;color:var(--muted);font-size:16px;font-weight:600;max-width:760px;text-align:left}
+.top-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:flex-start;text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;text-decoration:none;font-size:16px;min-height:48px;text-align:center}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-green{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);color:#14231C}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.btn-ghost{background:var(--surface2);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:default}
+section{padding:24px 0}
+.steps{display:grid;gap:10px;margin:20px 0 4px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(5,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step strong{display:block;font-size:16px;line-height:1.25}
+.grid{display:grid;gap:18px}
+@media(min-width:860px){.grid{grid-template-columns:1.3fr .85fr;align-items:start}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.panel h2{font-size:30px;margin-bottom:6px}
+.panel h3{font-size:24px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:48px}
+textarea{min-height:80px;resize:vertical}
+.two{display:grid;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.radio-row,.checks{display:grid;gap:8px}
+@media(min-width:560px){.radio-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.radio-row label,.checks label{display:flex;gap:8px;align-items:center;margin:0;padding:10px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;min-height:48px}
+.radio-row input,.checks input{width:20px;height:20px;min-height:20px;flex-shrink:0}
+.small{font-size:13px;color:var(--muted);font-weight:600}
+.notice{background:#FFF3CD;border:1.5px solid #E6C200;color:#3D3200;border-radius:14px;padding:14px;margin-top:14px;font-size:14px;font-weight:600}
+@media (prefers-color-scheme: dark){.notice{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}.notice a{color:#FFE98A}}
+.policy{background:#FDECEA;border:1.5px solid #E8A49D;color:#5F130D;border-radius:14px;padding:14px;font-size:15px;font-weight:600;margin:0 0 16px}
+.policy strong{color:#8F1D12}
+@media (prefers-color-scheme: dark){.policy{background:#331714;color:#FFD7D2;border-color:#7A2E26}.policy strong{color:#FFB4AB}}
+.featured{border:2px solid var(--orange);border-radius:16px;padding:16px;background:var(--surface2);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.featured b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+.item-row{display:grid;grid-template-columns:1fr 76px 44px;gap:8px;margin-bottom:8px;align-items:end}
+.icon-btn{width:44px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:800;cursor:pointer;font-size:18px;color:var(--ink)}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tip-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;min-width:64px;min-height:48px}
+.tip-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.totals{margin-top:14px;font-weight:600;background:var(--surface2);border-radius:14px;padding:14px}
+.totals div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.totals .grand{font-size:22px;font-weight:800;border-top:2px solid var(--line);padding-top:10px;margin-top:6px}
+.payopt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.payopt input{width:22px;height:22px;min-height:22px;margin-top:2px;flex-shrink:0}
+.payopt:has(input:checked){border-color:var(--green);background:var(--surface2)}
+.price-cards{display:grid;gap:10px}
+.price-card{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.price-card b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;color:var(--green);white-space:nowrap}
+.jobs{display:grid;gap:14px;margin:14px 0 8px}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pay{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:32px;color:var(--green);text-align:right;line-height:1}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.example{background:var(--gold);color:#14231C;border-color:var(--gold)}
+.sample-note{border:2px dashed var(--line);border-radius:14px;padding:14px;font-weight:600;background:var(--surface)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom-nav-h) + 20px + max(env(safe-area-inset-bottom, 0px), 0px));background:var(--green);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:99;text-align:center;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{display:block}
+.board-grid{display:grid;gap:18px}
+@media(min-width:860px){.board-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:760px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.team-grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:760px){.team-grid{grid-template-columns:repeat(3,1fr)}}
+.team-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.team-card h3{font-size:24px;margin-bottom:4px}
+.msg-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--surface)}
+.msg-card h4{margin:0;font-size:19px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.msg-status{font-size:13px;font-weight:700;color:var(--green2)}
+.msg-reply{background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:14px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:32px;color:var(--green);display:block;line-height:1}
+.board-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--surface)}
+.board-card h4{margin:0;font-size:19px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.steps-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stepbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
+.stepbtn.done{background:var(--green);color:#fff;border-color:var(--green)}
+.detail-box{background:var(--surface2);border-radius:12px;padding:12px;margin-top:10px;font-weight:600;font-size:14px;display:none}
+.detail-box.open{display:block}
+.detail-box div{margin-bottom:5px}
+.ledger-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.ledger-row:last-child{border-bottom:none}
+.run-box{border:1.5px solid var(--green);background:var(--surface2);border-radius:12px;padding:10px 12px;margin-top:10px}
+.run-box .run-title{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--green);margin-bottom:4px}
+.assign-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:10px}
+.assign-row select{flex:1 1 180px}
+.dispatch-row{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.dispatch-row h4{margin:0;font-size:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+footer{background:var(--navy);color:#fff;padding:28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), 0px));margin-top:10px}
+footer a{color:var(--gold)}
+ul.tight{margin:0;padding-left:18px;font-weight:600}
+ul.tight li{margin-bottom:6px}
+/* ---------- Curbside pickup model ---------- */
+.curb-shell{background:var(--surface);border:2px solid var(--green);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:6px 0 2px}
+.curb-shell h2{font-size:34px;margin-bottom:6px}
+.curb-shell h2 span{color:var(--orange)}
+.curb-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.curb-grid{grid-template-columns:repeat(3,1fr)}}
+.curb-card{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.curb-card .num{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.curb-card strong{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.flow-banner{background:var(--navy);color:#fff;border:3px solid var(--orange);border-radius:20px;padding:22px;margin:22px 0 4px;box-shadow:var(--shadow);text-align:left}
+.flow-banner h2{color:#fff;font-size:clamp(30px,6vw,44px)}
+.flow-banner h2 span{color:var(--gold)}
+.flow-steps{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none;counter-reset:flow}
+@media(min-width:760px){.flow-steps{grid-template-columns:repeat(3,1fr)}}
+.flow-steps li{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:16px;font-weight:650;line-height:1.5}
+.flow-steps li::before{counter-increment:flow;content:counter(flow);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:19px;margin-bottom:9px}
+.flow-steps strong{display:block;font-size:19px;color:var(--gold);margin-bottom:4px}
+.flow-not{background:#FFF3CD;color:#3D3200;border-radius:14px;padding:14px 16px;font-weight:750;font-size:17px;line-height:1.5;margin:0 0 16px}
+.curb-badge{display:inline-block;background:var(--gold);color:#14231C;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+/* ---------- Wide driver board ---------- */
+html,body{overflow-x:clip}
+.driver-board-shell{width:100vw;margin-left:calc(50% - 50vw);background:var(--navy);padding:30px 16px 34px;margin-top:26px;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange)}
+.db-inner{max-width:1440px;margin:0 auto}
+.db-inner>h2{color:#fff;font-size:clamp(34px,4.5vw,52px)}
+.db-inner>h2 span{color:var(--gold)}
+.db-open{background:#fff;color:#14231C;border-radius:16px;padding:16px 18px;margin-top:14px;font-weight:600;font-size:17px;line-height:1.45}
+.db-open strong{color:var(--green)}
+.db-notes{display:grid;gap:10px;margin-top:12px}
+@media(min-width:860px){.db-notes{grid-template-columns:1fr 1fr}}
+.db-note{border:1.5px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 14px;color:#EAF3ED;font-weight:600;font-size:14px}
+.db-note strong{color:var(--gold)}
+.db-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.db-stat{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:12px;text-align:center;color:#fff}
+.db-stat b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:40px;line-height:1;display:block;color:var(--gold)}
+.db-stat span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.db-grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:980px){.db-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+.db-col{border-radius:18px;padding:16px;min-height:220px}
+.db-col-checked{background:#EEF2F6}
+.db-col-driving{background:#DDEBF7}
+.db-col-out{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3)}
+@media (prefers-color-scheme: dark){.db-col-checked{background:#3A2F16}.db-col-driving{background:#173626}}
+.db-col>h3{font-size:28px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.db-col-checked>h3,.db-col-driving>h3{color:var(--ink)}
+.db-col-out>h3{color:#fff}
+.db-count{background:var(--green);color:#fff;border-radius:999px;min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;font-weight:800;padding:0 10px}
+.db-col-out .db-count{background:var(--gold);color:#14231C}
+.db-empty{font-weight:600;font-size:15px;padding:14px;border:2px dashed rgba(20,35,28,.25);border-radius:14px;color:var(--muted)}
+.db-col-out .db-empty{border-color:rgba(255,255,255,.35);color:#EAF3ED}
+.db-card{background:var(--surface);color:var(--ink);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.db-card:last-child{margin-bottom:0}
+.db-card h4{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.db-card .db-meta{font-weight:700;font-size:15px;color:var(--muted);margin-top:4px}
+.db-since{font-weight:700;font-size:14px;margin-top:8px}
+.db-clear{margin-top:10px;font-weight:800;font-size:15px;padding:9px 12px;border-radius:10px;background:#DFF2E4;color:#0E4D2E}
+.db-clear.no{background:#FDECEA;color:#8F1D12}
+@media (prefers-color-scheme: dark){.db-clear{background:#173626;color:#9FE8BB}.db-clear.no{background:#3A1B16;color:#FFB4AB}}
+.verify-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.verify-btn{border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+.verify-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.verify-btn.na{opacity:.65;cursor:default;border-style:dashed}
+.db-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.db-actions .btn{padding:12px 10px;font-size:15px;min-height:50px;width:100%}
+.db-actions .btn[disabled]{opacity:.4}
+.db-textlink{display:block;text-align:center;margin-top:10px;font-weight:800;font-size:15px}
+.db-add{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.db-add h3{font-size:26px}
+.db-add-grid{display:grid;gap:12px}
+@media(min-width:860px){.db-add-grid{grid-template-columns:1.2fr 1fr 1fr 1.2fr auto;align-items:end}}
+.db-add label{margin-top:0}
+/* ---------- Driver Alert — GPS, driver-tapped, consent-first ---------- */
+.alert-shell{background:var(--surface);border:2px solid var(--red);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:26px 0 2px}
+.alert-shell h2{font-size:34px;margin-bottom:6px}
+.alert-shell h2 span{color:var(--red)}
+.alert-steps{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.alert-steps{grid-template-columns:repeat(3,1fr)}}
+.alert-step{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.alert-step .num{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.alert-step strong{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.btn-alert{background:var(--red);color:#fff;width:100%;font-size:19px;padding:16px 20px;margin-top:16px}
+.alert-status{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;line-height:1.5;margin-top:14px}
+.alert-result{display:none;margin-top:14px}
+.alert-result.open{display:block}
+.alert-coords{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;word-break:break-all}
+.alert-actions{display:grid;gap:8px;margin-top:12px}
+@media(min-width:560px){.alert-actions{grid-template-columns:1fr 1fr}}
+.alert-actions .btn{width:100%}
+.alert-limits{background:#FFF3CD;border:1.5px solid #E6C200;color:#3D3200;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600;font-size:14.5px;line-height:1.55}
+.alert-limits strong{color:#3D3200}
+@media (prefers-color-scheme: dark){.alert-limits{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}.alert-limits strong{color:#FFE98A}.alert-limits a{color:#FFE98A}}
+/* ---------- Local business partners ---------- */
+.far-banner{background:var(--green);color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 16px;border-bottom:5px solid var(--gold)}
+.far-banner strong{color:var(--gold)}
+.far-banner p{margin:0;font-weight:700;font-size:17px;line-height:1.45}
+.partner-grid{display:grid;gap:18px}
+@media(min-width:860px){.partner-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.doc-box{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-weight:600;font-size:15px}
+.doc-box p{margin:0 0 10px}
+.doc-box p:last-child{margin-bottom:0}
+.doc-box ul{margin:0 0 10px;padding-left:18px}
+.doc-box li{margin-bottom:5px}
+.sig-line{border-bottom:2px solid var(--ink);height:34px;margin:6px 0 2px}
+.blank-line{display:inline-block;border-bottom:1.5px solid currentColor;min-width:170px}
+/* ---------- Printable flyers ---------- */
+.flyer-grid{display:grid;gap:18px}
+@media(min-width:860px){.flyer-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.flyer{background:var(--surface);border:2px solid var(--green);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.flyer-head{background:var(--green);color:#fff;border-radius:12px;padding:16px 18px;margin:-8px -8px 16px;border-bottom:5px solid var(--orange)}
+.flyer-head h3{color:#fff;font-size:34px}
+.flyer-head h3 span{color:var(--gold)}
+.flyer-head p{margin:6px 0 0;font-weight:700;color:#EAF3ED}
+.flyer-price{display:grid;gap:8px;margin:14px 0}
+.flyer-price div{display:flex;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.flyer-price b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:24px;color:var(--green);white-space:nowrap}
+.flyer-letter{font-weight:600}
+.flyer-letter p{margin:0 0 10px}
+.flyer-foot{border-top:2px solid var(--line);margin-top:16px;padding-top:12px;font-weight:800;text-align:center}
+/* ---------- Driver snapshot strip + roster ---------- */
+.driver-strip{background:#EAF0F6;color:var(--ink);border-bottom:1px solid var(--line)}
+.driver-strip-inner{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:12px;padding-bottom:12px;font-weight:700;font-size:15px}
+.driver-strip b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;line-height:1;color:var(--green)}
+.driver-strip a{font-weight:800;color:var(--green);text-decoration:underline}
+.roster-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.roster-row .r-name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.status-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.status-driving{background:var(--green);color:#fff}
+.status-checked{background:#FFF1DC;color:#7A4A00;border:1.5px solid #E6C200}
+.status-out{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line)}
+/* ---------- Driver availability + waitlist ---------- */
+.avail-banner{border-radius:16px;padding:16px 18px;margin:0 0 16px;font-weight:600;line-height:1.5}
+.avail-banner h3{font-size:26px;margin-bottom:4px}
+.avail-yes{background:#DFF2E4;border:2px solid var(--green);color:#0E2E1D}
+.avail-busy{background:#FFF3CD;border:2px solid #E6C200;color:#3D3200}
+.avail-none{background:#FDECEA;border:2px solid var(--red);color:#5F130D}
+@media (prefers-color-scheme: dark){.avail-yes{background:#173626;color:#D8F5E2}.avail-busy{background:#2E2A12;color:#FFE98A}.avail-none{background:#331714;color:#FFD7D2}}
+.avail-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.avail-pill-available{background:var(--green);color:#fff}
+.avail-pill-busy{background:var(--gold);color:#14231C}
+.avail-pill-offline{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line)}
+.avail-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.avail-btns .btn{padding:10px 8px;font-size:14px;min-height:46px;width:100%}
+.wait-card{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--surface)}
+.wait-card h4{margin:0;font-size:19px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.wait-actions{display:grid;gap:8px;margin-top:10px}
+@media(min-width:560px){.wait-actions{grid-template-columns:1fr 1fr}}
+.wait-actions .btn{width:100%}
+/* ---------- AI Operations Advisor ---------- */
+.advisor-shell{background:var(--surface);border:2px solid var(--green);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.advisor-head{background:var(--green);color:#fff;padding:20px 22px}
+.advisor-head h2{color:#fff;font-size:34px}
+.advisor-head h2 span{color:var(--gold)}
+.advisor-head p{margin:6px 0 0;font-weight:600;color:#EAF3ED;max-width:820px}
+.advisor-body{padding:20px 22px 22px}
+.advisor-summary{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:16px;line-height:1.5}
+.advisor-grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:860px){.advisor-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+.advice-card{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.advice-card-head{padding:12px 14px;color:#fff}
+.advice-card-head h3{color:#fff;font-size:22px}
+.advice-card-head p{margin:2px 0 0;font-size:13px;font-weight:700;opacity:.92}
+.advice-now .advice-card-head{background:var(--orange)}
+.advice-needs .advice-card-head{background:var(--green)}
+.advice-better .advice-card-head{background:#14231C}
+.advice-list{list-style:none;margin:0;padding:12px 14px 14px;display:grid;gap:10px}
+.advice-list li{font-weight:600;font-size:14.5px;line-height:1.45;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.advice-list li:last-child{border-bottom:none;padding-bottom:0}
+.advice-list li strong{display:block;font-size:15px}
+.advice-list .advice-action{display:inline-block;margin-top:6px;font-weight:800;font-size:13.5px}
+.advisor-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip-btn{border:2px solid var(--green);background:var(--surface);color:var(--green);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px;font-size:14.5px}
+.chip-btn:active{transform:scale(.98)}
+.advisor-answer{background:#FFF3CD;border:1.5px solid #E6C200;color:#3D3200;border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:600;display:none}
+.advisor-answer.open{display:block}
+@media (prefers-color-scheme: dark){.advisor-answer{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}.status-checked{background:#3A2F16;color:#FFE98A}}
+/* ---------- AI Guide — summonable help panel ---------- */
+.guide-fab{position:fixed;right:16px;bottom:calc(var(--bottom-nav-h) + 16px + max(env(safe-area-inset-bottom, 0px), 0px));z-index:120;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:9px;min-height:54px}
+.guide-fab:active{transform:scale(.97)}
+.guide-fab .fab-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.guide-overlay{position:fixed;inset:0;background:rgba(10,18,14,.62);z-index:130;display:none}
+.guide-overlay.open{display:block}
+.guide-panel{position:absolute;top:0;right:0;height:100%;width:min(480px,100vw);background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.guide-panel-head{background:var(--green);color:#fff;padding:18px 20px;border-bottom:5px solid var(--orange);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.guide-panel-head h2{color:#fff;font-size:30px}
+.guide-panel-head h2 span{color:var(--gold)}
+.guide-panel-head p{margin:5px 0 0;font-weight:600;color:#EAF3ED;font-size:14px}
+.guide-close{flex-shrink:0;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.guide-panel-body{overflow-y:auto;padding:18px 20px calc(20px + max(env(safe-area-inset-bottom, 0px), 0px));flex:1}
+.guide-status{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:700;font-size:15px;line-height:1.5}
+.guide-topics{display:grid;gap:8px;margin-top:12px}
+@media(min-width:560px){.guide-topics{grid-template-columns:1fr 1fr}}
+.guide-topic{border:2px solid var(--green);background:var(--surface);color:var(--green);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;min-height:52px;font-size:15px;text-align:left}
+.guide-topic:active{transform:scale(.98)}
+.guide-answer{background:#FFF3CD;border:1.5px solid #E6C200;color:#3D3200;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600;display:none}
+.guide-answer.open{display:block}
+.guide-answer h3{font-size:21px;margin-bottom:6px;color:#3D3200}
+.guide-answer ol{margin:0;padding-left:20px}
+.guide-answer ol li{margin-bottom:6px}
+.guide-answer .btn{margin-top:10px;width:100%}
+@media (prefers-color-scheme: dark){.guide-answer{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}.guide-answer h3{color:#FFE98A}}
+.guide-ask{display:flex;gap:8px;margin-top:14px}
+.guide-ask input{flex:1}
+.guide-ask .btn{flex-shrink:0}
+
+/* ---------- Digital Wallet-style Explore dashboard (screenshot match) ---------- */
+.explore-bar{background:var(--navy);color:#fff;margin-top:22px}
+.explore-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.explore-bar-inner span{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.explore-search-btn{width:48px;height:48px;border-radius:50%;border:none;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.explore-search-btn:active{transform:scale(.96)}
+.explore-search-panel{display:none;background:var(--navy);padding:0 0 18px}
+.explore-search-panel.open{display:block}
+.explore-search-panel .wrap{display:flex;gap:8px}
+.explore-search-panel input{flex:1;border:none;border-radius:999px;padding:13px 18px;min-height:48px}
+.explore-search-panel button{flex-shrink:0}
+.promo{padding:22px 0 6px}
+.promo-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+.promo-card h2{font-size:28px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.promo-card h2{color:#fff}}
+.promo-card p{margin:8px 0 0;font-weight:600;color:var(--muted);max-width:640px}
+.promo-slide{display:none}.promo-slide.active{display:block}
+.promo-dots{display:flex;justify-content:center;gap:8px;padding:16px 0 4px}
+.promo-dot{width:11px;height:11px;border-radius:50%;border:none;background:#B9C6D6;cursor:pointer;padding:0}
+.promo-dot.active{background:var(--orange)}
+.explore-section{padding:14px 0 4px}
+.explore-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.explore-head h2{font-size:24px;color:var(--ink)}
+.explore-head a{color:var(--orange);font-weight:700;text-decoration:none;white-space:nowrap}
+.icon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.icon-grid{grid-template-columns:repeat(4,1fr)}}
+.icon-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px 14px 18px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:12px;min-height:158px;justify-content:center;cursor:pointer;font:inherit;width:100%}
+.icon-card:active{transform:scale(.98)}
+.icon-card strong{font-size:16px;line-height:1.25;font-weight:700}
+.icon-card small{color:var(--muted);font-weight:600;line-height:1.3}
+.icon-art{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-art svg{width:38px;height:38px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:125;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(16,42,79,.08);padding-bottom:max(env(safe-area-inset-bottom, 0px), 0px)}
+.bottom-nav-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:700;background:none;border:none;cursor:pointer;font-family:inherit}
+.bnav-item svg{width:26px;height:26px}
+.bnav-item.active{color:var(--orange)}
+.bnav-center{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.bnav-center-circle{width:62px;height:62px;border-radius:50%;background:#8FA6BE;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;margin-top:-26px;border:5px solid var(--bg);box-shadow:var(--shadow)}
+.bnav-center span{font-size:12.5px;font-weight:700;color:var(--muted);padding:4px 0 8px}
+@media print{.explore-bar,.promo,.explore-section,.bottom-nav{display:none !important}}
+
+
+/* ---------- Neon / LED lighting + Are-you-sure confirmations ---------- */
+.led-toggle{display:inline-flex;align-items:center;gap:8px;margin-left:auto;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:48px;font-family:inherit}
+.explore-bar-inner .led-toggle span{font-size:14.5px;letter-spacing:0}
+.led-toggle .led-dot{width:12px;height:12px;border-radius:50%;background:#8FA6BE;flex-shrink:0}
+.led-toggle[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.led-toggle[aria-pressed="true"] .led-dot{background:#00C853;box-shadow:0 0 10px #00E5FF,0 0 18px #FF2ED1}
+.led-strip{display:none;gap:10px;justify-content:center;padding:0 16px 14px;background:var(--navy)}
+.led-strip span{width:12px;height:12px;border-radius:50%;background:#223}
+body.neon-on .led-strip{display:flex}
+body.neon-on .led-strip span{background:#0088FF;box-shadow:0 0 12px #0088FF}
+body.neon-on .explore-bar{background:#050914;box-shadow:0 0 0 2px #0088FF,0 0 26px rgba(0,136,255,.6)}
+body.neon-on .promo-card,body.neon-on .icon-card,body.neon-on .panel{border-color:#0088FF}
+body.neon-on .bnav-center-circle{background:#050914;box-shadow:0 0 0 3px #0088FF,0 0 20px rgba(0,136,255,.6)}
+/* Chrome lettering like the reference, only while neon is on */
+body.neon-on .topbar h1,body.neon-on .promo-card h2{background:linear-gradient(180deg,#FFFFFF 0%,#DDE6F2 28%,#7F8CA3 50%,#F4F8FF 56%,#AAB6CC 76%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 7px rgba(0,136,255,.75)) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+body.neon-on .topbar h1 span{color:transparent;-webkit-text-fill-color:transparent}
+body.neon-on .promo-card{background:#050914;color:#EAF2FF}
+body.neon-on .promo-card p{color:#B9C8E2}
+body.neon-on .btn-orange{box-shadow:0 0 14px rgba(232,106,28,.65)}
+.neon-flash{position:fixed;inset:0;z-index:190;pointer-events:none;opacity:0;background:#00E5FF}
+.confirm-overlay{position:fixed;inset:0;z-index:200;background:rgba(8,18,36,.66);display:none;align-items:center;justify-content:center;padding:18px}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:440px;width:100%;padding:24px}
+body.neon-on .confirm-box{border:2px solid #0088FF;box-shadow:0 0 26px rgba(0,136,255,.55),0 24px 60px rgba(0,0,0,.35)}
+.confirm-box h2{font-size:28px;margin-bottom:8px}
+.confirm-box p{font-weight:600;color:var(--muted);margin:0}
+.confirm-led{display:flex;gap:8px;margin-bottom:14px}
+.confirm-led span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+body.neon-on .confirm-led span{background:#0088FF;box-shadow:0 0 10px #0088FF}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.confirm-actions .btn{width:100%}
+@media (prefers-reduced-motion: no-preference){
+  /* One solid colour per flash, in order: blue -> purple -> pink -> cyan. Hard stops, never a blended rainbow. */
+  body.neon-on .led-strip span,body.neon-on .confirm-led span{animation:ledSingleColor 4s linear infinite}
+  @keyframes ledSingleColor{0%,24.9%{background:#0088FF;box-shadow:0 0 12px #0088FF}25%,49.9%{background:#9333FF;box-shadow:0 0 12px #9333FF}50%,74.9%{background:#FF2ED1;box-shadow:0 0 12px #FF2ED1}75%,100%{background:#00E5FF;box-shadow:0 0 12px #00E5FF}}
+  body.neon-on .promo-card,body.neon-on .icon-card,body.neon-on .explore-bar,body.neon-on .confirm-box{animation:neonSingle 4s linear infinite}
+  @keyframes neonSingle{0%,24.9%{box-shadow:0 0 0 2px #0088FF,0 0 26px rgba(0,136,255,.6);border-color:#0088FF}25%,49.9%{box-shadow:0 0 0 2px #9333FF,0 0 26px rgba(147,51,255,.6);border-color:#9333FF}50%,74.9%{box-shadow:0 0 0 2px #FF2ED1,0 0 26px rgba(255,46,209,.6);border-color:#FF2ED1}75%,100%{box-shadow:0 0 0 2px #00E5FF,0 0 26px rgba(0,229,255,.6);border-color:#00E5FF}}
+  .neon-flash.go{animation:neonFlashSeq 1.2s steps(1,end)}
+  @keyframes neonFlashSeq{0%,19.9%{opacity:.5;background:#0088FF}20%,39.9%{opacity:.5;background:#9333FF}40%,59.9%{opacity:.5;background:#FF2ED1}60%,79.9%{opacity:.5;background:#00E5FF}80%,100%{opacity:0;background:#00E5FF}}
+}
+@media (prefers-reduced-motion: reduce){
+  .neon-flash{display:none !important}
+  body.neon-on .led-strip span,body.neon-on .confirm-led span,body.neon-on .promo-card,body.neon-on .icon-card,body.neon-on .explore-bar,body.neon-on .confirm-box{animation:none !important}
+}
+@media print{.led-toggle,.led-strip,.neon-flash,.confirm-overlay{display:none !important}}
+
+
+.guide-fab .fab-ai{display:none}
+@media(max-width:640px){
+  .guide-fab{width:54px;height:54px;min-height:54px;border-radius:50%;padding:0;justify-content:center}
+  .guide-fab .fab-dot,.guide-fab .fab-text{display:none}
+  .guide-fab .fab-ai{display:block;font-size:16px;font-weight:800}
+}
+/* ---------- iPhone adapter / install panel ---------- */
+.install-panel{text-align:left;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:20px;padding:20px;margin:20px 0 4px;box-shadow:var(--shadow);position:relative}
+.install-panel h2{color:#fff;font-size:clamp(26px,4.5vw,36px);padding-right:44px}
+.install-panel h2 span{color:var(--gold)}
+.install-panel p{font-weight:600;color:#EAF2FF;margin:10px 0 0;max-width:820px}
+.install-panel p strong{color:var(--gold)}
+.install-top{display:flex;gap:16px;align-items:flex-start}
+.install-icon{width:72px;height:72px;border-radius:16px;flex-shrink:0;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+@media(max-width:480px){.install-icon{width:56px;height:56px;border-radius:13px}}
+.install-steps{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none;counter-reset:install-step}
+@media(min-width:760px){.install-steps{grid-template-columns:repeat(4,1fr)}}
+.install-steps li{background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:14px;font-weight:700;line-height:1.4}
+.install-steps li::before{counter-increment:install-step;content:counter(install-step);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:8px}
+.install-steps .share-glyph{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--gold);border-radius:7px;color:var(--gold);font-weight:800;vertical-align:-6px;margin:0 2px}
+.install-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.install-note{font-size:14px;color:#C9D8EE !important}
+.install-dismiss{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.install-dismiss:active{transform:scale(.96)}
+.install-installed{display:none}
+.install-panel.is-installed .install-steps,.install-panel.is-installed .install-actions,.install-panel.is-installed .install-how{display:none}
+.install-panel.is-installed .install-installed{display:block}
+@media print{.install-panel{display:none !important}}
+@media print{
+  body{background:#fff}
+  .topbar,.steps,.driver-board-shell,section:not(#flyers),footer,.toast,.guide-fab,.guide-overlay{display:none !important}
+  #flyers{padding:0}
+  .flyer{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .flyer-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Urgent driver fix: gold box + simple no-login application / check-in ---------- */
+section[id],div[id]{scroll-margin-top:14px}
+input,select,textarea{font-size:16px}
+.gold-box{background:var(--gold);color:#1A1400;border-bottom:6px solid var(--orange);padding:18px 0 20px;text-align:left}
+.gold-box h2{font-size:clamp(28px,6vw,42px);color:#1A1400}
+.gold-box .gold-lead{font-weight:700;font-size:17px;line-height:1.45;margin:10px 0 0;max-width:860px}
+.gold-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.gold-grid{grid-template-columns:1fr 1fr}}
+.gold-card{background:#FFF8E1;border:2px solid #8A6400;border-radius:16px;padding:16px;color:#1A1400}
+.gold-card h3{font-size:23px;margin-bottom:8px}
+.gold-card ol{margin:0;padding-left:22px;font-weight:650;line-height:1.5}
+.gold-card li{margin-bottom:7px}
+.gold-actions{display:grid;gap:10px;margin-top:16px}
+@media(min-width:640px){.gold-actions{grid-template-columns:1fr 1fr}}
+.gold-actions .btn{width:100%;min-height:58px;font-size:18px}
+.quick-shell{text-align:left;background:var(--surface);border:3px solid var(--orange);border-radius:20px;padding:20px;margin:22px 0 0;box-shadow:var(--shadow)}
+.quick-shell.checkin-shell{border-color:var(--navy)}
+.quick-shell h2{font-size:clamp(30px,6vw,42px)}
+.quick-shell h2 span{color:var(--orange)}
+.quick-lead{font-weight:700;font-size:17px;line-height:1.5;margin:10px 0 0}
+.quick-price{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.quick-price span{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px}
+.quick-grid{display:grid;gap:0 14px}
+@media(min-width:700px){.quick-grid{grid-template-columns:1fr 1fr}}
+.quick-shell label{font-size:16px;margin-top:16px}
+.quick-shell input,.quick-shell select{min-height:56px;padding:14px}
+.quick-shell .radio-row label{margin-top:0;min-height:56px;font-size:16px}
+.quick-shell .radio-row input{width:22px;height:22px;min-height:22px;padding:0;flex-shrink:0}
+.quick-actions{display:grid;gap:10px;margin-top:18px}
+@media(min-width:700px){.quick-actions{grid-template-columns:1fr 1fr 1fr}}
+.quick-actions .btn{width:100%;min-height:60px;font-size:17px;padding:14px 12px}
+.btn-text{background:#0E7A3E;color:#fff}
+.btn-email{background:var(--navy);color:#fff}
+.quick-confirm{display:none;background:#DFF2E4;border:2.5px solid #0E7A3E;color:#0B331D;border-radius:16px;padding:16px;margin-top:16px;font-weight:700;font-size:17px;line-height:1.45}
+.quick-confirm.open{display:block}
+.quick-error{display:none;background:#FDECEA;border:2.5px solid var(--red);color:#5F130D;border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:750;line-height:1.45}
+.quick-error.open{display:block}
+@media (prefers-color-scheme: dark){.quick-confirm{background:#173626;color:#D8F5E2}.quick-error{background:#331714;color:#FFD7D2}}
+.quick-preview{margin-top:16px}
+.quick-preview textarea{min-height:150px;font-size:15px;line-height:1.45}
+.quick-note{font-weight:650;color:var(--muted);margin:12px 0 0;line-height:1.5}
+
+/* ---------- Home-screen name fix + big Driver Applications board ---------- */
+.gold-actions{grid-template-columns:1fr}
+@media(min-width:760px){.gold-actions{grid-template-columns:repeat(3,1fr)}}
+.name-fix{background:#1A1400;color:#FFF8E1;border:3px solid #8A6400;border-radius:16px;padding:16px;margin-top:16px}
+.name-fix h3{color:var(--gold);font-size:clamp(22px,5vw,30px);margin-bottom:8px}
+.name-fix p{font-weight:700;line-height:1.5;margin:0 0 10px}
+.name-fix strong{color:var(--gold)}
+.name-mock{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#FFF8E1;color:#1A1400;border-radius:14px;padding:14px;margin:12px 0}
+.name-mock img{width:64px;height:64px;border-radius:14px;flex-shrink:0}
+.name-mock .wrong{font-weight:800;text-decoration:line-through;text-decoration-thickness:3px;color:#8F1D12;font-size:19px}
+.name-mock .arrow{font-size:26px;font-weight:800}
+.name-mock .right{font-weight:800;font-size:21px;line-height:1.2}
+.name-mock small{display:block;font-weight:700;color:#5B4A00;margin-top:3px}
+.apps-shell{min-width:0;text-align:left;background:var(--surface);border:3px solid var(--navy);border-radius:20px;padding:20px;margin:22px 0 0;box-shadow:var(--shadow)}
+.apps-shell h2{font-size:clamp(30px,6vw,44px)}
+.apps-shell h2 span{color:var(--orange)}
+.apps-count-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;margin:16px 0}
+.apps-count-num{font-size:64px;font-weight:800;line-height:1;color:var(--gold)}
+.apps-count-label{font-size:20px;font-weight:800;line-height:1.25}
+.apps-count-label small{display:block;font-size:14px;font-weight:650;color:#C9D8EE;margin-top:4px}
+.apps-breakdown{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.apps-breakdown span{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13.5px}
+.apps-honest{background:#FFF3CD;border:2px solid #E6C200;color:#3D3200;border-radius:14px;padding:14px 16px;font-weight:650;line-height:1.55;margin:0 0 16px}
+@media (prefers-color-scheme: dark){.apps-honest{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}}
+.big-apps-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.big-apps-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.big-app-card{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.big-app-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.big-app-num{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.big-app-card h3{font-size:26px;line-height:1.1;flex:1 1 140px;min-width:0}
+.big-app-meta{font-weight:650;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.big-app-meta strong{color:var(--ink)}
+.status-pill-big{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:normal;text-align:center;max-width:100%}
+.big-app-card .steps-row .stepbtn{min-height:44px}
+.apps-add{border:2px dashed var(--orange);border-radius:16px;padding:18px;margin-top:18px;background:var(--surface2)}
+.apps-add h3{font-size:26px}
+.apps-add .btn{width:100%;min-height:58px;font-size:17px;margin-top:14px}
+.apps-tools{display:grid;gap:10px;margin-top:14px}
+@media(min-width:700px){.apps-tools{grid-template-columns:1fr 1fr}}
+.apps-tools .btn{width:100%;min-height:54px}
+/* ---------- Copy-first sending (in-app browsers can block sms:/mailto:) ---------- */
+.send-help{font-weight:700;line-height:1.5;margin:14px 0 0;background:#FFF3CD;border:2px solid #E6C200;color:#3D3200;border-radius:14px;padding:13px 15px}
+@media (prefers-color-scheme: dark){.send-help{background:#2E2A12;color:#FFE98A;border-color:#6B5E12}}
+.quick-actions{grid-template-columns:1fr}
+@media(min-width:700px){.quick-actions{grid-template-columns:1fr 1fr 1fr}.quick-actions .btn-copy-big{grid-column:1/-1}.quick-actions .plain-number{grid-column:1/-1}}
+.btn-copy-big{background:var(--orange);color:#fff;width:100%;min-height:76px;font-size:21px;line-height:1.25;padding:16px 14px;border:3px solid #8A3A00;box-shadow:0 8px 22px rgba(232,106,28,.35)}
+.btn-call{background:#0E7A3E;color:#fff;width:100%}
+.quick-actions .btn-call{min-height:64px;font-size:18px}
+.send-stack{display:grid;gap:10px;margin-top:12px}
+.send-stack .btn{width:100%;min-height:60px;font-size:17px}
+.send-stack .btn-copy-big{min-height:76px;font-size:21px}
+.send-stack .btn-call{min-height:64px;font-size:18px}
+.plain-number{font-weight:800;font-size:18px;text-align:center;margin:2px 0 0;line-height:1.4}
+.plain-number span{font-size:26px;letter-spacing:.02em;-webkit-user-select:text;user-select:text;white-space:nowrap}
+.toast{font-size:17px;line-height:1.4;padding:16px 22px;border-radius:18px}
+/* ---------- Order Pickup Board — drivers pick up orders themselves ---------- */
+.pickup-shell{text-align:left;background:var(--surface);border:3px solid #0E7A3E;border-radius:20px;padding:20px;margin:22px 0 0;box-shadow:var(--shadow)}
+.pickup-shell h2{font-size:clamp(30px,6vw,42px)}
+.pickup-shell h2 span{color:#0E7A3E}
+.pickup-steps{display:grid;gap:10px;margin:14px 0}
+@media(min-width:760px){.pickup-steps{grid-template-columns:repeat(3,1fr)}}
+.pickup-steps div{background:#DFF2E4;border:1.5px solid #0E7A3E;border-radius:14px;padding:13px 15px;font-weight:700;color:#0B331D;line-height:1.45}
+@media (prefers-color-scheme: dark){.pickup-steps div{background:#173626;color:#D8F5E2}}
+.pickup-clock{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:750;font-size:17px;line-height:1.45;margin:12px 0}
+.pickup-clock.on{border-color:#0E7A3E;background:#DFF2E4;color:#0B331D}
+@media (prefers-color-scheme: dark){.pickup-clock.on{background:#173626;color:#D8F5E2}}
+.pickup-card{border:2.5px solid var(--orange);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.pickup-card.mine{border-color:#0E7A3E}
+.pickup-card.taken{border-color:var(--line);opacity:.85}
+.pickup-card h3{font-size:26px;line-height:1.15}
+.pickup-meta{font-weight:650;line-height:1.55;margin-top:6px}
+.btn-pickup{background:#0E7A3E;color:#fff;width:100%;min-height:72px;font-size:21px;margin-top:14px;border:3px solid #084D27}
+.pickup-actions{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.pickup-actions{grid-template-columns:1fr 1fr}}
+.pickup-actions .btn{width:100%;min-height:60px;font-size:17px}
+.clocked-banner{display:none;background:#DFF2E4;border:2.5px solid #0E7A3E;color:#0B331D;border-radius:16px;padding:16px;margin-top:16px;font-weight:750;font-size:17px;line-height:1.5}
+.clocked-banner.open{display:block}
+@media (prefers-color-scheme: dark){.clocked-banner{background:#173626;color:#D8F5E2}}
+.clocked-banner .btn{margin-top:12px;width:100%;min-height:56px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <h1>Second Chance <span>Medical Delivery</span></h1>
+    <p><strong>Medical-supply delivery for Lafayette and West Lafayette, Indiana — built for facilities first.</strong> Pharmacies, clinics, home-health agencies, hospice programs, and medical-supply stores: we run your sealed packages across town, same day, with a <strong>signature on pickup and a signature on drop-off</strong> — a clear chain of custody on every run. Patients at home can order their own supplies delivered too.</p>
+    <p><strong>Founded and owned by Brian J Woods.</strong> Call or text Brian at <strong>765-839-8707</strong>. We are a local delivery service, not a pharmacy and not a medical provider — we never open a sealed package and we never give medical advice. We just get it there, signed for, on time.</p>
+    <div class="top-actions">
+      <a class="btn btn-orange" href="#facility" style="min-height:58px;font-size:18px">Set Up Deliveries for Your Facility &darr;</a>
+      <a class="btn btn-gold" href="#order">Order a Patient Delivery</a>
+      <a class="btn btn-green" href="#pricing">Pricing</a>
+      <a class="btn btn-ghost" href="#drivers">Driver Check In</a>
+      <a class="btn btn-ghost" href="#mailbox">Message Brian</a>
+      <a class="btn btn-ghost" href="#owner">Owner Board — Brian</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="flow-banner" id="howItWorks">
+    <h2>How It Works — <span>Plain and Simple</span></h2>
+    <ol class="flow-steps">
+      <li><strong>Your facility sets up once</strong>Fill in the facility form below — what you need delivered, and how often. Brian calls you back and sets up your runs. No account, no login, no app to install.</li>
+      <li><strong>We pick up sealed packages only</strong>Your staff hands our driver a sealed, labeled package and signs the pickup. Drivers never open a package, ever.</li>
+      <li><strong>Signed for at the door</strong>The driver delivers to the patient or department and gets a signature at drop-off. Pickup signature + drop-off signature = a clean chain of custody on every run.</li>
+    </ol>
+    <p class="flow-not">Same-day runs inside Lafayette / West Lafayette. Patients ordering for themselves: use the <a href="#order">patient order form</a> — please do <u>NOT</u> put medical questions in any form on this page. For anything medical, call your pharmacy or your provider. For delivery questions, call Brian at <strong>765-839-8707</strong>.</p>
+    <a class="btn btn-orange" href="#facility" style="min-height:58px;font-size:18px">Set Up Deliveries for Your Facility &darr;</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- FACILITY SETUP — the main audience -->
+  <section class="quick-shell" id="facility" aria-labelledby="facilityTitle">
+    <h2 id="facilityTitle">For Facilities — <span>Set Up Your Deliveries</span></h2>
+    <p class="quick-lead">Pharmacy, clinic, home-health, hospice, or supply store — if your people need medical supplies moved around Lafayette / West Lafayette, this is your setup form. Tell us what you need delivered and how often, and <strong>Brian will call you back</strong> to set up your runs. Facilities can ask about <strong>flat per-run contract pricing</strong> — regular routes do not have to pay per-order retail rates.</p>
+    <div class="quick-price" aria-label="Facility highlights">
+      <span>Sealed packages only — never opened</span>
+      <span>Signature on pickup AND drop-off</span>
+      <span>Same-day in Lafayette / West Lafayette</span>
+      <span>Flat per-run contract pricing for facilities — just ask</span>
+      <span>No account or login needed</span>
+    </div>
+    <form id="facilityForm" autocomplete="on" novalidate>
+      <div class="quick-grid">
+        <div>
+          <label for="fFacility">Facility / business name *</label>
+          <input id="fFacility" autocomplete="organization" placeholder="Example: Main Street Pharmacy">
+        </div>
+        <div>
+          <label for="fContact">Contact person *</label>
+          <input id="fContact" autocomplete="name" placeholder="Who Brian should ask for">
+        </div>
+        <div>
+          <label for="fPhone">Phone number *</label>
+          <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 765-555-0100">
+        </div>
+        <div>
+          <label for="fType">Type of facility *</label>
+          <select id="fType">
+            <option value="">Choose one…</option>
+            <option>Pharmacy</option>
+            <option>Clinic / doctor's office</option>
+            <option>Home-health agency</option>
+            <option>Hospice</option>
+            <option>Medical supply / DME store</option>
+            <option>Hospital / surgery center</option>
+            <option>Other care facility</option>
+          </select>
+        </div>
+        <div>
+          <label for="fOften">How often do you need deliveries? *</label>
+          <select id="fOften">
+            <option value="">Choose one…</option>
+            <option>Daily</option>
+            <option>A few times a week</option>
+            <option>Weekly</option>
+            <option>On call / as needed</option>
+            <option>One-time — just want to talk first</option>
+          </select>
+        </div>
+      </div>
+      <label for="fNeeds">What do you need delivered? *</label>
+      <textarea id="fNeeds" placeholder="Example: Sealed pharmacy orders to patients at home, about 10 a day, mostly West Lafayette. Or: DME supplies from our store to two nursing facilities every morning."></textarea>
+      <div class="quick-error" id="facilityError" role="alert" aria-live="polite"></div>
+      <div class="quick-confirm" id="facilityConfirm" aria-live="polite"></div>
+      <button type="submit" class="btn btn-orange" style="width:100%;min-height:58px;font-size:18px;margin-top:10px">Send My Facility Setup Request</button>
+      <p class="quick-note">Your request goes straight to Brian's live owner board on this service — nothing is emailed from this page. Brian replies by phone. Prefer to talk first? Call or text <strong>765-839-8707</strong>.</p>
+    </form>
+    <div id="facilitySentWrap" style="display:none;margin-top:16px">
+      <h3 style="font-size:20px;margin:0 0 8px">Setup Requests Sent This Visit</h3>
+      <div id="facilitySentList"></div>
+    </div>
+  </section>
+
+  <!-- PATIENT ORDER -->
+  <section class="quick-shell" id="order" aria-labelledby="orderTitle">
+    <h2 id="orderTitle">For Patients — <span>Order a Supply Delivery</span></h2>
+    <p class="quick-lead">Need your medical supplies brought to your door? Tell us what they are and where to pick them up — a pharmacy or supply store in Lafayette / West Lafayette — and we will bring the sealed package to you. <strong>You pay after Brian confirms your run</strong>, by Venmo (<strong>@Brian-Woods-504</strong>) or Square. Nothing is charged on this page.</p>
+    <form id="orderForm" autocomplete="on" novalidate>
+      <div class="quick-grid">
+        <div>
+          <label for="pName">Your name *</label>
+          <input id="pName" autocomplete="name" placeholder="Full name">
+        </div>
+        <div>
+          <label for="pPhone">Your phone number *</label>
+          <input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 765-555-0100">
+        </div>
+        <div>
+          <label for="pPickup">Pickup — pharmacy or supply store *</label>
+          <input id="pPickup" placeholder="Example: Main Street Pharmacy, Lafayette">
+        </div>
+        <div>
+          <label for="pWhen">When do you need it? *</label>
+          <input id="pWhen" placeholder="Example: Today, as soon as possible — or: Tomorrow morning">
+        </div>
+      </div>
+      <label for="pSupplies">What supplies are being delivered? *</label>
+      <textarea id="pSupplies" placeholder="Example: One sealed pharmacy bag (prescriptions already paid at the pharmacy), plus a box of wound-care supplies."></textarea>
+      <label for="pAddress">Delivery address *</label>
+      <input id="pAddress" autocomplete="street-address" placeholder="Street address in Lafayette / West Lafayette">
+      <label for="pSubtotal">About what do the supplies cost? (order subtotal, $) *</label>
+      <input id="pSubtotal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Example: 40.00 — minimum order is $25">
+      <div class="totals" aria-label="Your delivery total">
+        <div><span>Supplies subtotal</span><span id="tSub">$0.00</span></div>
+        <div><span>Delivery fee</span><span id="tFee">$4.99</span></div>
+        <div><span>Service (10% of order)</span><span id="tSvc">$0.00</span></div>
+        <div><span>Domain fee — first orders</span><span id="tDomain">$0.00</span></div>
+        <div class="grand"><span>Total due after Brian confirms</span><span id="tTotal">$4.99</span></div>
+      </div>
+      <p class="small">Minimum order is $25 for pharmacy / supply orders. The total above is the plain math — Brian confirms the final price with you before any run starts, and you pay after confirmation by Venmo or Square.</p>
+      <div class="quick-error" id="orderError" role="alert" aria-live="polite"></div>
+      <div class="quick-confirm" id="orderConfirm" aria-live="polite"></div>
+      <button type="submit" class="btn btn-orange" style="width:100%;min-height:58px;font-size:18px;margin-top:10px">Send My Order Request</button>
+      <p class="quick-note">Your order goes to Brian's live owner board — nothing is emailed from this page, and no driver is dispatched until Brian confirms with you by phone.</p>
+    </form>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" aria-labelledby="pricingTitle">
+    <div class="panel">
+      <h2 id="pricingTitle">Pricing — <span>Shown Plainly</span></h2>
+      <p class="small" style="font-size:15px">These are our starting prices. No hidden fees, and the full price is confirmed before any run starts.</p>
+      <div class="price-cards">
+        <div class="price-card"><span><strong>Delivery fee</strong><br><span class="small">Per run, Lafayette / West Lafayette</span></span><b>$4.99</b></div>
+        <div class="price-card"><span><strong>Service</strong><br><span class="small">Added to the delivery fee</span></span><b>+ 10%</b></div>
+        <div class="price-card"><span><strong>Domain fee</strong><br><span class="small">Waived on first orders</span></span><b>$0</b></div>
+        <div class="price-card"><span><strong>Minimum order</strong><br><span class="small">Pharmacy / supply orders</span></span><b>$25</b></div>
+        <div class="price-card"><span><strong>Facilities</strong><br><span class="small">Regular routes — flat per-run contract pricing, just ask Brian</span></span><b>Ask</b></div>
+        <div class="price-card"><span><strong>Your driver earns</strong><br><span class="small">Per completed run, plus 100% of tips</span></span><b>$8 min</b></div>
+      </div>
+      <p class="small" style="margin-top:12px">Pay by Venmo (<strong>@Brian-Woods-504</strong>) or Square, after your run is confirmed. Drivers are paid per completed run — never for waiting.</p>
+    </div>
+  </section>
+
+  <!-- DRIVERS -->
+  <section class="quick-shell" id="drivers" aria-labelledby="driverTitle">
+    <h2 id="driverTitle">Drivers — <span>Check In / Join the Roster</span></h2>
+    <p class="quick-lead"><strong>How this business hires:</strong> we land facility business first, then hire drivers against real runs. Check in below to join the roster now — when facility routes start, cleared drivers on this roster get the first calls. Driver pay is <strong>$8 minimum per completed run plus 100% of tips</strong>. There is no pay for waiting or for being on call.</p>
+    <div class="policy" role="note">
+      <strong>Medical-run rules — read before you check in:</strong>
+      <ul class="tight" style="margin-top:8px">
+        <li>Packages are <strong>SEALED and never opened</strong> by the driver. Ever.</li>
+        <li>Drivers give <strong>no medical advice</strong> — none. Medical questions go to the pharmacy or provider.</li>
+        <li><strong>Signature on pickup and signature on drop-off</strong> on every run — that is the chain of custody.</li>
+        <li>Drivers complete <strong>any facility-required checks</strong> before running for that facility.</li>
+        <li><strong>Brian's sign-off plus two references</strong> before any driver's first run. Car routes need a valid license and insurance.</li>
+        <li>Settled rule: <strong>no sex offenders</strong> on medical runs. Every other record is reviewed individually — this is a Second Chance business.</li>
+      </ul>
+    </div>
+    <form id="driverForm" autocomplete="on" novalidate>
+      <div class="quick-grid">
+        <div>
+          <label for="dName">Your full name *</label>
+          <input id="dName" autocomplete="name" placeholder="Full name">
+        </div>
+        <div>
+          <label for="dPhone">Your phone number *</label>
+          <input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 765-555-0100">
+        </div>
+        <div>
+          <label for="dVehicle">Car, bike, or e-bike? *</label>
+          <select id="dVehicle">
+            <option value="">Choose one…</option>
+            <option>Car</option>
+            <option>Bike</option>
+            <option>E-bike</option>
+          </select>
+        </div>
+        <div>
+          <label for="dArea">Area you can cover *</label>
+          <input id="dArea" placeholder="Example: Lafayette / West Lafayette">
+        </div>
+        <div>
+          <label for="dHours">Hours you are available *</label>
+          <input id="dHours" placeholder="Example: Weekdays 8–5, some weekends">
+        </div>
+      </div>
+      <div class="quick-error" id="driverError" role="alert" aria-live="polite"></div>
+      <div class="quick-confirm" id="driverConfirm" aria-live="polite"></div>
+      <button type="submit" class="btn btn-green" style="width:100%;min-height:58px;font-size:18px;margin-top:10px">Check In — Join the Roster / I'm Available</button>
+      <p class="quick-note">Never put a Social Security number or ID numbers on this page — Brian does that part with you in person. Checking in puts you on the live driver roster Brian sees; it is not a job offer and not a first run. Brian's sign-off comes first.</p>
+    </form>
+  </section>
+
+  <!-- OWNER MAILBOX — in-page messages for the visit -->
+  <section id="mailbox" aria-labelledby="mailboxTitle">
+    <div class="panel">
+      <h2 id="mailboxTitle">Message Brian — <span>Owner Mailbox</span></h2>
+      <p class="small" style="font-size:15px">A question that is not a facility setup or a patient order? Leave it here. Messages left on this page stay on this page for this visit — nothing is emailed. For anything time-sensitive, call or text Brian at <strong>765-839-8707</strong>.</p>
+      <form id="msgForm" novalidate>
+        <div class="two">
+          <div>
+            <label for="mName">Your name</label>
+            <input id="mName" autocomplete="name" placeholder="Your name">
+          </div>
+          <div>
+            <label for="mPhone">Phone (so Brian can reply)</label>
+            <input id="mPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Example: 765-555-0100">
+          </div>
+        </div>
+        <label for="mMsg">Your message</label>
+        <textarea id="mMsg" placeholder="Type your message for Brian…"></textarea>
+        <button type="submit" class="btn btn-orange" style="width:100%;margin-top:14px">Leave My Message</button>
+      </form>
+      <h3 style="font-size:22px;margin:20px 0 8px">Messages This Visit <span id="msgBoardCount" style="color:var(--green2)">(0 messages)</span></h3>
+      <div id="msgList"><p class="small">No messages yet this visit.</p></div>
+    </div>
+  </section>
+
+  <!-- OWNER BOARD -->
+  <section id="owner" aria-labelledby="ownerTitle">
+    <div class="panel">
+      <h2 id="ownerTitle">Owner Board — <span>Brian</span></h2>
+      <p class="small" style="font-size:15px">Live facility requests, patient orders, and the driver roster for Second Chance Medical Delivery. Enter your owner code to load the live board. The code stays in this page's memory only — it is never saved on the device.</p>
+      <div class="two">
+        <div>
+          <label for="ownerCode">Owner code</label>
+          <input id="ownerCode" type="password" autocomplete="off" placeholder="Owner code">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button type="button" class="btn btn-gold" id="ownerLoad" style="width:100%">Load / Refresh the Live Board</button>
+        </div>
+      </div>
+      <div class="quick-error" id="ownerError" role="alert" aria-live="polite"></div>
+      <div id="ownerBoardWrap" style="display:none;margin-top:18px">
+        <div class="stat-row">
+          <div class="stat"><b id="statRequests">0</b>Total requests</div>
+          <div class="stat"><b id="statFill">0</b>Still to fill</div>
+          <div class="stat"><b id="statPicked">0</b>Picked up</div>
+          <div class="stat"><b id="statDelivered">0</b>Delivered</div>
+        </div>
+        <p style="font-size:20px;font-weight:800;margin:6px 0 12px">Still to fill: <span id="bigFill" style="color:var(--orange)">0</span> request(s) waiting</p>
+        <h3 style="font-size:22px;margin:14px 0 8px">Requests &amp; Orders — Newest First</h3>
+        <div id="ownerOrders"></div>
+        <h3 style="font-size:22px;margin:20px 0 8px">Driver Roster — Checked In</h3>
+        <div id="ownerDrivers"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p style="font-size:20px;font-weight:800;margin:0 0 6px">Second Chance Medical Delivery</p>
+    <p style="margin:0 0 6px">Founded and owned by Brian J Woods — Second Chance, Lafayette / West Lafayette, Indiana. Call or text <a href="tel:7658398707">765-839-8707</a>.</p>
+    <p style="margin:0">I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://second-chance-backend-production.up.railway.app";
+  var STORE = "medical";
+  var ownerCodeValue = ""; /* owner code lives in page memory only — never saved on the device */
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function money(n){ return "$" + Number(n || 0).toFixed(2); }
+  function toast(msg){
+    var t = $("toast"); if(!t) return;
+    t.textContent = msg; t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 3400);
+  }
+  function api(path, opts){
+    opts = opts || {};
+    var init = { method: opts.method || "GET", headers: { "Content-Type": "application/json" } };
+    if(opts.code) init.headers["X-Owner-Code"] = opts.code;
+    if(opts.body) init.body = JSON.stringify(opts.body);
+    return fetch(API + path, init).then(function(res){
+      return res.text().then(function(txt){
+        var data = null; try{ data = JSON.parse(txt); }catch(e){}
+        if(!res.ok){ var err = new Error("HTTP " + res.status); err.status = res.status; err.data = data; throw err; }
+        return data;
+      });
+    });
+  }
+  function itemsText(items){
+    if(Array.isArray(items)) return items.join(" · ");
+    return String(items == null ? "" : items);
+  }
+
+  /* ---------- Facility setup ---------- */
+  var facilityForm = $("facilityForm");
+  if(facilityForm) facilityForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = $("facilityError"), ok = $("facilityConfirm");
+    err.textContent = ""; ok.innerHTML = "";
+    var facility = $("fFacility").value.trim(), contact = $("fContact").value.trim(),
+        phone = $("fPhone").value.trim(), type = $("fType").value,
+        often = $("fOften").value, needs = $("fNeeds").value.trim();
+    if(!facility || !contact || !phone || !type || !often || !needs){
+      err.textContent = "Please fill in every starred field so Brian has the full picture.";
+      return;
+    }
+    var payload = {
+      store: STORE, customer: facility, phone: phone,
+      items: "FACILITY SETUP REQUEST — " + type,
+      total: 0, address: "",
+      notes: "Contact person: " + contact + " | Phone: " + phone + " | Facility type: " + type +
+             " | How often: " + often + " | What they need delivered: " + needs
+    };
+    api("/api/orders", { method: "POST", body: payload }).then(function(){
+      ok.innerHTML = "✓ <strong>Request sent to Brian's live board.</strong> Brian will call " + esc(contact) + " at " + esc(phone) + " to set up your runs.";
+      toast("Facility request sent ✓");
+      var wrap = $("facilitySentWrap"), list = $("facilitySentList");
+      wrap.style.display = "block";
+      var card = document.createElement("div");
+      card.className = "msg-card";
+      card.innerHTML = "<h4>" + esc(facility) + "</h4><div class='msg-status'>Sent to the live board</div>" +
+        "<div>" + esc(type) + " · " + esc(often) + " · Contact: " + esc(contact) + " · " + esc(phone) + "</div>";
+      list.insertBefore(card, list.firstChild);
+      facilityForm.reset();
+    }).catch(function(){
+      err.textContent = "The live board did not answer just now. Your request was NOT sent — please try again in a minute, or call/text Brian at 765-839-8707.";
+    });
+  });
+
+  /* ---------- Patient order ---------- */
+  function calcTotals(){
+    var sub = parseFloat($("pSubtotal").value) || 0;
+    var svc = sub * 0.10, fee = 4.99, domain = 0;
+    $("tSub").textContent = money(sub);
+    $("tFee").textContent = money(fee);
+    $("tSvc").textContent = money(svc);
+    $("tDomain").textContent = money(domain);
+    $("tTotal").textContent = money(sub + fee + svc + domain);
+    return { sub: sub, svc: svc, fee: fee, domain: domain, total: sub + fee + svc + domain };
+  }
+  var subInput = $("pSubtotal");
+  if(subInput) subInput.addEventListener("input", calcTotals);
+  var orderForm = $("orderForm");
+  if(orderForm) orderForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = $("orderError"), ok = $("orderConfirm");
+    err.textContent = ""; ok.innerHTML = "";
+    var name = $("pName").value.trim(), phone = $("pPhone").value.trim(),
+        supplies = $("pSupplies").value.trim(), pickup = $("pPickup").value.trim(),
+        address = $("pAddress").value.trim(), when = $("pWhen").value.trim();
+    var t = calcTotals();
+    if(!name || !phone || !supplies || !pickup || !address || !when){
+      err.textContent = "Please fill in every starred field so Brian can confirm your run.";
+      return;
+    }
+    if(!(t.sub >= 25)){
+      err.textContent = "The minimum order is $25 for pharmacy / supply orders. Your subtotal is " + money(t.sub) + " — add the supplies you need, or call Brian at 765-839-8707.";
+      return;
+    }
+    var payload = {
+      store: STORE, customer: name, phone: phone,
+      items: "MEDICAL SUPPLIES: " + supplies + " | PICKUP AT: " + pickup + " | WHEN: " + when,
+      total: Number(t.total.toFixed(2)), address: address,
+      notes: "Supplies subtotal " + money(t.sub) + " | Delivery " + money(t.fee) + " | Service 10% " + money(t.svc) +
+             " | Domain fee " + money(t.domain) + " (first orders) | Total due after confirmation " + money(t.total) +
+             " | Pay by Venmo @Brian-Woods-504 or Square after the run is confirmed."
+    };
+    api("/api/orders", { method: "POST", body: payload }).then(function(){
+      ok.innerHTML = "✓ <strong>Order sent to Brian's live board.</strong> Brian will call " + esc(phone) + " to confirm your run and your final price before anything is picked up.";
+      toast("Order sent ✓");
+      orderForm.reset(); calcTotals();
+    }).catch(function(){
+      err.textContent = "The live board did not answer just now. Your order was NOT sent — please try again in a minute, or call/text Brian at 765-839-8707.";
+    });
+  });
+  calcTotals();
+
+  /* ---------- Driver check-in ---------- */
+  var driverForm = $("driverForm");
+  if(driverForm) driverForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = $("driverError"), ok = $("driverConfirm");
+    err.textContent = ""; ok.innerHTML = "";
+    var name = $("dName").value.trim(), phone = $("dPhone").value.trim(),
+        vehicle = $("dVehicle").value, area = $("dArea").value.trim(), hours = $("dHours").value.trim();
+    if(!name || !phone || !vehicle || !area || !hours){
+      err.textContent = "Please fill in every starred field — Brian needs all of it before a first run.";
+      return;
+    }
+    api("/api/drivers/checkin", { method: "POST", body: {
+      store: STORE, name: name, driverName: name, phone: phone,
+      vehicle: vehicle, area: area, hours: hours, status: "checked"
+    }}).then(function(){
+      ok.innerHTML = "✓ <strong>You're on the roster, " + esc(name.split(" ")[0]) + ".</strong> Brian sees your check-in on the live driver board. Remember: facility business comes first — Brian calls cleared roster drivers when routes start, and his sign-off plus two references come before any first run.";
+      toast("Checked in on the live board ✓");
+      driverForm.reset();
+    }).catch(function(){
+      err.textContent = "The live board did not answer just now. Your check-in was NOT sent — please try again in a minute, or text Brian at 765-839-8707.";
+    });
+  });
+
+  /* ---------- Owner mailbox (in-page, this visit) ---------- */
+  var LS_MSG = "scmed_messages_v1";
+  function loadMsgs(){ try{ return JSON.parse(localStorage.getItem(LS_MSG) || "[]"); }catch(e){ return []; } }
+  function saveMsgs(m){ try{ localStorage.setItem(LS_MSG, JSON.stringify(m)); }catch(e){} }
+  function renderMsgs(){
+    var msgs = loadMsgs(), list = $("msgList"), cnt = $("msgBoardCount");
+    if(cnt) cnt.textContent = "(" + msgs.length + (msgs.length === 1 ? " message" : " messages") + ")";
+    if(!list) return;
+    if(!msgs.length){ list.innerHTML = "<p class='small'>No messages yet this visit.</p>"; return; }
+    list.innerHTML = msgs.map(function(m){
+      return "<div class='msg-card'><h4>" + esc(m.name || "No name") + "</h4>" +
+        "<div class='msg-status'>" + esc(m.at) + (m.phone ? " · " + esc(m.phone) : "") + "</div>" +
+        "<div style='margin-top:6px'>" + esc(m.msg) + "</div></div>";
+    }).join("");
+  }
+  var msgForm = $("msgForm");
+  if(msgForm) msgForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var msg = $("mMsg").value.trim();
+    if(!msg){ toast("Type a message first"); return; }
+    var msgs = loadMsgs();
+    msgs.unshift({ name: $("mName").value.trim(), phone: $("mPhone").value.trim(), msg: msg,
+      at: new Date().toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) });
+    saveMsgs(msgs); renderMsgs(); msgForm.reset();
+    toast("Message left for Brian ✓");
+  });
+  renderMsgs();
+
+  /* ---------- Owner board ---------- */
+  var boardOrders = [];
+  function statusLabel(s){
+    if(s === "new") return "New — still to fill";
+    if(s === "picked_up") return "Picked up — out on the run";
+    if(s === "delivered") return "Delivered";
+    if(s === "cancel") return "Cancelled";
+    return String(s || "new");
+  }
+  function renderBoard(drivers){
+    var fill = boardOrders.filter(function(o){ return (o.status || "new") === "new"; }).length;
+    var picked = boardOrders.filter(function(o){ return o.status === "picked_up"; }).length;
+    var delivered = boardOrders.filter(function(o){ return o.status === "delivered"; }).length;
+    $("statRequests").textContent = boardOrders.length;
+    $("statFill").textContent = fill;
+    $("statPicked").textContent = picked;
+    $("statDelivered").textContent = delivered;
+    $("bigFill").textContent = fill;
+    var box = $("ownerOrders");
+    if(!boardOrders.length){
+      box.innerHTML = "<p class='small'>No requests or orders yet. Facility setups and patient orders will land here the moment they are sent.</p>";
+    } else {
+      box.innerHTML = boardOrders.map(function(o, i){
+        var st = o.status || "new";
+        var btns = "";
+        if(st === "new") btns += "<button type='button' class='stepbtn' data-act='pickup' data-i='" + i + "'>Mark Picked Up</button>";
+        if(st === "picked_up") btns += "<button type='button' class='stepbtn' data-act='delivered' data-i='" + i + "'>Mark Delivered</button>";
+        if(st === "new" || st === "picked_up"){
+          btns += "<button type='button' class='stepbtn' data-act='payconfirm' data-i='" + i + "'>Log: Payment Confirmed</button>";
+          btns += "<button type='button' class='stepbtn' data-act='cancel' data-i='" + i + "'>Cancel</button>";
+        }
+        return "<div class='board-card'><h4>" + esc(o.customer || "No name") + "</h4>" +
+          "<div class='msg-status'>" + esc(statusLabel(st)) + (o.created ? " · " + esc(new Date(o.created).toLocaleString()) : "") + "</div>" +
+          (o.phone ? "<div style='margin-top:6px'><strong>Phone:</strong> " + esc(o.phone) + "</div>" : "") +
+          "<div style='margin-top:4px'><strong>Request:</strong> " + esc(itemsText(o.items)) + "</div>" +
+          (o.address ? "<div style='margin-top:4px'><strong>Deliver to:</strong> " + esc(o.address) + "</div>" : "") +
+          (o.total ? "<div style='margin-top:4px'><strong>Total:</strong> " + money(o.total) + "</div>" : "") +
+          (o.notes ? "<div class='msg-reply'>" + esc(o.notes) + "</div>" : "") +
+          (btns ? "<div class='steps-row'>" + btns + "</div>" : "") +
+          "</div>";
+      }).join("");
+    }
+    var dbox = $("ownerDrivers");
+    if(!drivers || !drivers.length){
+      dbox.innerHTML = "<p class='small'>No drivers checked in yet.</p>";
+    } else {
+      dbox.innerHTML = drivers.map(function(d){
+        return "<div class='board-card'><h4>" + esc(d.name || "Driver") + "</h4>" +
+          "<div class='msg-status'>" + esc(d.status || "") + (d.checkedIn ? " · checked in " + esc(new Date(d.checkedIn).toLocaleString()) : "") + "</div>" +
+          "<div style='margin-top:6px'>" + esc(d.vehicle || "") + (d.area ? " · " + esc(d.area) : "") + (d.hours ? " · " + esc(d.hours) : "") + "</div></div>";
+      }).join("");
+    }
+  }
+  function loadBoard(){
+    var code = $("ownerCode").value.trim();
+    var err = $("ownerError");
+    err.textContent = "";
+    if(!code){ err.textContent = "Enter your owner code first."; return; }
+    ownerCodeValue = code;
+    api("/api/orders?store=" + STORE, { code: ownerCodeValue }).then(function(data){
+      boardOrders = (data && data.orders) || [];
+      boardOrders.sort(function(a, b){ return String(b.created || "").localeCompare(String(a.created || "")); });
+      return api("/api/drivers").then(function(dd){ return (dd && dd.drivers) || []; }, function(){ return []; });
+    }).then(function(drivers){
+      $("ownerBoardWrap").style.display = "block";
+      renderBoard(drivers);
+      toast("Live board loaded ✓");
+    }).catch(function(e){
+      if(e && e.status === 401) err.textContent = "That code did not open the board. Check the code and try again.";
+      else err.textContent = "The live board did not answer just now. Try again in a minute.";
+    });
+  }
+  var loadBtn = $("ownerLoad");
+  if(loadBtn) loadBtn.addEventListener("click", loadBoard);
+  var ordersBox = $("ownerOrders");
+  if(ordersBox) ordersBox.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if(!btn) return;
+    var o = boardOrders[Number(btn.getAttribute("data-i"))];
+    if(!o || !o.id) return;
+    var act = btn.getAttribute("data-act");
+    btn.disabled = true;
+    var done = function(){ loadBoard(); };
+    if(act === "payconfirm"){
+      api("/api/orders/" + encodeURIComponent(o.id) + "/step", { method: "POST", code: ownerCodeValue, body: { step: "payment_confirmed", note: "Logged from the Medical Delivery owner board" } })
+        .then(function(){ toast("Payment confirmed logged ✓"); btn.disabled = false; }, function(){ toast("Could not log that step"); btn.disabled = false; });
+      return;
+    }
+    api("/api/orders/" + encodeURIComponent(o.id) + "/" + act, { method: "POST", body: {} }).then(done, function(){
+      toast("That update did not go through"); btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
