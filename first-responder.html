@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Second Chance Unified First Responder — preview tool for callers, police, fire, and EMS in Lafayette and West Lafayette, Indiana. Not government approved. Not a replacement for 911. Founded and owned by Brian J Woods.">
+<meta name="theme-color" content="#0A1F3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Unified First Responder">
+<meta name="application-name" content="Second Chance Unified First Responder">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Chance Unified First Responder">
+<meta property="og:title" content="Second Chance Unified First Responder">
+<meta property="og:description" content="One shared picture for the caller, the officer, the firefighter, and the medic. Preview only — not government approved, not a replacement for 911. Founded and owned by Brian J Woods.">
+<title>Second Chance Unified First Responder</title>
+<style>
+:root{
+  --bg:#F4F7F9; --surface:#FFFFFF; --surface2:#EEF2F6; --ink:#14243E; --muted:#5B6B82; --line:#E2E8F0;
+  --green:#0A1F3D; --green2:#14365E; --navy:#0A1F3D; --navy2:#102A4F; --orange:#E86A1C; --gold:#FFB81C; --red:#B42318;
+  --radius:20px; --shadow:0 6px 20px rgba(16,42,79,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1526; --surface:#14243E; --surface2:#1B2F4F; --ink:#F2F5F9; --muted:#A8B6C8; --line:#263A5A; --shadow:0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+h1,h2,h3,.btn,.badge,.pay,.stat-num{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--orange);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.alert-bar{background:var(--red);color:#fff;text-align:center;padding:12px 16px;font-weight:800;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+.alert-bar a{color:#fff;text-decoration:underline}
+header.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-bottom:6px solid var(--orange)}
+header.hero h1{font-size:42px;line-height:1.05;margin:0 0 8px}
+header.hero h1 span{color:var(--gold)}
+header.hero p{margin:6px 0;max-width:720px}
+.eyebrow{margin:0 0 6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.btn-green{background:var(--navy);color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-gold{background:var(--gold);color:#14231C}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+@media (prefers-color-scheme: dark){.btn-outline{border-color:#fff;color:#fff}}
+.btn-big{display:block;width:100%;font-size:21px;padding:18px 26px;margin-top:16px}
+.btn[disabled]{opacity:.55;cursor:wait}
+section{padding:26px 0 6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+label{display:block;font-weight:700;margin:14px 0 6px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+.small{font-size:14px;color:var(--muted)}
+.price-card{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface)}
+.price-card b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;color:var(--navy);white-space:nowrap}
+@media (prefers-color-scheme: dark){.price-card b{color:var(--gold)}}
+.jobs{display:grid;gap:14px;margin:14px 0 8px}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pay{font-size:30px;color:var(--navy);text-align:right;line-height:1}
+@media (prefers-color-scheme: dark){.pay{color:var(--gold)}}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.live{background:var(--gold);color:#14231C;border-color:var(--gold)}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:760px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat-num{font-size:30px;font-weight:900;line-height:1;color:var(--navy)}
+@media (prefers-color-scheme: dark){.stat-num{color:#fff}}
+.big-count{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:64px;font-weight:900;line-height:1;color:var(--orange)}
+.step-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.step-btns .btn{padding:10px 16px;font-size:15px}
+.step-btns .btn.current{background:var(--gold);color:#14231C}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), 0px));background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:99;text-align:center;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.toast.show{display:block}
+.steps3{display:grid;gap:14px}
+@media(min-width:760px){.steps3{grid-template-columns:1fr 1fr 1fr}}
+.step3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.step3 .n{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;font-weight:900;color:var(--orange)}
+footer{background:var(--navy);color:#fff;padding:28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), 0px));margin-top:26px}
+footer a{color:var(--gold)}
+.est-line{margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-weight:700;background:var(--surface2)}
+.req-list{margin:10px 0 0;padding-left:20px}
+.req-list li{margin:6px 0}
+.msg-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.driver-board-shell{width:100vw;margin-left:calc(50% - 50vw);background:var(--navy);padding:30px 16px 34px;margin-top:26px;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange);color:#fff}
+.honest-box{border:2px solid var(--red);background:var(--surface);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.honest-box b{color:var(--red)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface2);font-weight:700;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--ink)}
+.chipbtn[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.chipbtn.danger[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);font-size:1.4rem;font-weight:800;cursor:pointer;color:var(--ink)}
+.stepper output{font-size:1.5rem;font-weight:800;min-width:2ch;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.assess-box{border-radius:16px;padding:20px;border:2px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.assess-box.critical{border-color:var(--red)}
+.assess-box.urgent{border-color:var(--orange)}
+.assess-box.stable{border-color:#17663E}
+.priority{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.1;margin:0}
+.sendbadges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sendbadge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-weight:800;font-size:.9rem;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sendbadge.police{background:#1456A0}.sendbadge.fire{background:#B4232A}.sendbadge.ems{background:#17663E}
+ul.waitlist{list-style:none;margin:10px 0;padding:0}
+ul.waitlist li{padding:10px 12px 10px 42px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-weight:600}
+ul.waitlist li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.scriptbox{background:var(--surface2);border:2px dashed var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-weight:600}
+.unitrow{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);margin-bottom:10px;flex-wrap:wrap}
+.unitrow .dot{width:44px;height:44px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
+.unitrow .grow{flex:1;min-width:0}
+.unitrow b{display:block}
+.unitrow span{color:var(--muted);font-size:.92rem}
+.statusbtn{min-height:44px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;white-space:nowrap;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+.statusbtn.s-available{color:#17663E;border-color:#17663E}
+.statusbtn.s-enroute{color:#9A6206;border-color:#9A6206}
+.statusbtn.s-onscene{color:var(--red);border-color:var(--red)}
+.loglist{list-style:none;margin:0;padding:0}
+.loglist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.loglist time{font-weight:800;color:var(--orange);margin-right:8px}
+.ctl{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--surface2);margin-bottom:10px;min-height:56px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:16px}
+.ctl .box{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;color:#fff;margin-top:2px}
+.ctl[aria-pressed="true"]{border-color:#17663E}
+.ctl[aria-pressed="true"] .box{background:#17663E;border-color:#17663E}
+.ctl b{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctl span{color:var(--muted);font-size:.92rem}
+.meterbar{height:20px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.meterbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B4232A,#E8A13A,#1D8A4E);transition:width .5s}
+.score-num{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:3.2rem;font-weight:900;line-height:1;color:var(--navy)}
+@media (prefers-color-scheme: dark){.score-num{color:#fff}}
+.roadmap{list-style:none;margin:0;padding:0;position:relative}
+.roadmap li{padding:0 0 22px 52px;position:relative}
+.roadmap li::before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.roadmap li::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.roadmap li:last-child::after{display:none}
+.roadmap b{font-size:1.08rem}
+.roadmap p{margin:2px 0;color:var(--muted)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--surface2);color:var(--orange);border:1px solid var(--line);margin-left:8px;vertical-align:2px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tag.done{color:#17663E}
+</style>
+</head>
+<body>
+
+<div class="alert-bar">⚠️ PREVIEW — This tool is <u>not government approved</u>, is <u>not connected to any dispatch system</u>, and is <u>not a replacement for 911</u>. In a real emergency, call <a href="tel:911">911</a> first.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Second Chance · Unified Response + Cyber Shield</p>
+    <h1>Second Chance <span>Unified First Responder</span></h1>
+    <p style="font-size:19px">One shared picture for the caller, the officer, the firefighter, and the medic — a scene helper that assesses in seconds, a caller script so nothing gets forgotten, one board every crew can see, and a cybersecurity shield for the systems behind it.</p>
+    <p>Founded and owned by <strong>Brian J Woods</strong> · Call or text <a href="tel:+17658398707" style="color:var(--gold)">765-839-8707</a> · Lafayette / West Lafayette, Indiana</p>
+    <a class="btn btn-red btn-big" href="tel:911">📞 Emergency? Call 911 now</a>
+    <a class="btn btn-orange btn-big" href="#report">Start a scene report</a>
+    <p class="small" style="color:#C9D6E8">Responders: <a href="#respond" style="color:var(--gold)">check in and open the responder side ↓</a> · Departments: <a href="#donate" style="color:var(--gold)">donation letters ↓</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="honestTitle">
+    <div class="honest-box">
+      <h2 id="honestTitle" style="font-size:24px;margin:0 0 6px">Read this first — what this page is, and is not</h2>
+      <p style="margin:0">This is a <b>preview and demonstration</b> of the Second Chance Unified First Responder idea. It is <b>NOT government approved</b>, it is <b>NOT connected to any 911 or dispatch system</b>, and nothing you type here reaches any police, fire, or EMS agency. <b>It is NOT a replacement for 911 — in an emergency, call 911.</b> Scene reports sent from this page go to Brian Woods' Second Chance board only, so he can see the tool working. The road to real agency use — a department pilot, dispatch integration, security audit, and government review — is laid out honestly at the bottom of this page.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="howTitle">
+    <h2 id="howTitle" style="font-size:30px;margin-bottom:6px">How It Works — <span style="color:var(--orange)">Two Sides, One Picture</span></h2>
+    <div class="steps3">
+      <div class="step3"><div class="n">1</div><h3 style="margin:6px 0">The caller starts it</h3><p style="margin:0">The person who found the emergency starts a scene report and builds the exact words to say to 911 dispatch — location first, nothing forgotten.</p></div>
+      <div class="step3"><div class="n">2</div><h3 style="margin:6px 0">The helper assesses</h3><p style="margin:0">The on-scene helper ranks the priority, says who to send — police, fire, EMS — and gives the first-60-seconds steps while crews are on the way.</p></div>
+      <div class="step3"><div class="n">3</div><h3 style="margin:6px 0">Responders work one board</h3><p style="margin:0">Reports land on one shared board. Responders check in, get assigned, and work each report down the steps until the scene is cleared.</p></div>
+    </div>
+    <div class="jobs">
+      <div class="price-card"><span>One shared picture</span><b>Police · Fire · EMS</b></div>
+      <div class="price-card"><span>Seconds to assess</span><b>First 60 seconds</b></div>
+      <div class="price-card"><span>Caller guided</span><b>Plain steps</b></div>
+      <div class="price-card"><span>Secure by design</span><b>Cyber Shield</b></div>
+    </div>
+  </section>
+
+  <!-- CALLER SIDE: SCENE REPORT -->
+  <section id="report" aria-labelledby="reportTitle">
+    <h2 id="reportTitle" style="font-size:32px;margin-bottom:6px">Start a Scene Report — <span style="color:var(--orange)">Caller Side</span></h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">You found the emergency. Fill this in and your report lands on the Second Chance responder board — the same board responders check in on below. <strong>Remember: this preview does not reach any agency. If anyone is in danger right now, call <a href="tel:911">911</a> first, then come back to this.</strong></p>
+    <div class="panel" id="reportFormPanel">
+      <form id="reportForm" autocomplete="on" novalidate>
+        <label for="rName">Your name *</label>
+        <input id="rName" placeholder="Your full name" autocomplete="name">
+        <label for="rPhone">Your phone * — so responders can reach you</label>
+        <input id="rPhone" placeholder="(555) 555-0100" autocomplete="tel">
+        <label for="rLocation">Where is it? * (address / landmark)</label>
+        <input id="rLocation" placeholder="e.g. 4th &amp; Main, in front of the library">
+        <label for="rType">What is happening? *</label>
+        <select id="rType">
+          <option value="">Choose one…</option>
+          <option>Chest pain / medical</option>
+          <option>Car crash</option>
+          <option>House / building fire</option>
+          <option>Fall / injury</option>
+          <option>Overdose / unresponsive</option>
+          <option>Threat / weapon</option>
+          <option>Flood / storm</option>
+          <option>Unknown / welfare check</option>
+          <option>Other / not sure</option>
+        </select>
+        <label for="rPeople">How many people are affected?</label>
+        <input id="rPeople" type="number" min="1" max="200" step="1" placeholder="1">
+        <label for="rSigns">Danger signs you can see (optional)</label>
+        <input id="rSigns" placeholder="e.g. Heavy bleeding, fire spreading, person with weapon — or “none I can see”">
+        <label for="rNotes">Anything else? (access, floor, gate codes, chemicals…)</label>
+        <textarea id="rNotes" placeholder="e.g. Second floor, locked gate, strong gas smell"></textarea>
+        <button type="submit" class="btn btn-orange btn-big">Send my scene report</button>
+        <p class="small">No account, no password. Your phone number goes to Brian and the responders on this board only — it is never posted publicly. <strong>This report does not call 911 for you.</strong></p>
+      </form>
+      <div id="reportConfirm"></div>
+    </div>
+  </section>
+
+  <!-- CALLER SIDE: 911 SCRIPT -->
+  <section id="script" aria-labelledby="scriptTitle">
+    <h2 id="scriptTitle" style="font-size:32px;margin-bottom:6px">Your 911 Caller Script</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Fill this in and it builds the exact words to say to dispatch — calm, complete, nothing forgotten. Then stay on the line.</p>
+    <a class="btn btn-red" href="tel:911" style="font-size:1.15rem;padding:16px 28px">📞 Call 911 now</a>
+    <div class="grid" style="margin-top:18px">
+      <div class="panel">
+        <label for="cWhere" style="margin-top:0">Where are you? (address / landmark)</label>
+        <input id="cWhere" placeholder="e.g. 4th &amp; Main, in front of the library">
+        <label for="cWhat">What happened?</label>
+        <select id="cWhat">
+          <option>Someone is hurt or sick</option>
+          <option>Car crash</option>
+          <option>Fire or smoke</option>
+          <option>Crime happening now</option>
+          <option>Someone threatening harm</option>
+          <option>Flood / storm damage</option>
+          <option>I'm not sure — something is wrong</option>
+        </select>
+        <label for="cInjuries">Is anyone hurt? How many?</label>
+        <input id="cInjuries" placeholder="e.g. 1 person, awake, bleeding from leg">
+        <label for="cHazards">Any danger still there?</label>
+        <input id="cHazards" placeholder="e.g. Fire spreading, fuel leaking, person with weapon — or “none I can see”">
+        <label for="cName">Your name &amp; callback number</label>
+        <input id="cName" placeholder="e.g. Jordan, 555-010-2233">
+        <button type="button" class="btn btn-green" style="width:100%;margin-top:14px" onclick="buildScript()">Build my dispatch script</button>
+      </div>
+      <div>
+        <div class="scriptbox" id="scriptOut">Your script will appear here. Read it to the dispatcher exactly as written — location first, because help can't come to a place it can't find.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-outline" onclick="copyScript()">Copy script</button></div>
+        <h3 style="margin:22px 0 8px">While you wait</h3>
+        <ul class="waitlist">
+          <li data-n="1">Stay on the phone with dispatch until they tell you to hang up.</li>
+          <li data-n="2">If it's safe, send someone to the street to wave crews in.</li>
+          <li data-n="3">Don't move a badly hurt person unless fire, water, or traffic forces it.</li>
+          <li data-n="4">If the scene turns dangerous, leave and call back from safety. You can't help if you become a patient.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI ON-SCENE HELPER -->
+  <section id="helper" aria-labelledby="helperTitle">
+    <h2 id="helperTitle" style="font-size:32px;margin-bottom:6px">AI On-Scene Helper</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Tell it what you see. It assesses the situation, ranks the priority, says who to send, and gives the first steps — so nobody wastes the first minute. Guidance only: dispatch and agency protocol always win. This preview runs its assessment right on this page — the finished version would connect to dispatch and agency protocols.</p>
+    <div class="grid">
+      <div class="panel">
+        <label style="margin-top:0">What is happening?</label>
+        <div class="chiprow" id="sceneChips"></div>
+        <label>People affected</label>
+        <div class="stepper">
+          <button type="button" id="pplMinus" aria-label="Fewer people">−</button>
+          <output id="pplOut">1</output>
+          <button type="button" id="pplPlus" aria-label="More people">+</button>
+        </div>
+        <label>Danger signs you can see (tap all that apply)</label>
+        <div class="chiprow" id="signChips"></div>
+        <label for="sceneNotes">Anything else? (location, access, weapons, chemicals…)</label>
+        <textarea id="sceneNotes" placeholder="e.g. Second floor, locked gate, strong gas smell"></textarea>
+        <button type="button" class="btn btn-red btn-big" onclick="runAssessment()">⚡ Assess the situation</button>
+      </div>
+      <div>
+        <div class="assess-box" id="assessResult">
+          <p class="priority">Ready when you are</p>
+          <p class="small" style="margin:8px 0 0">Pick the scene, tap the danger signs, then hit <b>Assess</b>. The priority, who to send, and the first-60-seconds steps will appear here.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" class="btn btn-green" id="speakBtn" disabled onclick="speakAssessment()">🔊 Read it aloud</button>
+          <button type="button" class="btn btn-outline" id="copyAssessBtn" disabled onclick="copyAssessment()">Copy assessment</button>
+          <button type="button" class="btn btn-orange" id="sendAssessBtn" disabled onclick="sendAssessmentAsReport()">Send this as a scene report</button>
+        </div>
+        <p class="small">Hands busy? Use “Read it aloud” and keep your eyes on the scene. “Send this as a scene report” fills in the caller form above with this assessment — you add your name, phone, and location, and it lands on the responder board.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONDER SIDE: CHECK-IN -->
+  <div class="driver-board-shell" id="respond">
+    <div class="wrap" style="padding:0">
+      <h2 style="font-size:32px;margin:0 0 6px;color:#fff">Responder Side — <span style="color:var(--gold)">Check In</span></h2>
+      <p style="font-weight:600;max-width:760px;margin:0 0 14px">Police, fire, and EMS on one roster. Check in here and scene reports on the board below can be assigned to you. This is a Second Chance business — every responder is reviewed and signed off by Brian before their first scene.</p>
+      <h3 style="color:#fff;margin-bottom:4px">Responder rules — plain and firm</h3>
+      <ul class="req-list" style="max-width:760px">
+        <li>Brian's personal sign-off before your first scene — every responder, no exceptions.</li>
+        <li>This preview is a training and demonstration tool. It never replaces your agency's radio, dispatch, or protocols.</li>
+        <li>Two references Brian can call.</li>
+        <li>No sex offenders on scenes involving the public. Other records are reviewed individually — this is a Second Chance business, and Brian decides case by case.</li>
+      </ul>
+
+      <div class="panel" style="margin-top:18px" id="checkinPanel">
+        <h3 style="margin-top:0">Responder Check In — <span style="color:var(--orange)">On Duty</span></h3>
+        <form id="quickCheckinForm" autocomplete="on" novalidate>
+          <label for="cInName">Your name *</label>
+          <input id="cInName" placeholder="Your full name" autocomplete="name">
+          <label for="cInVehicle">Your unit / vehicle *</label>
+          <input id="cInVehicle" placeholder="Example: Police unit P-12, Engine E-7, Ambulance M-3">
+          <label for="cInArea">Area you are covering *</label>
+          <input id="cInArea" placeholder="Example: Lafayette / West Lafayette">
+          <label for="cInHours">Hours you are on *</label>
+          <input id="cInHours" placeholder="Example: Now till 10 PM">
+          <button type="button" class="btn btn-orange btn-big" onclick="clockInFromForm()">Check in — I'm on duty</button>
+          <button type="button" class="btn btn-outline" style="width:100%;margin-top:10px" onclick="clockOutFromForm()">Clock out</button>
+        </form>
+      </div>
+
+      <h3 style="color:#fff;margin:22px 0 4px">Responder Roster — <span style="color:var(--gold)">Who's On Duty</span></h3>
+      <div id="driverBoard"><p style="color:#C9D6E8">No responders checked in yet. Be the first — check in above.</p></div>
+    </div>
+  </div>
+
+  <!-- RESPONDER BOARD: PREVIEW DEMO -->
+  <section id="demo" aria-labelledby="demoTitle">
+    <h2 id="demoTitle" style="font-size:32px;margin-bottom:6px">Unified Responder Board — <span style="color:var(--orange)">Preview Demo</span></h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">This is how the finished board would feel: police, fire, and ambulance on one board, every crew seeing the same picture instead of three separate radio channels. Tap a unit's status to move it. <strong>These are preview sample units — not real crews, and this demo board is not connected to anything.</strong> Real scene reports from this page land on Brian's manager board at the bottom.</p>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num" id="cntAvail">0</div><div class="small">Available</div></div>
+      <div class="stat-card"><div class="stat-num" id="cntEnroute">0</div><div class="small">En route</div></div>
+      <div class="stat-card"><div class="stat-num" id="cntOnscene">0</div><div class="small">On scene</div></div>
+      <div class="stat-card"><div class="stat-num" id="cntTotal">0</div><div class="small">Units total</div></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Units</h3>
+        <div id="unitList"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Incident log — shared by all three services</h3>
+        <label for="logInput" style="margin-top:0">Add an update every crew should see</label>
+        <input id="logInput" placeholder="e.g. M-3 needs police escort, crowd gathering">
+        <div style="margin-top:12px"><button type="button" class="btn btn-green" onclick="postLog()">Post to shared log</button></div>
+        <ul class="loglist" id="logList" style="margin-top:14px"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CYBER SHIELD -->
+  <section id="cyber" aria-labelledby="cyberTitle">
+    <h2 id="cyberTitle" style="font-size:32px;margin-bottom:6px">Government Cyber Shield</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">A responder app is only as strong as the systems behind it. This is the cybersecurity side: a plain-English checkup for a city, county, or agency office. Tap what your office already has in place — get a score and your next moves. Preview self-check, not a certification or audit.</p>
+    <div class="grid">
+      <div>
+        <div id="controlList"></div>
+      </div>
+      <div>
+        <div class="panel">
+          <p class="small" style="margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.08em">Shield score</p>
+          <p class="score-num"><span id="scoreNum">0</span><span style="font-size:1.4rem;color:var(--muted)"> / 100</span></p>
+          <div class="meterbar"><i id="scoreBar"></i></div>
+          <p id="scoreVerdict" style="font-weight:800;margin:14px 0 4px">Tap the protections your office has.</p>
+          <p class="small" id="scoreNext" style="margin:0">Your top next steps will appear here, most important first.</p>
+          <div style="margin-top:12px"><button type="button" class="btn btn-green" onclick="copyCyber()">Copy my action plan</button></div>
+        </div>
+        <h3 style="margin:24px 0 8px">If an attack hits — first hour</h3>
+        <ul class="waitlist">
+          <li data-n="1">Disconnect affected computers from the network. Don't turn them off — evidence lives in memory.</li>
+          <li data-n="2">Call your IT lead and leadership. Say what you saw and when. No blame, just facts.</li>
+          <li data-n="3">Do not pay ransom and do not delete anything. Preserve logs and screenshots.</li>
+          <li data-n="4">Report it: agency leadership, your state fusion center, and CISA (report@cisa.gov).</li>
+          <li data-n="5">Switch to backup procedures — paper, radio, phone trees — so the public never feels the outage.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATIONS -->
+  <section id="donate" aria-labelledby="donateTitle">
+    <h2 id="donateTitle" style="font-size:32px;margin-bottom:6px">Donations for Departments</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Ambulance, police, and fire departments run on tight budgets. This section does two things: helps a department <strong>request</strong> donations with a ready-to-send letter, and helps a supporter <strong>pledge</strong> — always paid through the department's own official channel. <strong>No money is collected on this page.</strong></p>
+    <div class="grid">
+      <div class="panel">
+        <h3 style="margin-top:0">🏛️ Department: request donations</h3>
+        <label for="dType" style="margin-top:0">Department type</label>
+        <select id="dType">
+          <option>Ambulance / EMS</option>
+          <option>Police Department</option>
+          <option>Fire Department</option>
+        </select>
+        <label for="dName">Department name &amp; town</label>
+        <input id="dName" placeholder="e.g. Lafayette Fire Department">
+        <label for="dNeed">What is the need?</label>
+        <select id="dNeed">
+          <option>Life-saving equipment (AEDs, monitors, gear)</option>
+          <option>Training for responders</option>
+          <option>Vehicle repair / replacement fund</option>
+          <option>Community safety program</option>
+          <option>Responder wellness &amp; support</option>
+        </select>
+        <label for="dAmount">Goal amount ($)</label>
+        <input id="dAmount" type="number" min="1" inputmode="numeric" placeholder="e.g. 5000">
+        <label for="dStory">One or two sentences: why it matters</label>
+        <textarea id="dStory" placeholder="e.g. Our two AEDs are past service life. New ones put a heartbeat back within reach on every call."></textarea>
+        <button type="button" class="btn btn-orange btn-big" onclick="writeLetter()">Write my request letter</button>
+      </div>
+      <div>
+        <div class="scriptbox" id="letterOut">The department's donation request letter will appear here — ready to copy, print, or post.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" class="btn btn-outline" onclick="copyLetter()">Copy letter</button>
+          <button type="button" class="btn btn-outline" onclick="downloadLetter()">Download letter</button>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3 style="margin-top:0">❤️ Supporter: make a pledge</h3>
+          <label style="margin-top:0">Give to</label>
+          <div class="chiprow" id="pledgeDept"></div>
+          <label>Amount</label>
+          <div class="chiprow" id="pledgeAmt"></div>
+          <label for="pledgeName">Your name (optional)</label>
+          <input id="pledgeName" placeholder="e.g. The Woods family">
+          <button type="button" class="btn btn-green" style="width:100%;margin-top:14px" onclick="makePledge()">Create my pledge</button>
+          <div class="scriptbox" id="pledgeOut" style="margin-top:14px;display:none"></div>
+          <p class="small">A pledge here is a promise you keep through the department's official donation channel — verify it on the department's own website or at their station before sending money anywhere. Never donate through a link a stranger sent you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ROAD AHEAD -->
+  <section id="goal" aria-labelledby="goalTitle">
+    <h2 id="goalTitle" style="font-size:32px;margin-bottom:6px">The Goal End Result</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Where this is headed — stated plainly, with what has to happen before any real department could use it.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3 style="margin-top:0">The road there</h3>
+        <ol class="roadmap">
+          <li data-n="1"><b>Preview</b><span class="tag done">You are here</span>
+            <p>This page: scene assessment, caller guidance, a unified board, a cyber checkup, and donation requests. Shows the idea working.</p></li>
+          <li data-n="2"><b>One-department pilot</b><span class="tag">Next</span>
+            <p>One ambulance, police, or fire department tests it on training scenarios with their own protocols loaded in.</p></li>
+          <li data-n="3"><b>County unified</b>
+            <p>All three services in one county share one board, connected to real dispatch (CAD) with agency sign-off.</p></li>
+          <li data-n="4"><b>Government review &amp; security audit</b>
+            <p>Independent cybersecurity audit, privacy review for patient and criminal-justice data, accessibility check. Nothing goes live for government use without passing.</p></li>
+          <li data-n="5"><b>Statewide, then nationwide</b>
+            <p>Every caller guided, every crew on one picture, every agency system shielded. Seconds saved on every call — and seconds are lives.</p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:14px"><b>⏱️ What success looks like</b>
+          <p class="small" style="margin:6px 0 0">The caller is guided before crews arrive. The helper flags the danger signs a panicked caller would forget. Police, fire, and EMS roll already knowing what the others know.</p></div>
+        <div class="panel" style="margin-bottom:14px"><b>🛡️ What must be true first</b>
+          <p class="small" style="margin:6px 0 0">Agency approval, a real security audit, data-privacy compliance, and dispatch integration. Until then this stays a preview — it does not replace 911, dispatch, or any agency system.</p></div>
+        <div class="panel"><b>🤝 Who it's for</b>
+          <p class="small" style="margin:6px 0 0">The responder on scene, the caller who found the emergency, the department that needs equipment, and the government office that must keep its systems safe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER MAILBOX -->
+  <section id="messages" aria-labelledby="msgTitle">
+    <h2 id="msgTitle" style="font-size:32px;margin-bottom:6px">Questions / Messages — <span style="color:var(--orange)">For Brian</span></h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px"><strong>This is for questions and messages only — it does not report an emergency and it does not reach any agency.</strong> For an emergency, call <a href="tel:911">911</a>. Departments, responders, and neighbors with a question about this tool: leave a message for Brian here, then tap the <strong>COPY</strong> button and paste it into a text to 765-839-8707 (or email Brianwoods6867@outlook.com) so Brian actually receives it. Your phone number goes to Brian only — it is never shown publicly here.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Ask a Question / Leave a Message</h3>
+        <label for="mbName">Your name *</label>
+        <input id="mbName" placeholder="Your full name" autocomplete="name">
+        <label for="mbPhone">Your phone * — so Brian can reply (not shown on the board)</label>
+        <input id="mbPhone" placeholder="(555) 555-0100" autocomplete="tel">
+        <label for="mbTopic">Topic *</label>
+        <select id="mbTopic">
+          <option value="">Choose one…</option>
+          <option>Department interested in a pilot</option>
+          <option>Responder question / checking in</option>
+          <option>Question about my scene report</option>
+          <option>Donation question</option>
+          <option>Cyber Shield question</option>
+          <option>Something else</option>
+        </select>
+        <label for="mbMessage">Your message *</label>
+        <textarea id="mbMessage" placeholder="Write your message for Brian…"></textarea>
+        <button type="button" class="btn btn-orange" style="width:100%;margin-top:14px" onclick="postMessage()">Send My Question →</button>
+        <div id="msgConfirm"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Questions This Visit <span id="msgBoardCount" style="color:var(--orange)">(0 messages)</span></h3>
+        <p class="small" style="margin-top:0">Honest note: this list shows questions posted <strong>on this device, during this visit only</strong> — it does not sync across phones, and it clears when the page closes. The text or email you send Brian is the lasting record. <strong>Emergencies never go here</strong> — call 911.</p>
+        <div id="messageBoard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER / MANAGER BOARD -->
+  <section id="manager" aria-labelledby="mgrTitle">
+    <h2 id="mgrTitle" style="font-size:32px;margin-bottom:6px">Manager Board — Brian</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Brian only. Scene reports land here from the live board. Work each report down the steps — Received → Responders assigned → On scene → Cleared — and the still-open count drops as you go.</p>
+    <div class="panel" style="margin-bottom:18px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1 1 200px"><label for="ownerCode" style="margin-top:0">Owner code — Brian only</label><input type="password" id="ownerCode" placeholder="Your owner code" autocomplete="off"></div>
+        <button type="button" class="btn btn-green" onclick="loadLiveOrders()">Load my live reports</button>
+      </div>
+      <p class="small" id="liveBoardStatus" style="margin-bottom:0">Your owner code is never saved on this device — it lives in this page's memory only, and only while the page is open.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="small">Scene reports on the board</div></div>
+      <div class="stat-card"><div class="stat-num" id="statDrivers">0</div><div class="small">Responders checked in</div></div>
+      <div class="stat-card"><div class="stat-num" id="statDone">0</div><div class="small">Scenes cleared</div></div>
+      <div class="stat-card"><div class="stat-num" id="statPeople">0</div><div class="small">People affected — open reports</div></div>
+    </div>
+
+    <div class="panel" style="text-align:center;margin-bottom:18px">
+      <div class="small" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800">Still open</div>
+      <div class="big-count" id="bigStill">0</div>
+      <div class="small">scene reports waiting to be cleared</div>
+    </div>
+
+    <h3 style="font-size:24px;margin-bottom:4px">Scene Report Board — <span style="color:var(--orange)">Work Each Report</span></h3>
+    <div id="reportBoard"><p class="small">No scene reports yet. When a caller sends a report on this page, it appears here and on the live board.</p></div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3 style="margin-top:0">Preview activity — this device, this session</h3>
+      <p class="small" style="margin-top:0">Counts of the preview tools used on this device only. Nothing here is sent or saved anywhere.</p>
+      <div class="stat-row" style="margin-bottom:0">
+        <div class="stat-card"><div class="stat-num" id="ownAssess">0</div><div class="small">Assessments run</div></div>
+        <div class="stat-card"><div class="stat-num" id="ownScripts">0</div><div class="small">Caller scripts built</div></div>
+        <div class="stat-card"><div class="stat-num" id="ownLetters">0</div><div class="small">Donation letters written</div></div>
+        <div class="stat-card"><div class="stat-num" id="ownPledges">0</div><div class="small">Pledges created</div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p style="font-size:19px;margin:0 0 6px"><strong>Second Chance Unified First Responder</strong> — Lafayette / West Lafayette, Indiana</p>
+    <p style="margin:0 0 6px">Founded and owned by Brian J Woods · Call or text <a href="tel:+17658398707">765-839-8707</a></p>
+    <p style="margin:0 0 6px">I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</p>
+    <p class="small" style="color:#C9D6E8;margin:0">Preview only — not government approved, not connected to any dispatch system, and not a replacement for 911. In an emergency, call 911.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   Second Chance Unified First Responder — page app.
+   Board state is kept in localStorage so a refresh never loses
+   a report; the live backend sync layer at the bottom of this
+   page mirrors scene reports and responder check-ins to the
+   Second Chance backend under store "responder".
+   PREVIEW: nothing here reaches any agency or dispatch system.
+   ============================================================ */
+var LS_BOARD = "scResponderBoard", LS_CLOCKIN = "scResponderClockin";
+var boardOrders = [];
+var drivers = [];
+var messages = [];
+var myDriverId = "";
+var uidCounter = 0;
+var session = {assess:0, scripts:0, letters:0, pledges:0};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function lsGet(key){ try{ var v = window.localStorage.getItem(key); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function lsSet(key, val){ try{ window.localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+function lsDel(key){ try{ window.localStorage.removeItem(key); }catch(e){} }
+function toast(msg){
+  var t = $("toast"); if(!t) return;
+  t.textContent = msg; t.className = "toast show";
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.className = "toast"; }, 3400);
+}
+function copyText(t, doneMsg){
+  function done(){ toast(doneMsg || "Copied ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, done); }
+  else {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); done();
+  }
+}
+
+var STEP_NAMES = ["Received", "Responders assigned", "On scene", "Cleared"];
+function stepName(step){ return step < 0 ? "Cancelled" : (STEP_NAMES[step] || "Received"); }
+
+/* ---- board persistence (this device) ---- */
+function saveBoardState(){ lsSet(LS_BOARD, boardOrders); }
+function loadBoardState(){
+  var saved = lsGet(LS_BOARD);
+  if(saved && saved.length){ boardOrders = saved; }
+  var ci = lsGet(LS_CLOCKIN);
+  if(ci && ci.name){
+    var found = null;
+    drivers.forEach(function(d){ if(d.name.toLowerCase() === String(ci.name).toLowerCase()) found = d; });
+    if(!found){ found = {id: "local-" + String(ci.name).toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: ci.name, vehicle: ci.vehicle || "", area: ci.area || "", hours: ci.hours || "", status: "checked"}; drivers.push(found); }
+    myDriverId = found.id;
+  }
+}
+
+/* ---- scene report board rendering + owner stats ---- */
+function renderOrders(){
+  var board = $("reportBoard"); if(!board) return;
+  var open = boardOrders.filter(function(o){ return o.step >= 0 && o.step < 3; });
+  var done = boardOrders.filter(function(o){ return o.step === 3; });
+  var live = boardOrders.filter(function(o){ return o.step >= 0; });
+  if($("statTotal")) $("statTotal").textContent = live.length;
+  if($("statDone")) $("statDone").textContent = done.length;
+  if($("bigStill")) $("bigStill").textContent = open.length;
+  if($("statPeople")) $("statPeople").textContent = open.reduce(function(sum, o){ return sum + (parseInt(o.people, 10) || 0); }, 0);
+  if(!boardOrders.length){
+    board.innerHTML = '<p class="small">No scene reports yet. When a caller sends a report on this page, it appears here and on the live board.</p>';
+    return;
+  }
+  board.innerHTML = boardOrders.map(function(o){
+    var btns = STEP_NAMES.map(function(name, i){
+      return '<button type="button" class="btn ' + (o.step === i ? "current" : "btn-outline") + '" onclick="setOrderStep(\'' + o.id + '\',' + i + ')">' + name + '</button>';
+    }).join("");
+    if(o.step >= 0) btns += '<button type="button" class="btn btn-outline" onclick="setOrderStep(\'' + o.id + '\',-1)">Cancel report</button>';
+    return '<div class="job">' +
+      '<div class="job-top"><div><strong style="font-size:19px">' + esc(o.customer) + '</strong>' +
+      '<div class="small">' + esc(o.phone) + '</div></div>' +
+      '<div><span class="badge' + (o.step >= 0 && o.step < 3 ? " live" : "") + '">' + stepName(o.step) + '</span></div></div>' +
+      '<p style="margin:10px 0 4px"><strong>Location:</strong> ' + esc(o.location) + '<br><strong>What:</strong> ' + esc(o.sceneType) +
+      '<br><strong>People affected:</strong> ' + esc(o.people || "1") +
+      (o.signs ? '<br><strong>Danger signs:</strong> ' + esc(o.signs) : '') +
+      (o.driver ? '<br><strong>Assigned:</strong> ' + esc(o.driver) : '') +
+      (o.notes ? '<br><strong>Notes:</strong> ' + esc(o.notes) : '') + '</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="drv-' + o.id + '" placeholder="Responder / unit name" style="flex:1 1 160px;width:auto" value="' + esc(o.driver || "") + '">' +
+      '<button type="button" class="btn btn-green" onclick="assignDriver(\'' + o.id + '\')">Assign responder</button></div>' +
+      '<div class="step-btns">' + btns + '</div></div>';
+  }).join("");
+}
+function findRide(id){ for(var i = 0; i < boardOrders.length; i++){ if(boardOrders[i].id === id) return boardOrders[i]; } return null; }
+function setOrderStep(id, step){
+  var o = findRide(id); if(!o) return;
+  o.step = step;
+  saveBoardState(); renderOrders();
+}
+function assignDriver(id){
+  var o = findRide(id); if(!o) return;
+  var inp = $("drv-" + id);
+  o.driver = inp ? String(inp.value || "").trim() : "";
+  if(o.driver && o.step === 0) o.step = 1;
+  saveBoardState(); renderOrders();
+  if(o.driver) toast("Responder assigned: " + o.driver);
+}
+function addOrderToBoard(o){
+  boardOrders.unshift(o);
+  saveBoardState(); renderOrders();
+  return o;
+}
+
+/* ---- scene report form ---- */
+$("reportForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("rName").value.trim(), phone = $("rPhone").value.trim(),
+      location = $("rLocation").value.trim(), type = $("rType").value;
+  if(!name || !phone || !location || !type){
+    toast("Please fill in your name, phone, the location, and what is happening.");
+    return;
+  }
+  var report = {
+    id: "local-" + Date.now().toString(36) + (++uidCounter),
+    backendId: "", customer: name, phone: phone,
+    location: location, sceneType: type,
+    people: $("rPeople").value || "1",
+    signs: $("rSigns").value.trim(),
+    notes: $("rNotes").value.trim(),
+    step: 0, driver: "", driverId: "", createdAt: new Date().toISOString()
+  };
+  addOrderToBoard(report);
+  var box = $("reportConfirm");
+  box.innerHTML = '<div class="est-line" style="border-style:solid">✓ <strong>Scene report received, ' + esc(name.split(" ")[0]) + '.</strong><br>' +
+    'Location: ' + esc(location) + '<br>What: ' + esc(type) + '<br>People affected: ' + esc(report.people) +
+    '<br>Your report is on the Second Chance responder board. <strong>It has NOT gone to any agency — if this is a real emergency, call <a href="tel:911">911</a> now.</strong> To make sure Brian sees it fast, text him at <a href="tel:+17658398707">765-839-8707</a>.</div>';
+  toast("Scene report sent to the board ✓");
+  $("reportForm").reset();
+  document.getElementById("manager").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---- responder roster + check-in ---- */
+function renderDriverBoard(){
+  var board = $("driverBoard"); if(!board) return;
+  if($("statDrivers")) $("statDrivers").textContent = drivers.filter(function(d){ return d.status === "checked"; }).length;
+  if(!drivers.length){
+    board.innerHTML = '<p style="color:#C9D6E8">No responders checked in yet. Be the first — check in above.</p>';
+    return;
+  }
+  board.innerHTML = '<div class="jobs">' + drivers.map(function(d){
+    return '<div class="job"><div class="job-top"><div><strong style="font-size:18px">' + esc(d.name) + '</strong>' +
+      '<div class="small">' + esc(d.vehicle || "") + '</div></div>' +
+      '<span class="badge' + (d.status === "checked" ? " live" : "") + '">' + (d.status === "checked" ? "On duty" : "Off duty") + '</span></div>' +
+      '<p style="margin:8px 0 0"><strong>Area:</strong> ' + esc(d.area || "—") + '<br><strong>Hours:</strong> ' + esc(d.hours || "—") + '</p></div>';
+  }).join("") + '</div>';
+}
+function findDriver(id){ for(var i = 0; i < drivers.length; i++){ if(drivers[i].id === id) return drivers[i]; } return null; }
+function clockInFromForm(){
+  var name = $("cInName").value.trim(), vehicle = $("cInVehicle").value.trim(),
+      area = $("cInArea").value.trim(), hours = $("cInHours").value.trim();
+  if(!name || !vehicle || !area || !hours){ toast("Fill in your name, unit, area, and hours to check in."); return; }
+  var found = null;
+  drivers.forEach(function(d){ if(d.name.toLowerCase() === name.toLowerCase()) found = d; });
+  if(!found){ found = {id: "local-" + name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: name}; drivers.push(found); }
+  found.vehicle = vehicle; found.area = area; found.hours = hours; found.status = "checked";
+  myDriverId = found.id;
+  lsSet(LS_CLOCKIN, {name: name, vehicle: vehicle, area: area, hours: hours});
+  renderDriverBoard(); renderOrders();
+  toast("Checked in ✓ — Brian and callers see you as on duty now");
+}
+function clockOutFromForm(){
+  var saved = lsGet(LS_CLOCKIN);
+  var me = (myDriverId && findDriver(myDriverId)) || null;
+  if(!me && saved) drivers.forEach(function(d){ if(d.name.toLowerCase() === String(saved.name).toLowerCase()) me = d; });
+  if(me){ me.status = "out"; }
+  myDriverId = ""; lsDel(LS_CLOCKIN);
+  renderDriverBoard(); renderOrders();
+  toast("Clocked out. Thank you for serving.");
+}
+
+/* ---- owner mailbox (this visit only) ---- */
+function postMessage(){
+  var name = $("mbName").value.trim(), phone = $("mbPhone").value.trim(),
+      topic = $("mbTopic").value, msg = $("mbMessage").value.trim();
+  if(!name || !phone || !topic || !msg){ toast("Please fill in your name, phone, topic, and message."); return; }
+  messages.unshift({name: name, phone: phone, topic: topic, message: msg, at: new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})});
+  renderMessages();
+  var text = "Second Chance Unified First Responder message from " + name + " (" + topic + "): " + msg + " — my phone: " + phone;
+  $("msgConfirm").innerHTML = '<div class="est-line" style="border-style:solid">✓ <strong>Message posted on this page.</strong> Now tap COPY and paste it into a text to Brian at 765-839-8707 so he actually receives it.<br><button type="button" class="btn btn-green" style="margin-top:10px" onclick="copyText(\'' + esc(text).replace(/'/g, "\\'") + '\', \'Copied ✓ — paste it into a text to 765-839-8707\')">COPY my message</button></div>';
+  $("mbName").value = ""; $("mbPhone").value = ""; $("mbTopic").value = ""; $("mbMessage").value = "";
+  toast("Message posted ✓ — now text it to Brian so he gets it");
+}
+function renderMessages(){
+  var board = $("messageBoard"); if(!board) return;
+  if($("msgBoardCount")) $("msgBoardCount").textContent = "(" + messages.length + (messages.length === 1 ? " message" : " messages") + ")";
+  board.innerHTML = messages.length ? messages.map(function(m){
+    return '<div class="msg-item"><strong>' + esc(m.name) + '</strong> <span class="small">' + esc(m.at) + ' · ' + esc(m.topic) + '</span><p style="margin:6px 0 0">' + esc(m.message) + '</p></div>';
+  }).join("") : '<p class="small">No messages yet this visit.</p>';
+}
+
+/* ---- 911 caller script (ported from the preview) ---- */
+function buildScript(){
+  var where = $("cWhere").value.trim() || "[say your exact location]";
+  var what = $("cWhat").value;
+  var inj = $("cInjuries").value.trim() || "I don't know yet";
+  var haz = $("cHazards").value.trim() || "none that I can see";
+  var name = $("cName").value.trim() || "[your name and callback number]";
+  $("scriptOut").textContent =
+    "“My emergency is at " + where + ".\n" +
+    what + ".\n" +
+    "Injuries: " + inj + ".\n" +
+    "Danger still present: " + haz + ".\n" +
+    "My name and callback number: " + name + ".\n" +
+    "I will stay on the line until you tell me to hang up.”";
+  session.scripts++; $("ownScripts").textContent = session.scripts;
+  toast("Script ready — read it to dispatch");
+}
+function copyScript(){ copyText($("scriptOut").textContent, "Script copied ✓"); }
+
+/* ---- AI on-scene helper (ported from the preview) ---- */
+var SCENES = {
+  'Chest pain / medical':{send:['ems'],base:2,
+    steps:['Keep the person still and seated or lying down — no walking it off.','Ask: “When did it start? Does it spread to arm, jaw, or back? Any sweating or nausea?”','If they have prescribed nitroglycerin or aspirin and dispatch advises it, help them take it.','Loosen tight clothing, keep them warm, and watch breathing until medics arrive.','Send someone to meet the ambulance and bring the medication list.']},
+  'Car crash':{send:['ems','fire','police'],base:2,
+    steps:['Scene safety first: hazards on, position vehicles to shield the scene, watch traffic.','Count patients and vehicles; check for anyone trapped, ejected, or thrown clear.','Look and smell for fuel leaks, smoke, or fire — keep people upwind and back.','Control heavy bleeding with direct pressure; keep injured people still.','Give dispatch: exact location, lanes blocked, number hurt, entrapment yes/no.']},
+  'House / building fire':{send:['fire','ems','police'],base:3,
+    steps:['Get everyone out and keep them out — nobody re-enters for belongings or pets.','Ask: “Is anyone still inside? Where were they last seen?” Give that to fire crews first.','Close doors behind you if safe — it slows fire and smoke.','Stay upwind, clear of hydrants and the street so engines can work.','Account for everyone at one meeting point and report missing names to command.']},
+  'Fall / injury':{send:['ems'],base:1,
+    steps:['Do not move them if neck, back, or hip pain — keep them still and warm.','Control bleeding with firm direct pressure and a clean cloth.','Ask what happened, what hurts most, and what medications they take (blood thinners matter).','Watch for confusion, vomiting, or worsening pain — report changes to dispatch.','Clear a path for the stretcher: unlock doors, move pets, turn on lights.']},
+  'Overdose / unresponsive':{send:['ems','police'],base:3,
+    steps:['Check response and breathing. If not breathing normally, start CPR and send for an AED.','If naloxone (Narcan) is available and overdose is possible, give it — it cannot hurt.','Look for pill bottles or substances and tell medics exactly what you found.','If they wake up, keep them there — naloxone wears off and they can stop breathing again.','Note the time of every dose and when symptoms started.']},
+  'Threat / weapon':{send:['police','ems'],base:3,
+    steps:['Do not approach. Get people away and behind solid cover, not just concealment.','Note: description, clothing, direction of travel, weapon type — only what you truly saw.','Lock down nearby buildings if your protocol calls for it; silence phones.','Stage medical help away from the scene until police declare it safe.','Keep witnesses separate and available; write down times while fresh.']},
+  'Flood / storm':{send:['fire','ems','police'],base:2,
+    steps:['Never drive or walk through moving water — six inches can knock a person down.','Check for downed power lines; treat every line as live and keep 30+ feet back.','Move people to high ground; account for children, elderly, and anyone with mobility limits.','Shut off gas/electric only if you can do it safely and smell gas or see damage.','Report trapped people, road washouts, and outages with exact locations.']},
+  'Unknown / welfare check':{send:['police','ems'],base:1,
+    steps:['Approach with caution: announce who you are, listen before entering.','Look for signs: mail piling up, lights, sounds, forced entry, medical equipment.','Check with neighbors or family — when were they last seen normal?','If you enter, note smells (gas, smoke), temperature, and hazards immediately.','If the person is found down, switch to medical steps and update dispatch at once.']}
+};
+var SIGNS = [
+  {id:'notbreathing',label:'Not breathing normally',w:3},
+  {id:'unconscious',label:'Unconscious / unresponsive',w:3},
+  {id:'bleeding',label:'Heavy bleeding',w:3},
+  {id:'fire',label:'Fire or heavy smoke',w:3},
+  {id:'weapon',label:'Weapon present',w:3},
+  {id:'trapped',label:'Someone trapped',w:2},
+  {id:'chestpain',label:'Chest pain / pressure',w:2},
+  {id:'confused',label:'Confused / slurred speech',w:2},
+  {id:'hazard',label:'Gas, chemicals, or downed lines',w:2},
+  {id:'child',label:'Child or elderly involved',w:1},
+  {id:'crowd',label:'Crowd gathering / unsafe scene',w:1}
+];
+var SIGN_ACTIONS = {
+  notbreathing:'Start CPR now and send for an AED — every minute without it cuts survival.',
+  unconscious:'Open the airway, check breathing, recovery position if breathing and no spinal concern.',
+  bleeding:'Firm direct pressure on the bleeding; tourniquet on a limb if pressure fails and you are trained.',
+  fire:'Evacuate and stay out. Report anyone unaccounted for to fire command immediately.',
+  weapon:'Create distance and cover. No one approaches until police clear the scene.',
+  trapped:'Do not attempt rescue beyond your training — report exact location and access to fire crews.',
+  chestpain:'Keep them still, note when pain started, prepare medication list for medics.',
+  confused:'Note the time symptoms were first noticed — stroke treatment is time-critical.',
+  hazard:'Move upwind and far back. No switches, no flames, no entry until cleared.',
+  child:'Keep a calm adult with them; get age and weight if medication may be needed.',
+  crowd:'Set a perimeter and give the crowd one clear instruction and a place to go.'
+};
+var SEND_LABEL = {police:'🚓 Police', fire:'🚒 Fire', ems:'🚑 Ambulance / EMS'};
+var curScene = 'Chest pain / medical', people = 1, lastAssessment = '', lastSigns = [];
+
+var sceneChipsEl = $("sceneChips");
+Object.keys(SCENES).forEach(function(name){
+  var b = document.createElement("button"); b.type = "button"; b.className = "chipbtn"; b.textContent = name;
+  b.setAttribute("aria-pressed", name === curScene ? "true" : "false");
+  b.addEventListener("click", function(){
+    curScene = name;
+    sceneChipsEl.querySelectorAll(".chipbtn").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+  });
+  sceneChipsEl.appendChild(b);
+});
+var signChipsEl = $("signChips");
+SIGNS.forEach(function(s){
+  var b = document.createElement("button"); b.type = "button"; b.className = "chipbtn danger"; b.textContent = s.label; b.dataset.id = s.id;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", function(){ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  signChipsEl.appendChild(b);
+});
+$("pplMinus").addEventListener("click", function(){ people = Math.max(1, people - 1); $("pplOut").textContent = people; });
+$("pplPlus").addEventListener("click", function(){ people = Math.min(50, people + 1); $("pplOut").textContent = people; });
+
+function runAssessment(){
+  var scene = SCENES[curScene];
+  var chosen = SIGNS.filter(function(s){
+    return signChipsEl.querySelector('[data-id="' + s.id + '"]').getAttribute("aria-pressed") === "true";
+  });
+  lastSigns = chosen.map(function(s){ return s.label; });
+  var score = scene.base + chosen.reduce(function(a, s){ return a + s.w; }, 0) + (people >= 3 ? 2 : people === 2 ? 1 : 0);
+  var level, cls, headline;
+  if(score >= 6){ level = "🔴 Critical — act now"; cls = "critical"; headline = "Life threat likely. Every second counts."; }
+  else if(score >= 3){ level = "🟠 Urgent — move fast"; cls = "urgent"; headline = "Serious situation. Crews needed promptly."; }
+  else { level = "🟢 Stable for now"; cls = "stable"; headline = "No life-threat signs reported. Stay alert — things change."; }
+
+  var send = scene.send.slice();
+  chosen.forEach(function(s){
+    if((s.id === "weapon" || s.id === "crowd") && send.indexOf("police") < 0) send.push("police");
+    if((s.id === "fire" || s.id === "trapped" || s.id === "hazard") && send.indexOf("fire") < 0) send.push("fire");
+    if((s.id === "notbreathing" || s.id === "unconscious" || s.id === "bleeding" || s.id === "chestpain") && send.indexOf("ems") < 0) send.push("ems");
+  });
+
+  var steps = [];
+  chosen.forEach(function(s){ if(s.w >= 2) steps.push(SIGN_ACTIONS[s.id]); });
+  scene.steps.forEach(function(st){ if(steps.length < 6) steps.push(st); });
+  steps = steps.slice(0, 6);
+
+  var notes = $("sceneNotes").value.trim();
+  var dispatchLine = "Tell dispatch: “" + curScene + ", " + people + " person" + (people > 1 ? "s" : "") + " affected" +
+    (chosen.length ? ", danger signs: " + chosen.map(function(s){ return s.label.toLowerCase(); }).join(", ") : ", no danger signs seen") +
+    (notes ? ". " + notes : "") + ".”";
+
+  var html = '<p class="priority">' + level + '</p>' +
+    '<p style="font-weight:700;margin:6px 0 0">' + headline + '</p>' +
+    '<div class="sendbadges">' + send.map(function(k){ return '<span class="sendbadge ' + k + '">' + SEND_LABEL[k] + '</span>'; }).join("") + '</div>' +
+    '<b>First 60 seconds</b><ul class="waitlist">' +
+    steps.map(function(st, i){ return '<li data-n="' + (i + 1) + '">' + esc(st) + '</li>'; }).join("") + '</ul>' +
+    '<p style="font-weight:700;margin:6px 0 0">' + esc(dispatchLine) + '</p>' +
+    '<p class="small">Preview guidance only — follow dispatch and your agency protocol. If anything worsens, call 911 again with the update.</p>';
+  var box = $("assessResult"); box.className = "assess-box " + cls; box.innerHTML = html;
+
+  lastAssessment = "UNIFIED FIRST RESPONDER — ASSESSMENT (preview)\nPriority: " + level.replace(/^[^\w]+/, "") +
+    "\nScene: " + curScene + " · People affected: " + people +
+    "\nSend: " + send.map(function(k){ return SEND_LABEL[k].replace(/^[^\w]+/, ""); }).join(", ") +
+    "\nFirst steps:\n" + steps.map(function(st, i){ return (i + 1) + ". " + st; }).join("\n") + "\n" + dispatchLine;
+  $("speakBtn").disabled = false; $("copyAssessBtn").disabled = false; $("sendAssessBtn").disabled = false;
+  session.assess++; $("ownAssess").textContent = session.assess;
+  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function copyAssessment(){ if(lastAssessment) copyText(lastAssessment, "Assessment copied ✓"); }
+function speakAssessment(){
+  if(!lastAssessment) return;
+  if(!("speechSynthesis" in window)){ toast("Read-aloud is not available on this device"); return; }
+  if(speechSynthesis.speaking){ speechSynthesis.cancel(); $("speakBtn").textContent = "🔊 Read it aloud"; return; }
+  var u = new SpeechSynthesisUtterance(lastAssessment.replace(/\n/g, ". "));
+  u.rate = 1.02;
+  u.onend = function(){ $("speakBtn").textContent = "🔊 Read it aloud"; };
+  speechSynthesis.speak(u);
+  $("speakBtn").textContent = "⏹ Stop reading";
+}
+function sendAssessmentAsReport(){
+  if(!lastAssessment){ toast("Run an assessment first"); return; }
+  var typeSel = $("rType");
+  for(var i = 0; i < typeSel.options.length; i++){ if(typeSel.options[i].text === curScene) typeSel.selectedIndex = i; }
+  $("rPeople").value = people;
+  $("rSigns").value = lastSigns.join(", ");
+  var existing = $("rNotes").value.trim();
+  $("rNotes").value = (existing ? existing + "\n" : "") + "From the on-scene helper — " + lastAssessment.replace(/\n/g, " ");
+  document.getElementById("report").scrollIntoView({behavior:"smooth", block:"start"});
+  toast("Assessment loaded into the scene report — add your name, phone, and location, then send it");
+}
+
+/* ---- unified responder board: preview demo (ported from the preview) ---- */
+var UNITS = [
+  {id:'P-12',type:'police',label:'Police unit P-12',detail:'Patrol — north district',status:'available'},
+  {id:'P-27',type:'police',label:'Police unit P-27',detail:'Patrol — downtown',status:'enroute'},
+  {id:'E-7',type:'fire',label:'Fire engine E-7',detail:'Station 1 — engine crew of 4',status:'onscene'},
+  {id:'L-2',type:'fire',label:'Fire ladder L-2',detail:'Station 2 — ladder crew of 4',status:'available'},
+  {id:'M-3',type:'ems',label:'Ambulance M-3',detail:'Medic crew — ALS',status:'onscene'},
+  {id:'M-8',type:'ems',label:'Ambulance M-8',detail:'Medic crew — ALS',status:'available'}
+];
+var STATUS_FLOW = ['available','enroute','onscene'];
+var STATUS_LABEL = {available:'● Available', enroute:'● En route', onscene:'● On scene'};
+var TYPE_ICON = {police:'🚓', fire:'🚒', ems:'🚑'};
+var TYPE_COLOR = {police:'#1456A0', fire:'#B4232A', ems:'#17663E'};
+function renderUnits(){
+  var list = $("unitList"); list.innerHTML = "";
+  UNITS.forEach(function(u){
+    var row = document.createElement("div"); row.className = "unitrow";
+    row.innerHTML = '<div class="dot" style="background:' + TYPE_COLOR[u.type] + '">' + TYPE_ICON[u.type] + '</div>' +
+      '<div class="grow"><b>' + esc(u.label) + '</b><span>' + esc(u.detail) + '</span></div>';
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "statusbtn s-" + u.status; btn.textContent = STATUS_LABEL[u.status];
+    btn.setAttribute("aria-label", u.label + " status " + u.status + ". Tap to change.");
+    btn.addEventListener("click", function(){
+      u.status = STATUS_FLOW[(STATUS_FLOW.indexOf(u.status) + 1) % STATUS_FLOW.length];
+      renderUnits();
+      addLog(u.label + " is now " + STATUS_LABEL[u.status].replace("● ", "") + ".");
+    });
+    row.appendChild(btn); list.appendChild(row);
+  });
+  $("cntAvail").textContent = UNITS.filter(function(u){ return u.status === "available"; }).length;
+  $("cntEnroute").textContent = UNITS.filter(function(u){ return u.status === "enroute"; }).length;
+  $("cntOnscene").textContent = UNITS.filter(function(u){ return u.status === "onscene"; }).length;
+  $("cntTotal").textContent = UNITS.length;
+}
+function addLog(text){
+  var li = document.createElement("li");
+  var time = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  li.innerHTML = "<time>" + esc(time) + "</time>";
+  li.appendChild(document.createTextNode(text));
+  var list = $("logList"); list.insertBefore(li, list.firstChild);
+}
+function postLog(){
+  var v = $("logInput").value.trim();
+  if(!v){ toast("Type an update first"); return; }
+  addLog(v); $("logInput").value = ""; toast("Posted to the shared log");
+}
+
+/* ---- Cyber Shield (ported from the preview) ---- */
+var CONTROLS = [
+  {id:'mfa',w:16,t:'Multi-factor authentication everywhere',d:'Email, VPN, and admin accounts require a second step beyond a password.',fix:'Turn on MFA for email first, then VPN and every admin account. This one step blocks most account takeovers.'},
+  {id:'backup',w:16,t:'Backups tested & kept offline',d:'Critical data backed up, one copy offline/immutable, restores actually tested.',fix:'Set up offline or immutable backups and test a real restore. Untested backups are a hope, not a plan.'},
+  {id:'patch',w:14,t:'Patching on a schedule',d:'Operating systems and software updated within days, not months.',fix:'Turn on automatic updates and set a weekly patch window for servers and workstations.'},
+  {id:'edr',w:12,t:'Endpoint protection (EDR/antivirus)',d:'Every computer and server monitored for malware and ransomware behavior.',fix:'Deploy managed endpoint protection on every device, including laptops that go home.'},
+  {id:'train',w:12,t:'Staff phishing training',d:'Employees trained to spot and report suspicious email; test phishes run.',fix:'Run short phishing training for all staff and make reporting one click. People are the first firewall.'},
+  {id:'plan',w:12,t:'Written incident response plan',d:'Who to call, in what order, printed on paper — not only on the network.',fix:'Write the one-page call tree and print it. When systems are down, the plan cannot live only on those systems.'},
+  {id:'least',w:10,t:'Least-privilege access',d:'People only reach the systems their job needs; admin rights are rare.',fix:'Remove standing admin rights. Give each person only the access their job requires.'},
+  {id:'inventory',w:8,t:'Asset & account inventory',d:'A current list of devices, software, and accounts — including old ones removed.',fix:'List every device and account; delete dormant accounts. You cannot protect what you do not know exists.'}
+];
+var controlListEl = $("controlList");
+CONTROLS.forEach(function(c){
+  var b = document.createElement("button"); b.type = "button"; b.className = "ctl"; b.dataset.id = c.id;
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<span class="box"></span><span><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></span>';
+  b.addEventListener("click", function(){
+    var on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", on ? "false" : "true");
+    b.querySelector(".box").textContent = on ? "" : "✓";
+    updateCyber();
+  });
+  controlListEl.appendChild(b);
+});
+function cyberState(){
+  var have = [], missing = [];
+  CONTROLS.forEach(function(c){
+    var on = controlListEl.querySelector('[data-id="' + c.id + '"]').getAttribute("aria-pressed") === "true";
+    (on ? have : missing).push(c);
+  });
+  return {have: have, missing: missing, score: have.reduce(function(a, c){ return a + c.w; }, 0)};
+}
+function updateCyber(){
+  var s = cyberState();
+  $("scoreNum").textContent = s.score;
+  $("scoreBar").style.width = s.score + "%";
+  var v, next;
+  if(s.score >= 85){ v = "🟢 Strong shield. Keep testing it."; next = s.missing.length ? ("Close the last gaps: " + s.missing.map(function(c){ return c.t.toLowerCase(); }).join("; ") + ".") : "Every core control in place. Next level: tabletop exercises and an independent audit."; }
+  else if(s.score >= 55){ v = "🟠 Decent start — real gaps remain."; next = "Top next steps: " + s.missing.slice(0, 3).map(function(c){ return c.fix; }).join(" "); }
+  else if(s.score > 0){ v = "🔴 Exposed. Attackers look for exactly these gaps."; next = "Start here, in order: " + s.missing.slice(0, 3).map(function(c){ return c.fix; }).join(" "); }
+  else { v = "Tap the protections your office has."; next = "Your top next steps will appear here, most important first."; }
+  $("scoreVerdict").textContent = v;
+  $("scoreNext").textContent = next;
+}
+function copyCyber(){
+  var s = cyberState();
+  var text = "GOVERNMENT CYBER SHIELD — ACTION PLAN (preview self-check)\nScore: " + s.score + "/100\n" +
+    "\nIn place:\n" + (s.have.length ? s.have.map(function(c){ return "✓ " + c.t; }).join("\n") : "(none marked)") +
+    "\n\nNext steps, most important first:\n" + (s.missing.length ? s.missing.map(function(c, i){ return (i + 1) + ". " + c.t + " — " + c.fix; }).join("\n") : "All core controls in place. Schedule an independent audit.") +
+    "\n\nPreview only — not a certification or audit.";
+  copyText(text, "Action plan copied ✓");
+}
+
+/* ---- donations (ported from the preview) ---- */
+var lastLetter = "";
+function writeLetter(){
+  var type = $("dType").value;
+  var name = $("dName").value.trim() || "[Department name]";
+  var need = $("dNeed").value;
+  var amt = parseFloat($("dAmount").value);
+  var amtText = isNaN(amt) || amt <= 0 ? "[goal amount]" : "$" + amt.toLocaleString("en-US");
+  var story = $("dStory").value.trim() || "Every dollar goes directly to serving our community when seconds matter most.";
+  lastLetter =
+    "SUPPORT YOUR " + type.toUpperCase() + "\n\n" +
+    "Neighbors,\n\n" +
+    "The " + name + " is asking for your help. We are raising " + amtText + " for: " + need.toLowerCase() + ".\n\n" +
+    story + "\n\n" +
+    "When you call for help, we come — day or night, no questions asked. Today we are asking our community to stand with us the same way.\n\n" +
+    "To give, please use our official donation channel (listed on our department website or at our station) so your gift reaches us safely. Every amount helps, and every donor will be thanked.\n\n" +
+    "With gratitude,\n" + name + "\n" +
+    "— Shared through Second Chance Unified First Responder (preview)";
+  $("letterOut").textContent = lastLetter;
+  session.letters++; $("ownLetters").textContent = session.letters;
+  toast("Letter ready to copy or download");
+}
+function copyLetter(){
+  if(!lastLetter){ toast("Write the letter first"); return; }
+  copyText(lastLetter, "Letter copied ✓");
+}
+function downloadLetter(){
+  if(!lastLetter){ toast("Write the letter first"); return; }
+  var blob = new Blob([lastLetter], {type:"text/plain"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "donation-request-letter.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Letter downloaded");
+}
+var pledgeDept = "Ambulance / EMS", pledgeAmt = 25;
+["Ambulance / EMS","Police Department","Fire Department"].forEach(function(d){
+  var b = document.createElement("button"); b.type = "button"; b.className = "chipbtn"; b.textContent = d;
+  b.setAttribute("aria-pressed", d === pledgeDept ? "true" : "false");
+  b.addEventListener("click", function(){
+    pledgeDept = d;
+    $("pledgeDept").querySelectorAll(".chipbtn").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+  });
+  $("pledgeDept").appendChild(b);
+});
+[10,25,50,100,250].forEach(function(a){
+  var b = document.createElement("button"); b.type = "button"; b.className = "chipbtn"; b.textContent = "$" + a;
+  b.setAttribute("aria-pressed", a === pledgeAmt ? "true" : "false");
+  b.addEventListener("click", function(){
+    pledgeAmt = a;
+    $("pledgeAmt").querySelectorAll(".chipbtn").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+  });
+  $("pledgeAmt").appendChild(b);
+});
+function makePledge(){
+  var name = $("pledgeName").value.trim();
+  var out = $("pledgeOut"); out.style.display = "block";
+  out.textContent = "❤️ PLEDGE" + (name ? " — " + name : "") + "\n" +
+    "I pledge $" + pledgeAmt + " to support my local " + pledgeDept + ".\n" +
+    "Next step: give through the department's official channel (their website or station) so it reaches them safely. Thank you for standing with the people who run toward the emergency.";
+  session.pledges++; $("ownPledges").textContent = session.pledges;
+  toast("Pledge created — thank you");
+}
+
+/* ---- boot ---- */
+loadBoardState();
+renderOrders();
+renderDriverBoard();
+renderMessages();
+renderUnits();
+addLog("Preview incident opened — police, fire, and EMS on one board.");
+</script>
+
+<script>
+/* ============================================================
+   LIVE BACKEND SYNC — Second Chance Unified First Responder
+   (store: responder). Same wiring pattern as Second Chance
+   Delivery and Rides: scene reports POST /api/orders, responder
+   check-ins POST /api/drivers/checkin, boards GET
+   /api/orders?store=responder and /api/drivers?store=responder,
+   all against this page's own host. Everything on this page
+   keeps working on this phone if the backend is asleep or
+   unreachable; unsent reports and check-ins retry automatically.
+   PREVIEW: the backend is Brian's Second Chance board only —
+   nothing syncs to any agency or dispatch system.
+   ============================================================ */
+(function(){
+  var API = "";
+  var STORE = "responder";
+  var lastOk = 0, syncing = false, pendingCheckin = null;
+  var ownerCodeValue = ""; /* owner code lives in page memory only — never saved on the device */
+  var ownerUnlocked = false;
+
+  function $(id){ return document.getElementById(id); }
+  function escHtml(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s); }
+
+  var style = document.createElement("style");
+  style.textContent = ".sc-live-status{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px;font-weight:750;font-size:15px;line-height:1.45;margin:14px 0}" +
+    ".sc-live-status.ok{border-color:#0E7A3E;background:#DFF2E4;color:#0B331D}" +
+    ".sc-live-status.wait{border-color:#E6C200;background:#FFF3CD;color:#3D3200}" +
+    "@media (prefers-color-scheme: dark){.sc-live-status.ok{background:#173626;color:#D8F5E2}.sc-live-status.wait{background:#2E2A12;color:#FFE98A}}";
+  document.head.appendChild(style);
+  function addStatus(anchor, before){
+    if(!anchor) return;
+    var d = document.createElement("div");
+    d.className = "sc-live-status wait";
+    d.setAttribute("role", "status");
+    d.textContent = "Live board: connecting to the Second Chance backend…";
+    if(before && anchor.firstChild) anchor.insertBefore(d, anchor.firstChild);
+    else anchor.appendChild(d);
+  }
+  addStatus($("quickCheckinForm"), true);
+  addStatus($("reportForm"), false);
+  function setStatus(kind, msg){
+    var els = document.querySelectorAll(".sc-live-status");
+    for(var i = 0; i < els.length; i++){ els[i].className = "sc-live-status " + kind; els[i].innerHTML = msg; }
+  }
+  function liveMsg(){
+    var t = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    return "✓ <strong>Live board connected</strong> — scene reports and responder check-ins sync phone-to-phone (last checked " + t + "). Preview only: this board is Brian's Second Chance board, not any agency system.";
+  }
+  function wakingMsg(){
+    return "⏳ <strong>Backend is waking up</strong> — the free server can take up to about a minute after sitting idle. Reports and check-ins still save on this phone and send automatically the second it answers. Nothing is lost — keep this page open.";
+  }
+
+  /* ---- fetch helper (long timeout for free-tier wake-up) ---- */
+  function api(path, opts){
+    opts = opts || {};
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 70000) : null;
+    var init = {method: opts.method || "GET", headers: {"Content-Type": "application/json"}};
+    if(ownerCodeValue) init.headers["X-Owner-Code"] = ownerCodeValue;
+    if(opts.body) init.body = JSON.stringify(opts.body);
+    if(ctrl) init.signal = ctrl.signal;
+    return fetch(API + path, init).then(function(res){
+      if(timer) clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data = {};
+        try{ data = txt ? JSON.parse(txt) : {}; }catch(e){ data = {raw: txt}; }
+        if(!res.ok){ var err = new Error("Backend answered " + res.status); err.status = res.status; err.data = data; throw err; }
+        lastOk = Date.now();
+        return data;
+      });
+    }, function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function listFrom(data, key){
+    if(!data) return [];
+    if(Object.prototype.toString.call(data) === "[object Array]") return data;
+    if(Object.prototype.toString.call(data[key]) === "[object Array]") return data[key];
+    return [];
+  }
+  function pick(r, keys){
+    var d = (r && (r.details || r.data)) || {};
+    for(var i = 0; i < keys.length; i++){
+      if(r && r[keys[i]] != null && r[keys[i]] !== "") return r[keys[i]];
+      if(d && d[keys[i]] != null && d[keys[i]] !== "") return d[keys[i]];
+    }
+    return "";
+  }
+
+  /* ---- scene reports: remote -> board ---- */
+  function stepFromStatus(r){
+    if(typeof r.step === "number") return Math.max(0, Math.min(3, r.step));
+    var s = String(pick(r, ["status","state"]) || "").toLowerCase();
+    if(/cancel/.test(s)) return -1;
+    if(/clear|deliver|complete|done/.test(s)) return 3;
+    if(/on.?scene/.test(s)) return 2;
+    if(/assign|claim|taken|pickup|en.?route/.test(s)) return 1;
+    return 0;
+  }
+  function normalizeReport(r){
+    var items = pick(r, ["items","itemList"]);
+    var packed = {};
+    if(typeof items === "string"){
+      items.split(" | ").forEach(function(part){
+        var m = part.match(/^([A-Z \-]+): ([\s\S]*)$/);
+        if(m) packed[m[1]] = m[2];
+      });
+    }
+    return {
+      backendId: String(pick(r, ["id","_id","orderId"]) || ""),
+      customer: String(pick(r, ["customer","customerName","name"]) || "Caller"),
+      phone: String(pick(r, ["phone","customerPhone"]) || ""),
+      location: String(pick(r, ["address","location"]) || packed["LOCATION"] || "—"),
+      sceneType: String(packed["TYPE"] || pick(r, ["sceneType","type"]) || "Scene report"),
+      people: String(packed["PEOPLE"] || pick(r, ["people"]) || "1"),
+      signs: String(packed["DANGER SIGNS"] || pick(r, ["signs"]) || ""),
+      notes: String(packed["NOTES"] || pick(r, ["notes"]) || ""),
+      step: stepFromStatus(r),
+      driver: String(pick(r, ["driverName","claimedBy","assignedDriver"]) || (typeof r.driver === "string" ? r.driver : "")),
+      driverId: String(pick(r, ["driverId"]) || "")
+    };
+  }
+  function mergeOrders(list){
+    var changed = false;
+    list.forEach(function(r){
+      if(!r) return;
+      var n = normalizeReport(r);
+      if(!n.backendId) return;
+      var local = null;
+      for(var i = 0; i < boardOrders.length; i++){
+        if(String(boardOrders[i].backendId || "") === n.backendId) local = boardOrders[i];
+      }
+      if(!local){
+        n.id = "be-" + n.backendId;
+        n._syncedStep = n.step; n._syncedDriver = n.driver;
+        boardOrders.push(n); changed = true;
+      } else {
+        var newStep = Math.max(local.step || 0, n.step);
+        if(newStep !== local.step){ local.step = newStep; changed = true; }
+        if(n.driver && n.driver !== local.driver){ local.driver = n.driver; changed = true; }
+        local._syncedStep = local.step; local._syncedDriver = local.driver || "";
+      }
+    });
+    if(changed){ saveBoardState(); renderOrders(); }
+  }
+
+  /* ---- scene reports: board -> backend ---- */
+  function orderPayload(o){
+    var details = {
+      customer: o.customer, phone: o.phone, location: o.location, sceneType: o.sceneType,
+      people: o.people, signs: o.signs, notes: o.notes
+    };
+    return {
+      store: STORE, storeId: STORE, business: "Second Chance Unified First Responder",
+      customer: o.customer, customerName: o.customer, phone: o.phone,
+      items: "SCENE REPORT | LOCATION: " + o.location + " | TYPE: " + o.sceneType +
+        " | PEOPLE: " + (o.people || "1") +
+        " | DANGER SIGNS: " + (o.signs || "—") +
+        " | NOTES: " + (o.notes || "—"),
+      address: o.location, total: 0, tip: 0,
+      notes: o.notes || "", status: "Received", details: details
+    };
+  }
+  function noteOnConfirm(html){
+    var box = $("reportConfirm");
+    if(!box) return;
+    var n = $("scLiveReportNote");
+    if(!n){
+      n = document.createElement("div");
+      n.id = "scLiveReportNote";
+      n.style.cssText = "margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-weight:700";
+      box.appendChild(n);
+    }
+    n.innerHTML = html;
+  }
+  function postOrder(o){
+    if(!o || o.backendId || o._posting) return;
+    o._posting = true;
+    api("/api/orders", {method: "POST", body: orderPayload(o)}).then(function(data){
+      o._posting = false;
+      var id = (data && (data.id || data._id || (data.order && (data.order.id || data.order._id)))) || "";
+      if(id) o.backendId = String(id);
+      o.backendPending = false;
+      o._syncedStep = o.step || 0; o._syncedDriver = o.driver || "";
+      saveBoardState();
+      setStatus("ok", liveMsg());
+      if(o._announce){
+        o._announce = false;
+        noteOnConfirm("✓ <strong>Sent to the live board</strong> — Brian sees this scene report on his phone now. It still has NOT gone to any agency: for a real emergency, call 911. Text Brian at 765-839-8707 too.");
+        if(typeof toast === "function") toast("Scene report sent to the live board ✓");
+      }
+      pushOrderUpdates();
+    }).catch(function(){
+      o._posting = false;
+      o.backendPending = true;
+      setStatus("wait", wakingMsg());
+      if(o._announce){
+        noteOnConfirm("⏳ <strong>Saved on this phone — sending to the live board…</strong> The free backend may be waking up (up to about a minute). This report sends itself automatically when it answers, so keep this page open. For a real emergency, call 911 — and text Brian at 765-839-8707.");
+      }
+    });
+  }
+  function pushOrderUpdates(){
+    boardOrders.forEach(function(o){
+      if(!o.backendId || o._pushing) return;
+      if(o.step === o._syncedStep && (o.driver || "") === (o._syncedDriver || "")) return;
+      if(o.step === 0 && !o.driver){ o._syncedStep = 0; o._syncedDriver = o.driver || ""; return; }
+      o._pushing = true;
+      var sentStep = o.step, sentDriver = o.driver || "";
+      var action = sentStep >= 3 ? "/delivered" : (sentStep < 0 ? "/cancel" : "/pickup");
+      api("/api/orders/" + encodeURIComponent(o.backendId) + action, {method: "POST", body: {
+        store: STORE, driver: sentDriver, driverName: sentDriver, driverId: o.driverId || "",
+        status: sentStep < 0 ? "Cancelled" : STEP_NAMES[sentStep], step: sentStep
+      }}).then(function(){
+        o._pushing = false;
+        o._syncedStep = sentStep; o._syncedDriver = sentDriver;
+        setStatus("ok", liveMsg());
+      }).catch(function(err){
+        o._pushing = false;
+        if(err && err.status === 409){
+          if(typeof toast === "function") toast("That report was just updated by someone else — the board is refreshing now.");
+          syncAll();
+        } else {
+          setStatus("wait", wakingMsg());
+        }
+      });
+    });
+  }
+
+  /* ---- responder check-in ---- */
+  function postCheckin(payload, announce){
+    if(!payload.phone) payload.phone = "driver:" + String(payload.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return api("/api/drivers/checkin", {method: "POST", body: payload}).then(function(){
+      pendingCheckin = null;
+      setStatus("ok", liveMsg());
+      drivers.forEach(function(d){
+        if(d.name.toLowerCase() === String(payload.name || "").toLowerCase()) d._syncedStatus = payload.status;
+      });
+      if(announce && typeof toast === "function") toast("Checked in on the live board ✓ — Brian and callers see you as on duty now");
+    }).catch(function(){
+      pendingCheckin = payload;
+      setStatus("wait", wakingMsg());
+      if(announce && typeof toast === "function") toast("Checked in on this phone ✓ — sending to the live board as soon as the backend answers. Still text Brian your check-in.");
+    });
+  }
+  function mergeDrivers(list){
+    var changed = false;
+    list.forEach(function(r){
+      if(!r || !r.name) return;
+      var found = null;
+      drivers.forEach(function(d){ if(d.name.toLowerCase() === String(r.name).toLowerCase()) found = d; });
+      if(!found){
+        found = {id: String(r.id || ("be-" + String(r.name).toLowerCase().replace(/[^a-z0-9]+/g, "-"))), name: String(r.name)};
+        drivers.push(found); changed = true;
+      }
+      ["vehicle","area","hours","status"].forEach(function(k){
+        if(r[k] != null && r[k] !== "" && found[k] !== r[k]){ found[k] = r[k]; changed = true; }
+      });
+      if(found._syncedStatus == null) found._syncedStatus = found.status;
+    });
+    if(changed){ renderDriverBoard(); renderOrders(); }
+  }
+  function pushDriverUpdates(){
+    drivers.forEach(function(d){
+      if(d._syncedStatus == null){ d._syncedStatus = d.status; return; }
+      if(d._syncedStatus !== d.status){
+        d._syncedStatus = d.status;
+        postCheckin({store: STORE, name: d.name, driverName: d.name, vehicle: d.vehicle || "",
+          area: d.area || "", hours: d.hours || "", status: d.status,
+          checkedInAt: new Date().toISOString()}, false);
+      }
+    });
+  }
+
+  /* ---- owner unlock: load live reports ---- */
+  window.loadLiveOrders = function(){
+    var el = $("ownerCode"), st = $("liveBoardStatus");
+    ownerCodeValue = (el && el.value || "").trim();
+    if(!ownerCodeValue){ if(st) st.textContent = "Enter your owner code first, then tap Load my live reports."; return; }
+    if(st) st.textContent = "Loading your live reports…";
+    api("/api/orders?store=" + STORE).then(function(d){
+      ownerUnlocked = true;
+      mergeOrders(listFrom(d, "orders"));
+      if(st) st.textContent = "✓ Live reports loaded — this board now shows every scene report sent to Second Chance Unified First Responder, from any phone.";
+      setStatus("ok", liveMsg());
+    }).catch(function(err){
+      ownerUnlocked = false;
+      if(err && err.status === 401){
+        ownerCodeValue = "";
+        if(st) st.textContent = "That code did not open the live board. Check the code and try again.";
+      } else if(st){
+        st.textContent = "The backend did not answer just now — it may be waking up. Wait a few seconds and tap Load my live reports again.";
+      }
+    });
+    api("/api/drivers?store=" + STORE).then(function(d){ mergeDrivers(listFrom(d, "drivers")); }).catch(function(){});
+  };
+
+  /* ---- sync loop ---- */
+  function syncAll(){
+    if(syncing) return;
+    syncing = true;
+    var wakeTimer = setTimeout(function(){ if(!lastOk) setStatus("wait", wakingMsg()); }, 4000);
+    var jobs = [
+      api("/api/drivers?store=" + STORE).then(function(d){ mergeDrivers(listFrom(d, "drivers")); })
+    ];
+    if(ownerUnlocked && ownerCodeValue){
+      jobs.push(api("/api/orders?store=" + STORE).then(function(d){ mergeOrders(listFrom(d, "orders")); }));
+    }
+    var done = 0, okAny = false;
+    jobs.forEach(function(p){
+      p.then(function(){ okAny = true; }).catch(function(){}).then(function(){
+        done++;
+        if(done === jobs.length){
+          clearTimeout(wakeTimer);
+          syncing = false;
+          if(okAny) setStatus("ok", liveMsg());
+          else setStatus("wait", wakingMsg());
+          boardOrders.forEach(function(o){ if(o.backendPending && !o.backendId) postOrder(o); });
+          if(pendingCheckin) postCheckin(pendingCheckin, false);
+          pushOrderUpdates();
+          pushDriverUpdates();
+        }
+      });
+    });
+  }
+
+  /* ---- hook existing actions (originals still run first) ---- */
+  function wrap(name, after){
+    var orig = window[name];
+    if(typeof orig !== "function") return;
+    window[name] = function(){
+      var result = orig.apply(this, arguments);
+      try{ after.apply(this, arguments); }catch(e){}
+      return result;
+    };
+  }
+  wrap("addOrderToBoard", function(o){
+    if(o && !o.backendId){ o.backendPending = true; o._announce = true; postOrder(o); }
+  });
+  ["setOrderStep","assignDriver"].forEach(function(fn){
+    wrap(fn, function(){ pushOrderUpdates(); setTimeout(pushOrderUpdates, 1700); });
+  });
+  wrap("clockInFromForm", function(){
+    function v(id){ var e = $(id); return e ? String(e.value || "").trim() : ""; }
+    var name = v("cInName");
+    if(!name || !v("cInVehicle") || !v("cInArea") || !v("cInHours")) return;
+    postCheckin({store: STORE, name: name, driverName: name, vehicle: v("cInVehicle"),
+      area: v("cInArea"), hours: v("cInHours"), status: "checked",
+      checkedInAt: new Date().toISOString()}, true);
+  });
+  var origClockOut = window.clockOutFromForm;
+  if(typeof origClockOut === "function") window.clockOutFromForm = function(){
+    var saved = (typeof lsGet === "function") ? lsGet(LS_CLOCKIN) : null;
+    var me = (typeof myDriverId !== "undefined" && myDriverId && typeof findDriver === "function") ? findDriver(myDriverId) : null;
+    var name = (saved && saved.name) || (me && me.name) || "";
+    origClockOut.apply(this, arguments);
+    if(name) postCheckin({store: STORE, name: name, driverName: name, vehicle: (me && me.vehicle) || "",
+      area: (me && me.area) || "", hours: (me && me.hours) || "", status: "out",
+      checkedInAt: new Date().toISOString()}, false);
+  };
+
+  drivers.forEach(function(d){ if(d._syncedStatus == null) d._syncedStatus = d.status; });
+  syncAll();
+  setInterval(function(){ if(!document.hidden) syncAll(); }, 15000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) syncAll(); });
+})();
+</script>
+
+<!-- SC-GUIDED-HELPER v1 responder : scripted guided helper, no backend, answers from this page's own facts -->
+<style>
+#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0a1a2f;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#14202e;border:2px solid #0a1a2f;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
+#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0a1a2f}
+#scgh-panel .scgh-role{font-size:14px;margin:0 0 6px}
+#scgh-panel .scgh-note{font-size:12.5px;color:#555;margin:0 0 12px}
+.scgh-topic{display:block;width:100%;text-align:left;background:#0a1a2f;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
+.scgh-topic:hover{background:#14304f}
+#scgh-answer{font-size:14.5px;line-height:1.5}
+#scgh-answer ol{margin:8px 0 8px 20px;padding:0}
+#scgh-answer li{margin:0 0 7px}
+.scgh-back{background:none;border:0;color:#0a1a2f;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
+#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #ddd;padding-top:10px}
+#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0a1a2f;line-height:1}
+</style>
+<div id="scgh-responder">
+<button class="scgh-btn" id="scgh-btn" type="button">❓ Questions? Ask the First Responder Helper</button>
+<div class="scgh-panel" id="scgh-panel" style="display:none">
+<button class="scgh-close" id="scgh-close" type="button" aria-label="Close">×</button>
+<h3>First Responder Helper</h3>
+<p class="scgh-role">Guided helper for Second Chance Unified First Responder, Lafayette / West Lafayette.</p>
+<p class="scgh-note">This is a guided helper, not a live person and not an AI chat. It gives instant answers from this page. Tap a topic:</p>
+<div class="scgh-topics"></div>
+<div class="scgh-answer" style="display:none"></div>
+<p id="scgh-contact">Anything else? Call or text <a href="tel:+17658398707">765-839-8707</a>.</p>
+</div>
+</div>
+<script>/*SCGH*/
+(function(){
+var CFG={"id": "scgh-responder", "topics": [{"title": "In an emergency", "text": "Call 911. This page is a preview tool only — it is not government approved, it is not connected to any dispatch system, and it is not a replacement for 911. Nothing you send here reaches any police, fire, or EMS agency."}, {"title": "Start a scene report", "steps": ["If anyone is in danger, call 911 first — always.", "Fill in your name, phone, the exact location, and what is happening.", "Add how many people are affected and any danger signs you can see.", "Send it — your report lands on the Second Chance responder board, and you can text Brian at 765-839-8707 to make sure he sees it fast."]}, {"title": "The 911 caller script", "steps": ["Fill in where you are, what happened, who is hurt, and what danger is still there.", "Tap Build my dispatch script and read the words to the dispatcher exactly as written — location first.", "Stay on the line until dispatch tells you to hang up."]}, {"title": "Cyber Shield check", "text": "The Government Cyber Shield section is a plain-English self-check for a city, county, or agency office: tap the protections your office already has, get a score out of 100, and copy an action plan with your next steps. It is a preview self-check, not a certification or audit."}, {"title": "Support a department", "text": "Departments can build a ready-to-send donation request letter in the Donations section, and supporters can create a pledge there. No money is collected on this page — pledges are kept through the department's own official channel."}, {"title": "Talk to Brian", "text": "For anything this helper cannot answer — including a department interested in a pilot — call or text Brian Woods at 765-839-8707. He reads every message himself."}]};
+var root=document.getElementById(CFG.id);
+var btn=root.querySelector('.scgh-btn'),panel=root.querySelector('.scgh-panel'),
+topicsEl=root.querySelector('.scgh-topics'),ansEl=root.querySelector('.scgh-answer');
+function esc(s){return s;}
+function showTopics(){ansEl.style.display='none';ansEl.innerHTML='';topicsEl.style.display='block';}
+function showAnswer(t){
+  topicsEl.style.display='none';ansEl.style.display='block';ansEl.innerHTML='';
+  var h=document.createElement('h4');h.textContent=t.title;h.style.margin='2px 0 8px';ansEl.appendChild(h);
+  if(t.steps){var ol=document.createElement('ol');t.steps.forEach(function(s,i){var li=document.createElement('li');li.textContent=s;ol.appendChild(li);});ansEl.appendChild(ol);}
+  if(t.text){var p=document.createElement('p');p.textContent=t.text;ansEl.appendChild(p);}
+  var b=document.createElement('button');b.className='scgh-back';b.textContent='← Back to topics';b.onclick=showTopics;ansEl.appendChild(b);
+}
+CFG.topics.forEach(function(t){var b=document.createElement('button');b.className='scgh-topic';b.textContent=t.title;b.onclick=function(){showAnswer(t);};topicsEl.appendChild(b);});
+btn.onclick=function(){panel.style.display=(panel.style.display==='block')?'none':'block';};
+root.querySelector('.scgh-close').onclick=function(){panel.style.display='none';};
+})();
+</script>
+<!-- /SC-GUIDED-HELPER responder -->
+
+</body>
+</html>
