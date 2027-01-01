@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Second Chance Rides — local rideshare for Lafayette and West Lafayette, Indiana. Book a ride, drive and earn. No login. Android and iPhone: Add to Home Screen and name it Second Chance Rides.">
+<meta name="theme-color" content="#0A1F3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Second Chance Rides">
+<meta name="application-name" content="Second Chance Rides">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Chance Rides">
+<meta property="og:title" content="Second Chance Rides">
+<meta property="og:description" content="Second Chance Rides — local rideshare for Lafayette / West Lafayette, Indiana. Book a ride in plain steps. Founded and owned by Brian J Woods.">
+<title>Second Chance Rides</title>
+<style>
+:root{
+  --bg:#F4F7F9; --surface:#FFFFFF; --surface2:#EEF2F6; --ink:#14243E; --muted:#5B6B82; --line:#E2E8F0;
+  --green:#0A1F3D; --green2:#14365E; --navy:#0A1F3D; --navy2:#102A4F; --orange:#E86A1C; --gold:#FFB81C; --red:#B42318;
+  --radius:20px; --shadow:0 6px 20px rgba(16,42,79,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1526; --surface:#14243E; --surface2:#1B2F4F; --ink:#F2F5F9; --muted:#A8B6C8; --line:#263A5A; --shadow:0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+h1,h2,h3,.btn,.badge,.pay,.stat-num{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--orange);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--navy);color:#fff;padding:34px 0 30px;border-bottom:6px solid var(--orange)}
+header.hero h1{font-size:42px;line-height:1.05;margin:0 0 8px}
+header.hero h1 span{color:var(--gold)}
+header.hero p{margin:6px 0;max-width:720px}
+.eyebrow{margin:0 0 6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.btn-green{background:var(--navy);color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-gold{background:var(--gold);color:#14231C}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+@media (prefers-color-scheme: dark){.btn-outline{border-color:#fff;color:#fff}}
+.btn-big{display:block;width:100%;font-size:21px;padding:18px 26px;margin-top:16px}
+.btn[disabled]{opacity:.55;cursor:wait}
+section{padding:26px 0 6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+label{display:block;font-weight:700;margin:14px 0 6px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+.small{font-size:14px;color:var(--muted)}
+.price-card{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface)}
+.price-card b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;color:var(--navy);white-space:nowrap}
+@media (prefers-color-scheme: dark){.price-card b{color:var(--gold)}}
+.jobs{display:grid;gap:14px;margin:14px 0 8px}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pay{font-size:30px;color:var(--navy);text-align:right;line-height:1}
+@media (prefers-color-scheme: dark){.pay{color:var(--gold)}}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.live{background:var(--gold);color:#14231C;border-color:var(--gold)}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:760px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat-num{font-size:30px;font-weight:900;line-height:1;color:var(--navy)}
+@media (prefers-color-scheme: dark){.stat-num{color:#fff}}
+.big-count{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:64px;font-weight:900;line-height:1;color:var(--orange)}
+.step-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.step-btns .btn{padding:10px 16px;font-size:15px}
+.step-btns .btn.current{background:var(--gold);color:#14231C}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), 0px));background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:99;text-align:center;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.toast.show{display:block}
+.steps3{display:grid;gap:14px}
+@media(min-width:760px){.steps3{grid-template-columns:1fr 1fr 1fr}}
+.step3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.step3 .n{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:26px;font-weight:900;color:var(--orange)}
+footer{background:var(--navy);color:#fff;padding:28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), 0px));margin-top:26px}
+footer a{color:var(--gold)}
+.est-line{margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-weight:700;background:var(--surface2)}
+.req-list{margin:10px 0 0;padding-left:20px}
+.req-list li{margin:6px 0}
+.msg-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.driver-board-shell{width:100vw;margin-left:calc(50% - 50vw);background:var(--navy);padding:30px 16px 34px;margin-top:26px;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Lafayette / West Lafayette, Indiana</p>
+    <h1>Second Chance <span>Rides</span></h1>
+    <p style="font-size:19px">A local rideshare with a second-chance heart. Real local drivers, plain prices, no surge games — book a ride in about a minute.</p>
+    <p>Founded and owned by <strong>Brian J Woods</strong> · Call or text <a href="tel:+17658398707" style="color:var(--gold)">765-839-8707</a></p>
+    <a class="btn btn-orange btn-big" href="#book">Book a ride</a>
+    <p class="small" style="color:#C9D6E8">Drivers: <a href="#drive" style="color:var(--gold)">check in and drive for Second Chance Rides ↓</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section aria-labelledby="howTitle">
+    <h2 id="howTitle" style="font-size:30px;margin-bottom:6px">How It Works — <span style="color:var(--orange)">Plain and Simple</span></h2>
+    <div class="steps3">
+      <div class="step3"><div class="n">1</div><h3 style="margin:6px 0">Book your ride</h3><p style="margin:0">Fill in the form below — where you are, where you're going, and when. You get a fare estimate right on the page.</p></div>
+      <div class="step3"><div class="n">2</div><h3 style="margin:6px 0">Brian confirms your fare</h3><p style="margin:0">Your request lands on the live ride board. Brian confirms the final fare with you <strong>before</strong> the ride starts — the price you agree to is the price you pay.</p></div>
+      <div class="step3"><div class="n">3</div><h3 style="margin:6px 0">Ride, then pay</h3><p style="margin:0">Your driver picks you up. After your booking is confirmed, pay by Venmo (<strong>@Brian-Woods-504</strong>) or Square.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fareTitle">
+    <h2 id="fareTitle" style="font-size:30px;margin-bottom:6px">Fare — <span style="color:var(--orange)">The Starting Rate Card</span></h2>
+    <p style="font-weight:600;max-width:760px;margin-top:0">One plain rate, posted up front. No surge pricing, ever. Your final fare is confirmed before your ride starts.</p>
+    <div class="jobs" style="margin-top:0">
+      <div class="price-card"><span>Base fare</span><b>$3.00</b></div>
+      <div class="price-card"><span>Per mile</span><b>$1.25</b></div>
+      <div class="price-card"><span>Per minute</span><b>$0.25</b></div>
+      <div class="price-card"><span>Minimum fare</span><b>$7.99</b></div>
+    </div>
+    <p class="small">Example: a 5-mile, 12-minute ride = $3.00 + (5 × $1.25) + (12 × $0.25) = <strong>$12.25</strong>. Short rides always land on the $7.99 minimum. Tips are optional and go 100% to your driver.</p>
+  </section>
+
+  <!-- RIDER BOOKING -->
+  <section id="book" aria-labelledby="bookTitle">
+    <h2 id="bookTitle" style="font-size:32px;margin-bottom:6px">Book a Ride</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Serving Lafayette and West Lafayette, Indiana. Your request goes straight onto the live ride board — Brian confirms your final fare before the ride starts, and you pay after your booking is confirmed, by Venmo <strong>@Brian-Woods-504</strong> or Square.</p>
+    <div class="panel" id="rideFormPanel">
+      <form id="rideForm" autocomplete="on" novalidate>
+        <label for="rName">Your name *</label>
+        <input id="rName" placeholder="Your full name" autocomplete="name">
+        <label for="rPhone">Your phone * — so Brian and your driver can reach you</label>
+        <input id="rPhone" placeholder="(555) 555-0100" autocomplete="tel">
+        <label for="rPickup">Pickup address *</label>
+        <input id="rPickup" placeholder="Street address where the driver picks you up">
+        <label for="rDropoff">Drop-off address *</label>
+        <input id="rDropoff" placeholder="Street address where you're going">
+        <label for="rWhen">Date and time *</label>
+        <input id="rWhen" type="datetime-local">
+        <label for="rPassengers">Passengers</label>
+        <select id="rPassengers">
+          <option value="1">1 passenger</option>
+          <option value="2">2 passengers</option>
+          <option value="3">3 passengers</option>
+          <option value="4">4 passengers</option>
+          <option value="5">5 passengers</option>
+          <option value="6">6 passengers</option>
+        </select>
+        <label for="rMiles">About how many miles? (optional — for your fare estimate)</label>
+        <input id="rMiles" type="number" min="0" step="0.1" placeholder="Example: 5">
+        <label for="rMinutes">About how many minutes? (optional — for your fare estimate)</label>
+        <input id="rMinutes" type="number" min="0" step="1" placeholder="Example: 12">
+        <label for="rTip">Tip for your driver (optional — 100% goes to the driver)</label>
+        <input id="rTip" type="number" min="0" step="0.50" placeholder="0.00">
+        <label for="rNotes">Notes for Brian or your driver (optional)</label>
+        <textarea id="rNotes" placeholder="Gate code, landmarks, child seat, running a few minutes late — anything that helps"></textarea>
+        <div class="est-line" id="fareEstimate">Estimated fare: enter about how many miles and minutes above and your estimate appears here. Final fare is confirmed before your ride starts.</div>
+        <button type="submit" class="btn btn-orange btn-big">Book a ride</button>
+        <p class="small">No account, no password. Your phone number goes to Brian and your driver only — it is never posted publicly.</p>
+      </form>
+      <div id="rideConfirm"></div>
+    </div>
+  </section>
+
+  <!-- DRIVER SIDE -->
+  <div class="driver-board-shell" id="drive">
+    <div class="wrap" style="padding:0">
+      <h2 style="font-size:32px;margin:0 0 6px;color:#fff">Drive for Second Chance Rides</h2>
+      <p style="font-weight:600;max-width:760px;margin:0 0 14px">This is a Second Chance business — records are reviewed individually, and people who have done their time deserve a real shot at earning.</p>
+      <div class="jobs" style="margin-top:0">
+        <div class="price-card"><span>Your share of every fare</span><b>50%</b></div>
+        <div class="price-card"><span>Your tips</span><b>100%</b></div>
+      </div>
+      <p style="max-width:760px">Drivers earn <strong>50% of every fare plus 100% of their tips</strong>, paid per completed ride. There is <strong>no pay for waiting</strong> — you earn when a ride is completed, and you keep every cent of every tip.</p>
+      <h3 style="color:#fff;margin-bottom:4px">Driver requirements — plain and firm</h3>
+      <ul class="req-list" style="max-width:760px">
+        <li>A valid driver's license and your own insured vehicle.</li>
+        <li>Brian's personal sign-off before your first ride — every driver, no exceptions.</li>
+        <li>Two references Brian can call.</li>
+        <li>No sex offenders driving passengers. Other records are reviewed individually — this is a Second Chance business, and Brian decides case by case.</li>
+      </ul>
+
+      <div class="panel" style="margin-top:18px" id="checkinPanel">
+        <h3 style="margin-top:0">Driver Check In — <span style="color:var(--orange)">Clock In</span></h3>
+        <form id="quickCheckinForm" autocomplete="on" novalidate>
+          <label for="cInName">Your name *</label>
+          <input id="cInName" placeholder="Your full name" autocomplete="name">
+          <label for="cInVehicle">Your vehicle *</label>
+          <input id="cInVehicle" placeholder="Example: Silver 2019 Honda Accord">
+          <label for="cInArea">Area you are covering *</label>
+          <input id="cInArea" placeholder="Example: Lafayette / West Lafayette">
+          <label for="cInHours">Hours you are on *</label>
+          <input id="cInHours" placeholder="Example: Now till 10 PM">
+          <button type="button" class="btn btn-orange btn-big" onclick="clockInFromForm()">Check in — I'm ready for rides</button>
+          <button type="button" class="btn btn-outline" style="width:100%;margin-top:10px" onclick="clockOutFromForm()">Clock out</button>
+        </form>
+      </div>
+
+      <h3 style="color:#fff;margin:22px 0 4px">Driver Board — <span style="color:var(--gold)">Who's On the Road</span></h3>
+      <div id="driverBoard"><p style="color:#C9D6E8">No drivers checked in yet. Be the first — check in above.</p></div>
+    </div>
+  </div>
+
+  <!-- OWNER MAILBOX -->
+  <section id="messages" aria-labelledby="msgTitle">
+    <h2 id="msgTitle" style="font-size:32px;margin-bottom:6px">Questions / Messages — <span style="color:var(--orange)">Not for Booking</span></h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px"><strong>This is for questions and messages only — you cannot book a ride here.</strong> To book, use the <a href="#book">Book a Ride form on this page</a>. Riders and drivers with a question: leave a message for Brian here, then tap the <strong>COPY</strong> button and paste it into a text to 765-839-8707 (or email Brianwoods6867@outlook.com) so Brian actually receives it. Your phone number goes to Brian only — it is never shown publicly here.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Ask a Question / Leave a Message</h3>
+        <label for="mbName">Your name *</label>
+        <input id="mbName" placeholder="Your full name" autocomplete="name">
+        <label for="mbPhone">Your phone * — so Brian can reply (not shown on the board)</label>
+        <input id="mbPhone" placeholder="(555) 555-0100" autocomplete="tel">
+        <label for="mbTopic">Topic *</label>
+        <select id="mbTopic">
+          <option value="">Choose one…</option>
+          <option>Question about my ride</option>
+          <option>Driver question / my rides</option>
+          <option>Driving for Second Chance Rides</option>
+          <option>Availability update</option>
+          <option>Something else</option>
+        </select>
+        <label for="mbMessage">Your message *</label>
+        <textarea id="mbMessage" placeholder="Write your message for Brian…"></textarea>
+        <button type="button" class="btn btn-orange" style="width:100%;margin-top:14px" onclick="postMessage()">Send My Question →</button>
+        <div id="msgConfirm"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Questions This Visit <span id="msgBoardCount" style="color:var(--orange)">(0 messages)</span></h3>
+        <p class="small" style="margin-top:0">Honest note: this list shows questions posted <strong>on this device, during this visit only</strong> — it does not sync across phones, and it clears when the page closes. The text or email you send Brian is the lasting record. <strong>Rides never go here</strong> — book in the Book a Ride form above.</p>
+        <div id="messageBoard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER / MANAGER BOARD -->
+  <section id="manager" aria-labelledby="mgrTitle">
+    <h2 id="mgrTitle" style="font-size:32px;margin-bottom:6px">Manager Board — Brian</h2>
+    <p style="font-weight:600;margin:0 0 16px;max-width:760px">Brian only. Ride requests land here from the live board. Work each ride down the steps — Received → Driver assigned → On the way → Completed — and the still-to-fill count drops as you go.</p>
+    <div class="panel" style="margin-bottom:18px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1 1 200px"><label for="ownerCode" style="margin-top:0">Owner code — Brian only</label><input type="password" id="ownerCode" placeholder="Your owner code" autocomplete="off"></div>
+        <button type="button" class="btn btn-green" onclick="loadLiveOrders()">Load my live rides</button>
+      </div>
+      <p class="small" id="liveBoardStatus" style="margin-bottom:0">Your owner code is never saved on this device — it lives in this page's memory only, and only while the page is open.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="small">Ride requests on the board</div></div>
+      <div class="stat-card"><div class="stat-num" id="statDrivers">0</div><div class="small">Drivers checked in</div></div>
+      <div class="stat-card"><div class="stat-num" id="statDone">0</div><div class="small">Rides completed</div></div>
+      <div class="stat-card"><div class="stat-num" id="statFares">$0.00</div><div class="small">Open rides — est. fares</div></div>
+    </div>
+
+    <div class="panel" style="text-align:center;margin-bottom:18px">
+      <div class="small" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800">Still to fill</div>
+      <div class="big-count" id="bigStill">0</div>
+      <div class="small">ride requests waiting to be completed</div>
+    </div>
+
+    <h3 style="font-size:24px;margin-bottom:4px">Ride Board — <span style="color:var(--orange)">Fill Each Ride</span></h3>
+    <div id="rideBoard"><p class="small">No ride requests yet. When a rider books on this page, the request appears here and on the live board.</p></div>
+  </section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p style="font-size:19px;margin:0 0 6px"><strong>Second Chance Rides</strong> — Lafayette / West Lafayette, Indiana</p>
+    <p style="margin:0 0 6px">Founded and owned by Brian J Woods · Call or text <a href="tel:+17658398707">765-839-8707</a></p>
+    <p style="margin:0">I give God all the glory and I couldn't do it without him — Brian J Woods, Second Chance</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   Second Chance Rides — page app (board, drivers, mailbox).
+   Board state is kept in localStorage so a refresh never loses
+   a ride; the live backend sync layer at the bottom of this
+   page mirrors rides and check-ins to the Second Chance
+   backend under store "rides".
+   ============================================================ */
+var LS_BOARD = "scRidesBoard", LS_CLOCKIN = "scRidesClockin";
+var boardOrders = [];
+var drivers = [];
+var messages = [];
+var myDriverId = "";
+var uidCounter = 0;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function lsGet(key){ try{ var v = window.localStorage.getItem(key); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function lsSet(key, val){ try{ window.localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+function lsDel(key){ try{ window.localStorage.removeItem(key); }catch(e){} }
+function money(n){ return "$" + Number(n || 0).toFixed(2); }
+function toast(msg){
+  var t = $("toast"); if(!t) return;
+  t.textContent = msg; t.className = "toast show";
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.className = "toast"; }, 3400);
+}
+
+/* ---- fare math: $3.00 base + $1.25/mile + $0.25/minute, $7.99 minimum ---- */
+var FARE_BASE = 3.00, FARE_MILE = 1.25, FARE_MINUTE = 0.25, FARE_MIN = 7.99, DRIVER_SHARE = 0.50;
+function fareFor(miles, minutes){
+  miles = parseFloat(miles); minutes = parseFloat(minutes);
+  if(isNaN(miles) && isNaN(minutes)) return null;
+  var f = FARE_BASE + (isNaN(miles) ? 0 : miles * FARE_MILE) + (isNaN(minutes) ? 0 : minutes * FARE_MINUTE);
+  return Math.max(FARE_MIN, Math.round(f * 100) / 100);
+}
+function driverPayFor(fare, tip){ return Math.round(((Number(fare || 0) * DRIVER_SHARE) + Number(tip || 0)) * 100) / 100; }
+
+var STEP_NAMES = ["Received", "Driver assigned", "On the way", "Completed"];
+function stepName(step){ return step < 0 ? "Cancelled" : (STEP_NAMES[step] || "Received"); }
+
+/* ---- board persistence (this device) ---- */
+function saveBoardState(){ lsSet(LS_BOARD, boardOrders); }
+function loadBoardState(){
+  var saved = lsGet(LS_BOARD);
+  if(saved && saved.length){ boardOrders = saved; }
+  var ci = lsGet(LS_CLOCKIN);
+  if(ci && ci.name){
+    var found = null;
+    drivers.forEach(function(d){ if(d.name.toLowerCase() === String(ci.name).toLowerCase()) found = d; });
+    if(!found){ found = {id: "local-" + String(ci.name).toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: ci.name, vehicle: ci.vehicle || "", area: ci.area || "", hours: ci.hours || "", status: "checked"}; drivers.push(found); }
+    myDriverId = found.id;
+  }
+}
+
+/* ---- ride board rendering + owner stats ---- */
+function renderOrders(){
+  var board = $("rideBoard"); if(!board) return;
+  var open = boardOrders.filter(function(o){ return o.step >= 0 && o.step < 3; });
+  var done = boardOrders.filter(function(o){ return o.step === 3; });
+  var live = boardOrders.filter(function(o){ return o.step >= 0; });
+  if($("statTotal")) $("statTotal").textContent = live.length;
+  if($("statDone")) $("statDone").textContent = done.length;
+  if($("bigStill")) $("bigStill").textContent = open.length;
+  if($("statFares")) $("statFares").textContent = money(open.reduce(function(sum, o){ return sum + Number(o.estFare || 0); }, 0));
+  if(!boardOrders.length){
+    board.innerHTML = '<p class="small">No ride requests yet. When a rider books on this page, the request appears here and on the live board.</p>';
+    return;
+  }
+  board.innerHTML = boardOrders.map(function(o){
+    var btns = STEP_NAMES.map(function(name, i){
+      return '<button type="button" class="btn ' + (o.step === i ? "current" : "btn-outline") + '" onclick="setOrderStep(\'' + o.id + '\',' + i + ')">' + name + '</button>';
+    }).join("");
+    if(o.step >= 0) btns += '<button type="button" class="btn btn-outline" onclick="setOrderStep(\'' + o.id + '\',-1)">Cancel ride</button>';
+    return '<div class="job">' +
+      '<div class="job-top"><div><strong style="font-size:19px">' + esc(o.customer) + '</strong>' +
+      '<div class="small">' + esc(o.phone) + '</div></div>' +
+      '<div><div class="pay">' + (o.estFare != null ? money(o.estFare) : "Fare TBD") + '</div>' +
+      '<span class="badge' + (o.step >= 0 && o.step < 3 ? " live" : "") + '">' + stepName(o.step) + '</span></div></div>' +
+      '<p style="margin:10px 0 4px"><strong>Pickup:</strong> ' + esc(o.pickup) + '<br><strong>Drop-off:</strong> ' + esc(o.dropoff) + '<br>' +
+      '<strong>When:</strong> ' + esc(o.whenText || o.when) + ' · <strong>Passengers:</strong> ' + esc(o.passengers) +
+      (o.miles ? '<br><strong>Est. trip:</strong> ' + esc(o.miles) + ' mi / ' + esc(o.minutes || 0) + ' min' : '') +
+      (o.tip ? '<br><strong>Tip:</strong> ' + money(o.tip) + ' (100% to the driver)' : '') +
+      '<br><strong>Driver earns:</strong> ' + (o.estFare != null ? money(driverPayFor(o.estFare, o.tip)) + ' (50% of fare + 100% of tip)' : '50% of the confirmed fare + 100% of tip') +
+      (o.driver ? '<br><strong>Driver:</strong> ' + esc(o.driver) : '') +
+      (o.notes ? '<br><strong>Notes:</strong> ' + esc(o.notes) : '') + '</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="drv-' + o.id + '" placeholder="Driver name" style="flex:1 1 160px;width:auto" value="' + esc(o.driver || "") + '">' +
+      '<button type="button" class="btn btn-green" onclick="assignDriver(\'' + o.id + '\')">Assign driver</button></div>' +
+      '<div class="step-btns">' + btns + '</div></div>';
+  }).join("");
+}
+function findRide(id){ for(var i = 0; i < boardOrders.length; i++){ if(boardOrders[i].id === id) return boardOrders[i]; } return null; }
+function setOrderStep(id, step){
+  var o = findRide(id); if(!o) return;
+  o.step = step;
+  saveBoardState(); renderOrders();
+}
+function assignDriver(id){
+  var o = findRide(id); if(!o) return;
+  var inp = $("drv-" + id);
+  o.driver = inp ? String(inp.value || "").trim() : "";
+  if(o.driver && o.step === 0) o.step = 1;
+  saveBoardState(); renderOrders();
+  if(o.driver) toast("Driver assigned: " + o.driver);
+}
+function addOrderToBoard(o){
+  boardOrders.unshift(o);
+  saveBoardState(); renderOrders();
+  return o;
+}
+
+/* ---- fare estimate line ---- */
+function updateEstimate(){
+  var box = $("fareEstimate"); if(!box) return;
+  var f = fareFor($("rMiles").value, $("rMinutes").value);
+  if(f == null){
+    box.textContent = "Estimated fare: enter about how many miles and minutes above and your estimate appears here. Final fare is confirmed before your ride starts.";
+  } else {
+    box.innerHTML = "Estimated fare: <strong>" + money(f) + "</strong> — at $3.00 + $1.25/mile + $0.25/minute, $7.99 minimum. Your driver would earn " + money(driverPayFor(f, $("rTip").value)) + " of that (50% of fare + 100% of any tip). Final fare is confirmed before your ride starts.";
+  }
+}
+["rMiles","rMinutes","rTip"].forEach(function(id){
+  document.addEventListener("input", function(e){ if(e.target && e.target.id === id) updateEstimate(); });
+});
+
+/* ---- booking form ---- */
+function whenText(v){
+  if(!v) return "As soon as possible";
+  var d = new Date(v);
+  if(isNaN(d)) return v;
+  return d.toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+}
+$("rideForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("rName").value.trim(), phone = $("rPhone").value.trim(),
+      pickup = $("rPickup").value.trim(), dropoff = $("rDropoff").value.trim();
+  if(!name || !phone || !pickup || !dropoff){
+    toast("Please fill in your name, phone, pickup, and drop-off.");
+    return;
+  }
+  var est = fareFor($("rMiles").value, $("rMinutes").value);
+  var ride = {
+    id: "local-" + Date.now().toString(36) + (++uidCounter),
+    backendId: "", customer: name, phone: phone,
+    pickup: pickup, dropoff: dropoff,
+    when: $("rWhen").value || "", whenText: whenText($("rWhen").value),
+    passengers: $("rPassengers").value,
+    miles: $("rMiles").value, minutes: $("rMinutes").value,
+    estFare: est, tip: parseFloat($("rTip").value) || 0,
+    notes: $("rNotes").value.trim(),
+    step: 0, driver: "", driverId: "", createdAt: new Date().toISOString()
+  };
+  addOrderToBoard(ride);
+  var box = $("rideConfirm");
+  box.innerHTML = '<div class="est-line" style="border-style:solid">✓ <strong>Ride request received, ' + esc(name.split(" ")[0]) + '.</strong><br>' +
+    'Pickup: ' + esc(pickup) + '<br>Drop-off: ' + esc(dropoff) + '<br>When: ' + esc(ride.whenText) +
+    (est != null ? '<br>Estimated fare: <strong>' + money(est) + '</strong>' : '<br>Estimated fare: Brian will confirm it with you before the ride') +
+    '<br>Brian confirms your final fare before the ride starts. To lock it in fast, text Brian at <a href="tel:+17658398707">765-839-8707</a>. After your booking is confirmed, pay by Venmo <strong>@Brian-Woods-504</strong> or Square.</div>';
+  toast("Ride request sent to the board ✓");
+  $("rideForm").reset(); updateEstimate();
+  document.getElementById("manager").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---- driver board + check-in ---- */
+function renderDriverBoard(){
+  var board = $("driverBoard"); if(!board) return;
+  if($("statDrivers")) $("statDrivers").textContent = drivers.filter(function(d){ return d.status === "checked"; }).length;
+  if(!drivers.length){
+    board.innerHTML = '<p style="color:#C9D6E8">No drivers checked in yet. Be the first — check in above.</p>';
+    return;
+  }
+  board.innerHTML = '<div class="jobs">' + drivers.map(function(d){
+    return '<div class="job"><div class="job-top"><div><strong style="font-size:18px">' + esc(d.name) + '</strong>' +
+      '<div class="small">' + esc(d.vehicle || "") + '</div></div>' +
+      '<span class="badge' + (d.status === "checked" ? " live" : "") + '">' + (d.status === "checked" ? "On duty" : "Off duty") + '</span></div>' +
+      '<p style="margin:8px 0 0"><strong>Area:</strong> ' + esc(d.area || "—") + '<br><strong>Hours:</strong> ' + esc(d.hours || "—") + '</p></div>';
+  }).join("") + '</div>';
+}
+function findDriver(id){ for(var i = 0; i < drivers.length; i++){ if(drivers[i].id === id) return drivers[i]; } return null; }
+function clockInFromForm(){
+  var name = $("cInName").value.trim(), vehicle = $("cInVehicle").value.trim(),
+      area = $("cInArea").value.trim(), hours = $("cInHours").value.trim();
+  if(!name || !vehicle || !area || !hours){ toast("Fill in your name, vehicle, area, and hours to check in."); return; }
+  var found = null;
+  drivers.forEach(function(d){ if(d.name.toLowerCase() === name.toLowerCase()) found = d; });
+  if(!found){ found = {id: "local-" + name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: name}; drivers.push(found); }
+  found.vehicle = vehicle; found.area = area; found.hours = hours; found.status = "checked";
+  myDriverId = found.id;
+  lsSet(LS_CLOCKIN, {name: name, vehicle: vehicle, area: area, hours: hours});
+  renderDriverBoard(); renderOrders();
+  toast("Checked in ✓ — Brian and riders see you as available now");
+}
+function clockOutFromForm(){
+  var saved = lsGet(LS_CLOCKIN);
+  var me = (myDriverId && findDriver(myDriverId)) || null;
+  if(!me && saved) drivers.forEach(function(d){ if(d.name.toLowerCase() === String(saved.name).toLowerCase()) me = d; });
+  if(me){ me.status = "out"; }
+  myDriverId = ""; lsDel(LS_CLOCKIN);
+  renderDriverBoard(); renderOrders();
+  toast("Clocked out. Thank you for driving Second Chance.");
+}
+
+/* ---- owner mailbox (this visit only) ---- */
+function postMessage(){
+  var name = $("mbName").value.trim(), phone = $("mbPhone").value.trim(),
+      topic = $("mbTopic").value, msg = $("mbMessage").value.trim();
+  if(!name || !phone || !topic || !msg){ toast("Please fill in your name, phone, topic, and message."); return; }
+  messages.unshift({name: name, phone: phone, topic: topic, message: msg, at: new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})});
+  renderMessages();
+  var text = "Second Chance Rides message from " + name + " (" + topic + "): " + msg + " — my phone: " + phone;
+  $("msgConfirm").innerHTML = '<div class="est-line" style="border-style:solid">✓ <strong>Message posted on this page.</strong> Now tap COPY and paste it into a text to Brian at 765-839-8707 so he actually receives it.<br><button type="button" class="btn btn-green" style="margin-top:10px" onclick="copyText(\'' + esc(text).replace(/'/g, "\\'") + '\')">COPY my message</button></div>';
+  $("mbName").value = ""; $("mbPhone").value = ""; $("mbTopic").value = ""; $("mbMessage").value = "";
+  toast("Message posted ✓ — now text it to Brian so he gets it");
+}
+function copyText(t){
+  function done(){ toast("Copied ✓ — paste it into a text to 765-839-8707"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, done); }
+  else {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); done();
+  }
+}
+function renderMessages(){
+  var board = $("messageBoard"); if(!board) return;
+  if($("msgBoardCount")) $("msgBoardCount").textContent = "(" + messages.length + (messages.length === 1 ? " message" : " messages") + ")";
+  board.innerHTML = messages.length ? messages.map(function(m){
+    return '<div class="msg-item"><strong>' + esc(m.name) + '</strong> <span class="small">' + esc(m.at) + ' · ' + esc(m.topic) + '</span><p style="margin:6px 0 0">' + esc(m.message) + '</p></div>';
+  }).join("") : '<p class="small">No messages yet this visit.</p>';
+}
+
+/* ---- boot ---- */
+loadBoardState();
+renderOrders();
+renderDriverBoard();
+renderMessages();
+updateEstimate();
+</script>
+
+<script>
+/* ============================================================
+   LIVE BACKEND SYNC — Second Chance Rides (store: rides)
+   Same wiring pattern as Second Chance Delivery: ride requests
+   POST /api/orders, driver check-ins POST /api/drivers/checkin,
+   boards GET /api/orders?store=rides and /api/drivers?store=rides,
+   all against this page's own host. Everything on this page
+   keeps working on this phone if the backend is asleep or
+   unreachable; unsent rides and check-ins retry automatically.
+   ============================================================ */
+(function(){
+  var API = "";
+  var STORE = "rides";
+  var lastOk = 0, syncing = false, pendingCheckin = null;
+  var ownerCodeValue = ""; /* owner code lives in page memory only — never saved on the device */
+  var ownerUnlocked = false;
+
+  function $(id){ return document.getElementById(id); }
+  function escHtml(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s); }
+
+  var style = document.createElement("style");
+  style.textContent = ".sc-live-status{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px;font-weight:750;font-size:15px;line-height:1.45;margin:14px 0}" +
+    ".sc-live-status.ok{border-color:#0E7A3E;background:#DFF2E4;color:#0B331D}" +
+    ".sc-live-status.wait{border-color:#E6C200;background:#FFF3CD;color:#3D3200}" +
+    "@media (prefers-color-scheme: dark){.sc-live-status.ok{background:#173626;color:#D8F5E2}.sc-live-status.wait{background:#2E2A12;color:#FFE98A}}";
+  document.head.appendChild(style);
+  function addStatus(anchor, before){
+    if(!anchor) return;
+    var d = document.createElement("div");
+    d.className = "sc-live-status wait";
+    d.setAttribute("role", "status");
+    d.textContent = "Live board: connecting to the Second Chance backend…";
+    if(before && anchor.firstChild) anchor.insertBefore(d, anchor.firstChild);
+    else anchor.appendChild(d);
+  }
+  addStatus($("quickCheckinForm"), true);
+  addStatus($("rideForm"), false);
+  function setStatus(kind, msg){
+    var els = document.querySelectorAll(".sc-live-status");
+    for(var i = 0; i < els.length; i++){ els[i].className = "sc-live-status " + kind; els[i].innerHTML = msg; }
+  }
+  function liveMsg(){
+    var t = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    return "✓ <strong>Live board connected</strong> — ride requests and driver check-ins sync phone-to-phone (last checked " + t + ").";
+  }
+  function wakingMsg(){
+    return "⏳ <strong>Backend is waking up</strong> — the free server can take up to about a minute after sitting idle. Rides and check-ins still save on this phone and send automatically the second it answers. Nothing is lost — keep this page open.";
+  }
+
+  /* ---- fetch helper (long timeout for free-tier wake-up) ---- */
+  function api(path, opts){
+    opts = opts || {};
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 70000) : null;
+    var init = {method: opts.method || "GET", headers: {"Content-Type": "application/json"}};
+    if(ownerCodeValue) init.headers["X-Owner-Code"] = ownerCodeValue;
+    if(opts.body) init.body = JSON.stringify(opts.body);
+    if(ctrl) init.signal = ctrl.signal;
+    return fetch(API + path, init).then(function(res){
+      if(timer) clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data = {};
+        try{ data = txt ? JSON.parse(txt) : {}; }catch(e){ data = {raw: txt}; }
+        if(!res.ok){ var err = new Error("Backend answered " + res.status); err.status = res.status; err.data = data; throw err; }
+        lastOk = Date.now();
+        return data;
+      });
+    }, function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function listFrom(data, key){
+    if(!data) return [];
+    if(Object.prototype.toString.call(data) === "[object Array]") return data;
+    if(Object.prototype.toString.call(data[key]) === "[object Array]") return data[key];
+    return [];
+  }
+  function pick(r, keys){
+    var d = (r && (r.details || r.data)) || {};
+    for(var i = 0; i < keys.length; i++){
+      if(r && r[keys[i]] != null && r[keys[i]] !== "") return r[keys[i]];
+      if(d && d[keys[i]] != null && d[keys[i]] !== "") return d[keys[i]];
+    }
+    return "";
+  }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+  /* ---- rides: remote -> board ---- */
+  function stepFromStatus(r){
+    if(typeof r.step === "number") return Math.max(0, Math.min(3, r.step));
+    var s = String(pick(r, ["status","state"]) || "").toLowerCase();
+    if(/cancel/.test(s)) return -1;
+    if(/deliver|complete|done/.test(s)) return 3;
+    if(/picked_up|on.?the.?way|en.?route/.test(s)) return 2;
+    if(/assign|claim|taken/.test(s)) return 1;
+    return 0;
+  }
+  function normalizeRide(r){
+    var items = pick(r, ["items","itemList"]);
+    var packed = {};
+    if(typeof items === "string"){
+      items.split(" | ").forEach(function(part){
+        var m = part.match(/^([A-Z \-]+): ([\s\S]*)$/);
+        if(m) packed[m[1]] = m[2];
+      });
+    }
+    var fare = num(pick(r, ["total","totalDue","amount"])) || num(String(packed["EST FARE"] || "").replace(/[^0-9.]/g, ""));
+    return {
+      backendId: String(pick(r, ["id","_id","orderId"]) || ""),
+      customer: String(pick(r, ["customer","customerName","name"]) || "Rider"),
+      phone: String(pick(r, ["phone","customerPhone"]) || ""),
+      pickup: String(pick(r, ["address","pickupAddress"]) || packed["PICKUP"] || "—"),
+      dropoff: String(packed["DROP-OFF"] || pick(r, ["dropoff","dropoffAddress"]) || "—"),
+      when: "", whenText: String(packed["WHEN"] || pick(r, ["when","rideTime"]) || ""),
+      passengers: String(packed["PASSENGERS"] || pick(r, ["passengers"]) || "1"),
+      miles: String(packed["EST MILES"] || ""), minutes: String(packed["EST MINUTES"] || ""),
+      estFare: fare || null,
+      tip: num(pick(r, ["tip"])) || num(String(packed["TIP"] || "").replace(/[^0-9.]/g, "")),
+      notes: String(packed["NOTES"] || pick(r, ["notes"]) || ""),
+      step: stepFromStatus(r),
+      driver: String(pick(r, ["driverName","claimedBy","assignedDriver"]) || (typeof r.driver === "string" ? r.driver : "")),
+      driverId: String(pick(r, ["driverId"]) || "")
+    };
+  }
+  function mergeOrders(list){
+    var changed = false;
+    list.forEach(function(r){
+      if(!r) return;
+      var n = normalizeRide(r);
+      if(!n.backendId) return;
+      var local = null;
+      for(var i = 0; i < boardOrders.length; i++){
+        if(String(boardOrders[i].backendId || "") === n.backendId) local = boardOrders[i];
+      }
+      if(!local){
+        n.id = "be-" + n.backendId;
+        n._syncedStep = n.step; n._syncedDriver = n.driver;
+        boardOrders.push(n); changed = true;
+      } else {
+        var newStep = Math.max(local.step || 0, n.step);
+        if(newStep !== local.step){ local.step = newStep; changed = true; }
+        if(n.driver && n.driver !== local.driver){ local.driver = n.driver; changed = true; }
+        local._syncedStep = local.step; local._syncedDriver = local.driver || "";
+      }
+    });
+    if(changed){ saveBoardState(); renderOrders(); }
+  }
+
+  /* ---- rides: board -> backend ---- */
+  function orderPayload(o){
+    var details = {
+      customer: o.customer, phone: o.phone, pickup: o.pickup, dropoff: o.dropoff,
+      when: o.whenText || o.when || "", passengers: o.passengers,
+      miles: o.miles, minutes: o.minutes, estFare: o.estFare, tip: o.tip, notes: o.notes
+    };
+    return {
+      store: STORE, storeId: STORE, business: "Second Chance Rides",
+      customer: o.customer, customerName: o.customer, phone: o.phone,
+      items: "RIDE REQUEST | PICKUP: " + o.pickup + " | DROP-OFF: " + o.dropoff +
+        " | WHEN: " + (o.whenText || o.when || "—") + " | PASSENGERS: " + o.passengers +
+        " | EST MILES: " + (o.miles || "—") + " | EST MINUTES: " + (o.minutes || "—") +
+        " | EST FARE: $" + Number(o.estFare || 0).toFixed(2) +
+        " | TIP: $" + Number(o.tip || 0).toFixed(2) +
+        " | NOTES: " + (o.notes || "—"),
+      address: o.pickup, total: o.estFare || 0, tip: o.tip || 0,
+      notes: o.notes || "", status: "Received", details: details
+    };
+  }
+  function noteOnConfirm(html){
+    var box = $("rideConfirm");
+    if(!box) return;
+    var n = $("scLiveRideNote");
+    if(!n){
+      n = document.createElement("div");
+      n.id = "scLiveRideNote";
+      n.style.cssText = "margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-weight:700";
+      box.appendChild(n);
+    }
+    n.innerHTML = html;
+  }
+  function postOrder(o){
+    if(!o || o.backendId || o._posting) return;
+    o._posting = true;
+    api("/api/orders", {method: "POST", body: orderPayload(o)}).then(function(data){
+      o._posting = false;
+      var id = (data && (data.id || data._id || (data.order && (data.order.id || data.order._id)))) || "";
+      if(id) o.backendId = String(id);
+      o.backendPending = false;
+      o._syncedStep = o.step || 0; o._syncedDriver = o.driver || "";
+      saveBoardState();
+      setStatus("ok", liveMsg());
+      if(o._announce){
+        o._announce = false;
+        noteOnConfirm("✓ <strong>Sent to the live board</strong> — Brian sees this ride request on his phone now. Still text Brian your confirmation at 765-839-8707 so he can confirm your fare and match your payment.");
+        if(typeof toast === "function") toast("Ride request sent to the live board ✓");
+      }
+      pushOrderUpdates();
+    }).catch(function(){
+      o._posting = false;
+      o.backendPending = true;
+      setStatus("wait", wakingMsg());
+      if(o._announce){
+        noteOnConfirm("⏳ <strong>Saved on this phone — sending to the live board…</strong> The free backend may be waking up (up to about a minute). This request sends itself automatically when it answers, so keep this page open. Text Brian at 765-839-8707 too — that always works.");
+      }
+    });
+  }
+  function pushOrderUpdates(){
+    boardOrders.forEach(function(o){
+      if(!o.backendId || o._pushing) return;
+      if(o.step === o._syncedStep && (o.driver || "") === (o._syncedDriver || "")) return;
+      if(o.step === 0 && !o.driver){ o._syncedStep = 0; o._syncedDriver = o.driver || ""; return; }
+      o._pushing = true;
+      var sentStep = o.step, sentDriver = o.driver || "";
+      var action = sentStep >= 3 ? "/delivered" : (sentStep < 0 ? "/cancel" : "/pickup");
+      api("/api/orders/" + encodeURIComponent(o.backendId) + action, {method: "POST", body: {
+        store: STORE, driver: sentDriver, driverName: sentDriver, driverId: o.driverId || "",
+        status: sentStep < 0 ? "Cancelled" : STEP_NAMES[sentStep], step: sentStep
+      }}).then(function(){
+        o._pushing = false;
+        o._syncedStep = sentStep; o._syncedDriver = sentDriver;
+        setStatus("ok", liveMsg());
+      }).catch(function(err){
+        o._pushing = false;
+        if(err && err.status === 409){
+          if(typeof toast === "function") toast("That ride was just updated by someone else — the board is refreshing now.");
+          syncAll();
+        } else {
+          setStatus("wait", wakingMsg());
+        }
+      });
+    });
+  }
+
+  /* ---- driver check-in ---- */
+  function postCheckin(payload, announce){
+    if(!payload.phone) payload.phone = "driver:" + String(payload.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return api("/api/drivers/checkin", {method: "POST", body: payload}).then(function(){
+      pendingCheckin = null;
+      setStatus("ok", liveMsg());
+      drivers.forEach(function(d){
+        if(d.name.toLowerCase() === String(payload.name || "").toLowerCase()) d._syncedStatus = payload.status;
+      });
+      if(announce && typeof toast === "function") toast("Checked in on the live board ✓ — Brian and riders see you as available now");
+    }).catch(function(){
+      pendingCheckin = payload;
+      setStatus("wait", wakingMsg());
+      if(announce && typeof toast === "function") toast("Checked in on this phone ✓ — sending to the live board as soon as the backend answers. Still text Brian your check-in.");
+    });
+  }
+  function mergeDrivers(list){
+    var changed = false;
+    list.forEach(function(r){
+      if(!r || !r.name) return;
+      var found = null;
+      drivers.forEach(function(d){ if(d.name.toLowerCase() === String(r.name).toLowerCase()) found = d; });
+      if(!found){
+        found = {id: String(r.id || ("be-" + String(r.name).toLowerCase().replace(/[^a-z0-9]+/g, "-"))), name: String(r.name)};
+        drivers.push(found); changed = true;
+      }
+      ["vehicle","area","hours","status"].forEach(function(k){
+        if(r[k] != null && r[k] !== "" && found[k] !== r[k]){ found[k] = r[k]; changed = true; }
+      });
+      if(found._syncedStatus == null) found._syncedStatus = found.status;
+    });
+    if(changed){ renderDriverBoard(); renderOrders(); }
+  }
+  function pushDriverUpdates(){
+    drivers.forEach(function(d){
+      if(d._syncedStatus == null){ d._syncedStatus = d.status; return; }
+      if(d._syncedStatus !== d.status){
+        d._syncedStatus = d.status;
+        postCheckin({store: STORE, name: d.name, driverName: d.name, vehicle: d.vehicle || "",
+          area: d.area || "", hours: d.hours || "", status: d.status,
+          checkedInAt: new Date().toISOString()}, false);
+      }
+    });
+  }
+
+  /* ---- owner unlock: load live rides ---- */
+  window.loadLiveOrders = function(){
+    var el = $("ownerCode"), st = $("liveBoardStatus");
+    ownerCodeValue = (el && el.value || "").trim();
+    if(!ownerCodeValue){ if(st) st.textContent = "Enter your owner code first, then tap Load my live rides."; return; }
+    if(st) st.textContent = "Loading your live rides…";
+    api("/api/orders?store=" + STORE).then(function(d){
+      ownerUnlocked = true;
+      mergeOrders(listFrom(d, "orders"));
+      if(st) st.textContent = "✓ Live rides loaded — this board now shows every ride request sent to Second Chance Rides, from any phone.";
+      setStatus("ok", liveMsg());
+    }).catch(function(err){
+      ownerUnlocked = false;
+      if(err && err.status === 401){
+        ownerCodeValue = "";
+        if(st) st.textContent = "That code did not open the live board. Check the code and try again.";
+      } else if(st){
+        st.textContent = "The backend did not answer just now — it may be waking up. Wait a few seconds and tap Load my live rides again.";
+      }
+    });
+  };
+
+  /* ---- sync loop ---- */
+  function syncAll(){
+    if(syncing) return;
+    syncing = true;
+    var wakeTimer = setTimeout(function(){ if(!lastOk) setStatus("wait", wakingMsg()); }, 4000);
+    var jobs = [
+      api("/api/drivers?store=" + STORE).then(function(d){ mergeDrivers(listFrom(d, "drivers")); })
+    ];
+    if(ownerUnlocked && ownerCodeValue){
+      jobs.push(api("/api/orders?store=" + STORE).then(function(d){ mergeOrders(listFrom(d, "orders")); }));
+    }
+    var done = 0, okAny = false;
+    jobs.forEach(function(p){
+      p.then(function(){ okAny = true; }).catch(function(){}).then(function(){
+        done++;
+        if(done === jobs.length){
+          clearTimeout(wakeTimer);
+          syncing = false;
+          if(okAny) setStatus("ok", liveMsg());
+          else setStatus("wait", wakingMsg());
+          boardOrders.forEach(function(o){ if(o.backendPending && !o.backendId) postOrder(o); });
+          if(pendingCheckin) postCheckin(pendingCheckin, false);
+          pushOrderUpdates();
+          pushDriverUpdates();
+        }
+      });
+    });
+  }
+
+  /* ---- hook existing actions (originals still run first) ---- */
+  function wrap(name, after){
+    var orig = window[name];
+    if(typeof orig !== "function") return;
+    window[name] = function(){
+      var result = orig.apply(this, arguments);
+      try{ after.apply(this, arguments); }catch(e){}
+      return result;
+    };
+  }
+  wrap("addOrderToBoard", function(o){
+    if(o && !o.backendId){ o.backendPending = true; o._announce = true; postOrder(o); }
+  });
+  ["setOrderStep","assignDriver"].forEach(function(fn){
+    wrap(fn, function(){ pushOrderUpdates(); setTimeout(pushOrderUpdates, 1700); });
+  });
+  wrap("clockInFromForm", function(){
+    function v(id){ var e = $(id); return e ? String(e.value || "").trim() : ""; }
+    var name = v("cInName");
+    if(!name || !v("cInVehicle") || !v("cInArea") || !v("cInHours")) return;
+    postCheckin({store: STORE, name: name, driverName: name, vehicle: v("cInVehicle"),
+      area: v("cInArea"), hours: v("cInHours"), status: "checked",
+      checkedInAt: new Date().toISOString()}, true);
+  });
+  var origClockOut = window.clockOutFromForm;
+  if(typeof origClockOut === "function") window.clockOutFromForm = function(){
+    var saved = (typeof lsGet === "function") ? lsGet(LS_CLOCKIN) : null;
+    var me = (typeof myDriverId !== "undefined" && myDriverId && typeof findDriver === "function") ? findDriver(myDriverId) : null;
+    var name = (saved && saved.name) || (me && me.name) || "";
+    origClockOut.apply(this, arguments);
+    if(name) postCheckin({store: STORE, name: name, driverName: name, vehicle: (me && me.vehicle) || "",
+      area: (me && me.area) || "", hours: (me && me.hours) || "", status: "out",
+      checkedInAt: new Date().toISOString()}, false);
+  };
+
+  drivers.forEach(function(d){ if(d._syncedStatus == null) d._syncedStatus = d.status; });
+  syncAll();
+  setInterval(function(){ if(!document.hidden) syncAll(); }, 15000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) syncAll(); });
+})();
+</script>
+
+<!-- SC-GUIDED-HELPER v1 rides : scripted guided helper, no backend, answers from this page's own facts -->
+<style>
+#scgh-btn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#0a1a2f;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#scgh-panel{position:fixed;right:16px;bottom:76px;z-index:99991;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#ffffff;color:#14202e;border:2px solid #0a1a2f;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit}
+#scgh-panel h3{margin:0 0 6px;font-size:18px;color:#0a1a2f}
+#scgh-panel .scgh-role{font-size:14px;margin:0 0 6px}
+#scgh-panel .scgh-note{font-size:12.5px;color:#555;margin:0 0 12px}
+.scgh-topic{display:block;width:100%;text-align:left;background:#0a1a2f;color:#fff;border:0;border-radius:9px;padding:11px 13px;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 8px}
+.scgh-topic:hover{background:#14304f}
+#scgh-answer{font-size:14.5px;line-height:1.5}
+#scgh-answer ol{margin:8px 0 8px 20px;padding:0}
+#scgh-answer li{margin:0 0 7px}
+.scgh-back{background:none;border:0;color:#0a1a2f;font-weight:700;cursor:pointer;font-size:14px;padding:6px 0}
+#scgh-contact{font-size:13.5px;margin-top:12px;border-top:1px solid #ddd;padding-top:10px}
+#scgh-close{float:right;background:none;border:0;font-size:20px;cursor:pointer;color:#0a1a2f;line-height:1}
+</style>
+<div id="scgh-rides">
+<button class="scgh-btn" id="scgh-btn" type="button">❓ Questions? Ask the Second Chance Rides Helper</button>
+<div class="scgh-panel" id="scgh-panel" style="display:none">
+<button class="scgh-close" id="scgh-close" type="button" aria-label="Close">×</button>
+<h3>Second Chance Rides Helper</h3>
+<p class="scgh-role">Guided helper for Second Chance Rides, local rideshare in Lafayette / West Lafayette.</p>
+<p class="scgh-note">This is a guided helper, not a live person and not an AI chat. It gives instant answers from this page. Tap a topic:</p>
+<div class="scgh-topics"></div>
+<div class="scgh-answer" style="display:none"></div>
+<p id="scgh-contact">Anything else? Call or text <a href="tel:+17658398707">765-839-8707</a>.</p>
+</div>
+</div>
+<script>/*SCGH*/
+(function(){
+var CFG={"id": "scgh-rides", "topics": [{"title": "How to book a ride", "steps": ["Tap the big Book a ride button and fill in your name, phone, pickup, and drop-off.", "Add about how many miles and minutes the trip is, and you will see a fare estimate right on the page.", "Brian confirms your final fare before the ride starts — the price you agree to is the price you pay.", "After your booking is confirmed, pay by Venmo (@Brian-Woods-504) or Square."]}, {"title": "What it costs", "text": "One plain rate: $3.00 base + $1.25 per mile + $0.25 per minute, with a $7.99 minimum fare. No surge pricing, ever. Example: a 5-mile, 12-minute ride is $12.25. Tips are optional and go 100% to your driver."}, {"title": "Drive for Second Chance", "steps": ["Drivers earn 50% of every fare plus 100% of their tips, paid per completed ride — there is no pay for waiting.", "You need a valid driver's license, your own insured vehicle, and two references.", "Brian personally signs off every driver before their first ride. No sex offenders drive passengers; other records are reviewed individually.", "Check in on this page when you are ready to drive."]}, {"title": "Talk to Brian", "text": "For anything this helper cannot answer, call or text Brian Woods at 765-839-8707. He reads every message himself."}]};
+var root=document.getElementById(CFG.id);
+var btn=root.querySelector('.scgh-btn'),panel=root.querySelector('.scgh-panel'),
+topicsEl=root.querySelector('.scgh-topics'),ansEl=root.querySelector('.scgh-answer');
+function esc(s){return s;}
+function showTopics(){ansEl.style.display='none';ansEl.innerHTML='';topicsEl.style.display='block';}
+function showAnswer(t){
+  topicsEl.style.display='none';ansEl.style.display='block';ansEl.innerHTML='';
+  var h=document.createElement('h4');h.textContent=t.title;h.style.margin='2px 0 8px';ansEl.appendChild(h);
+  if(t.steps){var ol=document.createElement('ol');t.steps.forEach(function(s,i){var li=document.createElement('li');li.textContent=s;ol.appendChild(li);});ansEl.appendChild(ol);}
+  if(t.text){var p=document.createElement('p');p.textContent=t.text;ansEl.appendChild(p);}
+  var b=document.createElement('button');b.className='scgh-back';b.textContent='← Back to topics';b.onclick=showTopics;ansEl.appendChild(b);
+}
+CFG.topics.forEach(function(t){var b=document.createElement('button');b.className='scgh-topic';b.textContent=t.title;b.onclick=function(){showAnswer(t);};topicsEl.appendChild(b);});
+btn.onclick=function(){panel.style.display=(panel.style.display==='block')?'none':'block';};
+root.querySelector('.scgh-close').onclick=function(){panel.style.display='none';};
+})();
+</script>
+<!-- /SC-GUIDED-HELPER rides -->
+
+</body>
+</html>
