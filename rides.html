@@ -121,6 +121,7 @@ footer a{color:var(--gold)}
       <div class="price-card"><span>Minimum fare</span><b>$7.99</b></div>
     </div>
     <p class="small">Example: a 5-mile, 12-minute ride = $3.00 + (5 × $1.25) + (12 × $0.25) = <strong>$12.25</strong>. Short rides always land on the $7.99 minimum. Tips are optional and go 100% to your driver.</p>
+    <p class="small"><strong>Kids:</strong> children ride at the normal fare with a parent or guardian — no extra charge for kids. <strong>No unaccompanied minors:</strong> a child must ride with an adult.</p>
   </section>
 
   <!-- RIDER BOOKING -->
@@ -178,6 +179,7 @@ footer a{color:var(--gold)}
       <ul class="req-list" style="max-width:760px">
         <li>A valid driver's license and your own insured vehicle.</li>
         <li>Brian's personal sign-off before your first ride — every driver, no exceptions.</li>
+        <li>No unaccompanied minors — a child rides only with a parent or guardian. Turn down any ride where a child would be riding alone.</li>
         <li>Two references Brian can call.</li>
         <li>No sex offenders driving passengers. Other records are reviewed individually — this is a Second Chance business, and Brian decides case by case.</li>
       </ul>
@@ -913,7 +915,7 @@ updateEstimate();
 </div>
 <script>/*SCGH*/
 (function(){
-var CFG={"id": "scgh-rides", "topics": [{"title": "How to book a ride", "steps": ["Tap the big Book a ride button and fill in your name, phone, pickup, and drop-off.", "Add about how many miles and minutes the trip is, and you will see a fare estimate right on the page.", "Brian confirms your final fare before the ride starts — the price you agree to is the price you pay.", "After your booking is confirmed, pay by Venmo (@Brian-Woods-504) or Square."]}, {"title": "What it costs", "text": "One plain rate: $3.00 base + $1.25 per mile + $0.25 per minute, with a $7.99 minimum fare. No surge pricing, ever. Example: a 5-mile, 12-minute ride is $12.25. Tips are optional and go 100% to your driver."}, {"title": "Drive for Second Chance", "steps": ["Drivers earn 50% of every fare plus 100% of their tips, paid per completed ride — there is no pay for waiting.", "You need a valid driver's license, your own insured vehicle, and two references.", "Brian personally signs off every driver before their first ride. No sex offenders drive passengers; other records are reviewed individually.", "Check in on this page when you are ready to drive."]}, {"title": "Talk to Brian", "text": "For anything this helper cannot answer, call or text Brian Woods at 765-839-8707. He reads every message himself."}]};
+var CFG={"id": "scgh-rides", "topics": [{"title": "How to book a ride", "steps": ["Tap the big Book a ride button and fill in your name, phone, pickup, and drop-off.", "Add about how many miles and minutes the trip is, and you will see a fare estimate right on the page.", "Brian confirms your final fare before the ride starts — the price you agree to is the price you pay.", "After your booking is confirmed, pay by Venmo (@Brian-Woods-504) or Square."]}, {"title": "What it costs", "text": "One plain rate: $3.00 base + $1.25 per mile + $0.25 per minute, with a $7.99 minimum fare. No surge pricing, ever. Example: a 5-mile, 12-minute ride is $12.25. Tips are optional and go 100% to your driver. Kids ride at the normal fare with a parent or guardian — no extra charge — and children never ride alone: an adult must ride with them."}, {"title": "Drive for Second Chance", "steps": ["Drivers earn 50% of every fare plus 100% of their tips, paid per completed ride — there is no pay for waiting.", "You need a valid driver's license, your own insured vehicle, and two references.", "Brian personally signs off every driver before their first ride. No sex offenders drive passengers; other records are reviewed individually.", "Never carry an unaccompanied minor — a child must ride with a parent or guardian.", "Check in on this page when you are ready to drive."]}, {"title": "Talk to Brian", "text": "For anything this helper cannot answer, call or text Brian Woods at 765-839-8707. He reads every message himself."}]};
 var root=document.getElementById(CFG.id);
 var btn=root.querySelector('.scgh-btn'),panel=root.querySelector('.scgh-panel'),
 topicsEl=root.querySelector('.scgh-topics'),ansEl=root.querySelector('.scgh-answer');
